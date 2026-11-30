@@ -30,4 +30,6 @@
     <string name="network_features_enabled">Use online features</string>
     <string name="network_features_disabled">Online features are turned off</string>
     <string name="developer_show_non_running_trains">Show trains not running today</string>
+    <string name="llt_delete_multiple">Xóa nhiều cơ sở dữ liệu</string>
+    <string name="llt_delete_warning">Xóa các cơ sở dữ liệu đã chọn (%1$d)?</string>
 </resources>

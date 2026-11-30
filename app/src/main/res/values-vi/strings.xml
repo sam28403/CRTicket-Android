@@ -893,4 +893,5 @@
     <string name="travel_title">Du lịch đường sắt</string>
     <string name="travel_description">Đọc bài viết về du lịch bằng tàu hỏa</string>
     <string name="help_travel_answer">Mở Du lịch đường sắt từ màn hình chính và chọn một bài viết. Nhấn vào thẻ chuyến tàu hoặc nhà ga trong bài để mở trang tra cứu tương ứng.</string>
+    <string name="help_developer_timetables">Tắt cập nhật lịch chạy tự động trong tùy chọn nhà phát triển để nhập cơ sở dữ liệu hoặc chọn nhiều phiên bản đã nhập để xóa. Kiểm tra số lượng trước khi xác nhận xóa. Chạm vào Hoàn tác trong thông báo bên dưới để khôi phục tất cả phiên bản vừa xóa.</string>
 </resources>

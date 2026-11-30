@@ -893,4 +893,5 @@
     <string name="travel_title">铁路旅游</string>
     <string name="travel_description">阅读铁路游记</string>
     <string name="help_travel_answer">从首页进入铁路旅游并选择文章。点击文章中的车次或车站卡片，即可进入相应查询页面。</string>
+    <string name="help_developer_timetables">在开发者选项中关闭“自动更新路路通数据”后，可导入数据库，也可勾选多个已导入版本并确认删除。确认删除前可核对数量，删除后点底部提示中的“撤销”可恢复整批版本。</string>
 </resources>

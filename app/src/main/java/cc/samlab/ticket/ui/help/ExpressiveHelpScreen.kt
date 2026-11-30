@@ -75,6 +75,9 @@ internal fun ExpressiveHelpScreen(
                             }
                             SettingsGroup(stringResource(R.string.help_rules)) {
                                 HelpTextCard(null, stringResource(topic.rules))
+                                if (cc.samlab.ticket.BuildConfig.CI_BUILD && topic.id == "backup") {
+                                    HelpTextCard(null, stringResource(R.string.help_developer_timetables))
+                                }
                             }
                         }
                         androidx.compose.foundation.layout.Spacer(

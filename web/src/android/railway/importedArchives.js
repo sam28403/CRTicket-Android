@@ -92,37 +92,45 @@ export async function selectOfficialTimetable() {
     await loadLltDatabase.reloadSelection()
 }
 
-export async function deleteTimetable(id) {
-    validateId(id)
-    const [current, selection, saved] = await readArchiveRecords('current', manualSelectionKey, id)
-    const wasActive = selectedImportId(current, selection) === id
-    const wasCurrent = selectedImportId(current) === id
-    const archive = saved ?? (wasCurrent ? current : null)
-    if (!archive) throw new Error('本机暂无路路通数据库')
+export async function deleteTimetables(ids) {
+    const selected = new Set(ids)
+    selected.forEach(validateId)
+    const archives = new Map()
+    let activeId
     await writeCatalog(store => {
-        store.delete(id)
-        if (wasActive) store.put(null, manualSelectionKey)
-        if (wasCurrent) {
-            const request = store.get('current')
-            request.onsuccess = () => {
-                if (selectedImportId(request.result) === id) store.delete('current')
+        const current = store.get('current')
+        const selection = store.get(manualSelectionKey)
+        selection.onsuccess = () => {
+            const currentId = selectedImportId(current.result)
+            activeId = selectedImportId(current.result, selection.result)
+            if (selected.has(activeId)) store.put(null, manualSelectionKey)
+            if (selected.has(currentId)) store.delete('current')
+            for (const id of selected) {
+                const request = store.get(id)
+                request.onsuccess = () => {
+                    const archive = request.result ?? (id === currentId ? current.result : null)
+                    if (!archive) return store.transaction.abort()
+                    archives.set(id, archive)
+                    store.delete(id)
+                }
             }
         }
     })
-    if (wasActive) await loadLltDatabase.reloadSelection()
-    return { id, archive, wasActive }
+    if (archives.has(activeId)) await loadLltDatabase.reloadSelection()
+    return { archives, activeId }
 }
 
-export async function restoreTimetable({ id, archive, wasActive }) {
+export async function restoreTimetables({ archives, activeId }) {
     const [current, selection] = await readArchiveRecords('current', manualSelectionKey)
-    if (wasActive && !selectedImportId(current, selection)) {
-        await loadLltDatabase.importArchive(new Uint8Array(archive.bytes), () =>
-            writeCatalog(store => {
-                store.put(archive, id)
-                store.put(id, manualSelectionKey)
-            }))
+    const activate = archives.has(activeId) && !selectedImportId(current, selection)
+    const restore = () => writeCatalog(store => {
+        for (const [id, archive] of archives) store.put(archive, id)
+        if (activate) store.put(activeId, manualSelectionKey)
+    })
+    if (activate) {
+        await loadLltDatabase.importArchive(new Uint8Array(archives.get(activeId).bytes), restore)
     } else {
-        await writeCatalog(store => store.put(archive, id))
+        await restore()
     }
 }
 

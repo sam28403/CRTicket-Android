@@ -893,4 +893,5 @@
     <string name="travel_title">鐵路旅遊</string>
     <string name="travel_description">閱讀鐵路遊記</string>
     <string name="help_travel_answer">從主頁進入鐵路旅遊並選擇文章。點按文章中的車次或車站卡片，即可前往相應的查詢頁面。</string>
+    <string name="help_developer_timetables">在開發者選項中關閉「自動更新路路通資料」後，可匯入資料庫，亦可勾選多個已匯入版本並確認刪除。確認刪除前可核對數量，刪除後點按底部提示的「復原」可還原整批版本。</string>
 </resources>

@@ -30,4 +30,6 @@
     <string name="network_features_enabled">使用联网功能</string>
     <string name="network_features_disabled">联网功能已关闭</string>
     <string name="developer_show_non_running_trains">显示当日不开行车次</string>
+    <string name="llt_delete_multiple">Delete multiple databases</string>
+    <string name="llt_delete_warning">Delete all selected databases (%1$d)?</string>
 </resources>

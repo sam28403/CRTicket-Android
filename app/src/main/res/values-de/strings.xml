@@ -893,4 +893,5 @@
     <string name="travel_title">Bahnreisen</string>
     <string name="travel_description">Artikel über Bahnreisen lesen</string>
     <string name="help_travel_answer">Öffne auf der Startseite „Bahnreisen“ und wähle einen Artikel aus. Tippe im Artikel auf eine Zug- oder Bahnhofskarte, um die entsprechende Suche zu öffnen.</string>
+    <string name="help_developer_timetables">Deaktiviere in den Entwickleroptionen die automatischen Fahrplanupdates, um Datenbanken zu importieren oder mehrere importierte Versionen zum Löschen auszuwählen. Prüfe vor dem Löschen die Anzahl. Mit Rückgängig in der Meldung unten stellst du alle gelöschten Versionen wieder her.</string>
 </resources>

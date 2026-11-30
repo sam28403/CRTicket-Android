@@ -32,6 +32,7 @@ class TimetableImportDeviceTest {
         assets.open("non-running-trains.db").use { input ->
             source.outputStream().use { output -> input.copyTo(output) }
         }
+        source.appendBytes(java.util.UUID.randomUUID().toString().toByteArray())
         var controller = controller(fixture.activity)
         try {
             fixture.instrumentation.runOnMainSync {
@@ -45,19 +46,18 @@ class TimetableImportDeviceTest {
             fixture.instrumentation.runOnMainSync { controller.timetable.changeAutoUpdate(true) }
             fixture.navigate("/settings/developer")
             compose.onNodeWithText(context.getString(R.string.llt_import_title)).performScrollTo()
+                .assertIsNotEnabled()
+            compose.onNodeWithText(context.getString(R.string.llt_auto_update)).performScrollTo().performClick()
+            compose.onNodeWithText(context.getString(R.string.llt_import_title)).performScrollTo()
                 .assertIsEnabled().performClick()
             compose.onNodeWithTag("llt-import-button").assertIsEnabled()
+            val existing = controller.timetable.catalog.map { it.id }.toSet()
             fixture.instrumentation.runOnMainSync { controller.timetable.importFile(Uri.fromFile(source)) }
             compose.waitUntil(30_000) {
-                !controller.timetable.busy && controller.timetable.catalog.any { it.date == "20000101" }
+                !controller.timetable.busy && controller.timetable.catalog.any { it.date == "20000101" && it.id !in existing }
             }
-            val imported = controller.timetable.catalog.first { it.date == "20000101" }
-            assertTrue(controller.timetable.autoUpdate)
-            assertTrue(controller.timetable.activeId.isEmpty())
-            fixture.navigate("/settings/developer")
-            compose.onNodeWithText(context.getString(R.string.llt_auto_update)).performScrollTo().performClick()
-            compose.waitUntil(20_000) { !controller.timetable.autoUpdate && !controller.timetable.busy }
-            fixture.navigate("/settings/developer/timetable")
+            val imported = controller.timetable.catalog.first { it.date == "20000101" && it.id !in existing }
+            assertFalse(controller.timetable.autoUpdate)
             if (controller.timetable.activeId != imported.id) {
                 fixture.instrumentation.runOnMainSync { controller.timetable.select(imported.id) }
             }
@@ -95,6 +95,50 @@ class TimetableImportDeviceTest {
             fixture.evaluate("window.crticketTimetable.snapshot().then(v => window.reopenedLltVersion = v)")
             compose.waitUntil(20_000) { fixture.evaluate("window.reopenedLltVersion") == "\"20000101\"" }
             scrollToVersion(imported.id).assertIsDisplayed()
+            source.appendBytes(byteArrayOf(1))
+            fixture.instrumentation.runOnMainSync { controller.timetable.importFile(Uri.fromFile(source)) }
+            compose.waitUntil(30_000) {
+                !controller.timetable.busy && controller.timetable.catalog.any {
+                    it.id !in existing && it.id != imported.id
+                }
+            }
+            val added = controller.timetable.catalog.filter { it.id !in existing }
+            assertEquals(2, added.size)
+            compose.onNodeWithTag("llt-import-content").performScrollToKey("saved-versions-title")
+            compose.onNodeWithText(context.getString(R.string.llt_delete_multiple)).performClick()
+            val selectAll = compose.onNodeWithTag("llt-batch-select-all")
+            selectAll.assertIsOff().performClick()
+            selectAll.assertIsOn()
+            for (entry in added) {
+                compose.onNodeWithTag("llt-batch-list").performScrollToKey(entry.id)
+                compose.onNodeWithTag("llt-batch:${entry.id}").assertIsOn()
+            }
+            selectAll.performClick()
+            selectAll.assertIsOff()
+            compose.onNodeWithText(context.getString(R.string.action_delete)).assertIsNotEnabled()
+            for (entry in added) {
+                compose.onNodeWithTag("llt-batch-list").performScrollToKey(entry.id)
+                compose.onNodeWithTag("llt-batch:${entry.id}").performTouchInput { click() }
+            }
+            fixture.capture("llt-batch-delete")
+            compose.onNodeWithText(context.getString(R.string.action_delete)).performClick()
+            compose.onNodeWithText(context.getString(R.string.llt_delete_warning, 2)).assertIsDisplayed()
+            compose.onNodeWithText(context.getString(R.string.action_cancel)).performClick()
+            for (entry in added) {
+                compose.onNodeWithTag("llt-batch-list").performScrollToKey(entry.id)
+                compose.onNodeWithTag("llt-batch:${entry.id}").assertIsOn()
+            }
+            compose.onNodeWithText(context.getString(R.string.action_delete)).performClick()
+            compose.onNodeWithText(context.getString(R.string.action_confirm)).performClick()
+            compose.waitUntil(30_000) {
+                controller.timetable.activeId.isEmpty() &&
+                    controller.timetable.catalog.map { it.id }.toSet() == existing
+            }
+            compose.onNodeWithText(context.getString(R.string.speed_undo)).performClick()
+            compose.waitUntil(30_000) {
+                controller.timetable.activeId == imported.id &&
+                    controller.timetable.catalog.map { it.id }.toSet() == existing + added.map { it.id }
+            }
         } finally {
             if (fixture.activity.isDestroyed) fixture = TabletPageFixture(compose)
             fixture.evaluate(script)

@@ -53,13 +53,13 @@ internal class TimetableSettingsController(
         private set
     private var pending: Pair<String, CompletableDeferred<String>>? = null
     private val picker = activity.registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
-        if (uris.isEmpty()) {
+        if (uris.isEmpty() || autoUpdate) {
             busy = false
         } else importFiles(uris)
     }
 
     internal fun importFile(uri: Uri) {
-        if (!busy) importFiles(listOf(uri))
+        if (!busy && !autoUpdate) importFiles(listOf(uri))
     }
 
     private fun importFiles(uris: List<Uri>) {
@@ -111,28 +111,35 @@ internal class TimetableSettingsController(
 
     fun select(id: String) {
         if (id == activeId) return
-        changeCatalog("select", id, R.string.llt_switch_failed)
+        changeCatalog("select", JSONObject.quote(id), R.string.llt_switch_failed)
     }
 
-    fun delete(id: String, onDeleted: () -> Unit) {
-        changeCatalog("delete", id, R.string.llt_delete_failed, onDeleted)
+    fun deleteSelected(ids: List<String>, onDeleted: (String) -> Unit) {
+        if (ids.isEmpty()) return
+        val token = java.util.UUID.randomUUID().toString()
+        val request = JSONObject()
+            .put("token", token)
+            .put("ids", org.json.JSONArray(ids))
+        changeCatalog("deleteSelected", request.toString(), R.string.llt_delete_failed) {
+            onDeleted(token)
+        }
     }
 
     fun restore(id: String) {
-        changeCatalog("restore", id, R.string.llt_restore_failed)
+        changeCatalog("restore", JSONObject.quote(id), R.string.llt_restore_failed)
     }
 
     fun discardUndo(id: String) {
         web.evaluateJavascript("window.crticketTimetable?.discardUndo(${JSONObject.quote(id)})", null)
     }
 
-    private fun changeCatalog(action: String, id: String, failure: Int, onSuccess: () -> Unit = {}) {
+    private fun changeCatalog(action: String, argument: String, failure: Int, onSuccess: () -> Unit = {}) {
         if (autoUpdate || busy) return
         busy = true
         activity.lifecycleScope.launch {
             try {
                 val result = runOperation { operation ->
-                    val arguments = "$operation, ${JSONObject.quote(id)}"
+                    val arguments = "$operation, $argument"
                     check(evaluate("Boolean(window.crticketTimetable?.$action($arguments))") == "true")
                 }
                 if (result == "success") onSuccess()
@@ -178,7 +185,7 @@ internal class TimetableSettingsController(
     }
 
     fun chooseFile() {
-        if (!BuildConfig.CI_BUILD || busy) return
+        if (!BuildConfig.CI_BUILD || busy || autoUpdate) return
         busy = true
         try {
             picker.launch("*/*")

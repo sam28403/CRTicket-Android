@@ -20,7 +20,7 @@ import cc.samlab.ticket.R
 internal fun LazyListScope.timetableVersionItems(
     controller: TimetableSettingsController,
     enabled: Boolean,
-    onDelete: (String) -> Unit,
+    onDelete: (List<String>) -> Unit,
 ) {
     item(key = "official-version") {
         val officialSelected = controller.activeId.isEmpty()
@@ -42,7 +42,9 @@ internal fun LazyListScope.timetableVersionItems(
     if (catalog.isEmpty()) return
     val versionsByDate = catalog.groupBy { it.date }
     item(key = "saved-versions-title") {
-        SettingsGroup(stringResource(R.string.llt_saved_versions)) {}
+        SettingsGroup(stringResource(R.string.llt_saved_versions)) {
+            TimetableBatchDelete(controller, enabled, onDelete)
+        }
     }
     itemsIndexed(catalog, key = { _, entry -> entry.id }) { index, entry ->
         val versions = versionsByDate.getValue(entry.date)
@@ -52,7 +54,7 @@ internal fun LazyListScope.timetableVersionItems(
         val modifier = Modifier.animateItem()
             .clip(settingsRowShape(index, catalog.size))
             .testTag("llt-version:${entry.id}")
-        SwipeTimetableVersion(modifier, enabled, { onDelete(entry.id) }) {
+        SwipeTimetableVersion(modifier, enabled, { onDelete(listOf(entry.id)) }) {
             val selected = entry.id == controller.activeId
             SettingsRow(entry.date, subtitle, index, catalog.size, enabled && !selected, {
                 controller.select(entry.id)

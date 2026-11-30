@@ -28,7 +28,7 @@ internal fun TimetableDeveloperGroup(controller: TimetableSettingsController, on
                 SettingsSwitch(controller.autoUpdate, canUpdate, title, controller::changeAutoUpdate)
             }
         }
-        val enabled = !controller.busy
+        val enabled = !controller.busy && !controller.autoUpdate
         Box(Modifier.alpha(if (enabled) 1f else 0.38f).testTag("llt-import-entry")) {
             SettingsRow(stringResource(R.string.llt_import_title), "", 1, 2, enabled, onImport)
         }
@@ -52,22 +52,17 @@ internal fun TimetableImportContent(controller: TimetableSettingsController, vis
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             item(key = "import-button") {
-                val colors = ButtonDefaults.buttonColors()
                 Button(
                     onClick = controller::chooseFile,
-                    enabled = !controller.busy,
-                    colors = colors.copy(
-                        disabledContainerColor = colors.containerColor,
-                        disabledContentColor = colors.contentColor,
-                    ),
+                    enabled = !controller.busy && !controller.autoUpdate,
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)
                         .testTag("llt-import-button"),
                 ) {
                     Text(stringResource(R.string.llt_import_button))
                 }
             }
-            timetableVersionItems(controller, !controller.busy && !controller.autoUpdate) { id ->
-                controller.delete(id) {
+            timetableVersionItems(controller, !controller.busy && !controller.autoUpdate) { ids ->
+                controller.deleteSelected(ids) { token ->
                     undoJob?.cancel()
                     snackbar.currentSnackbarData?.dismiss()
                     undoJob = scope.launch {
@@ -75,9 +70,9 @@ internal fun TimetableImportContent(controller: TimetableSettingsController, vis
                         try {
                             restored = snackbar.showSnackbar(deleted, undo, duration = SnackbarDuration.Short) ==
                                 SnackbarResult.ActionPerformed
-                            if (restored) controller.restore(id)
+                            if (restored) controller.restore(token)
                         } finally {
-                            if (!restored) controller.discardUndo(id)
+                            if (!restored) controller.discardUndo(token)
                         }
                     }
                 }

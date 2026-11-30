@@ -30,4 +30,6 @@
     <string name="network_features_enabled">Use online features</string>
     <string name="network_features_disabled">Online features are turned off</string>
     <string name="developer_show_non_running_trains">Show trains not running today</string>
+    <string name="llt_delete_multiple">གཞི་གྲངས་མཛོད་མང་པོ་སུབ།</string>
+    <string name="llt_delete_warning">བདམས་པའི་གཞི་གྲངས་མཛོད་ %1$d སུབ་བམ།</string>
 </resources>

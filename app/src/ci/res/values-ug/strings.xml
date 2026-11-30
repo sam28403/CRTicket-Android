@@ -30,4 +30,6 @@
     <string name="network_features_enabled">Use online features</string>
     <string name="network_features_disabled">Online features are turned off</string>
     <string name="developer_show_non_running_trains">Show trains not running today</string>
+    <string name="llt_delete_multiple">بىر قانچە سانداننى ئۆچۈرۈش</string>
+    <string name="llt_delete_warning">تاللانغان %1$d سانداننى ئۆچۈرەمسىز؟</string>
 </resources>

@@ -893,4 +893,5 @@
     <string name="travel_title">철도 여행</string>
     <string name="travel_description">철도 여행 기사 읽기</string>
     <string name="help_travel_answer">홈 화면에서 철도 여행을 열고 글을 선택하세요. 글에 있는 열차나 역 카드를 누르면 해당 조회 화면이 열립니다.</string>
+    <string name="help_developer_timetables">개발자 옵션에서 시간표 자동 업데이트를 끄면 데이터베이스를 가져오거나 가져온 버전을 여러 개 선택해 삭제할 수 있습니다. 삭제를 확인하기 전에 개수를 확인하세요. 하단 메시지에서 실행 취소를 누르면 삭제한 버전이 모두 복원됩니다.</string>
 </resources>

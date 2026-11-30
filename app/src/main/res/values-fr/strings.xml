@@ -893,4 +893,5 @@
     <string name="travel_title">Tourisme ferroviaire</string>
     <string name="travel_description">Lire des articles sur les voyages en train</string>
     <string name="help_travel_answer">Ouvrez Tourisme ferroviaire depuis l’écran d’accueil et choisissez un article. Touchez une fiche de train ou de gare dans l’article pour ouvrir la recherche correspondante.</string>
+    <string name="help_developer_timetables">Désactivez la mise à jour automatique des horaires dans les options de développement pour importer des bases de données ou sélectionner plusieurs versions importées à supprimer. Vérifiez le nombre avant de confirmer. Touchez Annuler dans le message en bas pour restaurer toutes les versions supprimées.</string>
 </resources>

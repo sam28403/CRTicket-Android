@@ -893,4 +893,5 @@
     <string name="travel_title">Demiryolu Turizmi</string>
     <string name="travel_description">Tren yolculuğu yazılarını okuyun</string>
     <string name="help_travel_answer">Ana ekrandan Demiryolu Turizmi bölümünü açın ve bir yazı seçin. İlgili sorgu sayfasını açmak için yazıdaki tren veya istasyon kartına dokunun.</string>
+    <string name="help_developer_timetables">Veritabanlarını içe aktarmak veya içe aktarılan birden fazla sürümü seçip silmek için geliştirici seçeneklerinde otomatik tarife güncellemelerini kapatın. Silme işlemini onaylamadan önce sayıyı kontrol edin. Silinen tüm sürümleri geri yüklemek için alttaki iletide Geri al seçeneğine dokunun.</string>
 </resources>

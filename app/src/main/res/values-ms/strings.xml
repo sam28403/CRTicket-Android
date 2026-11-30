@@ -893,4 +893,5 @@
     <string name="travel_title">Pelancongan Kereta Api</string>
     <string name="travel_description">Baca artikel perjalanan kereta api</string>
     <string name="help_travel_answer">Buka Pelancongan Kereta Api dari skrin utama dan pilih artikel. Ketik kad kereta api atau stesen dalam artikel untuk membuka halaman carian yang berkaitan.</string>
+    <string name="help_developer_timetables">Matikan kemas kini jadual automatik dalam pilihan pembangun untuk mengimport pangkalan data atau memilih beberapa versi yang diimport untuk dipadam. Semak bilangannya sebelum mengesahkan pemadaman. Ketik Buat asal pada mesej di bawah untuk memulihkan semua versi yang dipadam.</string>
 </resources>

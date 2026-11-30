@@ -1,6 +1,6 @@
 import { loadLltDatabase } from './railway/lltLoader.js'
 import {
-  deleteTimetable, importTimetable, restoreTimetable, selectOfficialTimetable, selectTimetable, timetableCatalog,
+  deleteTimetables, importTimetable, restoreTimetables, selectOfficialTimetable, selectTimetable, timetableCatalog,
 } from './railway/importedArchives.js'
 import { timetableAutoUpdate } from './networkFeatures.js'
 
@@ -35,7 +35,7 @@ export function initializeTimetableSettings() {
 
   window.crticketTimetable = {
     begin(id, size) {
-      if (busy || !Number.isInteger(size) || size <= 0 || size > 16 * 1024 * 1024) return false
+      if (!manual() || busy || !Number.isInteger(size) || size <= 0 || size > 16 * 1024 * 1024) return false
       transfer = { id, bytes: new Uint8Array(size), offset: 0 }
       return true
     },
@@ -54,7 +54,7 @@ export function initializeTimetableSettings() {
       return change(id, async () => {
         if (current.offset !== current.bytes.length) throw new Error('文件不完整')
         return await importTimetable(current.bytes) ? 'success' : 'duplicate'
-      }, false)
+      })
     },
     cancel(id) {
       if (transfer?.id === id) transfer = null
@@ -66,22 +66,22 @@ export function initializeTimetableSettings() {
         return 'success'
       })
     },
-    delete(id, archiveId) {
+    deleteSelected(id, { token, ids }) {
       return change(id, async () => {
-        removed = await deleteTimetable(archiveId)
+        removed = { token, ...await deleteTimetables(ids) }
         return 'success'
       })
     },
-    restore(id, archiveId) {
+    restore(id, token) {
       return change(id, async () => {
-        if (removed?.id !== archiveId) return 'failed'
-        await restoreTimetable(removed)
+        if (removed?.token !== token) return 'failed'
+        await restoreTimetables(removed)
         removed = null
         return 'success'
       })
     },
-    discardUndo(archiveId) {
-      if (removed?.id === archiveId) removed = null
+    discardUndo(token) {
+      if (removed?.token === token) removed = null
     },
     async configure() {
       if (!timetableAutoUpdate()) {

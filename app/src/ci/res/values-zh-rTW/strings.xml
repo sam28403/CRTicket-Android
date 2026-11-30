@@ -30,4 +30,6 @@
     <string name="network_features_enabled">使用連線功能</string>
     <string name="network_features_disabled">連線功能已關閉</string>
     <string name="developer_show_non_running_trains">顯示當日不開行車次</string>
+    <string name="llt_delete_multiple">批次刪除資料庫</string>
+    <string name="llt_delete_warning">確定刪除選取的 %1$d 個資料庫嗎？</string>
 </resources>
