@@ -1,12 +1,16 @@
 package cc.samlab.ticket
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.text.AnnotatedString
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cc.samlab.ticket.network.NetworkFeatures
 import cc.samlab.ticket.ui.notice.IMPORTANT_NOTICE_SUPPRESSED
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
+import cc.samlab.ticket.ui.railfan.historical.parseHistoricalVersions
+import org.json.JSONArray
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -34,6 +38,14 @@ class HistoricalTrainDeviceTest {
                 val date = compose.onNodeWithTag("historical-train-date")
                 compose.waitUntil(25_000) { runCatching { date.assertIsEnabled() }.isSuccess }
                 compose.onNodeWithText(fixture.activity.getString(R.string.historical_train_hint)).assertIsDisplayed()
+                val timetableDate = "2026.11.27"
+                fun selectDate(value: String) {
+                    date.performClick()
+                    val option = hasText(value) and hasClickAction()
+                    compose.onNodeWithTag("historical-train-dates").performScrollToNode(option)
+                    compose.onNode(option).performClick()
+                }
+                selectDate(timetableDate)
                 compose.onNodeWithTag("historical-train-code").performTextInput("t27")
                 compose.onNodeWithTag("historical-train-submit").performClick()
                 val firstStop = compose.onNodeWithTag("train-query-stop-0")
@@ -60,6 +72,25 @@ class HistoricalTrainDeviceTest {
                     runCatching { compose.onNodeWithTag("train-query-refresh").assertIsEnabled() }.isSuccess
                 }
                 fixture.capture("historical-train-result")
+
+                val cache = context.getSharedPreferences("historical-timetables", 0)
+                val dates = parseHistoricalVersions(JSONArray(cache.getString("versions", "[]")))
+                val previousDate = compose.onNodeWithTag("historical-train-previous-date")
+                val nextDate = compose.onNodeWithTag("historical-train-next-date")
+                val earlierDate = dates[dates.indexOf(timetableDate) + 1]
+
+                previousDate.assertIsEnabled().performClick()
+                compose.waitUntil(25_000) { runCatching { firstStop.assertIsDisplayed() }.isSuccess }
+                date.assert(SemanticsMatcher.expectValue(
+                    SemanticsProperties.EditableText, AnnotatedString(earlierDate),
+                ))
+                nextDate.assertIsEnabled().performClick()
+                compose.waitUntil(25_000) { runCatching { firstStop.assertIsDisplayed() }.isSuccess }
+                date.assert(SemanticsMatcher.expectValue(
+                    SemanticsProperties.EditableText, AnnotatedString(timetableDate),
+                ))
+                selectDate(dates.first())
+                nextDate.assertIsNotEnabled()
             } finally {
                 fixture.close()
             }

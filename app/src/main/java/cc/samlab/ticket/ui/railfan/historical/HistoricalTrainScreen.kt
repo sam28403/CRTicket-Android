@@ -4,11 +4,16 @@ import android.webkit.WebView
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
@@ -32,6 +37,8 @@ internal fun HistoricalTrainScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     val text = rememberAppText()
     val repository = remember(context) { HistoricalTrainRepository(context.applicationContext) }
     val scope = rememberCoroutineScope()
@@ -90,7 +97,19 @@ internal fun HistoricalTrainScreen(
     }
 
     val submit = { if (train.isNotBlank() && version in versions) query(train, version) }
-    val canRefresh = active && online && submitted != null && !queryLoading && !refreshing
+    val canRequest = active && online && !queryLoading && !refreshing
+    val canRefresh = canRequest && submitted != null
+    val dateIndex = versions.indexOf(version)
+    val canChangeDate = canRequest && train.isNotBlank() && dateIndex >= 0
+    val previousDate = versions.getOrNull(dateIndex + 1)
+    val nextDate = versions.getOrNull(dateIndex - 1)
+    fun queryDate(date: String?) {
+        if (!canChangeDate || date == null || queryLoading || refreshing) return
+        focus.clearFocus()
+        keyboard?.hide()
+        version = date
+        query(train, date)
+    }
     val refresh = {
         if (canRefresh) submitted?.let { (code, date) -> query(code, date, refresh = true) }
         Unit
@@ -106,7 +125,31 @@ internal fun HistoricalTrainScreen(
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, text(R.string.about_back))
                         }
                     },
-                    actions = { if (online) TrainQueryRefreshButton(canRefresh, refresh) },
+                    actions = {
+                        if (online) {
+                            IconButton(
+                                onClick = { queryDate(previousDate) },
+                                enabled = canChangeDate && previousDate != null,
+                                modifier = Modifier.testTag("historical-train-previous-date"),
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                                    text(R.string.historical_train_previous_date),
+                                )
+                            }
+                            IconButton(
+                                onClick = { queryDate(nextDate) },
+                                enabled = canChangeDate && nextDate != null,
+                                modifier = Modifier.testTag("historical-train-next-date"),
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    text(R.string.historical_train_next_date),
+                                )
+                            }
+                            TrainQueryRefreshButton(canRefresh, refresh)
+                        }
+                    },
                     windowInsets = WindowInsets(0, 0, 0, 0),
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.surfaceContainer),
                 )
