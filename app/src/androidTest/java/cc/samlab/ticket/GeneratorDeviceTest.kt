@@ -42,10 +42,10 @@ class GeneratorDeviceTest {
                 fixture.evaluate("JSON.parse(CRTicketAndroid.generatorDraft()).number") ==
                     "\"CODEX_GENERATOR_DEVICE_TEST\""
             }
-            compose.onNodeWithTag("history-field-trainNo").performScrollTo().performTextReplacement("G103")
+            compose.onNodeWithTag("history-field-trainNo").performScrollTo().performTextReplacement("X9998")
             closeSoftKeyboard()
             compose.waitUntil(10_000) {
-                fixture.evaluate("JSON.parse(CRTicketAndroid.generatorDraft()).trainNo") == "\"G103\""
+                fixture.evaluate("JSON.parse(CRTicketAndroid.generatorDraft()).trainNo") == "\"X9998\""
             }
             fixture.capture("generator-form")
             compose.onNodeWithTag("generator-image").performScrollTo().assertIsDisplayed()
@@ -69,7 +69,7 @@ class GeneratorDeviceTest {
             }
             fixture.navigate("/home")
             fixture.navigate("/")
-            compose.onNodeWithTag("history-field-trainNo").assertTextContains("G103")
+            compose.onNodeWithTag("history-field-trainNo").assertTextContains("X9998")
             compose.onNodeWithTag("history-field-number").performScrollTo()
                 .assertTextContains("CODEX_GENERATOR_DEVICE_TEST")
             compose.onNodeWithTag("generator-image").performScrollTo().performClick()

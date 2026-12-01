@@ -8,7 +8,7 @@ const stops = [
   { station: '终到站', arrival: '01:05', arrivalDay: 2, mileage: 1318 },
 ]
 
-test('列表优先按 G、D、C、S、Z、N、V、Y 分组，其余车次按编号数值排序', () => {
+test('列表优先按 X、G、T、K、D、C、S、Z、N、V、Y 分组，其余车次按编号数值排序', () => {
   const codes = [
     '1461', 'K10', 'T1', 'Z1', 'S1', 'C1', 'D1', 'G10', 'G2', 'L1',
     'G2B', 'G3/G4', 'Y10', 'Y2', 'N10', 'N2B', 'N2', 'N3/N4',
@@ -28,18 +28,18 @@ test('列表优先按 G、D、C、S、Z、N、V、Y 分组，其余车次按编�
 
   const result = listLltTrains({ version: '20261024', trains }, '2026-10-08')
   assert.deepEqual(result.trains.map(row => row.train), [
-    'G2', 'G2B', 'G3/G4', 'G10', 'G100', 'D1', 'C1',
+    'X1', 'G2', 'G2B', 'G3/G4', 'G10', 'G100', 'T1', 'K10', 'D1', 'C1',
     'S1', 'Z1', 'N2', 'N2B', 'N3/N4', 'N10',
     'V2', 'V3B', 'V4/V5', 'V10', 'Y2', 'Y10',
-    'L1', 'T1', 'X1', 'K10', '1461', '1462B', '50001',
+    'L1', '1461', '1462B', '50001',
   ])
   assert.equal(result.total, 26)
-  assert.deepEqual(result.trains[0], {
+  assert.deepEqual(result.trains[1], {
     train: 'G2', from: '始发站', to: '终到站', duration: '29:05',
     stationCount: 2, mileage: 1318,
   })
-  assert.equal(result.trains[4].duration, '01:02')
-  assert.equal(result.trains[4].mileage, null)
+  assert.equal(result.trains[5].duration, '01:02')
+  assert.equal(result.trains[5].mileage, null)
 })
 
 test('N、V 双车次支持完整记录和省略字头查询，保持日期筛选及精确匹配', () => {

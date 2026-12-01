@@ -6,6 +6,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import cc.samlab.ticket.ui.trainlist.NativeTrainListController
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -28,7 +29,9 @@ class TrainListSortingDeviceTest {
                 true
             }.getOrDefault(false)
         }
-        // Supply a fixed snapshot to exercise the native list independently of live data.
+        // Wait for the initial query so its response cannot replace the test snapshot.
+        val controller = fixture.activity.testController<NativeTrainListController>()
+        compose.waitUntil(120_000) { !controller.loading }
         evaluate("""
             window.sortFixture = Array.from({length: 20000}, (_, i) => ({
                 train: 'G' + (i + 1), from: '北京南', to: '上海虹桥',

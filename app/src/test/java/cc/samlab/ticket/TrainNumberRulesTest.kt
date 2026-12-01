@@ -9,12 +9,12 @@ import org.junit.Test
 
 class TrainNumberRulesTest : StringResourceTest() {
     @Test fun acceptsActiveNumberingRangesAndRejectsGaps() {
-        for (train in listOf("G1", "g97", "1461", "50001", "C4699",
+        for (train in listOf("G1", "g97", "1461", "50001", "C4699", "X1", "x9998",
             "N1", "N1998", "n1998", "V1", "V5998", "V6001", "V6998", "V7001", "V7998", "v6501")) {
             assertEquals(train, "", TrainNumberRules.error(train))
         }
         for (train in listOf("L1", "l1234", "N0", "N01", "N1999", "V0", "V01", "V5999", "V6000",
-            "V6999", "V7000", "V7999", "X1", "G12345", "G1/G2", "G1B", " G1", "G1\n")) {
+            "V6999", "V7000", "V7999", "X0", "X01", "X9999", "X10000", "G12345", "G1/G2", "G1B", " G1", "G1\n")) {
             assertEquals(train, "请输入正确的车次", TrainNumberRules.error(train))
         }
         assertEquals("请输入车次", TrainNumberRules.error(""))
