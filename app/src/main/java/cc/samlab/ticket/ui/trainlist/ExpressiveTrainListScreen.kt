@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.components.timetableScrollCacheWindow
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
 import java.text.NumberFormat
@@ -102,6 +103,7 @@ internal fun ExpressiveTrainListScreen(
                 ) {
                     LazyColumn(
                         state = list,
+                        cacheWindow = timetableScrollCacheWindow,
                         modifier = Modifier.fillMaxSize().testTag("train-list")
                             .onGloballyPositioned { scrollView.updateBounds(it.boundsInRoot()) },
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),

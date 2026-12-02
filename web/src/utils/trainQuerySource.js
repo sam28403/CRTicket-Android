@@ -12,7 +12,7 @@ export function trainQueryEntryLocation(query, now = Date.now()) {
 }
 
 export function requiresOfflineTrainQuery(source, result) {
-  return source !== 'llt' && result.dataset !== 'lcr' && (
+  return source !== 'llt' && result.dataset !== 'lcr' && result.dataset !== 'international' && (
     !result.stops?.length || result.offlineFallback === true ||
     String(result.source || '').startsWith('路路通')
   )

@@ -42,7 +42,8 @@ const offlineMode = computed(() => !networkAllowed.value || route.query.source =
 const routes = ref([])
 const selectedRoute = ref(0)
 const delayAvailable = computed(() => !offlineMode.value &&
-  schedule.value?.timeZone !== 'vientiane' && schedule.value?.dataset !== 'lcr')
+  schedule.value?.timeZone !== 'vientiane' &&
+  !['lcr', 'international'].includes(schedule.value?.dataset))
 const delay = useTrainDelay(schedule, undefined, delayAvailable)
 const timeZone = useTrainTimeZone(delay.result, schedule)
 const result = timeZone.result
@@ -53,14 +54,28 @@ function selectRoute(index) {
   schedule.value = routes.value[index]
 }
 
-function setRoutes(data, code, record) {
+function setRoutes(data, code, record, presentation) {
   const { alternatives, ...primary } = data
   routes.value = [primary, ...(alternatives || [])].map(item =>
-    trainInfoForDisplay(record ? { ...item, train: code } : item))
-  selectRoute(0)
+    trainInfoForDisplay(record && item.dataset !== 'international' ? { ...item, train: code } : item))
+  const index = presentation?.route ?? 0
+  selectRoute(routes.value[index] ? index : 0)
+  if (presentation?.timeZone) timeZone.select(presentation.timeZone)
+}
+
+let activeSnapshot
+
+function savePresentation() {
+  if (activeSnapshot) {
+    activeSnapshot.presentation = {
+      route: selectedRoute.value,
+      timeZone: timeZone.selected.value,
+    }
+  }
 }
 
 function clearRoutes() {
+  activeSnapshot = undefined
   routes.value = []
   schedule.value = null
 }
@@ -179,6 +194,7 @@ async function query() {
   train.value = displayTrainCode(code)
   loading.value = true
   error.value = ''
+  savePresentation()
   clearRoutes()
   controller = new AbortController()
   const id = ++requestId
@@ -206,11 +222,12 @@ async function query() {
       }
       setRoutes(data, code, record)
       resultQueryCode.value = requestCode
-      queryCache.set(trainRecordCacheKey(code, record), selectedDate, source, {
+      activeSnapshot = {
         data,
         queryCode: resultQueryCode.value,
         offlineRecord: offlineRecord.value,
-      }, dataset)
+      }
+      queryCache.set(trainRecordCacheKey(code, record), selectedDate, source, activeSnapshot, dataset)
       toast(`数据来源：${data.source}`)
     }
   } catch (err) {
@@ -238,6 +255,8 @@ watch(
   ([path, code, selectedDate, source, hint, dataset], [previousPath] = []) => {
     if (path !== '/train') {
       if (previousPath === '/train') {
+        savePresentation()
+        activeSnapshot = undefined
         controller?.abort()
         requestId++
         loading.value = false
@@ -269,6 +288,7 @@ watch(
     controller?.abort()
     requestId++
     loading.value = false
+    savePresentation()
     clearRoutes()
     error.value = ''
     const record = typeof code === 'string' ? code.trim().toUpperCase() : ''
@@ -284,7 +304,8 @@ watch(
     const cacheCode = offlineMode.value ? record : train.value
     const saved = queryCache.get(trainRecordCacheKey(cacheCode, selectedRecord), date.value, source, dataset)
     if (saved) {
-      setRoutes(saved.data, cacheCode, selectedRecord)
+      setRoutes(saved.data, cacheCode, selectedRecord, saved.presentation)
+      activeSnapshot = saved
       resultQueryCode.value = saved.queryCode
       offlineRecord.value = saved.offlineRecord
       return
@@ -397,10 +418,17 @@ onBeforeUnmount(() => {
           <div class="result-heading">
             <div class="result-title-row">
               <strong>
-                {{ result.train }}　<StationLink :name="result.from" /> → <StationLink :name="result.to" />
+                {{ result.train }}　
+                <StationLink :name="result.from" :enabled="result.stops[0]?.stationBoardAvailable !== false" />
+                →
+                <StationLink :name="result.to" :enabled="result.stops.at(-1)?.stationBoardAvailable !== false" />
               </strong>
-              <el-switch v-if="!offlineMode" v-model="delay.enabled.value" active-text="正晚点" />
+              <el-text v-if="result.dataset === 'international'" type="info" size="small">
+                <a :href="result.sourceUrl" target="_blank" rel="noopener">{{ result.source }}</a>
+              </el-text>
+              <el-switch v-if="delayAvailable" v-model="delay.enabled.value" active-text="正晚点" />
               <TrainTrackingButton
+                v-if="result.dataset !== 'international'"
                 ref="trackingButton"
                 :key="`${resultQuerySource}-${resultQueryCode}-${result.date}`"
                 :result="schedule"
@@ -413,7 +441,9 @@ onBeforeUnmount(() => {
             <el-table-column prop="no" label="站序" width="70" align="center" />
             <el-table-column prop="train" label="车次" min-width="100" />
             <el-table-column prop="station" label="站名" min-width="120">
-              <template #default="{ row }"><StationLink :name="row.station" /></template>
+              <template #default="{ row }">
+                <StationLink :name="row.station" :enabled="row.stationBoardAvailable !== false" />
+              </template>
             </el-table-column>
             <el-table-column label="到达时间" min-width="150">
               <template #default="{ row, $index }">
@@ -431,7 +461,7 @@ onBeforeUnmount(() => {
             <el-table-column label="出发时间" min-width="100">
               <template #default="{ row, $index }">
                 <TrainDelayTime :stop="row" field="departure" :placeholder="$index === result.stops.length - 1 ? '终到站' : ''" />
-                <sup v-if="result.displayTimeZone && row.departure && row.departureDay">
+                <sup v-if="result.dataset !== 'international' && result.displayTimeZone && row.departure && row.departureDay">
                   {{ row.departureDay > 0 ? '+' : '' }}{{ row.departureDay }}
                 </sup>
               </template>
@@ -448,7 +478,7 @@ onBeforeUnmount(() => {
               <div class="stop-heading">
                 <strong>
                   <span class="stop-number">{{ stop.no }}</span>
-                  <StationLink :name="stop.station" />
+                  <StationLink :name="stop.station" :enabled="stop.stationBoardAvailable !== false" />
                 </strong>
                 <el-text size="small">{{ stop.train }}</el-text>
               </div>
@@ -471,7 +501,7 @@ onBeforeUnmount(() => {
                   <dt>出发时间</dt>
                   <dd>
                     <TrainDelayTime :stop="stop" field="departure" :placeholder="index === result.stops.length - 1 ? '终到站' : ''" />
-                    <sup v-if="result.displayTimeZone && stop.departure && stop.departureDay">
+                    <sup v-if="result.dataset !== 'international' && result.displayTimeZone && stop.departure && stop.departureDay">
                       {{ stop.departureDay > 0 ? '+' : '' }}{{ stop.departureDay }}
                     </sup>
                   </dd>
@@ -500,11 +530,16 @@ onBeforeUnmount(() => {
         />
       </el-card>
       <TrainQueryDiscovery v-if="!result && !loading" :discovery="discovery" />
-      <TrainRouteMap v-if="result?.stops.length" :train="result.train" :stops="result.stops" :show-departure-day="Boolean(result.displayTimeZone)" />
+      <TrainRouteMap
+        v-if="result?.stops.length && result.dataset !== 'international'"
+        :train="result.train"
+        :stops="result.stops"
+        :show-departure-day="Boolean(result.displayTimeZone)"
+      />
     </main>
   </div>
   <TrainTrackingButton
-    v-else-if="result?.stops.length"
+    v-else-if="result?.stops.length && result.dataset !== 'international'"
     ref="trackingButton"
     :key="`${resultQuerySource}-${resultQueryCode}-${result.date}`"
     :result="schedule"

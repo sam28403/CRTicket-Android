@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.QueryResultEmptyState
 import cc.samlab.ticket.ui.components.AppSwitch
+import cc.samlab.ticket.ui.components.timetableScrollCacheWindow
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
@@ -50,10 +51,12 @@ internal fun ExpressiveTrainQueryScreen(
     val error = state.optString("error")
     val timing by rememberQueryTiming(state.optJSONObject("timing"), active)
     val operatingDays = state.optJSONArray("operatingDays")
+    val international = result?.optString("dataset") == "international"
     val bundledDays = remember(operatingDays) { bundledOperatingDays(operatingDays) }
     val onlineCalendar by rememberOperatingCalendar(
         train = if (bundledDays == null && online && count > 0 && !state.optBoolean("imported") &&
-            result?.optString("timeZone") != "vientiane" && result?.optString("dataset") != "lcr"
+            result?.optString("timeZone") != "vientiane" &&
+            result?.optString("dataset") != "lcr" && !international
         ) result!!.optString("train") else "",
         date = result?.optString("date").orEmpty(),
     )
@@ -106,6 +109,7 @@ internal fun ExpressiveTrainQueryScreen(
                         )
                     } else LazyVerticalGrid(
                         columns = GridCells.Adaptive(minSize = 320.dp),
+                        cacheWindow = timetableScrollCacheWindow,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -133,6 +137,10 @@ internal fun ExpressiveTrainQueryScreen(
                                     Column(Modifier.weight(1f)) {
                                         Text(result!!.optString("train"), style = MaterialTheme.typography.titleLarge, fontFamily = projectTitleFont)
                                         Text("${result.optString("from")} → ${result.optString("to")}", style = MaterialTheme.typography.titleMedium)
+                                        if (international) Text(
+                                            textResources(R.string.train_query_international_reference),
+                                            style = MaterialTheme.typography.labelMedium,
+                                        )
                                     }
                                     if (online && state.optBoolean("delayAvailable")) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text(
@@ -145,7 +153,7 @@ internal fun ExpressiveTrainQueryScreen(
                                             modifier = Modifier.testTag("train-query-delay"),
                                         )
                                     }
-                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    if (!international) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text(
                                             textResources(R.string.tracking_action_start),
                                             style = MaterialTheme.typography.labelMedium,
@@ -159,11 +167,12 @@ internal fun ExpressiveTrainQueryScreen(
                                     }
                                 }
                             }
-                            items(count, key = { it }) { index ->
+                            items(count, key = { it }, contentType = { "stop" }) { index ->
                                 TrainQueryStopCard(
                                     stops!!.getJSONObject(index), index, count,
                                     timing.highlight(index), dark, onNavigate,
-                                    showDepartureDay = result.optString("displayTimeZone").isNotEmpty(),
+                                    showDepartureDay = !international &&
+                                        result.optString("displayTimeZone").isNotEmpty(),
                                 )
                             }
                             item(span = { GridItemSpan(maxLineSpan) }) {

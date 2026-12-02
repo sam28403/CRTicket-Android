@@ -1,11 +1,17 @@
 import { computed, ref, watch } from 'vue'
-import { hasTrainTimeZoneOptions, trainStopsInTimeZone, trainTimeZones } from '../utils/trainTimeZoneDisplay.js'
+import {
+  hasTrainTimeZoneOptions,
+  internationalTrainTimeZones,
+  trainStopsInTimeZone,
+  trainTimeZones,
+} from '../utils/trainTimeZoneDisplay.js'
 
 export function useTrainTimeZone(timing, schedule = timing) {
   const selected = ref('')
   const options = computed(() => {
     const snapshot = schedule.value
     if (!snapshot?.stops.length) return []
+    if (snapshot.foreignTimeZone) return internationalTrainTimeZones(snapshot.foreignTimeZone)
     if (snapshot.timeZone === 'vientiane' || snapshot.defaultTimeZone === 'vientiane') {
       return trainTimeZones.filter(zone => zone.value !== 'local')
     }

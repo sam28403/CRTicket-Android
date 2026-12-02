@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { setTimeout as delay } from 'node:timers/promises'
 import { zipSync } from 'fflate'
 import { createLltLoader } from './lltLoader.js'
+import { listLltTrains } from './lltList.js'
+import { listLltStation } from './stationLlt.js'
 
 function dictionary(names) {
     const count = Buffer.alloc(2)
@@ -61,6 +63,22 @@ test('official archive fallback works when the version service cannot be reached
 })
 
 const emptyStore = { readArchive: async () => null, writeArchive: async () => {} }
+
+test('补录车次按始发日期进入列表和大屏，手动导入保留原始内容', async () => {
+    const noNetwork = { autoUpdate: () => false }
+    const bundled = createLltLoader(undefined, emptyStore, async () => archive(), noNetwork)
+    const database = await bundled()
+    for (const code of ['V4', 'V24']) {
+        const date = code === 'V4' ? '2026-12-07' : '2026-12-04'
+        assert.ok(listLltTrains(database, date).trains.some(item => item.train === code))
+        assert.ok(listLltStation(database, '二连', date).some(item => item.train === code && item.departure === '02:00'))
+        assert.ok(!listLltTrains(database, '2027-06-21').trains.some(item => item.train === code))
+    }
+    const imported = createLltLoader(undefined, {
+        readArchive: async () => ({ bytes: archive(), imported: true }),
+    }, undefined, noNetwork)
+    assert.equal((await imported()).trains.has('V4'), false)
+})
 
 test('cleaning a protected import preserves its parsed database and publishes the version once', async () => {
     let reads = 0

@@ -5,6 +5,8 @@ import { loadLltDatabase } from './lltLoader.js'
 import { clockMinutes } from './clock.js'
 import { queryLcrTimetable } from './lcrTimetable.js'
 import { combineTrainResults, lcrTrainDetail } from './lcrOffline.js'
+import { findInternationalDomesticRecord, internationalTrainDetail } from './internationalTrain.js'
+import { runsOnDate } from './lltList.js'
 
 const origin = 'https://kyfw.12306.cn'
 const stationCodes = new Map(stationData.split('@').filter(Boolean).map(row => {
@@ -129,6 +131,7 @@ export async function queryLcrTrainInfo(train, date, loadLcr) {
 }
 
 export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabase = loadLltDatabase, loadLcr) {
+  const international = internationalTrainDetail(train, date)
   const lcrRequest = loadLcr && queryLcrTrainInfo(train, date, loadLcr)
   let online
   let onlineError
@@ -136,7 +139,14 @@ export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabas
   const lcr = await lcrRequest
   if (lcr?.stops.length && !online?.stops.length) return lcr
 
-  const domestic = await resolveDomesticTrain(train, date, online, onlineError, loadDatabase)
+  const domestic = await resolveDomesticTrain(train, date, online, onlineError, loadDatabase, international)
+    .catch(error => {
+      if (international) return null
+      throw error
+    })
+  if (international) {
+    return domestic?.stops.length ? combineTrainResults([domestic, international]) : international
+  }
   if (!lcr?.stops.length) return domestic
   const { alternatives = [], ...lcrPrimary } = lcr
   const lcrResults = [lcrPrimary, ...alternatives]
@@ -149,15 +159,17 @@ export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabas
   return combineTrainResults([...lcrResults, domestic])
 }
 
-async function resolveDomesticTrain(train, date, online, onlineError, loadDatabase) {
+async function resolveDomesticTrain(train, date, online, onlineError, loadDatabase, international) {
   let database
   try { database = await loadDatabase() } catch {
     if (onlineError) throw onlineError
     return { ...online, warnings: [online.stops.length ? '路路通数据暂不可用，里程暂缺。' : '12306 未查到车次，路路通数据暂不可用，请稍后重试。'] }
   }
   // B/C 等后缀是离线库中的其他方案，不能仅凭车次前缀选中。
-  const candidates = [...database.trains.values()].filter(item =>
-    /^[A-Z]?\d+(?:\/[A-Z]?\d+)*$/.test(item.train) && matchesTrain(item.train, train))
+  const scheduled = findInternationalDomesticRecord(database, train, date)
+  const candidates = scheduled ? [scheduled] : [...database.trains.values()].filter(item =>
+    /^[A-Z]?\d+(?:\/[A-Z]?\d+)*$/.test(item.train) && matchesTrain(item.train, train)
+    && (!international || online?.stops.length || runsOnDate(item.schedule, date)))
   if (online?.stops.length) {
     const matched = candidates.filter(item => item.stops.length === online.stops.length &&
       item.stops.every((stop, index) =>

@@ -5,7 +5,8 @@ Android 原生 Compose 车次查询在“导出数据”和“车次线路图”
 日历最大宽度为 1000 dp。可用宽度达到 600 dp 时，并排显示当前月份和下个月；
 窄屏显示单月。月份按钮同时切换宽屏上的两个月。
 
-数据由手机直接 POST 到官方接口：
+中老铁路适用车次使用本地开行规则。国际联运参考时刻不查询官方开行日历。
+适用的境内车次由手机直接 POST 到官方接口：
 
 ```text
 https://mobile.12306.cn/wxxcx/wechat/bigScreen/queryTrainDiagram

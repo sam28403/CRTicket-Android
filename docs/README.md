@@ -26,6 +26,7 @@
 - [新旧车次对比](train-number-comparison.md)
 - [车站大屏分段车次](station-train-segments.md)
 - [中老铁路老挝段时刻表](lcr-timetable.md)
+- [国际联运参考时刻表](international-timetable.md)
 - [铁路线路查询](railway-line-query.md)
 - [车辆查询与实拍照片](vehicle-query.md)
 - [起售时间查询与提醒](sale-time-query.md)

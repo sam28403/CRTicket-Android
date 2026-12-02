@@ -12,6 +12,9 @@ import { createLcrTimetableLoader } from './lcrTimetable.js'
 import { combineTrainResults, lcrTrainDetail, listLcrTrains } from './lcrOffline.js'
 import { hasLcrOperatingRule } from './lcrOperatingDays.js'
 import { listStationSummaries } from './stationDiscovery.js'
+import {
+    findInternationalDomesticRecord, internationalDomesticRecords, internationalQueryCode, internationalTrainDetail,
+} from './internationalTrain.js'
 
 const summaries = new WeakMap()
 const loadLcrTimetable = createLcrTimetableLoader(nativeFetch)
@@ -26,7 +29,7 @@ export async function requestRailway(path, signal) {
     }
     if (url.pathname === '/train-info') {
         requireNetwork()
-        const train = query.train?.trim().toUpperCase()
+        const train = internationalQueryCode(query.train?.trim().toUpperCase())
         const error = validateTrainQuery({ train, date: query.date })
         if (error) throw new Error(error)
         if (query.dataset === 'lcr') {
@@ -45,12 +48,15 @@ export async function requestRailway(path, signal) {
     const lcr = isDetail ? lcrTrainDetail(query.train, query.date) : null
     const hasLcrCalendar = isDetail && hasLcrOperatingRule(query.train)
     if (isDetail && query.dataset === 'lcr') return lcr
+    const code = isDetail ? internationalQueryCode(query.train) : undefined
+    const international = isDetail ? internationalTrainDetail(code, query.date) : null
     const lcrList = url.pathname === '/llt-trains' ? listLcrTrains(query.date) : null
     let database
     try {
         database = await loadLltDatabase()
     } catch (error) {
         if (lcr?.stops.length || hasLcrCalendar) return lcr
+        if (international && !loadLltDatabase.usingImported) return { success: true, ...international }
         if (lcrList?.total) return { success: true, ...lcrList }
         throw error
     }
@@ -66,8 +72,21 @@ export async function requestRailway(path, signal) {
     }
     const includeNotRunning = showNonRunningTrains()
     if (url.pathname === '/llt-trains/detail') {
-        const domestic = lltTrainDetail(database, query.train, query.date, includeNotRunning)
-        if (loadLltDatabase.usingImported) return domestic
+        if (loadLltDatabase.usingImported) {
+            return lltTrainDetail(database, query.train, query.date, includeNotRunning)
+        }
+        const exactRecord = internationalDomesticRecords(code).includes(query.train)
+        const scheduled = international && !exactRecord
+            ? findInternationalDomesticRecord(database, code, query.date)
+            : null
+        const domestic = lltTrainDetail(
+            database, exactRecord ? query.train : scheduled?.train ?? code, query.date, includeNotRunning,
+        )
+        if (international) {
+            return domestic.stops.length
+                ? combineTrainResults([domestic, international])
+                : { success: true, ...international }
+        }
         if (!domestic.stops.length && (lcr.stops.length || hasLcrCalendar)) return lcr
         if (!lcr.stops.length) return domestic
         return combineTrainResults([domestic, lcr, ...(lcr.alternatives || [])])

@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.geometry.Rect
 import kotlinx.coroutines.channels.Channel
@@ -30,7 +29,7 @@ internal data class TrainScrollLayout(
 
 /** Connect AndroidFastScroll to lazy Compose content without measuring offscreen rows. */
 internal class TrainListScrollAdapter(private val host: ViewGroup) : FastScroller.ViewHelper {
-    var layout: () -> TrainScrollLayout? = { null }
+    private var layout: TrainScrollLayout? = null
     var touch: Predicate<MotionEvent>? = null
     var bounds = Rect.Zero
     val requests = Channel<Pair<Int, Int>>(Channel.CONFLATED)
@@ -48,10 +47,10 @@ internal class TrainListScrollAdapter(private val host: ViewGroup) : FastScrolle
         (info.lineCount.toLong() * info.stride - info.spacing + info.padding - info.viewport)
             .coerceIn(0L, Int.MAX_VALUE.toLong() - host.height).toInt()
 
-    override fun getScrollRange(): Int = host.height + (layout()?.let(::maximumOffset) ?: 0)
+    override fun getScrollRange(): Int = host.height + (layout?.let(::maximumOffset) ?: 0)
 
     override fun getScrollOffset(): Int {
-        val info = layout() ?: return 0
+        val info = layout ?: return 0
         val maximum = maximumOffset(info)
         if (!info.canScrollForward) return maximum
         val firstLine = info.firstIndex / info.itemsPerLine
@@ -60,7 +59,7 @@ internal class TrainListScrollAdapter(private val host: ViewGroup) : FastScrolle
     }
 
     override fun scrollTo(offset: Int) {
-        val info = layout() ?: return
+        val info = layout ?: return
         if (info.itemCount == 0) return
         val maximum = maximumOffset(info)
         val target = offset.coerceIn(0, maximum)
@@ -72,7 +71,9 @@ internal class TrainListScrollAdapter(private val host: ViewGroup) : FastScrolle
         }
     }
 
-    fun changed() {
+    fun updateLayout(value: TrainScrollLayout?) {
+        if (layout == value) return
+        layout = value
         scrollChanged?.run()
         host.invalidate()
     }
@@ -126,14 +127,13 @@ private fun BindTrainScroll(
     scrollToItem: suspend (Int, Int) -> Unit,
     layout: () -> TrainScrollLayout?,
 ) {
-    SideEffect { adapter.layout = layout }
     LaunchedEffect(adapter, state) {
         for ((index, offset) in adapter.requests) {
-            val count = adapter.layout()?.itemCount ?: 0
+            val count = layout()?.itemCount ?: 0
             if (count > 0) scrollToItem(index.coerceIn(0, count - 1), offset)
         }
     }
     LaunchedEffect(adapter, state) {
-        snapshotFlow { layout() }.collect { adapter.changed() }
+        snapshotFlow { layout() }.collect(adapter::updateLayout)
     }
 }

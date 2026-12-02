@@ -17,6 +17,9 @@ export default defineConfig({
   define: { __CRTICKET_VERSION__: JSON.stringify(appVersion), __CRTICKET_CI__: ci },
   publicDir: false,
   plugins: [vue()],
+  optimizeDeps: {
+    include: ['@pdf-lib/fontkit'],
+  },
   server: {
     proxy: {
       '/railway-map/openrailway': {

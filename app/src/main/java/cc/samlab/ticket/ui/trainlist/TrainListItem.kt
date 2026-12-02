@@ -1,5 +1,6 @@
 package cc.samlab.ticket.ui.trainlist
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -72,13 +73,11 @@ internal fun TrainListItem(
                 if (vehicle != null) {
                     VehicleNumberBadge(vehicle, onVehicleClick ?: onClick)
                 }
-                if (showStationCount) Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = colors.secondaryContainer,
-                ) {
+                if (showStationCount) {
                     Text(
                         stationCountLabel ?: stringResource(R.string.train_list_station_count, row.stations),
-                        Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                        Modifier.background(colors.secondaryContainer, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 12.dp, vertical = 5.dp),
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.onSecondaryContainer,
                     )

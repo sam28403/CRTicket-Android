@@ -2,10 +2,18 @@ import { timetableAutoUpdate } from '../networkFeatures.js'
 import { nativeFetch } from './nativeFetch.js'
 import { parseLltArchive } from './lltParser.js'
 import { readEffectiveArchive, writeArchive, clearArchive } from './archiveStore.js'
+import supplement from './llt-offline.json' with { type: 'json' }
 
 const base = 'http://down.lltskb.com'
 const fallback = 'http://223.107.87.50:8011/an.db'
 const maxBytes = 16 * 1024 * 1024
+
+function addSupplement(database) {
+    for (const item of supplement.trains) {
+        if (!database.trains.has(item.train)) database.trains.set(item.train, item)
+    }
+    return database
+}
 
 export async function decodeArchive(bytes) {
     if (!globalThis.Worker) return parseLltArchive(bytes)
@@ -95,7 +103,7 @@ export function createLltLoader(
             }
             loadSignal.throwIfAborted()
             if (!autoUpdate()) return cached
-            cached = next
+            cached = addSupplement(next)
             imported = false
             revision++
             publish(cached)
@@ -118,6 +126,7 @@ export function createLltLoader(
                     try {
                         cached = await decodeArchive(new Uint8Array(saved.bytes))
                         imported = saved.imported === true
+                        if (!imported) addSupplement(cached)
                         checkedAt = saved.checkedAt
                     } catch {
                         cached = null
@@ -126,7 +135,7 @@ export function createLltLoader(
                 if (!cached && bundledArchive) {
                     try {
                         const bytes = await bundledArchive()
-                        if (bytes) cached = await decodeArchive(bytes)
+                        if (bytes) cached = addSupplement(await decodeArchive(bytes))
                     } catch {
                         // A missing or damaged bundle falls back to the online loader.
                     }

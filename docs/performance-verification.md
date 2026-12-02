@@ -80,3 +80,61 @@ debug APK，优化包通过系统采样、页面截图和入口跳转验证。
 
 日志在 `logs/archive/build/performance-validation.log`、`logs/archive/build/performance-regression-pass.log`
 和 `logs/archive/build/performance-notification-click.log`。
+
+## 2026-12-02 车次列表和时刻表滚动
+
+- 车次列表的快速滚动条从 Compose 布局观测接收位置快照。读取滚动范围和偏移时复用快照，
+  避免同一帧多次读取并构造布局状态。
+- 两个列表预取滑动方向四分之一屏的内容，并保留反向四分之一屏。空闲时不主动填充窗口。
+  试用更大的预取窗口时，Pixel 8 Pro 上的慢帧增多。
+- 车次列表的站数标签、时刻表的站序和跨日标签直接在文字后绘制背景。
+  时刻表没有跨日标签时直接布局时间文字，停站卡片使用独立的复用类型。
+
+`RailwayScrollPerformanceDeviceTest` 在 CI 包内用固定的 5,000 条车次和 45 个停站采样。
+每个页面预滑动一次，再注入四次向上和四次向下的真实触控事件。
+日志位于 `logs/lag-scroll-*-focused.json` 和 `logs/lag-scroll-final-*.json`。
+手机上的快速滚动条及返回位置另用 20,000 条车次回归。
+
+| 设备和场景 | 修复前 P95 帧耗时 | 最终包 P95 帧耗时 | 超过 33.33ms 的帧 |
+| --- | ---: | ---: | ---: |
+| Pixel 8 Pro 车次列表 | 42.93ms | 34.45ms | 27 → 21 |
+| Pixel 8 Pro 时刻表 | 38.32ms | 28.55ms | 13 → 10 |
+| Pixel Tablet 车次列表 | 15.75ms | 16.00ms | 0 → 0 |
+| Pixel Tablet 时刻表 | 17.65ms | 20.60ms | 0 → 1 |
+
+表中修复前采用交替安装过程中最近的对照轮次。Pixel 8 Pro 前后均为轻度温控，
+但同一修复前包的先前轮次中，两个页面的 P95 约为 19ms，说明手机的运行状态会影响结果。
+这轮优化减少了手机对照样本的慢帧，平板样本基本处在同一范围，两台设备仍有波动。
+
+### PDF 依赖预打包排查
+
+撤回上游 `222c56a` 同步的 `optimizeDeps.include` 后，重新构建 CI APK。
+按 SHA-256 对照 APK 内各项内容，81 个 Web 文件和原生代码均相同，唯一变化是内置更新日志。
+时刻表 PDF 模块及字体仍由导出操作触发加载。Vite 的依赖预打包仅作用于开发服务。
+[Vite 依赖预打包说明](https://vite.dev/guide/dep-pre-bundling)
+
+Pixel 8 Pro 和 Pixel Tablet 的 WebView 均在首次导出时才读取 PDF 模块和字体，
+并打开系统保存窗口。移除配置后的同组滑动测试未观察到提速。
+冷启动、滚动和导出的对照日志在 `logs/pdf-startup-*`。
+确认滚动表现与该配置无关后，已恢复开发服务的字体预打包。
+
+### 手机温控与帧追踪
+
+用同一个 CI 包和固定的滚动样本复测 Pixel 8 Pro。温控等级为 1 时，
+车次列表与时刻表的 P95 帧耗时分别为 45.93ms 和 50.76ms。
+温控降到 0 后，复测分别为 16.77ms 和 19.26ms。
+高温时采集的 Perfetto 追踪中，数个约 30–38ms 的帧在触摸回调内花了
+约 15–22ms 进行 Compose 测量和布局。温控可能放大这部分开销，
+样本未隔离设备的其他运行状态。
+
+温控等级为 0 时，在同一部 Pixel 8 Pro 上安装包名隔离的 R8 benchmark
+和 CI 对照包。两包使用同一份离线库，分别对 12,108 条车次列表和 Z565
+时刻表各执行四次向上、四次向下滑动。
+
+| 场景 | CI P95 帧耗时 | R8 benchmark P95 帧耗时 |
+| --- | ---: | ---: |
+| 车次列表 | 12.32ms | 8.91ms |
+| Z565 时刻表 | 14.60ms | 9.14ms |
+
+R8 benchmark 的两组样本均未记录到超过 33.33ms 的帧。原始帧数据在
+`logs/scrollperf-driver-results`。测试后卸载了两个隔离包。

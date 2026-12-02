@@ -41,6 +41,7 @@ export function useNativeTrainQuery(state) {
     const location = state.location()
     if (!/^\/train(?:\?|$)/.test(location)) return
     const timing = state.timing.value
+    const reference = result.value?.dataset === 'international'
     const beijingTiming = timing?.timeZone === 'vientiane'
       ? { ...timing, stops: trainStopsInTimeZone(timing.stops, 'beijing', timing.timeZone) }
       : timing
@@ -50,7 +51,7 @@ export function useNativeTrainQuery(state) {
       location,
       error: error.value, result: result.value, offline: offlineMode.value,
       imported: offlineMode.value && state.importedTimetable.value === true,
-      timing: beijingTiming,
+      timing: reference ? null : beijingTiming,
       operatingDays: lcrOperatingDays(timing),
       routeOptions: state.routes.value.length > 1 ? state.routes.value.map(item =>
         `${item.from} → ${item.to}（${item.source}）`) : [],
@@ -58,12 +59,14 @@ export function useNativeTrainQuery(state) {
       timeZoneOptions: state.timeZone.options.value,
       selectedTimeZone: state.timeZone.selected.value,
       delayAvailable: state.delayAvailable.value,
-      route: result.value ? buildTrainRouteData(result.value.stops, undefined, Boolean(result.value.displayTimeZone)) : null,
+      route: result.value && !reference
+        ? buildTrainRouteData(result.value.stops, undefined, Boolean(result.value.displayTimeZone))
+        : null,
       nextRouting: nextRouting.value,
       tracking: Boolean(trackingButton.value?.tracking),
       delayEnabled: !offlineMode.value && state.delay.enabled.value,
       refreshing: state.refreshing.value,
-      trackingReady: Boolean(trackingButton.value?.ready && !trackingButton.value?.busy),
+      trackingReady: !reference && Boolean(trackingButton.value?.ready && !trackingButton.value?.busy),
       exporting: state.exporting.value,
       history: state.discovery.history.value,
       recommendations: state.discovery.recommendations.value,

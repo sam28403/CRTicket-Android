@@ -2,6 +2,8 @@ package cc.samlab.ticket.ui.trainquery
 
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,8 +50,10 @@ internal fun TrainQueryStopCard(
         QueryStopHighlight.UPCOMING -> textResources(R.string.station_upcoming)
         QueryStopHighlight.NONE -> ""
     }
-    val action = if (onNavigate == null) Modifier else Modifier.clickable {
-        onNavigate("/station?station=${Uri.encode(stop.optString("station"))}")
+    val action = if (onNavigate != null && stop.optBoolean("stationBoardAvailable", true)) {
+        Modifier.clickable { onNavigate("/station?station=${Uri.encode(stop.optString("station"))}") }
+    } else {
+        Modifier
     }
     Surface(
         shape = RoundedCornerShape(20.dp),
@@ -62,14 +66,14 @@ internal fun TrainQueryStopCard(
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Surface(shape = RoundedCornerShape(12.dp), color = foreground, contentColor = background) {
-                    Text(
-                        stop.optString("no", "${index + 1}"), Modifier.padding(10.dp),
-                        fontFamily = projectTitleFont,
-                        fontWeight = FontWeight.Normal,
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
+                Text(
+                    stop.optString("no", "${index + 1}"),
+                    Modifier.background(foreground, RoundedCornerShape(12.dp)).padding(10.dp),
+                    color = background,
+                    fontFamily = projectTitleFont,
+                    fontWeight = FontWeight.Normal,
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 Text(
                     stop.optString("station"),
                     Modifier.weight(1f),
@@ -145,23 +149,21 @@ private fun StopDetail(
     val content = LocalContentColor.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = content.copy(alpha = 0.88f))
-        Row(
+        if (day == 0) {
+            Text(value, style = MaterialTheme.typography.titleMedium, color = valueColor)
+        } else Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(value, style = MaterialTheme.typography.titleMedium, color = valueColor)
-            if (day != 0) Surface(
-                shape = RoundedCornerShape(6.dp),
-                color = content.copy(alpha = 0.12f),
-                contentColor = content,
-                border = BorderStroke(1.dp, content.copy(alpha = 0.3f)),
-            ) {
-                Text(
-                    if (day > 0) "+$day" else day.toString(),
-                    Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
+            val shape = RoundedCornerShape(6.dp)
+            Text(
+                if (day > 0) "+$day" else day.toString(),
+                Modifier.background(content.copy(alpha = 0.12f), shape)
+                    .border(1.dp, content.copy(alpha = 0.3f), shape)
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                style = MaterialTheme.typography.labelMedium,
+            )
         }
     }
 }

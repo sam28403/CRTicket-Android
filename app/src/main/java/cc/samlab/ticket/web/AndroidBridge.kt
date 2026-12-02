@@ -3,6 +3,7 @@ package cc.samlab.ticket.web
 import android.app.Activity
 import android.net.Uri
 import android.webkit.JavascriptInterface
+import cc.samlab.ticket.R
 import cc.samlab.ticket.arrival.StationArrivalBridge
 import cc.samlab.ticket.backup.BackupPreferences
 import cc.samlab.ticket.backup.backupTextChunk
@@ -283,6 +284,13 @@ class AndroidBridge(
     fun configuration(): String = JSONObject()
         .put("backend", "phone")
         .put("locale", activity.resources.configuration.locales[0].toLanguageTag())
+        .put(
+            "internationalText",
+            JSONObject()
+                .put("reference", activity.getString(R.string.train_query_international_reference))
+                .put("hanoi", activity.getString(R.string.train_query_hanoi_time))
+                .put("pyongyang", activity.getString(R.string.train_query_pyongyang_time)),
+        )
         .toString()
 
     @JavascriptInterface

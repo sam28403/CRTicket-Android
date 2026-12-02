@@ -60,6 +60,22 @@ test('时区版 PDF 分别标注到达与出发的跨日数', async () => {
   assert.equal(pdf.pageCount, 1)
 })
 
+test('国际联运 PDF 在各时区均只导出到发时刻', async () => {
+  const result = { ...fixture(3), dataset: 'international' }
+  result.stops[0].departureDay = -1
+  result.stops[1].departureDay = 2
+  const expectedTimes = [
+    ['----', '18:22'],
+    ['12:52', '18:22'],
+    ['12:52', '12:52'],
+  ]
+  assert.deepEqual(trainPdfRows(result).map(row => row.slice(2, 4)), expectedTimes)
+  result.displayTimeZone = '河内时间'
+  assert.deepEqual(trainPdfRows(result).map(row => row.slice(2, 4)), expectedTimes)
+  const pdf = await buildTrainInfoPdf(result, fontBytes)
+  assert.equal((await PDFDocument.load(pdf.bytes)).getPageCount(), 1)
+})
+
 test('优先 14 pt，一页放不下改 12 pt，仍放不下再分页且不丢站', () => {
   const short = planTrainPdf(fixture(16), font)
   assert.equal(short.fontSize, 14)
