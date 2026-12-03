@@ -8,6 +8,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import cc.samlab.ticket.network.NetworkFeatures
+import cc.samlab.ticket.ui.railfan.RailfanPreferences
 import cc.samlab.ticket.ui.comparison.loadTrainComparison
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
@@ -19,6 +20,63 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TrainComparisonDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    @Test fun comparisonFiltersRedCardsAndPreservesCrossedOutTrains() {
+        assumeTrue(BuildConfig.BUILD_TYPE == "ciOffline")
+        val fixture = TabletPageFixture(compose)
+        val savedRailfan = RailfanPreferences.enabled(fixture.activity)
+        val preferences = fixture.activity.getSharedPreferences("developer-options", 0)
+        val savedAutoUpdate = preferences.getBoolean("lltAutoUpdate", true)
+        try {
+            RailfanPreferences.setEnabled(fixture.activity, false)
+            preferences.edit().putBoolean("lltAutoUpdate", false).apply()
+            fixture.evaluate("""
+                const open = indexedDB.open.bind(indexedDB);
+                indexedDB.open = (name, version) => open(
+                    name === 'crticket-phone-timetable' ? 'train-comparison-filter-test' : name, version);
+                Date.now = () => Date.parse('2026-12-03T04:00:00Z');
+                null
+            """.trimIndent())
+            if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("important-notice-confirm").performClick()
+            }
+            fixture.navigate("/train-comparison")
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("train-card:Z3") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+            }
+            fun openFilter() = compose.onNodeWithTag("train-comparison-filter").performClick()
+            fun pick(name: String) = compose.onNodeWithTag("train-comparison-filter-$name").performClick()
+            fun search(train: String) {
+                compose.onNodeWithTag("train-comparison-query").performTextReplacement(train)
+                compose.onNodeWithTag("train-comparison-search").performClick()
+            }
+            search("V1122")
+            compose.onNodeWithTag("train-card:V1122").assertIsDisplayed().assertIsNotEnabled()
+            openFilter()
+            compose.onNodeWithTag("train-comparison-filter-STOPPED").assertDoesNotExist()
+            pick("OPERATING")
+            search("V3")
+            compose.onNodeWithTag("train-card:V3").assertIsDisplayed().assertIsEnabled()
+            search("V1122")
+            compose.onNodeWithTag("train-card:V1122").assertDoesNotExist()
+            RailfanPreferences.setEnabled(fixture.activity, true)
+            openFilter()
+            pick("STOPPED")
+            search("V1122")
+            compose.onNodeWithTag("train-card:V1122").assertIsDisplayed().assertIsNotEnabled()
+            search("V3")
+            compose.onNodeWithTag("train-card:V3").assertDoesNotExist()
+            RailfanPreferences.setEnabled(fixture.activity, false)
+            search("N396")
+            compose.onNodeWithTag("train-card:N396").assertIsDisplayed().assertIsEnabled().performClick()
+            compose.waitUntil(20_000) { fixture.evaluate("location.hash.includes('train=N397')") == "true" }
+        } finally {
+            fixture.evaluate("indexedDB.deleteDatabase('train-comparison-filter-test'); null")
+            preferences.edit().putBoolean("lltAutoUpdate", savedAutoUpdate).apply()
+            RailfanPreferences.setEnabled(fixture.activity, savedRailfan)
+            fixture.close()
+        }
+    }
 
     @Test fun comparisonOpensLaosTrainsAndTheShortenedV209Timetable() {
         assumeTrue(BuildConfig.BUILD_TYPE == "ciOffline")

@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -25,6 +25,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
+import cc.samlab.ticket.ui.railfan.RailfanPreferences
 import cc.samlab.ticket.ui.trainlist.BindTrainListScroll
 import cc.samlab.ticket.ui.trainlist.TrainListItem
 import cc.samlab.ticket.ui.trainlist.TrainListScrollView
@@ -53,6 +54,7 @@ internal fun TrainComparisonScreen(
     val list = rememberLazyGridState()
     val input = rememberSaveable { mutableStateOf("") }
     val selected = rememberSaveable { mutableStateOf("") }
+    val filter = rememberSaveable { mutableStateOf(TrainComparisonFilter.ALL) }
     AndroidView(
         factory = { TrainListScrollView(it).apply { id = R.id.expressive_train_comparison_view } },
         modifier = Modifier.fillMaxSize(),
@@ -60,7 +62,8 @@ internal fun TrainComparisonScreen(
         update = { scroll ->
             scroll.setContent {
                 TrainComparisonContent(
-                    dark, pureBlack, embedded, active, scroll, lookup, list, input, selected, back, navigate,
+                    dark, pureBlack, embedded, active, scroll, lookup, list, input, selected, filter,
+                    back, navigate,
                 )
             }
         },
@@ -79,6 +82,7 @@ private fun TrainComparisonContent(
     list: LazyGridState,
     inputState: MutableState<String>,
     selectedState: MutableState<String>,
+    filterState: MutableState<TrainComparisonFilter>,
     onBack: () -> Unit,
     onNavigate: (String) -> Unit,
 ) {
@@ -93,7 +97,23 @@ private fun TrainComparisonContent(
     var retry by remember { mutableIntStateOf(0) }
     var scrollJob by remember { mutableStateOf<Job?>(null) }
     val highlighted = remember(data, selected) { data?.find(selected).orEmpty().toSet() }
-    var statuses by remember { mutableStateOf(emptyMap<String, TrainComparisonStatus>()) }
+    var statuses by remember { mutableStateOf(lookup.latest) }
+    val railfanEnabled by RailfanPreferences.rememberEnabled()
+    val filter = filterState.value.takeUnless {
+        it == TrainComparisonFilter.STOPPED && !railfanEnabled
+    } ?: TrainComparisonFilter.ALL
+    val visibleIndices = remember(data, filter, statuses) {
+        data?.rows.orEmpty().mapIndexedNotNull { index, row ->
+            index.takeIf { filter.includes(statuses[row.new]) }
+        }
+    }
+
+    LaunchedEffect(filter, railfanEnabled) {
+        if (filterState.value != filter) {
+            filterState.value = filter
+            list.requestScrollToItem(0)
+        }
+    }
 
     LaunchedEffect(retry) {
         failed = false
@@ -126,8 +146,10 @@ private fun TrainComparisonContent(
     }
     fun search() {
         val number = normalizeComparisonNumber(input)
+        val matches = data?.find(number).orEmpty()
+        val position = visibleIndices.indexOfFirst { it in matches }
         val error = if (!validComparisonNumber(number)) R.string.train_comparison_invalid
-            else if (data?.find(number).isNullOrEmpty()) R.string.train_comparison_missing
+            else if (position < 0) R.string.train_comparison_missing
             else null
         if (error != null) {
             Toast.makeText(context, error, Toast.LENGTH_SHORT).show()
@@ -138,7 +160,7 @@ private fun TrainComparisonContent(
         keyboard?.hide()
         scrollJob?.cancel()
         scrollJob = scope.launch {
-            list.animateScrollToItem(data!!.find(number).first())
+            list.animateScrollToItem(position)
         }
     }
 
@@ -160,6 +182,15 @@ private fun TrainComparisonContent(
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.about_back))
                         }
                     },
+                    actions = {
+                        TrainComparisonFilterMenu(filter, railfanEnabled) { choice ->
+                            if (choice != filter) {
+                                scrollJob?.cancel()
+                                filterState.value = choice
+                                list.requestScrollToItem(0)
+                            }
+                        }
+                    },
                     windowInsets = WindowInsets(0, 0, 0, 0),
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.surfaceContainer),
                 )
@@ -169,6 +200,10 @@ private fun TrainComparisonContent(
                         Text(stringResource(R.string.train_comparison_error))
                     }
                     data == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                    visibleIndices.isEmpty() -> Text(
+                        stringResource(R.string.train_comparison_missing),
+                        modifier = Modifier.padding(16.dp),
+                    )
                     else -> LazyVerticalGrid(
                         columns = GridCells.Adaptive(minSize = 320.dp),
                         state = list,
@@ -179,11 +214,8 @@ private fun TrainComparisonContent(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        itemsIndexed(
-                            data!!.rows,
-                            key = { index, _ -> index },
-                            contentType = { _, _ -> "train" },
-                        ) { index, row ->
+                        items(visibleIndices, key = { it }, contentType = { "train" }) { index ->
+                            val row = data!!.rows[index]
                             val status = statuses[row.new]
                             val route = status?.queryRoute(row.new)
                             TrainListItem(

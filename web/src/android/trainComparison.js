@@ -12,6 +12,7 @@ import { isTrainQueryDateInRange } from '../utils/trainQueryDate.js'
 
 const shortenedRoutes = {
   Z290: { train: 'Z287', from: '杭州', to: '昆明' },
+  N396: { train: 'N397', from: '济南', to: '深圳' },
   V212: { train: 'V209', from: '杭州', to: '广州白云' },
 }
 

@@ -32,6 +32,8 @@ internal data class TrainComparisonStatus(
 }
 
 internal class TrainComparisonLookup(private val web: WebView) {
+    var latest = emptyMap<String, TrainComparisonStatus>()
+        private set
     private var sequence = 0
     private val pending = mutableMapOf<Int, CompletableDeferred<JSONObject>>()
 
@@ -57,7 +59,7 @@ internal class TrainComparisonLookup(private val web: WebView) {
                 status.optString("queryTrain"),
                 status.optString("dataset"),
             )
-        }.toMap()
+        }.toMap().also { latest = it }
     }
 
     fun receive(result: JSONObject) {

@@ -84,6 +84,19 @@ test('V212 follows the shortened Hangzhou–Guangzhou Baiyun service under V209'
   })
 })
 
+test('N396 follows the shortened Jinan–Shenzhen service under N397', () => {
+  const database = parseLltArchive(readFileSync(new URL('../../../data/20261205.db', import.meta.url)))
+  const date = '2026-12-03'
+  assert.deepEqual(comparisonTrainStatuses(database, ['N396'], date), {
+    N396: { state: 'running', date, record: 'N397', source: 'online', queryTrain: 'N397' },
+  })
+  const original = { ...database.trains.get('N397'), train: 'N396/7' }
+  database.trains.set(original.train, original)
+  assert.deepEqual(comparisonTrainStatuses(database, ['N396'], date), {
+    N396: { state: 'running', date, record: 'N396/7', source: 'online' },
+  })
+})
+
 test('comparison opens V159 and V160 using the Laos timetable and local date', () => {
   const database = { trains: new Map() }
   const trains = ['V159', 'V160']
