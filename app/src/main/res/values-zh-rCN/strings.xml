@@ -613,7 +613,7 @@
     <string name="help_comparison_answer">在首页打开新旧车号对比，可按旧车号或新车号搜索。点击卡片查看时刻表。车号带删除线表示当日不开行，红色卡片表示未找到时刻表记录。返回后会回到原来的列表位置。可用右上角的筛选缩小列表范围。</string>
     <string name="help_backup_title">备份、恢复与本机数据</string>
     <string name="help_backup_question">如何备份、恢复或清理存储？</string>
-    <string name="help_backup_answer">更换设备、卸载或清除数据前，先在设置导出 JSON 备份。先选择内容，再设置至少 8 个字符的密码；默认启用加密。请同时保管文件和密码，忘记密码无法恢复。导入时先校验密码及完整性，再选择恢复内容，也兼容旧版明文备份。至少选择一项内容。\n\n在设置进入“清理存储”，查看占用并选择单项清理或清理全部缓存，确认后执行。支持网页与地图缓存、车辆照片及拍摄信息、路路通离线数据库、铁路线路缓存、分享图片和导出临时文件。</string>
+    <string name="help_backup_answer">更换设备、卸载或清除数据前，先在设置导出 JSON 备份。先选择内容，再设置至少 8 个字符的密码；默认启用加密。请同时保管文件和密码，忘记密码无法恢复。导入时先校验密码及完整性，再选择恢复内容，也兼容旧版明文备份。至少选择一项内容。\n\n在设置进入“清理存储”，查看占用并选择单项清理或清理全部缓存，确认后执行。支持网页与地图缓存、车辆照片及拍摄信息、路路通离线数据库、铁路线路缓存、分享图片和导出临时文件。仅显示占用存储空间的分类。</string>
     <string name="help_backup_rules">可备份车票、搜索记录、设置、个人资料、到访记录、测速轨迹、制票草稿和余票监控配置。未选择类别不覆盖本机数据。车票去重合并；到访按车站合并并保留更早时间；轨迹按 ID 合并且不覆盖同 ID 本机记录。旧车票备份只恢复车票。系统权限、通知渠道、离线缓存和运行任务不迁移；恢复的余票监控须手动启动。活动测速满一分钟可备份快照，恢复为历史，不恢复定位。\n\n清理存储会保留车票、提醒、偏好设置、个人资料、到访记录、测速轨迹和答题记录。清理路路通数据库会同时重置内存缓存。普通安装包下次查询需联网重新下载，离线安装包可使用内置版本。清理全部缓存也包含已下载的数据库。用户导出的备份会保留。清理存储不同于系统的清除全部应用数据。\n\n到站检测与起售闹钟模式仅在本机已具备所需权限时恢复；之后补齐权限不会自动开启。加密备份可凭文件和密码在其他设备恢复；图片、PDF、Excel 导出不受备份加密保护。</string>
     <string name="help_arrival_title">到站检测与到访记录</string>
     <string name="help_arrival_question">为什么没有收到到访通知？</string>
@@ -835,6 +835,7 @@
     <string name="storage_clear">清理</string>
     <string name="storage_clear_all">清理全部缓存</string>
     <string name="storage_cleanable">可清理空间</string>
+    <string name="storage_empty">暂无可清理内容</string>
     <string name="storage_confirm_title">清理所选文件？</string>
     <string name="storage_confirm_message">将保留车票、提醒、偏好设置与离线资源。</string>
     <string name="storage_done">清理完成</string>

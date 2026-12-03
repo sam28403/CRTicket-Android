@@ -1,16 +1,12 @@
 package cc.samlab.ticket.ui.settings
 
-import android.text.format.Formatter
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -26,8 +22,6 @@ internal fun StorageSettingsContent(controller: StorageController, visible: Bool
     val context = LocalContext.current
     val resources = LocalResources.current
     val snapshot = controller.snapshot
-    val kinds = StorageKind.entries.filter { it in snapshot.sizes }
-    val format: (Long) -> String = { Formatter.formatShortFileSize(context, it) }
     LaunchedEffect(controller.message) {
         if (clearAll && controller.message.isNotEmpty()) {
             Toast.makeText(context, controller.message, Toast.LENGTH_SHORT).show()
@@ -38,37 +32,22 @@ internal fun StorageSettingsContent(controller: StorageController, visible: Bool
         else pending = emptySet()
     }
     SettingsPanel(rememberScrollState(), "settings-storage") {
-        StorageOverview(controller, format) {
-            clearAll = true
-            pending = kinds.filter {
-                (snapshot.sizes[it] ?: 0) > 0 ||
-                    it == StorageKind.TEST_ARTIFACTS || it == StorageKind.VEHICLE_PHOTOS
-            }.toSet()
-        }
-        SettingsGroup(stringResource(R.string.storage_categories)) {
-            kinds.forEachIndexed { index, kind ->
-                val bytes = snapshot.sizes[kind] ?: 0
-                Box(Modifier.testTag("storage-category:${kind.name}")) {
-                    SettingsRow(
-                        stringResource(kind.title), format(bytes), index, kinds.size,
-                        controller.loaded && !controller.busy &&
-                            (bytes > 0 || kind == StorageKind.TEST_ARTIFACTS),
-                        {
-                            clearAll = false
-                            pending = setOf(kind)
-                        },
-                    ) {
-                        Icon(Icons.Outlined.DeleteOutline, stringResource(R.string.storage_clear))
-                    }
-                }
-            }
-        }
-        SettingsGroup(stringResource(R.string.storage_saved)) {
-            SettingsRow(
-                stringResource(R.string.storage_personal), format(snapshot.savedBytes),
-                0, 1, false, {}, trailing = {},
-            )
-        }
+        StorageUsageContent(
+            snapshot = snapshot.takeIf { controller.loaded },
+            busy = controller.busy,
+            visible = visible,
+            onClearAll = {
+                clearAll = true
+                pending = snapshot.sizes.filter { (kind, bytes) ->
+                    bytes > 0 || kind == StorageKind.TEST_ARTIFACTS ||
+                        kind == StorageKind.VEHICLE_PHOTOS
+                }.keys
+            },
+            onClearCategory = { kind ->
+                clearAll = false
+                pending = setOf(kind)
+            },
+        )
         if (!clearAll && controller.message.isNotEmpty()) Text(
             controller.message,
             Modifier.padding(12.dp).testTag("storage-result"),
@@ -101,42 +80,4 @@ internal fun StorageSettingsContent(controller: StorageController, visible: Bool
             }
         },
     )
-}
-
-@Composable
-private fun StorageOverview(
-    controller: StorageController,
-    format: (Long) -> String,
-    onClear: () -> Unit,
-) {
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        shape = RoundedCornerShape(32.dp),
-        color = MaterialTheme.colorScheme.primaryContainer,
-    ) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Icon(Icons.Outlined.Storage, null)
-                Text(stringResource(R.string.storage_cleanable), style = MaterialTheme.typography.titleMedium)
-            }
-            Text(
-                if (controller.loaded) format(controller.snapshot.cleanable)
-                else stringResource(R.string.status_loading),
-                Modifier.testTag("storage-total"),
-                style = MaterialTheme.typography.displayMedium,
-            )
-            if (controller.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            Button(
-                onClick = onClear,
-                enabled = controller.loaded && !controller.busy &&
-                    (controller.snapshot.cleanable > 0 ||
-                        StorageKind.TEST_ARTIFACTS in controller.snapshot.sizes),
-                modifier = Modifier.fillMaxWidth().testTag("storage-clear-all"),
-                contentPadding = PaddingValues(16.dp),
-            ) { Text(stringResource(R.string.storage_clear_all)) }
-        }
-    }
 }

@@ -30,7 +30,9 @@ class ManageStorageEntryDeviceTest {
         ActivityScenario.launch<MainActivity>(intent).use {
             compose.waitUntil(20_000) {
                 compose.onNodeWithTag("settings-content").assertDoesNotExist()
-                compose.onAllNodesWithTag("storage-category:ERROR_LOGS").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(hasTestTag("storage-clear-all") and isEnabled())
+                    .fetchSemanticsNodes().isNotEmpty() ||
+                    compose.onAllNodesWithTag("storage-empty").fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("settings-storage").assertIsDisplayed()
             compose.onNodeWithTag("settings-content").assertDoesNotExist()

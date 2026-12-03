@@ -32,8 +32,9 @@ class StorageTestArtifactsDeviceTest {
         val trace = File(root, "tablet-native-pages/storage-screenshot-test.json")
         val userImage = File(root, "storage-user-image-test.png")
         val archive = File(context.filesDir, "qa-storage-artifacts-test.tar")
+        val export = File(context.cacheDir, "export-storage-artifacts-test.tmp")
         val artifacts = listOf(screenshot, trace) + listOf(archive).filter { BuildConfig.CI_BUILD }
-        val fixtures = artifacts + userImage
+        val fixtures = artifacts + listOf(userImage, export)
         fixtures.forEach {
             it.parentFile!!.mkdirs()
             it.writeBytes(ByteArray(4096) { 42 })
@@ -46,8 +47,9 @@ class StorageTestArtifactsDeviceTest {
                 compose.onNode(hasText(context.getString(R.string.settings_storage)) and hasClickAction())
                     .performScrollTo().performClick()
                 compose.waitUntil(10_000) {
-                    compose.onAllNodesWithTag("storage-category:TEST_ARTIFACTS")
-                        .fetchSemanticsNodes().isNotEmpty()
+                    compose.onAllNodesWithTag("storage-clear-all").fetchSemanticsNodes().any {
+                        !it.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)
+                    }
                 }
             }
             fun artifactsRow() = compose.onNode(
@@ -55,7 +57,8 @@ class StorageTestArtifactsDeviceTest {
             )
             fun waitForHidden() {
                 compose.waitUntil(10_000) {
-                    compose.onAllNodesWithTag("storage-category:TEST_ARTIFACTS")
+                    artifacts.none { it.exists() } &&
+                        compose.onAllNodesWithTag("storage-category:TEST_ARTIFACTS")
                         .fetchSemanticsNodes().isEmpty()
                 }
                 artifacts.forEach { assertFalse(it.exists()) }
@@ -68,13 +71,13 @@ class StorageTestArtifactsDeviceTest {
             artifactsRow().performClick()
             compose.onNodeWithTag("storage-confirm").performClick()
             waitForHidden()
-            // Even a zero-byte test artifact must remain manageable.
             val empty = if (BuildConfig.CI_BUILD) archive else trace
             empty.parentFile!!.mkdirs()
             empty.createNewFile()
             pressBack()
             openStorage()
-            artifactsRow().assertIsEnabled()
+            compose.onNodeWithTag("storage-category:TEST_ARTIFACTS").assertDoesNotExist()
+            assertTrue(empty.exists())
             compose.onNodeWithTag("storage-clear-all").performScrollTo().performClick()
             compose.onNodeWithTag("storage-confirm").performClick()
             waitForHidden()
@@ -82,7 +85,8 @@ class StorageTestArtifactsDeviceTest {
             compose.onNode(hasText(context.getString(R.string.settings_storage)) and hasClickAction())
                 .performScrollTo().performClick()
             compose.waitUntil(10_000) {
-                compose.onAllNodesWithTag("storage-total").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodesWithTag("storage-total").fetchSemanticsNodes().isNotEmpty() ||
+                    compose.onAllNodesWithTag("storage-empty").fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("storage-category:TEST_ARTIFACTS").assertDoesNotExist()
         } finally {
