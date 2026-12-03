@@ -69,6 +69,9 @@ internal fun ExpressiveHelpScreen(
                                 HelpTextCard(stringResource(topic.question), stringResource(topic.answer))
                             }
                             if (topic.id == "query") {
+                                SettingsGroup(stringResource(R.string.train_comparison_title)) {
+                                    HelpTextCard(null, stringResource(R.string.help_comparison_answer))
+                                }
                                 SettingsGroup(stringResource(R.string.travel_title)) {
                                     HelpTextCard(null, stringResource(R.string.help_travel_answer))
                                 }

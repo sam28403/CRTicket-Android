@@ -3,9 +3,11 @@ import { lcrText } from '../../utils/lcrText.js'
 import { compareTrains, listLltTrains, runsOnDate } from './lltList.js'
 import { listLltStation, listLltStationNames } from './stationLlt.js'
 
+export const lcrTrainRecords = snapshot.trains
+
 const database = {
   version: snapshot.checkedAt,
-  trains: new Map(snapshot.trains.map((item, index) => [index, item])),
+  trains: new Map(lcrTrainRecords.map((item, index) => [index, item])),
 }
 
 export function combineTrainResults([first, ...alternatives]) {
@@ -26,7 +28,7 @@ export function lcrTrainDetail(train, date) {
     stops,
     warnings: [],
   })
-  const matches = snapshot.trains.filter(item => item.train === train && runsOnDate(item.schedule, date))
+  const matches = lcrTrainRecords.filter(item => item.train === train && runsOnDate(item.schedule, date))
   return matches.length ? combineTrainResults(matches.map(item => makeDetail(item.stops))) : makeDetail()
 }
 

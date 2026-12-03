@@ -7,9 +7,11 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import cc.samlab.ticket.network.NetworkFeatures
 import cc.samlab.ticket.ui.comparison.loadTrainComparison
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,6 +19,110 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TrainComparisonDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    @Test fun comparisonOpensLaosTrainsAndTheShortenedV209Timetable() {
+        assumeTrue(BuildConfig.BUILD_TYPE == "ciOffline")
+        val fixture = TabletPageFixture(compose)
+        val preferences = fixture.activity.getSharedPreferences("developer-options", 0)
+        val savedAutoUpdate = preferences.getBoolean("lltAutoUpdate", true)
+        val savedNetwork = NetworkFeatures.isAllowed()
+        try {
+            fixture.instrumentation.runOnMainSync { NetworkFeatures.setEnabled(fixture.activity, false) }
+            fixture.evaluate("""
+                const open = indexedDB.open.bind(indexedDB);
+                indexedDB.open = (name, version) => open(
+                    name === 'crticket-phone-timetable' ? 'train-comparison-lcr-test' : name, version);
+                Date.now = () => Date.parse('2026-12-02T16:30:00Z');
+                null
+            """.trimIndent())
+            if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("important-notice-confirm").performClick()
+            }
+            val field = compose.onNodeWithTag("train-comparison-query")
+            val search = hasTestTag("train-comparison-search") and isEnabled()
+            for ((card, target) in listOf("V159" to "V159", "V160" to "V160", "V212" to "V209")) {
+                fixture.navigate("/train-comparison")
+                compose.waitUntil(20_000) { compose.onAllNodes(search).fetchSemanticsNodes().isNotEmpty() }
+                field.performTextReplacement(card)
+                compose.onNode(search).performClick()
+                val enabledCard = hasTestTag("train-card:$card") and isEnabled()
+                compose.waitUntil(20_000) { compose.onAllNodes(enabledCard).fetchSemanticsNodes().isNotEmpty() }
+                compose.onNode(enabledCard).performClick()
+                val laos = card == target
+                val date = if (laos) "2026-12-02" else "2026-12-03"
+                compose.waitUntil(20_000) {
+                    compose.onAllNodesWithTag("train-query-summary").fetchSemanticsNodes().isNotEmpty()
+                }
+                assertTrue(fixture.evaluate("""
+                    location.hash.includes('train=$target') && location.hash.includes('date=$date')
+                        && location.hash.includes('source=llt') && location.hash.includes('dataset=lcr') === $laos
+                """.trimIndent()) == "true")
+            }
+        } finally {
+            fixture.evaluate("indexedDB.deleteDatabase('train-comparison-lcr-test'); null")
+            fixture.instrumentation.runOnMainSync { NetworkFeatures.setEnabled(fixture.activity, savedNetwork) }
+            preferences.edit().putBoolean("lltAutoUpdate", savedAutoUpdate).apply()
+            fixture.close()
+        }
+    }
+
+    @Test fun comparisonOpensAvailableTimetablesAndDisablesMissingTrain() {
+        assumeTrue(BuildConfig.BUILD_TYPE == "ciOffline")
+        val fixture = TabletPageFixture(compose)
+        val preferences = fixture.activity.getSharedPreferences("developer-options", 0)
+        val savedAutoUpdate = preferences.getBoolean("lltAutoUpdate", true)
+        try {
+            preferences.edit().putBoolean("lltAutoUpdate", false).apply()
+            fixture.evaluate("""
+                const open = indexedDB.open.bind(indexedDB);
+                indexedDB.open = (name, version) => open(
+                    name === 'crticket-phone-timetable' ? 'train-comparison-test' : name, version);
+                window.comparisonOriginalNow = Date.now;
+                Date.now = () => Date.parse('2026-12-03T04:00:00Z');
+                null
+            """.trimIndent())
+            if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("important-notice-confirm").performClick()
+            }
+            fixture.navigate("/train-comparison")
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("train-card:Z3") and isEnabled())
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+            fun search(train: String): SemanticsNodeInteraction {
+                compose.onNodeWithTag("train-comparison-query").performTextReplacement(train)
+                compose.onNodeWithTag("train-comparison-search").performClick()
+                return compose.onNodeWithTag("train-card:$train").assertIsDisplayed()
+            }
+            search("V1122").assertIsNotEnabled()
+            val v3 = search("V3").assertIsEnabled()
+            val position = v3.fetchSemanticsNode().boundsInRoot
+            v3.performClick()
+            compose.waitUntil(30_000) {
+                compose.onAllNodesWithTag("train-query-summary").fetchSemanticsNodes().isNotEmpty()
+            }
+            assertTrue(fixture.evaluate("""
+                location.hash.includes('train=V3') && location.hash.includes('date=2026-12-09')
+                    && location.hash.includes('source=online')
+            """.trimIndent()) == "true")
+            fixture.shell("input keyevent KEYCODE_BACK")
+            compose.waitUntil(20_000) {
+                compose.onAllNodesWithTag("train-card:V3").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("train-comparison-query").assertTextEquals("V3")
+            v3.assertIsDisplayed().assertIsSelected()
+            assertTrue(kotlin.math.abs(v3.fetchSemanticsNode().boundsInRoot.top - position.top) < 2f)
+            search("Z290").assertIsEnabled().performClick()
+            compose.waitUntil(20_000) {
+                fixture.evaluate("location.hash.includes('train=Z287') && location.hash.includes('date=2026-12-03')") ==
+                    "true"
+            }
+        } finally {
+            fixture.evaluate("indexedDB.deleteDatabase('train-comparison-test'); null")
+            preferences.edit().putBoolean("lltAutoUpdate", savedAutoUpdate).apply()
+            fixture.close()
+        }
+    }
 
     @Test fun rightRailDragsToMiddleBottomAndTop() {
         val fixture = TabletPageFixture(compose)

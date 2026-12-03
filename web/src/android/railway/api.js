@@ -19,6 +19,30 @@ import {
 const summaries = new WeakMap()
 const loadLcrTimetable = createLcrTimetableLoader(nativeFetch)
 
+export function resolveOfflineTrainDetail(database, train, date, {
+    imported = false, includeNotRunning = false,
+} = {}) {
+    if (imported) return lltTrainDetail(database, train, date, includeNotRunning)
+    const code = internationalQueryCode(train)
+    const international = internationalTrainDetail(code, date)
+    const lcr = lcrTrainDetail(train, date)
+    const exactRecord = internationalDomesticRecords(code).includes(train)
+    const scheduled = international && !exactRecord
+        ? findInternationalDomesticRecord(database, code, date)
+        : null
+    const domestic = lltTrainDetail(
+        database, exactRecord ? train : scheduled?.train ?? code, date, includeNotRunning,
+    )
+    if (international) {
+        return domestic.stops.length
+            ? combineTrainResults([domestic, international])
+            : { success: true, ...international }
+    }
+    if (!domestic.stops.length && (lcr.stops.length || hasLcrOperatingRule(train))) return lcr
+    if (!lcr.stops.length) return domestic
+    return combineTrainResults([domestic, lcr, ...(lcr.alternatives || [])])
+}
+
 export async function requestRailway(path, signal) {
     const url = new URL(path, 'https://phone.invalid')
     const query = Object.fromEntries(url.searchParams)
@@ -45,18 +69,18 @@ export async function requestRailway(path, signal) {
     if (!validListDate(query.date)) throw new Error('请选择有效日期')
     const isDetail = url.pathname === '/llt-trains/detail'
     if (isDetail && query.dataset && query.dataset !== 'lcr') throw new Error('请选择有效时刻表')
-    const lcr = isDetail ? lcrTrainDetail(query.train, query.date) : null
-    const hasLcrCalendar = isDetail && hasLcrOperatingRule(query.train)
-    if (isDetail && query.dataset === 'lcr') return lcr
-    const code = isDetail ? internationalQueryCode(query.train) : undefined
-    const international = isDetail ? internationalTrainDetail(code, query.date) : null
+    if (isDetail && query.dataset === 'lcr') return lcrTrainDetail(query.train, query.date)
     const lcrList = url.pathname === '/llt-trains' ? listLcrTrains(query.date) : null
     let database
     try {
         database = await loadLltDatabase()
     } catch (error) {
-        if (lcr?.stops.length || hasLcrCalendar) return lcr
-        if (international && !loadLltDatabase.usingImported) return { success: true, ...international }
+        if (isDetail) {
+            const lcr = lcrTrainDetail(query.train, query.date)
+            if (lcr.stops.length || hasLcrOperatingRule(query.train)) return lcr
+            const international = internationalTrainDetail(internationalQueryCode(query.train), query.date)
+            if (international && !loadLltDatabase.usingImported) return { success: true, ...international }
+        }
         if (lcrList?.total) return { success: true, ...lcrList }
         throw error
     }
@@ -72,24 +96,9 @@ export async function requestRailway(path, signal) {
     }
     const includeNotRunning = showNonRunningTrains()
     if (url.pathname === '/llt-trains/detail') {
-        if (loadLltDatabase.usingImported) {
-            return lltTrainDetail(database, query.train, query.date, includeNotRunning)
-        }
-        const exactRecord = internationalDomesticRecords(code).includes(query.train)
-        const scheduled = international && !exactRecord
-            ? findInternationalDomesticRecord(database, code, query.date)
-            : null
-        const domestic = lltTrainDetail(
-            database, exactRecord ? query.train : scheduled?.train ?? code, query.date, includeNotRunning,
-        )
-        if (international) {
-            return domestic.stops.length
-                ? combineTrainResults([domestic, international])
-                : { success: true, ...international }
-        }
-        if (!domestic.stops.length && (lcr.stops.length || hasLcrCalendar)) return lcr
-        if (!lcr.stops.length) return domestic
-        return combineTrainResults([domestic, lcr, ...(lcr.alternatives || [])])
+        return resolveOfflineTrainDetail(database, query.train, query.date, {
+            imported: loadLltDatabase.usingImported, includeNotRunning,
+        })
     }
     if (url.pathname !== '/llt-trains') throw new Error('未知的铁路接口')
     let cache = summaries.get(database)

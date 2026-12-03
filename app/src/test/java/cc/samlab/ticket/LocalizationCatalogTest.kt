@@ -85,6 +85,19 @@ class LocalizationCatalogTest {
     }
 
     @Test
+    fun traditionalChineseHelpParagraphsAreLocalized() {
+        val han = Regex("[\\p{IsHan}]")
+        for (directory in listOf("values-zh-rHK", "values-zh-rTW")) {
+            for ((key, value) in catalog(directory)) {
+                if (!key.startsWith("help_") && key !in setOf("home_help", "home_help_description")) continue
+                for (paragraph in value.textContent.split("\\n\\n")) {
+                    assertTrue("Untranslated help paragraph: $directory/$key", han.containsMatchIn(paragraph))
+                }
+            }
+        }
+    }
+
+    @Test
     fun systemLanguageDeclarationMatchesSupportedLanguages() {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder()
             .parse(File(resources, "xml/locales_config.xml"))

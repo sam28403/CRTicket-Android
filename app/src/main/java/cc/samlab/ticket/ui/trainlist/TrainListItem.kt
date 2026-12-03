@@ -16,11 +16,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
@@ -34,6 +36,8 @@ internal fun TrainListItem(
     onVehicleClick: (() -> Unit)? = null,
     highlighted: Boolean = false,
     enabled: Boolean = true,
+    error: Boolean = false,
+    strikeTrainNumber: Boolean = false,
     showStationCount: Boolean = true,
     showDetails: Boolean = true,
     showMetrics: Boolean = true,
@@ -41,12 +45,21 @@ internal fun TrainListItem(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val emphasis = when {
+        error -> colors.onErrorContainer
+        highlighted -> colors.onPrimaryContainer
+        else -> null
+    }
     Surface(
         onClick = onClick,
         enabled = enabled,
         shape = RoundedCornerShape(24.dp),
-        color = if (highlighted) colors.primaryContainer else colors.surfaceContainerLowest,
-        contentColor = if (highlighted) colors.onPrimaryContainer else colors.onSurface,
+        color = when {
+            error -> colors.errorContainer
+            highlighted -> colors.primaryContainer
+            else -> colors.surfaceContainerLowest
+        },
+        contentColor = emphasis ?: colors.onSurface,
         modifier = Modifier.fillMaxWidth()
             .testTag("train-card:${row.train}")
             .semantics { selected = highlighted },
@@ -57,7 +70,7 @@ internal fun TrainListItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                val trainColor = if (highlighted) colors.onPrimaryContainer else colors.primary
+                val trainColor = emphasis ?: colors.primary
                 val strike = cc.samlab.ticket.ui.components.rememberTrainCodeStrikeThrough(row.notRunning, trainColor)
                 Text(
                     row.train,
@@ -65,6 +78,7 @@ internal fun TrainListItem(
                     onTextLayout = strike.onTextLayout,
                     color = trainColor,
                     style = MaterialTheme.typography.headlineSmall,
+                    textDecoration = if (strikeTrainNumber) TextDecoration.LineThrough else null,
                     fontFamily = projectTitleFont,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -76,22 +90,25 @@ internal fun TrainListItem(
                 if (showStationCount) {
                     Text(
                         stationCountLabel ?: stringResource(R.string.train_list_station_count, row.stations),
-                        Modifier.background(colors.secondaryContainer, RoundedCornerShape(12.dp))
+                        Modifier.background(
+                            if (error) colors.error else colors.secondaryContainer,
+                            RoundedCornerShape(12.dp),
+                        )
                             .padding(horizontal = 12.dp, vertical = 5.dp),
                         style = MaterialTheme.typography.labelMedium,
-                        color = colors.onSecondaryContainer,
+                        color = if (error) colors.onError else colors.onSecondaryContainer,
                     )
                 }
             }
-            if (showDetails) TrainListDetails(row, highlighted, showMetrics)
+            if (showDetails) TrainListDetails(row, emphasis, showMetrics)
         }
     }
 }
 
 @Composable
-private fun TrainListDetails(row: TrainListRow, highlighted: Boolean, showMetrics: Boolean) {
+private fun TrainListDetails(row: TrainListRow, emphasis: Color?, showMetrics: Boolean) {
     val colors = MaterialTheme.colorScheme
-    val detailColor = if (highlighted) colors.onPrimaryContainer else colors.onSurfaceVariant
+    val detailColor = emphasis ?: colors.onSurfaceVariant
     Row(
         Modifier.fillMaxWidth().padding(top = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -103,7 +120,7 @@ private fun TrainListDetails(row: TrainListRow, highlighted: Boolean, showMetric
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.titleMedium,
-            color = if (highlighted) colors.onPrimaryContainer else colors.onSurface,
+            color = emphasis ?: colors.onSurface,
         )
         Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = detailColor)
         Text(
@@ -112,7 +129,7 @@ private fun TrainListDetails(row: TrainListRow, highlighted: Boolean, showMetric
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.titleMedium,
-            color = if (highlighted) colors.onPrimaryContainer else colors.onSurface,
+            color = emphasis ?: colors.onSurface,
         )
     }
     if (showMetrics) Text(

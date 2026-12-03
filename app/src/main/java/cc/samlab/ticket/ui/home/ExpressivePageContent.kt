@@ -85,7 +85,7 @@ internal class ExpressivePageContent(
             )
             "/price/list" -> cc.samlab.ticket.ui.fare.FareTableScreen(dark, pureBlack, onBack)
             "/train-comparison" -> cc.samlab.ticket.ui.comparison.TrainComparisonScreen(
-                dark, pureBlack, embedded, onBack,
+                dark, pureBlack, embedded, active, trainList.trainComparison, onBack, onNavigate,
             )
             "/travel", "/travel/article" -> TravelScreen(
                 location, dark, pureBlack, embedded, trainList.travelCards, onBack, onNavigate,

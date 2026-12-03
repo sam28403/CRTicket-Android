@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -66,6 +67,10 @@ class HelpTopicHeaderTest {
                     assertTrue("Touch scroll failed: ${topic.id}", range.value() > before)
                 }
                 compose.onNodeWithTag("help-content-end").performScrollTo().assertIsDisplayed()
+                if (topic.id == "query") {
+                    val comparison = fixture.activity.getString(R.string.help_comparison_answer)
+                    compose.onNodeWithText(comparison).performScrollTo().assertIsDisplayed()
+                }
             }
             fixture.capture("help-content-scrolled")
         } finally {

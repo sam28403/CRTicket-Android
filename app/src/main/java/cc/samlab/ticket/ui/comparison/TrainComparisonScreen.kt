@@ -3,6 +3,7 @@ package cc.samlab.ticket.ui.comparison
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -29,23 +30,38 @@ import cc.samlab.ticket.ui.trainlist.TrainListItem
 import cc.samlab.ticket.ui.trainlist.TrainListScrollView
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.time.Duration
+import java.time.ZoneId
+import java.time.Instant
+
+private val comparisonTimetableZones = listOf(ZoneId.of("Asia/Shanghai"), ZoneId.of("Asia/Vientiane"))
 
 @Composable
 internal fun TrainComparisonScreen(
     dark: Boolean,
     pureBlack: Boolean,
     embedded: Boolean,
+    active: Boolean,
+    lookup: TrainComparisonLookup,
     onBack: () -> Unit,
+    onNavigate: (String) -> Unit,
 ) {
     val back by rememberUpdatedState(onBack)
+    val navigate by rememberUpdatedState(onNavigate)
+    val list = rememberLazyGridState()
+    val input = rememberSaveable { mutableStateOf("") }
+    val selected = rememberSaveable { mutableStateOf("") }
     AndroidView(
         factory = { TrainListScrollView(it).apply { id = R.id.expressive_train_comparison_view } },
         modifier = Modifier.fillMaxSize(),
         onRelease = { it.disposeContent() },
         update = { scroll ->
             scroll.setContent {
-                TrainComparisonContent(dark, pureBlack, embedded, scroll) { back() }
+                TrainComparisonContent(
+                    dark, pureBlack, embedded, active, scroll, lookup, list, input, selected, back, navigate,
+                )
             }
         },
     )
@@ -57,21 +73,27 @@ private fun TrainComparisonContent(
     dark: Boolean,
     pureBlack: Boolean,
     embedded: Boolean,
+    active: Boolean,
     scroll: TrainListScrollView,
+    lookup: TrainComparisonLookup,
+    list: LazyGridState,
+    inputState: MutableState<String>,
+    selectedState: MutableState<String>,
     onBack: () -> Unit,
+    onNavigate: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val keyboard = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
-    val list = rememberLazyGridState()
     BindTrainListScroll(scroll.adapter, list)
-    var input by rememberSaveable { mutableStateOf("") }
-    var selected by rememberSaveable { mutableStateOf("") }
+    var input by inputState
+    var selected by selectedState
     var data by remember { mutableStateOf<TrainComparisonIndex?>(null) }
     var failed by remember { mutableStateOf(false) }
     var retry by remember { mutableIntStateOf(0) }
     var scrollJob by remember { mutableStateOf<Job?>(null) }
     val highlighted = remember(data, selected) { data?.find(selected).orEmpty().toSet() }
+    var statuses by remember { mutableStateOf(emptyMap<String, TrainComparisonStatus>()) }
 
     LaunchedEffect(retry) {
         failed = false
@@ -81,6 +103,25 @@ private fun TrainComparisonContent(
             throw cancelled
         } catch (_: Exception) {
             failed = true
+        }
+    }
+    LaunchedEffect(data, active) {
+        val rows = data?.rows ?: return@LaunchedEffect
+        if (!active) return@LaunchedEffect
+        val trains = rows.map { it.new }.distinct()
+        var snapshotDays = emptyList<java.time.LocalDate>()
+        while (true) {
+            val now = Instant.now()
+            val dates = comparisonTimetableZones.map { now.atZone(it).toLocalDate() }
+            if (snapshotDays.isNotEmpty() && dates != snapshotDays) statuses = emptyMap()
+            snapshotDays = dates
+            val result = lookup.load(trains)
+            if (result != null) statuses = result
+            val nextMidnight = comparisonTimetableZones.zip(dates).minOf { (zone, date) ->
+                date.plusDays(1).atStartOfDay(zone).toInstant()
+            }
+            val untilMidnight = Duration.between(Instant.now(), nextMidnight).toMillis()
+            delay(untilMidnight.coerceAtLeast(1).let { if (result == null) minOf(it, 15_000) else it })
         }
     }
     fun search() {
@@ -143,12 +184,17 @@ private fun TrainComparisonContent(
                             key = { index, _ -> index },
                             contentType = { _, _ -> "train" },
                         ) { index, row ->
+                            val status = statuses[row.new]
+                            val route = status?.queryRoute(row.new)
                             TrainListItem(
                                 row.card,
                                 highlighted = index in highlighted,
+                                enabled = route != null,
+                                error = status?.missing == true,
+                                strikeTrainNumber = status?.inactive == true,
                                 showMetrics = false,
                                 stationCountLabel = row.old,
-                                onClick = {},
+                                onClick = { route?.let(onNavigate) },
                             )
                         }
                     }
