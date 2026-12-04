@@ -2,10 +2,34 @@ package cc.samlab.ticket.tracking
 
 import org.json.JSONObject
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
 /** Merge independent predictions without treating a missing response as punctual. */
 internal object TrainTrackingDelayUpdate {
+    private val railwayZone = ZoneId.of("Asia/Shanghai")
+    private val scheduleFields = listOf("station", "train", "arrival", "departure", "arrivalDay", "departureDay", "stay")
+
+    fun today(): LocalDate = LocalDate.now(railwayZone)
+
+    fun enabled(payload: String): Boolean = JSONObject(payload).let {
+        it.optString("querySource") != "llt" && it.optBoolean("delayEnabled")
+    }
+
+    fun mergePageUpdate(previous: String, incoming: String, today: LocalDate): String {
+        if (!enabled(previous) || !enabled(incoming)) return incoming
+        val old = JSONObject(previous)
+        val next = JSONObject(incoming)
+        val oldSchedule = old.optJSONArray("scheduledStops") ?: old.getJSONArray("stops")
+        val newSchedule = next.optJSONArray("scheduledStops") ?: next.getJSONArray("stops")
+        if (oldSchedule.length() != newSchedule.length() || (0 until oldSchedule.length()).any { index ->
+                val first = oldSchedule.getJSONObject(index)
+                val second = newSchedule.getJSONObject(index)
+                scheduleFields.any { first.optString(it) != second.optString(it) }
+            }) return incoming
+        return merge(previous, next, today).toString()
+    }
+
     fun merge(previous: String, response: JSONObject?, today: LocalDate): JSONObject {
         val old = JSONObject(previous)
         val next = JSONObject((response ?: old).toString())

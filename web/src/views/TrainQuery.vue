@@ -439,7 +439,8 @@ onBeforeUnmount(() => {
                 v-if="result.dataset !== 'international'"
                 ref="trackingButton"
                 :key="`${resultQuerySource}-${resultQueryCode}-${result.date}`"
-                :result="schedule"
+                :result="delay.result.value"
+                :delay-enabled="delay.trackingEnabled.value"
                 :query-train="resultQueryCode"
                 :query-source="resultQuerySource"
               />
@@ -550,7 +551,8 @@ onBeforeUnmount(() => {
     v-else-if="result?.stops.length && result.dataset !== 'international'"
     ref="trackingButton"
     :key="`${resultQuerySource}-${resultQueryCode}-${result.date}`"
-    :result="schedule"
+    :result="delay.result.value"
+    :delay-enabled="delay.trackingEnabled.value"
     :query-train="resultQueryCode"
     :query-source="resultQuerySource"
     native-only

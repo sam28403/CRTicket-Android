@@ -106,6 +106,29 @@ test('no usable prediction closes the switch and keeps the original schedule', a
   await settle()
   assert.equal(delay.enabled.value, false)
   assert.equal(delay.result.value.stops[0].arrival, '19:18')
+  const payload = JSON.parse(trackingPayload(delay.result.value, 'C412', '', delay.trackingEnabled.value))
+  assert.equal(payload.delayEnabled, true)
+  assert.equal(payload.scheduledStops[0].departure, '19:21')
+})
+
+test('tracking carries a departure delay while the displayed arrival stays punctual', async t => {
+  const { scope, schedule, delay } = fixture(async () => ({
+    success: true,
+    result: {
+      ...prediction,
+      stops: [{ ...original.stops[0], arrivalOffset: 0, departureOffset: 22 }],
+    },
+  }))
+  t.after(() => scope.stop())
+  schedule.value = original
+  await settle()
+  const payload = JSON.parse(trackingPayload(delay.result.value, 'C412', '', delay.trackingEnabled.value))
+  assert.equal(payload.stops[0].arrivalOffset, 0)
+  assert.equal(payload.stops[0].departureOffset, 22)
+  assert.equal(payload.stops[0].departure, '19:43')
+  assert.equal(payload.scheduledStops[0].departure, '19:21')
+  delay.toggle()
+  assert.equal(delay.trackingEnabled.value, false)
 })
 
 test('late predictions cannot override a disabled switch or a different query', async t => {

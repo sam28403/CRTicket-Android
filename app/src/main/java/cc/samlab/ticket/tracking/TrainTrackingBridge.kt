@@ -73,6 +73,8 @@ class TrainTrackingBridge(
                 put("train", current.train)
                 put("date", current.date)
                 put("queryTrain", current.queryTrain)
+                put("querySource", current.querySource)
+                put("delayEnabled", TrainTrackingDelayUpdate.enabled(saved.payload))
                 put("currentTrain", current.currentTrain(now))
                 put("finished", current.status(now).phase == TrainPhase.ARRIVED)
                 put("expiresAt", saved.session.expiresAt)

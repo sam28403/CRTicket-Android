@@ -13,13 +13,16 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.ResultReceiver
+import android.os.SystemClock
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.appString
+import cc.samlab.ticket.network.NetworkFeatures
 
 class TrainTrackingService : Service() {
     companion object {
         const val PAYLOAD = "schedule"
         const val RESULT = "result"
+        internal const val DELAY_REFRESH_INTERVAL = 10 * 60_000L
 
         @Volatile
         private var runningSession: String? = null
@@ -42,6 +45,7 @@ class TrainTrackingService : Service() {
     private var timeline: TrainTimeline? = null
     private var session: TrainTrackingSession? = null
     private var schedulePayload: String? = null
+    private var delayEnabled = false
     private var delayRefreshAt = 0L
     private var refreshingDelay = false
     private var destroyed = false
@@ -74,9 +78,9 @@ class TrainTrackingService : Service() {
         val receiver = intent?.getParcelableExtra<ResultReceiver>(RESULT)
         try {
             val requested = intent?.getStringExtra(PAYLOAD)
-            val payload = requested ?: TrainTrackingStore.read(this)
+            var payload = requested ?: TrainTrackingStore.read(this)
             require(payload != null) { appString(R.string.tracking_error_no_train) }
-            val next = try {
+            var next = try {
                 TrainTrackingStore.parse(payload)
             } catch (error: Exception) {
                 if (requested == null) TrainTrackingStore.clear(this)
@@ -88,6 +92,15 @@ class TrainTrackingService : Service() {
             val sameJourney = requested != null && previous != null && session != null &&
                 previous.train == next.train && previous.date == next.date &&
                 previous.queryTrain == next.queryTrain && previous.querySource == next.querySource
+            if (sameJourney) {
+                val merged = TrainTrackingDelayUpdate.mergePageUpdate(
+                    checkNotNull(schedulePayload), payload, TrainTrackingDelayUpdate.today(),
+                )
+                if (merged != payload) {
+                    next = TrainTrackingStore.parse(merged)
+                    payload = merged
+                }
+            }
             val nextSession = if (sameJourney) session!!.copy(
                 expiresAt = session!!.expiresAt + next.end - previous.end,
             ) else if (requested != null) TrainTrackingSession.start(next.end, now)
@@ -108,7 +121,9 @@ class TrainTrackingService : Service() {
             }
             timeline = next
             schedulePayload = payload
-            if (!sameJourney) delayRefreshAt = 0L
+            val updatesEnabled = TrainTrackingDelayUpdate.enabled(payload)
+            if (!sameJourney || !delayEnabled) delayRefreshAt = 0L
+            delayEnabled = updatesEnabled
             session = nextSession
             runningSession = nextSession.id
             TrainTrackingStore.save(this, payload, nextSession)
@@ -139,7 +154,8 @@ class TrainTrackingService : Service() {
                 return
             }
             val now = System.currentTimeMillis()
-            refreshDelay(now)
+            val elapsed = SystemClock.elapsedRealtime()
+            refreshDelay(elapsed)
             val currentSession = session ?: return
             if (currentSession.expired(now)) {
                 stop(this)
@@ -170,7 +186,10 @@ class TrainTrackingService : Service() {
             } else {
                 null
             }
-            handler.postDelayed(tick, minOf(minuteBoundary, eventDelay, chipDelay ?: Long.MAX_VALUE))
+            val delayRefresh = if (delayEnabled && !refreshingDelay && NetworkFeatures.isAllowed()) {
+                (delayRefreshAt - elapsed).coerceAtLeast(1)
+            } else Long.MAX_VALUE
+            handler.postDelayed(tick, minOf(minuteBoundary, eventDelay, chipDelay ?: Long.MAX_VALUE, delayRefresh))
         } catch (_: SecurityException) {
             pause(this)
         }
@@ -184,31 +203,36 @@ class TrainTrackingService : Service() {
         super.onDestroy()
     }
 
-    private fun refreshDelay(now: Long) {
-        if (!cc.samlab.ticket.network.NetworkFeatures.isAllowed()) return
+    private fun refreshDelay(elapsed: Long) {
+        if (!delayEnabled || refreshingDelay || elapsed < delayRefreshAt || !NetworkFeatures.isAllowed()) return
         val payload = schedulePayload ?: return
-        val data = org.json.JSONObject(payload)
-        if (refreshingDelay || now < delayRefreshAt ||
-            data.optString("querySource") == "llt" || !data.optBoolean("delayEnabled")) return
+        val requestDay = TrainTrackingDelayUpdate.today()
         refreshingDelay = true
-        delayRefreshAt = now + 10 * 60_000L
+        delayRefreshAt = elapsed + DELAY_REFRESH_INTERVAL
         Thread {
             val result = runCatching { TrainDelayRepository.query(payload) }.getOrNull()
             handler.post {
                 refreshingDelay = false
                 val currentSession = session
-                if (destroyed || !cc.samlab.ticket.network.NetworkFeatures.isAllowed() ||
-                    schedulePayload != payload || timeline == null || currentSession == null) return@post
-                val updated = TrainTrackingDelayUpdate.merge(payload, result,
-                    java.time.LocalDate.now(java.time.ZoneId.of("Asia/Shanghai")))
-                runCatching { TrainTrackingStore.parse(updated.toString()) }.onSuccess { next ->
+                if (destroyed || !NetworkFeatures.isAllowed() || timeline == null || currentSession == null) return@post
+                if (schedulePayload != payload) {
+                    update()
+                    return@post
+                }
+                val today = TrainTrackingDelayUpdate.today()
+                if (requestDay != today) delayRefreshAt = 0L
+                runCatching {
+                    val updated = TrainTrackingDelayUpdate.merge(payload, result.takeIf { requestDay == today }, today)
+                        .toString()
+                    updated to TrainTrackingStore.parse(updated)
+                }.onSuccess { (updated, next) ->
                     val previousEnd = timeline!!.end
                     timeline = next
-                    schedulePayload = updated.toString()
+                    schedulePayload = updated
                     session = currentSession.copy(expiresAt = currentSession.expiresAt + next.end - previousEnd)
-                    TrainTrackingStore.save(this, schedulePayload!!, session)
-                    update()
+                    TrainTrackingStore.save(this, updated, session)
                 }
+                update()
             }
         }.start()
     }

@@ -13,7 +13,15 @@ async function queryNativeDelay(snapshot, signal) {
 
 export function useTrainDelay(schedule, queryDelay = queryNativeDelay, available = ref(true)) {
   const online = useNetworkFeatures()
-  const enabled = ref(true)
+  const displayEnabled = ref(true)
+  const userEnabled = ref(true)
+  const enabled = computed({
+    get: () => displayEnabled.value,
+    set: value => {
+      userEnabled.value = value
+      displayEnabled.value = value
+    },
+  })
   let generation = 0
   let timer
   let controller
@@ -48,19 +56,20 @@ export function useTrainDelay(schedule, queryDelay = queryNativeDelay, available
     } catch (error) {
       if (id !== generation || day !== trainQueryRange().today || error?.code === 'ERR_CANCELED') return
       if (cache.get(key)) timer = setTimeout(refresh, 10 * 60 * 1000)
-      else enabled.value = false
+      else displayEnabled.value = false
     }
   }
 
   watch([schedule, enabled, available, online], ([snapshot, value, allowed, onlineAllowed], [previous]) => {
     cancel()
     if (!allowed || !onlineAllowed) {
-      enabled.value = false
+      displayEnabled.value = false
       return
     }
     if (snapshot !== previous) {
       if (!value) {
-        enabled.value = true
+        userEnabled.value = true
+        displayEnabled.value = true
         return
       }
     }
@@ -69,6 +78,7 @@ export function useTrainDelay(schedule, queryDelay = queryNativeDelay, available
   onScopeDispose(cancel)
   return {
     enabled,
+    trackingEnabled: computed(() => online.value && available.value && userEnabled.value),
     result: computed(() => {
       const snapshot = schedule.value
       if (!online.value || !available.value || !enabled.value || !snapshot?.stops.length) return snapshot

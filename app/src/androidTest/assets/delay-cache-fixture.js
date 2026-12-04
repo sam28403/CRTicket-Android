@@ -8,6 +8,20 @@ async function installDelayCacheFixture(apiFile) {
   const bridge = window.CRTicketAndroid
   window.CRTicketAndroid = new Proxy(bridge, {
     get(target, key) {
+      if (fixture.track && key === 'requestTrainTrackingPermission') {
+        return id => window.crticketNotificationResult(id, { granted: true })
+      }
+      if (fixture.track && key === 'trainTrackingState') {
+        return id => window.crticketNotificationResult(id, {
+          success: true, active: Boolean(fixture.trackingPayload), ...fixture.trackingPayload,
+        })
+      }
+      if (fixture.track && key === 'startTrainTracking') {
+        return (id, payload) => {
+          fixture.trackingPayload = JSON.parse(payload)
+          window.crticketNotificationResult(id, { success: true })
+        }
+      }
       if (key !== 'queryTrainDelay' && key !== 'queryStationDelay') {
         const value = target[key]
         return typeof value === 'function' ? value.bind(target) : value
@@ -21,7 +35,9 @@ async function installDelayCacheFixture(apiFile) {
         if (fixture.mode !== 'failure') {
           const partial = fixture.mode === 'partial'
           const empty = fixture.mode === 'empty'
-          const offsets = partial ? { arrivalOffset: 0 } : { arrivalOffset: 7, departureOffset: 9 }
+          const offsets = fixture.track ? {
+            arrivalOffset: 0, departureOffset: fixture.mode === 'delayed' ? 22 : 0,
+          } : partial ? { arrivalOffset: 0 } : { arrivalOffset: 7, departureOffset: 9 }
           response = isTrain ? {
             success: true,
             result: {
@@ -50,7 +66,8 @@ async function installDelayCacheFixture(apiFile) {
       from: '北京南', to: '上海虹桥', stops: [
         { no: '01', train: 'G1', station: '北京南', departure: '18:00', arrival: null,
           departureDay: 0, arrivalDay: 0, stay: null, mileage: 0 },
-        { no: '02', train: 'G1', station: '南京南', departure: '19:56', arrival: '19:53',
+        { no: '02', train: config.params.train, station: fixture.track ? '嘉兴' : '南京南',
+          departure: '19:56', arrival: '19:53',
           departureDay: 0, arrivalDay: 0, stay: 3, mileage: 1023 },
         { no: '03', train: 'G1', station: '上海虹桥', departure: null, arrival: '21:00',
           arrivalDay: 0, stay: null, mileage: 1318 },

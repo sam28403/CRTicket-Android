@@ -1,7 +1,11 @@
 package cc.samlab.ticket
 
+import android.app.Notification
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import cc.samlab.ticket.tracking.TrainPhase
 import cc.samlab.ticket.tracking.TrainTrackingDelayUpdate
+import cc.samlab.ticket.tracking.TrainTrackingNotifications
 import cc.samlab.ticket.tracking.TrainTrackingStore
 import org.json.JSONObject
 import org.junit.Assert.*
@@ -59,6 +63,26 @@ class TrainTrackingDelayUpdateTest {
         val updated = TrainTrackingDelayUpdate.merge(payload().toString(), payload(), today)
         assertTrue(updated.getBoolean("delayEnabled"))
         assertFalse(updated.getBoolean("delayAvailable"))
+    }
+
+    @Test fun departureDelayReplacesTheLiveNotificationCountdown() {
+        val original = payload().put("train", "V5")
+        original.getJSONArray("stops").getJSONObject(1).put("station", "嘉兴")
+        val scheduled = TrainTrackingStore.parse(original.toString())
+        val departure = checkNotNull(scheduled.stops[1].departure)
+        val response = JSONObject(original.toString())
+        response.getJSONArray("stops").getJSONObject(1).put("departureOffset", 22)
+        val updated = TrainTrackingDelayUpdate.merge(original.toString(), response, today)
+        val reopened = TrainTrackingDelayUpdate.mergePageUpdate(updated.toString(), original.toString(), today)
+        val delayed = TrainTrackingStore.parse(reopened)
+        val notifications = TrainTrackingNotifications(InstrumentationRegistry.getInstrumentation().targetContext)
+
+        assertEquals(TrainPhase.RUNNING, scheduled.status(departure).phase)
+        assertEquals(TrainPhase.AT_STATION, delayed.status(departure).phase)
+        assertEquals("嘉兴", delayed.status(departure).station)
+        assertEquals(departure + 22 * 60_000L, delayed.status(departure).nextEvent)
+        val notice = notifications.build(delayed, departure, quietUpdate = true)
+        assertTrue(notice.extras.getCharSequence(Notification.EXTRA_TEXT).toString().contains("22"))
     }
 
     @Test fun recoveredPunctualityMovesTheTrackingArrivalBackToSchedule() {

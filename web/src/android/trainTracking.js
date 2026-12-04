@@ -8,26 +8,31 @@ export function supportsTrainTracking() {
   ])
 }
 
-export function trackingPayload(result, queryTrain, querySource) {
+export function trackingPayload(result, queryTrain, querySource, delayEnabled = result.delayEnabled) {
+  const updatesEnabled = querySource !== 'llt' && delayEnabled === true
   return JSON.stringify({
     train: result.train,
     date: result.date,
     queryTrain: queryTrain || result.train,
     querySource: querySource === 'llt' ? 'llt' : '',
-    delayEnabled: querySource !== 'llt' && result.delayEnabled === true,
-    scheduledStops: querySource === 'llt' ? undefined : result.scheduledStops,
-    stops: result.stops.map(stop => ({
-      station: stop.station,
-      train: stop.train,
-      arrival: stop.arrival,
-      departure: stop.departure,
-      arrivalDay: stop.arrivalDay,
-      departureDay: stop.departureDay,
-      stay: stop.stay,
-      arrivalOffset: stop.arrivalOffset,
-      departureOffset: stop.departureOffset,
-    })),
+    delayEnabled: updatesEnabled,
+    scheduledStops: updatesEnabled ? (result.scheduledStops || result.stops).map(trackingStop) : undefined,
+    stops: result.stops.map(trackingStop),
   })
+}
+
+function trackingStop(stop) {
+  return {
+    station: stop.station,
+    train: stop.train,
+    arrival: stop.arrival,
+    departure: stop.departure,
+    arrivalDay: stop.arrivalDay,
+    departureDay: stop.departureDay,
+    stay: stop.stay,
+    arrivalOffset: stop.arrivalOffset,
+    departureOffset: stop.departureOffset,
+  }
 }
 
 export function requestTrainTrackingPermission(signal) {

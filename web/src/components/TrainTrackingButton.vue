@@ -16,6 +16,7 @@ const props = defineProps({
   result: { type: Object, required: true },
   queryTrain: { type: String, default: '' },
   querySource: { type: String, default: '' },
+  delayEnabled: { type: Boolean, default: false },
 })
 
 function toast(message) {
@@ -31,7 +32,11 @@ let timer
 let expiryTimer
 const tracking = computed(() => active.value?.active &&
   active.value.train === props.result.train && active.value.date === props.result.date &&
-  active.value.queryTrain === (props.queryTrain || props.result.train))
+  active.value.queryTrain === (props.queryTrain || props.result.train) &&
+  (active.value.querySource || '') === props.querySource)
+const schedulePayload = computed(() => trackingPayload(
+  props.result, props.queryTrain, props.querySource, props.delayEnabled,
+))
 
 function scheduleExpiryRefresh() {
   clearTimeout(expiryTimer)
@@ -46,9 +51,13 @@ function scheduleExpiryRefresh() {
 async function refresh() {
   if (!supported || busy.value || (!props.nativeOnly && document.hidden)) return
   try {
+    const wasTracking = tracking.value
     active.value = await getTrainTrackingState(controller.signal)
     scheduleExpiryRefresh()
     ready.value = true
+    if (!wasTracking && tracking.value && active.value.delayEnabled === false && props.delayEnabled) {
+      synchronizeSchedule()
+    }
   } catch (error) {
     if (error.code !== 'ERR_CANCELED') ready.value = false
   }
@@ -58,7 +67,7 @@ async function toggle() {
   if (busy.value || !ready.value) return
   const wasTracking = tracking.value
   // Keep the selected schedule stable if the user navigates during a permission prompt.
-  const payload = trackingPayload(props.result, props.queryTrain, props.querySource)
+  const payload = schedulePayload.value
   busy.value = true
   try {
     if (!wasTracking) {
@@ -81,14 +90,14 @@ async function toggle() {
     if (error.code !== 'ERR_CANCELED') toast(error.message || '列车追踪操作失败')
   } finally {
     busy.value = false
-    if (trackingPayload(props.result, props.queryTrain, props.querySource) !== payload) synchronizeSchedule()
+    if (schedulePayload.value !== payload) synchronizeSchedule()
   }
 }
 
 // Refresh an existing journey when predictions arrive or the switch is turned off.
 async function synchronizeSchedule() {
   if (!tracking.value || busy.value) return
-  const snapshot = trackingPayload(props.result, props.queryTrain, props.querySource)
+  const snapshot = schedulePayload.value
   busy.value = true
   try {
     await startTrainTracking(snapshot, controller.signal)
@@ -98,11 +107,11 @@ async function synchronizeSchedule() {
     // The next successful prediction can retry; the running journey remains available.
   } finally {
     busy.value = false
-    if (trackingPayload(props.result, props.queryTrain, props.querySource) !== snapshot) synchronizeSchedule()
+    if (schedulePayload.value !== snapshot) synchronizeSchedule()
   }
 }
 
-watch(() => trackingPayload(props.result, props.queryTrain, props.querySource), synchronizeSchedule)
+watch(schedulePayload, synchronizeSchedule)
 
 onMounted(() => {
   refresh()

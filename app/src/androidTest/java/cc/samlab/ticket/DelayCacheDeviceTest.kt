@@ -125,6 +125,30 @@ class DelayCacheDeviceTest {
         }
     }
 
+    @Test fun trackingReceivesDepartureDelayAfterStartingOnTime() {
+        val fixture = prepare()
+        try {
+            fixture.evaluate("window.delayCacheFixture.track = true")
+            navigate(fixture, "/train?train=V5&date=${today()}")
+            waitFor { compose.onNodeWithTag("train-query-tracking").assertIsEnabled() }
+            compose.onNodeWithTag("train-query-tracking").performClick()
+            compose.waitUntil(10_000) {
+                fixture.evaluate("window.delayCacheFixture.trackingPayload?.stops[1].departureOffset") == "0"
+            }
+            assertEquals("true", fixture.evaluate("window.delayCacheFixture.trackingPayload.delayEnabled"))
+
+            fixture.evaluate("window.delayCacheFixture.mode = 'delayed'")
+            compose.onNodeWithTag("train-query-refresh").performClick()
+            waitFor { compose.onNodeWithTag("train-query-stop-1").assert(hasText("20:18 (+22')")) }
+            compose.waitUntil(10_000) {
+                fixture.evaluate("window.delayCacheFixture.trackingPayload?.stops[1].departureOffset") == "22"
+            }
+            assertEquals("\"19:56\"", fixture.evaluate("window.delayCacheFixture.trackingPayload.scheduledStops[1].departure"))
+        } finally {
+            fixture.close()
+        }
+    }
+
     @Test fun refreshButtonOnlyAppearsOnlineAndRefreshesTheDisplayedTrain() {
         val fixture = prepare()
         try {
@@ -190,8 +214,8 @@ class DelayCacheDeviceTest {
         val fixture = TabletPageFixture(compose)
         val assets = fixture.instrumentation.targetContext.assets
         val apiFile = assets.list("web/assets")!!.first { name ->
-            name.startsWith("api-") && assets.open("web/assets/$name")
-                .bufferedReader().use { it.readText().contains("withCredentials") }
+            name.endsWith(".js") && (name.startsWith("api-") || name.startsWith("index-")) &&
+                assets.open("web/assets/$name").bufferedReader().use { it.readText().contains("X-CRTicket-Request") }
         }
         val script = fixture.instrumentation.context.assets.open("delay-cache-fixture.js")
             .bufferedReader().use { it.readText() }
