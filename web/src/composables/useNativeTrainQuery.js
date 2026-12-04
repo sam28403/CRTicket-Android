@@ -1,6 +1,7 @@
 import { onBeforeUnmount, watch } from 'vue'
 import { native } from '@/android/platform.js'
 import { lcrOperatingDays } from '@/android/railway/lcrOperatingDays.js'
+import { trainQueryRouteLabel } from '@/utils/trainQueryRecord.js'
 import { trainStopsInTimeZone } from '@/utils/trainTimeZoneDisplay.js'
 import { buildTrainRouteData } from '@/utils/maps/trainRouteMap.js'
 import { useNextRouting } from './useNextRouting.js'
@@ -53,8 +54,7 @@ export function useNativeTrainQuery(state) {
       imported: offlineMode.value && state.importedTimetable.value === true,
       timing: reference ? null : beijingTiming,
       operatingDays: lcrOperatingDays(timing),
-      routeOptions: state.routes.value.length > 1 ? state.routes.value.map(item =>
-        `${item.from} → ${item.to}（${item.source}）`) : [],
+      routeOptions: state.routes.value.length > 1 ? state.routes.value.map(trainQueryRouteLabel) : [],
       selectedRoute: state.selectedRoute.value,
       timeZoneOptions: state.timeZone.options.value,
       selectedTimeZone: state.timeZone.selected.value,

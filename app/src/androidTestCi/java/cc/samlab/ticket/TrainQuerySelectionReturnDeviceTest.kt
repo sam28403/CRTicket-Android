@@ -17,6 +17,34 @@ import org.junit.runner.RunWith
 class TrainQuerySelectionReturnDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    @Test fun selectsOfflineSchemesWithIdenticalEndpoints() {
+        val fixture = TabletPageFixture(compose)
+        try {
+            if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("important-notice-confirm").performClick()
+            }
+            overrideQueries(fixture)
+            val controller = fixture.activity.testController<NativeTrainQueryController>()
+            val location = "/train?train=G3&date=2026-12-31&source=llt"
+            fixture.navigate(location)
+            compose.waitUntil(20_000) {
+                controller.stateFor(location).optJSONArray("routeOptions")?.length() == 2
+            }
+            val options = controller.stateFor(location).getJSONArray("routeOptions")
+            assertEquals("北京南 → 上海虹桥（路路通 G3B）", options.getString(0))
+            assertEquals("北京南 → 上海虹桥（路路通 G3C）", options.getString(1))
+            val routeMenu = hasTestTag("train-query-route")
+            compose.onNodeWithTag("train-query-content").performScrollToNode(routeMenu)
+            compose.onNode(routeMenu).performClick()
+            compose.onNodeWithText(options.getString(1)).performClick()
+            compose.waitUntil(10_000) {
+                controller.stateFor(location).optJSONObject("result")?.optString("record") == "G3C"
+            }
+        } finally {
+            fixture.close()
+        }
+    }
+
     @Test fun restoresSelectedTimetableAndTimeZoneAfterOpeningStation() {
         val fixture = TabletPageFixture(compose)
         try {
@@ -92,6 +120,7 @@ class TrainQuerySelectionReturnDeviceTest {
                 const api = Object.values(module).find(value => value?.defaults?.withCredentials);
                 const previous = api.defaults.adapter;
                 const variants = {
+                    G3: ['北京南', '上海虹桥'],
                     V3: ['北京', '莫斯科', 'international'],
                     V3701: ['南宁', '嘉林', 'international', 'hanoi'],
                     C85: ['万象', '磨丁', 'lcr'],
@@ -114,6 +143,12 @@ class TrainQuerySelectionReturnDeviceTest {
                             { station: destination, train, arrival: '20:00', utcOffsetMinutes: 420 },
                         ],
                     });
+                    if (train === 'G3') {
+                        const route = makeRoute(to, '路路通');
+                        return reply({ success: true, ...route, record: 'G3B', alternatives: [
+                            { ...route, record: 'G3C' },
+                        ] });
+                    }
                     return reply({ success: true, ...makeRoute('境内终点', 'Domestic'), alternatives: [{
                         ...makeRoute(to, 'Reference'), dataset, foreignTimeZone,
                         timeZone: dataset === 'lcr' ? 'vientiane' : foreignTimeZone ? 'local' : undefined,

@@ -79,7 +79,7 @@ const columns = computed(() => {
           query: {
             train: cellData,
             date: result.value.date,
-            ...(rowData.notRunning ? { source: 'llt' } : {}),
+            ...(rowData.notRunning ? { source: 'llt', record: cellData } : {}),
             ...(rowData.dataset === 'lcr' ? { dataset: 'lcr' } : {}),
           },
         },

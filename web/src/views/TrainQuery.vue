@@ -19,8 +19,9 @@ import TrainQueryDiscovery from '@/components/TrainQueryDiscovery.vue'
 import { createTrainQueryCache } from '@/utils/trainQueryCache.js'
 import { useTrainTimeZone } from '@/composables/useTrainTimeZone.js'
 import { useTrainDelay } from '@/composables/useTrainDelay.js'
-import { matchingTrainRecord, trainRecordCacheKey } from '@/utils/trainQueryRecord.js'
+import { matchingTrainRecord, trainQueryRouteLabel, trainRecordCacheKey } from '@/utils/trainQueryRecord.js'
 import { loadLltDatabase } from '@/android/railway/lltLoader.js'
+import { showNonRunningTrains } from '@/android/timetableVisibility.js'
 
 defineOptions({ name: 'TrainQuery' })
 
@@ -190,6 +191,7 @@ async function query() {
   discovery.record(code)
   const source = offlineMode.value ? 'llt' : undefined
   const requestCode = offlineMode.value && record ? record : code
+  const includeNotRunning = source === 'llt' && showNonRunningTrains()
   const dataset = selectedDataset(code)
   train.value = displayTrainCode(code)
   loading.value = true
@@ -208,7 +210,11 @@ async function query() {
     })
     if (id !== requestId) return
     const { data } = await api.get(source === 'llt' ? '/llt-trains/detail' : '/train-info', {
-      params: { train: requestCode, date: selectedDate, ...(dataset ? { dataset } : {}) },
+      params: {
+        train: requestCode, date: selectedDate,
+        ...(source === 'llt' && record ? { exact: true } : {}),
+        ...(dataset ? { dataset } : {}),
+      },
       timeout: timetableTimeout,
       signal: controller.signal,
     })
@@ -227,7 +233,7 @@ async function query() {
         queryCode: resultQueryCode.value,
         offlineRecord: offlineRecord.value,
       }
-      queryCache.set(trainRecordCacheKey(code, record), selectedDate, source, activeSnapshot, dataset)
+      queryCache.set(trainRecordCacheKey(code, record), selectedDate, source, activeSnapshot, dataset, includeNotRunning)
       toast(`数据来源：${data.source}`)
     }
   } catch (err) {
@@ -302,7 +308,9 @@ watch(
       : displayTrainCode(record).split('/')[0]
     date.value = typeof selectedDate === 'string' ? selectedDate : trainQueryRange().today
     const cacheCode = offlineMode.value ? record : train.value
-    const saved = queryCache.get(trainRecordCacheKey(cacheCode, selectedRecord), date.value, source, dataset)
+    const saved = queryCache.get(
+      trainRecordCacheKey(cacheCode, selectedRecord), date.value, source, dataset, showNonRunningTrains(),
+    )
     if (saved) {
       setRoutes(saved.data, cacheCode, selectedRecord, saved.presentation)
       activeSnapshot = saved
@@ -405,7 +413,7 @@ onBeforeUnmount(() => {
               v-for="(option, index) in routes"
               :key="index"
               :value="index"
-              :label="`${option.from} → ${option.to}（${option.source}）`"
+              :label="trainQueryRouteLabel(option)"
             />
           </el-select>
           <el-select

@@ -20,18 +20,18 @@ const summaries = new WeakMap()
 const loadLcrTimetable = createLcrTimetableLoader(nativeFetch)
 
 export function resolveOfflineTrainDetail(database, train, date, {
-    imported = false, includeNotRunning = false,
+    imported = false, includeNotRunning = false, exactOnly = false,
 } = {}) {
-    if (imported) return lltTrainDetail(database, train, date, includeNotRunning)
+    if (imported) return lltTrainDetail(database, train, date, includeNotRunning, exactOnly)
     const code = internationalQueryCode(train)
     const international = internationalTrainDetail(code, date)
     const lcr = lcrTrainDetail(train, date)
-    const exactRecord = internationalDomesticRecords(code).includes(train)
+    const exactRecord = exactOnly || internationalDomesticRecords(code).includes(train)
     const scheduled = international && !exactRecord
         ? findInternationalDomesticRecord(database, code, date)
         : null
     const domestic = lltTrainDetail(
-        database, exactRecord ? train : scheduled?.train ?? code, date, includeNotRunning,
+        database, exactRecord ? train : scheduled?.train ?? code, date, includeNotRunning, exactRecord,
     )
     if (international) {
         return domestic.stops.length
@@ -40,7 +40,7 @@ export function resolveOfflineTrainDetail(database, train, date, {
     }
     if (!domestic.stops.length && (lcr.stops.length || hasLcrOperatingRule(train))) return lcr
     if (!lcr.stops.length) return domestic
-    return combineTrainResults([domestic, lcr, ...(lcr.alternatives || [])])
+    return combineTrainResults([domestic, lcr])
 }
 
 export async function requestRailway(path, signal) {
@@ -97,7 +97,7 @@ export async function requestRailway(path, signal) {
     const includeNotRunning = showNonRunningTrains()
     if (url.pathname === '/llt-trains/detail') {
         return resolveOfflineTrainDetail(database, query.train, query.date, {
-            imported: loadLltDatabase.usingImported, includeNotRunning,
+            imported: loadLltDatabase.usingImported, includeNotRunning, exactOnly: query.exact === 'true',
         })
     }
     if (url.pathname !== '/llt-trains') throw new Error('未知的铁路接口')

@@ -47,9 +47,10 @@ test('N、V 双车次支持完整记录和省略字头查询，保持日期筛�
     const item = { train: `${prefix}100/97`, schedule: daily, stops }
     const variant = { train: `${prefix}100/${prefix}97B`, schedule: daily, stops }
     const database = { trains: new Map([[item.train, item], [variant.train, variant]]) }
-    for (const train of [`${prefix}100`, `${prefix}97`, item.train]) {
-      assert.deepEqual(findLltTrainCandidates(database, train, '2026-10-08'), [item])
+    for (const train of [`${prefix}100`, `${prefix}97`]) {
+      assert.deepEqual(findLltTrainCandidates(database, train, '2026-10-08'), [item, variant])
     }
+    assert.deepEqual(findLltTrainCandidates(database, item.train, '2026-10-08'), [item])
     assert.deepEqual(findLltTrainCandidates(database, variant.train, '2026-10-08'), [variant])
     assert.deepEqual(findLltTrainCandidates(database, `${prefix}9`, '2026-10-08'), [])
     assert.deepEqual(findLltTrainCandidates(database, `${prefix}97`, '2026-10-11'), [])

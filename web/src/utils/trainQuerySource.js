@@ -35,7 +35,7 @@ export function trainQuerySourceLocation({ train, date, offline, offlineRecord =
       train: code || undefined,
       date: !offline && !isTrainQueryDateInRange(date) ? trainQueryRange().today : date,
       source: offline ? 'llt' : undefined,
-      ...(selectedRecord && selectedRecord !== code ? { record: selectedRecord } : {}),
+      ...(selectedRecord ? { record: selectedRecord } : {}),
       ...(dataset === 'lcr' ? { dataset } : {}),
     },
   }

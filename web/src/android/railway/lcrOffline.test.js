@@ -4,6 +4,7 @@ import { lcrTrainDetail, listLcrStation, listLcrTrains } from './lcrOffline.js'
 import { listLltStation } from './stationLlt.js'
 import { createStationQuery } from './station.js'
 import { stationTrainLocation } from '../../utils/stationNavigation.js'
+import { resolveOfflineTrainDetail } from './api.js'
 
 test('离线车次按有效期筛选并保留同号线路', () => {
   assert.equal(lcrTrainDetail('C85', '2027-01-15').dataset, 'lcr')
@@ -15,6 +16,18 @@ test('离线车次按有效期筛选并保留同号线路', () => {
   const rows = listLcrTrains('2026-11-11', domestic).trains.filter(row => row.train === 'C85')
   assert.equal(rows.length, 2)
   assert.equal(rows[1].dataset, 'lcr')
+})
+
+test('同号路路通方案与中老铁路时刻同时出现在可选结果中', () => {
+  const date = '2026-11-11'
+  const trains = new Map(['C85B', 'C85C'].map(train => [train, {
+    train,
+    schedule: { startDate: date, endDate: date },
+    stops: [{ station: '昆明' }, { station: '香格里拉' }],
+  }]))
+  const result = resolveOfflineTrainDetail({ trains }, 'C85', date)
+  assert.equal(result.record, 'C85B')
+  assert.deepEqual(result.alternatives.map(item => item.record || item.dataset), ['C85C', 'lcr'])
 })
 
 test('11 月 25 日起更换车次号并沿用原停站与时刻', () => {

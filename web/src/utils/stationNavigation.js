@@ -15,7 +15,7 @@ export function stationTrainLocation(row, source, date) {
     query: {
       // 查询页先使用在线车次，完整记录号保留给离线回退。
       train: row.train,
-      ...(record && record !== row.train ? { record } : {}),
+      ...(record && (record !== row.train || row.notRunning) ? { record } : {}),
       // 本站当天到发的列车可能在前一天或更早始发。
       date: row.trainDate || date,
       ...(row.notRunning ? { source: 'llt' } : {}),

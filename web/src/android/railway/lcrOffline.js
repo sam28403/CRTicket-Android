@@ -10,7 +10,8 @@ const database = {
   trains: new Map(lcrTrainRecords.map((item, index) => [index, item])),
 }
 
-export function combineTrainResults([first, ...alternatives]) {
+export function combineTrainResults(results) {
+  const [first, ...alternatives] = results.flatMap(({ alternatives = [], ...result }) => [result, ...alternatives])
   return alternatives.length ? { ...first, alternatives } : first
 }
 

@@ -6,6 +6,9 @@ import { lltTrainDetail } from './lltDetail.js'
 import { createStationQuery } from './station.js'
 import { showNonRunningTrains } from '../timetableVisibility.js'
 import { stationTrainLocation } from '../../utils/stationNavigation.js'
+import { resolveOfflineTrainDetail } from './api.js'
+import { parseLltArchive } from './lltParser.js'
+import { readFileSync } from 'node:fs'
 
 const date = '2026-11-04'
 function database() {
@@ -37,6 +40,28 @@ test('the switch defaults off; opt-in includes cyclic, expired and not-yet-activ
   assert.equal(lltTrainDetail(data, 'G2', date, true).stops.length, 3)
 })
 
+test('实际数据包在显示停开车次时仍优先查询 G3 当天开行方案', () => {
+  const archive = new URL('../../../../data/20261212.db', import.meta.url)
+  const data = parseLltArchive(readFileSync(archive))
+  const day = '2026-12-31'
+  const rows = listLltTrains(data, day, true).trains
+  assert.equal(rows.find(row => row.train === 'G3').notRunning, true)
+  assert.equal(rows.find(row => row.train === 'G3B').notRunning, undefined)
+  for (const imported of [false, true]) {
+    for (const includeNotRunning of [false, true]) {
+      const result = resolveOfflineTrainDetail(data, 'G3', day, { imported, includeNotRunning })
+      assert.equal(result.train, 'G3B')
+      assert.deepEqual(result.stops.map(stop => stop.station), ['北京南', '上海虹桥'])
+      assert.equal(result.stops[0].departure, '09:20')
+      assert.equal(result.stops[1].arrival, '13:28')
+    }
+  }
+  const old = resolveOfflineTrainDetail(data, 'G3', day, { includeNotRunning: true, exactOnly: true })
+  assert.equal(old.train, 'G3')
+  assert.equal(old.stops[0].departure, '06:52')
+  assert.deepEqual(resolveOfflineTrainDetail(data, 'G3', day, { exactOnly: true }).stops, [])
+})
+
 test('station availability follows each origin date when arrival and departure cross midnight', () => {
   const data = database()
   const usual = listLltStation(data, '乙', date)
@@ -49,7 +74,9 @@ test('station availability follows each origin date when arrival and departure c
   assert.equal(arrival.notRunning, undefined)
   assert.equal(departure.trainDate, '2026-11-02')
   assert.equal(departure.notRunning, true)
-  assert.equal(stationTrainLocation(departure, '路路通', date).query.source, 'llt')
+  assert.deepEqual(stationTrainLocation(departure, '路路通', date).query, {
+    train: 'G2', date: '2026-11-02', record: 'G2', source: 'llt',
+  })
   assert.equal(new Set(all.map(row => row.id)).size, all.length)
 })
 

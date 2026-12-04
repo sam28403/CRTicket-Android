@@ -69,6 +69,8 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 
 ## 0.11.2 帮助更新
 
+「查询」补充了路路通离线方案匹配和同日多方案切换说明。 [路路通离线记录](train-operating-calendar.md#路路通离线记录)
+
 「余票监控与追踪」说明点按有报价的席别可切换余票数量与 12306 返回的票价。 [余票卡片票价](background-monitor-verification.md#余票卡片票价)
 
 「线路资料与普速票价」补充包厢硬卧上、下铺，以及快慢列车、青藏线和广铁上浮票价的适用范围。 [普速票价计算](ordinary-fare.md)

@@ -21,3 +21,12 @@ test('手动查询的新结果替换旧结果，缓存数量有上限', () => {
   cache.set('G3', '2026-10-21', '', {})
   assert.equal(cache.get('G1', '2026-10-21', ''), undefined)
 })
+
+test('切换离线停开车次可见性后不会恢复另一种设置的缓存', () => {
+  const cache = createTrainQueryCache()
+  const date = '2026-12-31'
+  cache.set('G3', date, 'llt', { stops: [] })
+  cache.set('G3', date, 'llt', { stops: ['北京南'] }, undefined, true)
+  assert.deepEqual(cache.get('G3', date, 'llt'), { stops: [] })
+  assert.deepEqual(cache.get('G3', date, 'llt', undefined, true), { stops: ['北京南'] })
+})

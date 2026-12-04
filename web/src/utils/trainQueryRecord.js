@@ -13,3 +13,8 @@ export function matchingTrainRecord(train, record) {
 export function trainRecordCacheKey(train, record) {
   return record ? `${train}:${record}` : train
 }
+
+export function trainQueryRouteLabel({ from, to, source, record }) {
+  const description = record ? `${source} ${record}` : source
+  return `${from} → ${to}（${description}）`
+}
