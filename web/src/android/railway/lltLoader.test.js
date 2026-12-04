@@ -5,6 +5,7 @@ import { zipSync } from 'fflate'
 import { createLltLoader } from './lltLoader.js'
 import { listLltTrains } from './lltList.js'
 import { listLltStation } from './stationLlt.js'
+import { lltTrainDetail } from './lltDetail.js'
 
 function dictionary(names) {
     const count = Buffer.alloc(2)
@@ -17,7 +18,7 @@ function dictionary(names) {
     })])
 }
 
-function archive(version = '20261004') {
+function archive(version = '20261004', updateFiles = () => {}) {
     const files = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`T${i}.dat`, new Uint8Array()]))
     files['t.i'] = dictionary(['G1'])
     files['s.i'] = dictionary(['北京南', '上海虹桥'])
@@ -27,6 +28,7 @@ function archive(version = '20261004') {
     record.set([0, 0, 8, 0, 0, 0, 0], 17)
     record.set([0, 1, 12, 30, 0, 5, 43], 24)
     files['T0.dat'] = record
+    updateFiles(files)
     return zipSync(files)
 }
 
@@ -63,6 +65,33 @@ test('official archive fallback works when the version service cannot be reached
 })
 
 const emptyStore = { readArchive: async () => null, writeArchive: async () => {} }
+
+test('倒置开行日期保留原始时刻、里程和日期，但不匹配任何开行日', async () => {
+    const bytes = archive('20261212', files => {
+        files['t.i'] = dictionary(['G1012', 'G1'])
+        const inverted = files['T0.dat']
+        const regular = Buffer.from(inverted)
+        inverted.set([0x6c, 0x52, 0x54, 0x09, 0x6b, 0x52, 0x54, 0x09], 5)
+        regular.set([0x6b, 0x52, 0x54, 0x09, 0x6c, 0x52, 0x54, 0x09], 5)
+        regular[1] = 1
+        files['T0.dat'] = Buffer.concat([inverted, regular])
+    })
+    const load = createLltLoader(undefined, emptyStore, async () => bytes, { autoUpdate: () => false })
+    const database = await load()
+    const { schedule, stops } = database.trains.get('G1012')
+    assert.equal(schedule.startDate, '2026-12-28')
+    assert.equal(schedule.endDate, '2026-12-27')
+    assert.equal(stops[0].departure, '08:00')
+    assert.equal(stops.at(-1).mileage, 1318)
+    for (const date of ['2026-12-27', '2026-12-28']) {
+        assert.deepEqual(lltTrainDetail(database, 'G1012', date).stops, [])
+        assert.equal(lltTrainDetail(database, 'G1', date).stops.length, 2)
+        const trains = listLltTrains(database, date).trains.map(row => row.train)
+        assert.ok(trains.includes('G1'))
+        assert.ok(!trains.includes('G1012'))
+        assert.deepEqual(listLltStation(database, '北京南', date).map(row => row.train), ['G1'])
+    }
+})
 
 test('补录车次按始发日期进入列表和大屏，手动导入保留原始内容', async () => {
     const noNetwork = { autoUpdate: () => false }

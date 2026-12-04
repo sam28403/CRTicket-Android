@@ -72,6 +72,8 @@ class TicketMonitorClient {
                     require(fields.size >= 33 && fields[2].isNotEmpty() && fields[3].isNotEmpty()) {
                         appString(R.string.monitor_error_incomplete_train)
                     }
+                    val details = TicketSeatFares.details(fields)
+                    val seats = TicketSeats.parse(fields, details)
                     put(JSONObject()
                         .put("id", "${fields[2]}-${fields[6]}-${fields[7]}")
                         .put("train", fields[3])
@@ -80,7 +82,10 @@ class TicketMonitorClient {
                         .put("departure", fields[8]).put("arrival", fields[9])
                         .put("duration", fields[10]).put("canBuy", fields[11] == "Y")
                         .put("status", fields[1].replace(Regex("<[^>]*>"), ""))
-                        .put("seats", JSONObject(TicketSeats.parse(fields))))
+                        .put("seats", JSONObject(seats))
+                        .put("seatLabelCodes", TicketSeatFares.labelOverrides(fields))
+                        .put("fares", TicketSeatFares.fares(details, seats))
+                        .put("berthFares", TicketSeatFares.berths(fields, seats)))
                 }
             }
         }

@@ -1,9 +1,28 @@
 # 后台监控与重启恢复验证
 
-2026-10-13。修复版 APK：`0.4.3-22a3e4b-261013`，versionCode 17。
+## 余票卡片票价
+
+余票卡片默认显示数量。点按带报价的席别可查看本次 12306 查询返回的实际票价，再点一次返回数量。
+接口提供分铺报价时优先显示对应铺位的价格。普通报价有多个金额时，显示去重后的价格。
+同一张卡片可独立切换多个席别。售罄席别仍可查看已返回的票价。
+
+同一席别的票价与余票数量使用相同字号、字重和状态色。席别名称与数值尽量同行，展开多笔报价时可占一整行，
+报价按卡片宽度并排或换行显示。
+
+查询结果随余票响应保存。席别明细 `yp_info_new` 同时提供价格和余票编码，铺位明细
+`bed_level_info` 提供分铺价格，两者金额均以角编码。补充的少见席别沿用“其他”筛选。
+后台提醒继续根据余票数量判断。
+
+2026-12-04 使用 0.11.2 CI 包在 Pixel 8 Pro 和 Pixel Tablet 验证单列、双列卡片、分铺报价与余票往返切换，
+并检查切换前后的字号、颜色以及展开时的席别宽度。测试记录见 `logs/monitor-compact-fares-phone.log` 和
+`logs/monitor-compact-fares-tablet.log`。
+
+## 2026-10-13 后台监控回归
+
+修复版 APK 为 `0.4.3-22a3e4b-261013`，versionCode 为 17。
 
 余票监控改由独立 Android 前台服务查询 12306，与 Activity、WebView 及页面订阅的生命周期分离。
-切到后台、锁屏和离开监控页面时保留任务；页面再次打开会恢复查询条件、筛选、结果及提醒记录。
+切到后台、锁屏和离开监控页面时保留任务。页面再次打开会恢复查询条件、筛选、结果及提醒记录。
 网络或上游查询失败后保留开启状态，按配置间隔重试。通知提供停止按钮，显式停止后不自动恢复。
 查询日期过期时结束任务并移除后台监控通知。
 
@@ -46,7 +65,7 @@ WebView 测试还实际点击开始和停止按钮，检查导航返回和页面
 本次发现并修复终到通知被恢复路径及排队时钟广播重复发布的问题；另调整过期测试的准备阶段，
 在同一个主线程任务中写入过期记录并读取状态，避免正常的 Activity 恢复提前清理测试样本。
 
-完整证据位于本机 `build/verification/`：`monitor-build-final.log`、`monitor-test-build-final.log`、
+历史日志已归档至本机 `logs/archive/build/verification/`，包括 `monitor-build-final.log`、`monitor-test-build-final.log`、
 `pixel-monitor-regression-final.log`、`xiaomi-monitor-regression-final.log`、`xiaomi-monitor-expiry-final.log`，
 以及两设备 `*-process-active-*.log`、`*-process-finished-*.log`。
 

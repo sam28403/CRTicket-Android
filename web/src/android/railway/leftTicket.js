@@ -1,5 +1,6 @@
 import stationData from '../../station_name.js'
-import { parseSeats } from './leftTicketSeats.js'
+import { actualBerthFaresBySeat, actualFaresBySeat } from './leftTicketFares.js'
+import { parseSeatDetails, parseSeats, seatLabelOverrides } from './leftTicketSeats.js'
 import { nativeFetch } from './nativeFetch.js'
 
 const origin = 'https://kyfw.12306.cn'
@@ -15,6 +16,8 @@ export function parseTrains(data) {
         if (fields.length < 33 || !fields[2] || !fields[3]) {
             throw new Error('12306 返回的车次字段不完整')
         }
+        const details = parseSeatDetails(fields)
+        const seats = parseSeats(fields, details)
         return {
             id: `${fields[2]}-${fields[6]}-${fields[7]}`,
             train: fields[3],
@@ -25,7 +28,10 @@ export function parseTrains(data) {
             duration: fields[10],
             canBuy: fields[11] === 'Y',
             status: fields[1].replace(/<[^>]*>/g, ''),
-            seats: parseSeats(fields),
+            seats,
+            seatLabels: seatLabelOverrides(fields),
+            fares: actualFaresBySeat(details, seats),
+            berthFares: actualBerthFaresBySeat(fields, seats),
         }
     })
 }

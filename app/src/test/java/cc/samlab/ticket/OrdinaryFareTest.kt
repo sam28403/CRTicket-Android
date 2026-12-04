@@ -22,8 +22,8 @@ class OrdinaryFareTest {
         ).forEach { assertNull(it, OrdinaryFare.gradeForTrain(it)) }
     }
 
-    @Test fun all5000DistancesAndNineConditionsMatchOriginalJavaScript() {
-        // Generated with the synced upstream JS, not the Kotlin implementation.
+    @Test fun all5000DistancesAndNineConditionsMatchBundledJavaScript() {
+        // Generated with the bundled JavaScript estimator.
         val expected = checkNotNull(javaClass.getResourceAsStream("/ordinary-fare-parity.txt"))
             .bufferedReader().use { it.readLines() }
         for (line in expected) {
@@ -41,13 +41,34 @@ class OrdinaryFareTest {
         }
     }
 
-    @Test fun calibratedShortTripsAndSevenSeatPrices() {
+    @Test fun calibratedShortTripsAndNineSeatPrices() {
         listOf(108 to 16.5, 162 to 24.5, 147 to 23.5, 36 to 9.0, 63 to 12.5).forEach { (km, price) ->
             assertEquals(price, OrdinaryFare.calculate(FareGrade.FAST, FareAir.NEW, km).first().price, 0.0)
         }
-        assertEquals(listOf(128.5, 204.5, 237.5, 230.5, 222.5, 363.5, 348.5),
+        assertEquals(listOf(128.5, 204.5, 237.5, 230.5, 222.5, 363.5, 348.5, 257.5, 267.5),
             OrdinaryFare.calculate(FareGrade.FAST, FareAir.NEW, 1000).map { it.price })
         assertEquals(FareSeat.entries, OrdinaryFare.calculate(FareGrade.LOCAL, FareAir.NONE, 1).map { it.seat })
+    }
+
+    @Test fun shortTripsApplyTheAirConditioningMinimum() {
+        for ((distance, expected) in listOf(
+            20 to listOf(3.0, 4.0, 8.0),
+            21 to listOf(4.0, 5.0, 9.0),
+            30 to listOf(4.0, 5.0, 9.0),
+            31 to listOf(4.0, 5.0, 9.0),
+        )) {
+            assertEquals(expected, FareAir.entries.map {
+                OrdinaryFare.calculate(FareGrade.FAST, it, distance).first().price
+            })
+        }
+    }
+
+    @Test fun compartmentSurchargeIsRoundedBeforeTheNewAirIncrease() {
+        val seats = setOf(FareSeat.COMPARTMENT_HARD_UPPER, FareSeat.COMPARTMENT_HARD_LOWER)
+        val prices = FareAir.entries.map { air ->
+            OrdinaryFare.calculate(FareGrade.FAST, air, 401).filter { it.seat in seats }.map { it.price }
+        }
+        assertEquals(listOf(listOf(81.5, 84.5), listOf(87.5, 90.5), listOf(126.5, 131.5)), prices)
     }
 
     @Test fun minimumAndBandBoundariesRemainExact() {

@@ -4,7 +4,11 @@ import java.util.Locale
 
 internal enum class FareGrade { FAST, EXPRESS, LOCAL }
 internal enum class FareAir { NONE, ORDINARY, NEW }
-internal enum class FareSeat(val soft: Boolean = false, val berthRate: Int = 0) {
+internal enum class FareSeat(
+    val soft: Boolean = false,
+    val berthRate: Int = 0,
+    val compartment: Boolean = false,
+) {
     HARD_SEAT,
     SOFT_SEAT(soft = true),
     HARD_LOWER(berthRate = 7619),
@@ -12,11 +16,13 @@ internal enum class FareSeat(val soft: Boolean = false, val berthRate: Int = 0) 
     HARD_UPPER(berthRate = 6447),
     SOFT_LOWER(soft = true, berthRate = 11429),
     SOFT_UPPER(soft = true, berthRate = 10257),
+    COMPARTMENT_HARD_UPPER(berthRate = 7033, compartment = true),
+    COMPARTMENT_HARD_LOWER(berthRate = 7619, compartment = true),
 }
 
 internal data class FareQuote(val seat: FareSeat, val price: Double)
 
-/** Port of upstream ordinaryFare.js at 60c2c56. Model and limitations are in docs/ordinary-fare.md. */
+/** Mirrors the bundled Web estimator. See docs/ordinary-fare.md for model details. */
 internal object OrdinaryFare {
     const val MAX_DISTANCE = 5000
     private val distanceBands = listOf(
@@ -69,8 +75,9 @@ internal object OrdinaryFare {
 
     fun calculate(grade: FareGrade, air: FareAir, distance: Int): List<FareQuote> {
         require(distance in 1..10000)
-        fun component(micros: Long): Int {
-            val whole = ((micros + 500_000) / 1_000_000).toInt()
+        fun component(micros: Long, compartment: Boolean = false): Int {
+            val base = ((micros + 500_000) / 1_000_000).toInt()
+            val whole = if (compartment) (base * 13 + 5) / 10 else base
             return if (air == FareAir.NEW) whole + (whole + 1) / 2 else whole
         }
         val insuranceJiao = (rawFare(distance, 20, 5861) + 4_999_999) / 5_000_000
@@ -82,10 +89,16 @@ internal object OrdinaryFare {
             FareGrade.LOCAL -> 0
         }
         val speed = component(rawFare(distance, 100, 1172)) * speedFactor
-        val cooling = if (air == FareAir.NONE) 0 else component(rawFare(distance, 20, 1465))
+        val cooling = when (air) {
+            FareAir.NONE -> 0
+            FareAir.ORDINARY -> maxOf(1, component(rawFare(distance, 20, 1465)))
+            FareAir.NEW -> maxOf(2, component(rawFare(distance, 20, 1465)))
+        }
         return FareSeat.entries.map { seat ->
             val ticket = component(rawFare(distance, 20, if (seat.soft) 11722 else 5861) + insuranceMicros)
-            val berth = if (seat.berthRate > 0) component(rawFare(distance, 400, seat.berthRate)) else 0
+            val berth = if (seat.berthRate > 0) {
+                component(rawFare(distance, 400, seat.berthRate), seat.compartment)
+            } else 0
             val ticketFeeHalf = if (ticket > 5) 2 else 1
             val waitingFee = if (!seat.soft && distance > 200) 1 else 0
             val berthFee = if (seat.berthRate > 0) 10 else 0

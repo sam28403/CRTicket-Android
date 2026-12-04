@@ -4,6 +4,22 @@ import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.appString
 
 object TicketSeats {
+    internal val otherLabels = linkedMapOf(
+        '0' to R.string.monitor_seat_boxcar,
+        '5' to R.string.monitor_seat_compartment_hard,
+        'B' to R.string.monitor_seat_mixed_hard_seat,
+        'C' to R.string.monitor_seat_mixed_hard_sleeper,
+        'E' to R.string.monitor_seat_premium_soft,
+        'G' to R.string.monitor_seat_double_compartment,
+        'H' to R.string.monitor_seat_single_compartment,
+        'K' to R.string.monitor_seat_mixed_soft_seat,
+        'L' to R.string.monitor_seat_mixed_soft_sleeper,
+        'Q' to R.string.monitor_seat_multi_function,
+    )
+    internal val labelOverrides = mapOf(
+        "7" to R.string.monitor_seat_first_soft,
+        "8" to R.string.monitor_seat_second_soft,
+    )
     val columns get() = linkedMapOf(
         "second" to appString(R.string.seat_second_class),
         "first" to appString(R.string.seat_first_class),
@@ -29,24 +45,23 @@ object TicketSeats {
         'S' to "second", '6' to "advancedSleeper", 'A' to "advancedSleeper",
         '4' to "softSleeper", 'I' to "softSleeper", 'F' to "softSleeper",
         '3' to "hardSleeper", 'J' to "hardSleeper", '2' to "softSeat",
-        '1' to "hardSeat", 'D' to "premiumSleeper",
+        '1' to "hardSeat", 'D' to "premiumSleeper", '7' to "first", '8' to "second",
     )
+
+    internal fun keyFor(code: Char): String? = codes[code]
+        ?: code.takeIf(otherLabels::containsKey)?.toString()
+
+    internal fun known(value: String?): Boolean = !value.isNullOrEmpty() &&
+        value !in listOf("--", "—", "*", "null")
 
     fun available(value: String): Boolean = value in setOf("有", ">20") ||
         (Regex("\\d+").matches(value) && (value.toLongOrNull() ?: 0) > 0)
 
-    fun parse(fields: List<String>): Map<String, String> {
-        val detail = fields.getOrNull(39).orEmpty()
-        val counts = mutableMapOf<String, MutableList<Int>>()
-        if (Regex("(?:[A-Z0-9]\\d{9})*").matches(detail)) {
-            detail.chunked(10).forEach { part ->
-                val encoded = part.substring(6).toInt()
-                val key = if (encoded >= 3000) "standing" else codes[part[0]]
-                if (key != null) counts.getOrPut(key) { mutableListOf() }
-                    .add(if (encoded >= 3000) encoded - 3000 else encoded)
-            }
-        }
-        return indices.mapValues { (key, index) ->
+    fun parse(fields: List<String>): Map<String, String> = parse(fields, TicketSeatFares.details(fields))
+
+    internal fun parse(fields: List<String>, details: List<TicketSeatDetail>): Map<String, String> {
+        val counts = details.groupBy({ it.key }, { it.count })
+        val seats = indices.mapValuesTo(linkedMapOf()) { (key, index) ->
             val raw = fields.getOrNull(index).orEmpty().ifEmpty { "--" }
             when (raw) {
                 "无" -> "0"
@@ -58,5 +73,13 @@ object TicketSeats {
                 else -> raw
             }
         }
+        if (known(seats["other"])) {
+            for (code in otherLabels.keys) {
+                val key = code.toString()
+                val count = counts[key]?.distinct()?.singleOrNull() ?: continue
+                seats[key] = if (count == 21) ">20" else count.toString()
+            }
+        }
+        return seats
     }
 }

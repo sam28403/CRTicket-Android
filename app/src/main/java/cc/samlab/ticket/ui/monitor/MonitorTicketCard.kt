@@ -3,7 +3,8 @@ package cc.samlab.ticket.ui.monitor
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -11,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.home.projectTitleFont
+import cc.samlab.ticket.monitor.TicketSeats
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -20,15 +22,32 @@ internal fun MonitorTicketCard(row: JSONObject, columns: JSONArray?) {
     val colors = MaterialTheme.colorScheme
     val seats = row.optJSONObject("seats") ?: JSONObject()
     val palette = monitorCardColors(seats, colors)
-    val known = (0 until (columns?.length() ?: 0)).map { columns!!.getJSONArray(it) }
-        .filter { seats.optString(it.getString(0)) !in listOf("", "--", "—", "*", "null") }
+    val berthFares = row.optJSONObject("berthFares")
+    val fares = row.optJSONObject("fares")
+    var expandedSeats by rememberSaveable(row.optString("id")) {
+        mutableStateOf(arrayListOf<String>())
+    }
+    val overrides = row.optJSONObject("seatLabelCodes")
+    val namedOther = TicketSeats.otherLabels.filterKeys { TicketSeats.known(seats.optString(it.toString())) }
+    val known = (0 until (columns?.length() ?: 0)).flatMap { index ->
+        val column = columns!!.getJSONArray(index)
+        val key = column.getString(0)
+        if (key == "other" && namedOther.isNotEmpty()) {
+            namedOther.map { (code, label) -> code.toString() to textResources(label) }
+        } else if (TicketSeats.known(seats.optString(key))) {
+            val label = TicketSeats.labelOverrides[overrides?.optString(key)]
+            listOf(key to (label?.let { textResources(it) } ?: column.getString(1)))
+        } else {
+            emptyList()
+        }
+    }
     Surface(
         shape = RoundedCornerShape(28.dp),
         color = palette.container,
         contentColor = palette.content,
         modifier = Modifier.fillMaxWidth().testTag("monitor-ticket-${row.optString("train")}"),
     ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     row.optString("train"),
@@ -51,30 +70,32 @@ internal fun MonitorTicketCard(row: JSONObject, columns: JSONArray?) {
                 }
             }
             HorizontalDivider(color = palette.divider)
-            known.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    pair.forEach { column ->
-                        val value = seats.optString(column.getString(0))
-                        val count = value.toIntOrNull()
-                        val available = value in listOf("有", ">20") || (count ?: 0) > 0
-                        Column(Modifier.weight(1f)) {
-                            Text(column.getString(1), style = MaterialTheme.typography.labelMedium)
-                            Text(
-                                when {
-                                    value in listOf("有", ">20") -> textResources(R.string.monitor_tickets_many)
-                                    value == "无" -> textResources(R.string.monitor_tickets_zero)
-                                    count != null -> textResources(R.string.monitor_tickets_count, count)
-                                    else -> value
-                                },
-                                color = if (available) palette.accent else palette.muted,
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                        }
+            if (known.isEmpty()) {
+                Text(textResources(R.string.monitor_seats_empty), color = palette.muted)
+            } else {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    maxItemsInEachRow = 2,
+                ) {
+                    known.forEach { (key, label) ->
+                        val berths = berthFares?.optJSONArray(key)
+                        val prices = fares?.optJSONArray(key)
+                        val expanded = key in expandedSeats
+                        val quoteCount = (berths?.length() ?: 0).takeIf { it > 0 } ?: (prices?.length() ?: 0)
+                        MonitorSeatFare(
+                            key, label, seats.optString(key), palette, berths, prices, expanded,
+                            onToggle = {
+                                expandedSeats = ArrayList(
+                                    if (expanded) expandedSeats - key else expandedSeats + key,
+                                )
+                            },
+                            modifier = if (expanded && quoteCount > 1) Modifier.fillMaxWidth() else Modifier.weight(1f),
+                        )
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
-            if (known.isEmpty()) Text(textResources(R.string.monitor_seats_empty), color = palette.muted)
             val status = row.optString("status").replace("预订", "").trim()
             if (!row.optBoolean("canBuy") && status.isNotEmpty()) Text(status, color = colors.error)
         }

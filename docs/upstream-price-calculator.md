@@ -1,4 +1,7 @@
-# 普速票价计算器
+# 上游普速票价计算器同步记录
+
+本文记录 Android 初次同步 Web 版时的参考模型和交互。Android 当前的价格表、适用范围及验证结果见功能文档。
+[普速票价计算](ordinary-fare.md)
 
 ## 访问和交互
 
@@ -86,8 +89,7 @@ GitHub Pages 演示版同样开放 `/price` 和 `/price/list`，无需后端服�
 
 ## 来源与验证
 
-- [12306《铁路客运运价规则》](https://kyfw.12306.cn/otn/gonggao/deliveryPrice.html)：
-  起码里程、客票及附加票、递远递减、尾数处理的依据。
+- 12306 规则页面列出定价范围、客票与附加票构成、起码里程及尾数处理。 [12306《铁路客运价格规则》](https://kyfw.12306.cn/otn/gonggao/deliveryPrice.html)
 - [12306 重新公布《旅客票价表》的通知](https://www.12306.cn/mormhweb/kygfwj/gfxwj/201209/t20120905_1220.html)：
   通知说明 2013 年起废止旧表；网页未提供完整的新票价表单行本。
 - [中国银河证券交通运输行业研究报告](https://pdf.dfcfw.com/pdf/H3_AP201911011370137707_1.pdf)：

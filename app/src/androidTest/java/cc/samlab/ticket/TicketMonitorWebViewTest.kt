@@ -2,9 +2,13 @@ package cc.samlab.ticket
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import cc.samlab.ticket.i18n.appString
 import cc.samlab.ticket.monitor.TicketMonitorNotifications
 import cc.samlab.ticket.monitor.TicketMonitorService
 import cc.samlab.ticket.monitor.TicketMonitorStore
@@ -174,10 +178,18 @@ class TicketMonitorWebViewTest {
                 .put("departure", "09:00").put("arrival", "13:30").put("duration", "04:30")
                 .put("canBuy", true).put("seats", JSONObject().put("second", "有")))
         }
+        rows.getJSONObject(0)
+            .put("fares", JSONObject().put("second", JSONArray().put(283.5)))
+            .getJSONObject("seats").put("hardSleeper", "0")
+        rows.getJSONObject(0).put("berthFares", JSONObject().put("hardSleeper", JSONArray()
+            .put(JSONObject().put("level", 3).put("price", 283.5))
+            .put(JSONObject().put("level", 2).put("price", 294.5))
+            .put(JSONObject().put("level", 1).put("price", 304.5))))
         val state = JSONObject().put("restoring", false).put("loading", false)
             .put("from", "北京南").put("to", "上海虹桥").put("date", "2026-10-17")
             .put("filtered", rows).put("queriedAt", Instant.now().toString())
-            .put("columns", JSONArray().put(JSONArray().put("second").put("二等座")))
+            .put("columns", JSONArray().put(JSONArray().put("second").put("二等座"))
+                .put(JSONArray().put("hardSleeper").put("硬卧")))
         fixture.evaluate("window.CRTicketAndroid.ticketMonitorPageResult(${JSONObject.quote(state.toString())})")
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("monitor-ticket-G1").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("monitor-results").performScrollToIndex(2)
@@ -188,6 +200,33 @@ class TicketMonitorWebViewTest {
         if (width / density >= 684f) assertTrue(second.left > first.left)
         else assertTrue(second.top > first.top)
         capture("monitor-adaptive-results")
+        val seatTag = "monitor-seat-hardSleeper"
+        val seat = compose.onNodeWithTag(seatTag)
+        val zero = appString(R.string.monitor_tickets_count, 0)
+        val countWidth = seat.fetchSemanticsNode().boundsInRoot.width
+        val countStyle = monitorValueStyle(seatTag, zero)
+        seat.assertTextContains(zero).performClick()
+        val upper = appString(R.string.monitor_berth_upper)
+        seat.assertTextContains(upper, substring = true)
+            .assertTextContains(appString(R.string.monitor_berth_middle), substring = true)
+            .assertTextContains(appString(R.string.monitor_berth_lower), substring = true)
+        val priceStyle = monitorValueStyle(seatTag, upper)
+        assertEquals(countStyle.fontSize, priceStyle.fontSize)
+        assertEquals(countStyle.color, priceStyle.color)
+        assertTrue(seat.fetchSemanticsNode().boundsInRoot.width > countWidth)
+        compose.onAllNodes(hasTestTag("monitor-seat-second") and hasClickAction())[0]
+            .assertTextContains(appString(R.string.monitor_tickets_many))
+        capture("monitor-compact-fares")
+        seat.performClick().assertTextContains(zero)
+    }
+
+    private fun monitorValueStyle(seatTag: String, text: String): TextStyle {
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNode(
+            hasAnyAncestor(hasTestTag(seatTag)) and hasText(text, substring = true),
+            useUnmergedTree = true,
+        ).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        return layouts.single().layoutInput.style
     }
 
     @Test fun resetClearsQueryFiltersAndSavedMonitorConfiguration() = fixture.withSnapshot {

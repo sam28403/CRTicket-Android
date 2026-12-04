@@ -59,6 +59,11 @@ class OrdinaryFareDeviceTest {
             compose.onNodeWithTag("fare-result-HARD_SEAT").assert(hasAnyDescendant(hasText("¥8.5")))
             compose.onNodeWithTag("fare-air-NEW").performClick()
             compose.onNodeWithTag("fare-result-HARD_SEAT").assert(hasAnyDescendant(hasText("¥16.5")))
+            for ((seat, price) in listOf("UPPER" to "¥79.5", "LOWER" to "¥83.5")) {
+                val tag = "fare-result-COMPARTMENT_HARD_$seat"
+                calculator.performScrollToNode(hasTestTag(tag))
+                compose.onNodeWithTag(tag).assert(hasAnyDescendant(hasText(price)))
+            }
             capture(fixture, "fare-calculator-result")
             calculator.performScrollToNode(hasTestTag("fare-notice"))
             compose.onNodeWithText(fixture.activity.getString(R.string.fare_calculator_notice)).assertIsDisplayed()
@@ -69,6 +74,10 @@ class OrdinaryFareDeviceTest {
                 compose.onAllNodesWithTag("fare-table").fetchSemanticsNodes().isNotEmpty()
             }
             val table = compose.onNodeWithTag("fare-table")
+            val firstRow = compose.onNodeWithTag("fare-distance-1")
+            for (price in listOf("8.0", "71.0", "75.0")) {
+                firstRow.assert(hasAnyDescendant(hasText(price)))
+            }
             val tableWidth = table.fetchSemanticsNode().boundsInRoot.width /
                 fixture.activity.resources.displayMetrics.density
             if (tableWidth < 600) {

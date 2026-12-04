@@ -48,6 +48,47 @@ class TicketMonitorDataTest {
         assertEquals(">20", row.getJSONObject("seats").getString("business"))
         assertEquals("0", row.getJSONObject("seats").getString("standing"))
         assertEquals("--", row.getJSONObject("seats").getString("softSleeper"))
+        assertEquals(0, row.getJSONObject("fares").length())
+        assertEquals(0, row.getJSONObject("berthFares").length())
+    }
+
+    @Test fun upstreamPricesKeepMultipleFaresAndBerthPositions() {
+        val fields = MutableList(56) { "" }.apply {
+            this[2] = "fixture"
+            this[3] = "V6061"
+            this[22] = "有"
+            this[28] = "无"
+            this[30] = "有"
+            this[31] = "有"
+            this[35] = "7OS35Q"
+            this[39] = "7006050021O057600021S060000021O05760002130283500005022400021Q010500021"
+            this[53] = "33028353103045320294553022405102330"
+        }
+        fun parse() = TicketMonitorClient.parseTrains(
+            JSONObject().put("map", JSONObject()).put("result", JSONArray().put(fields.joinToString("|"))),
+        ).getJSONObject(0)
+        val row = parse()
+        val seats = row.getJSONObject("seats")
+        assertEquals("0", seats.getString("hardSleeper"))
+        assertEquals(">20", seats.getString("5"))
+        assertEquals(">20", seats.getString("Q"))
+        assertEquals("7", row.getJSONObject("seatLabelCodes").getString("first"))
+        val fares = row.getJSONObject("fares")
+        fun prices(key: String) = fares.getJSONArray(key).let { values ->
+            List(values.length()) { values.getDouble(it) }
+        }
+        assertEquals(listOf(576.0, 600.0), prices("second"))
+        assertEquals(listOf(60.5), prices("first"))
+        assertEquals(listOf(105.0), prices("Q"))
+        val berths = row.getJSONObject("berthFares")
+        val hard = berths.getJSONArray("hardSleeper")
+        assertEquals(listOf(3 to 283.5, 2 to 294.5, 1 to 304.5), List(hard.length()) { index ->
+            val berth = hard.getJSONObject(index)
+            berth.getInt("level") to berth.getDouble("price")
+        })
+        assertEquals(2, berths.getJSONArray("5").length())
+        fields[53] += "broken"
+        assertEquals(0, parse().getJSONObject("berthFares").length())
     }
 
     @Test fun availabilityChangesAlertOnceAndRespectSeatAndTrainFilters() {

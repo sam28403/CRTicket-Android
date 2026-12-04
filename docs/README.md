@@ -30,6 +30,7 @@
 - [铁路线路查询](railway-line-query.md)
 - [车辆查询与实拍照片](vehicle-query.md)
 - [起售时间查询与提醒](sale-time-query.md)
+- [余票卡片票价](background-monitor-verification.md#余票卡片票价)
 
 ## 追踪、地图与车迷工具
 
@@ -57,7 +58,7 @@
 - [Android API 37.2 适配](android-api-37-2.md)
 - [原生开屏动画](native-splash-screen.md)
 - [地图服务接入调研](map-provider-options.md)
-- [上游普速票价计算器](upstream-price-calculator.md)
+- [上游普速票价计算器同步记录](upstream-price-calculator.md)
 - [车辆车头图核对清单](vehicle-artwork-audit.md)
 - [车辆车头图核对数据（CSV）](vehicle-artwork-audit.csv)
 - [开源致谢](open-source-credits.md)

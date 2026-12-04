@@ -31,7 +31,9 @@ internal fun FareTableHeader() {
                 FareSeat.entries.map { stringResource(it.shortLabel) }
             val style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
             val measurer = rememberTextMeasurer()
-            val cellWidth = with(LocalDensity.current) { ((maxWidth - 24.dp) / 8 - 4.dp).toPx() }
+            val cellWidth = with(LocalDensity.current) {
+                ((maxWidth - 24.dp) / fullLabels.size - 4.dp).toPx()
+            }
             val compact = fullLabels.any {
                 measurer.measure(it, style, softWrap = false, maxLines = 1).size.width > cellWidth
             }
