@@ -4,6 +4,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -12,6 +13,28 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class GeneratorDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    @Test fun departureTimePickerSupportsBothModes() {
+        val welcome = WelcomeTestState(InstrumentationRegistry.getInstrumentation().targetContext)
+        val fixture = TabletPageFixture(compose)
+        try {
+            fixture.navigate("/")
+            val time = compose.onNodeWithTag("history-field-time")
+            time.performScrollTo().performClick()
+            compose.onNodeWithTag("history-time-scroll").assertIsDisplayed()
+            fixture.capture("generator-time-scroll")
+            compose.onNodeWithTag("history-time-mode-toggle").performClick()
+            compose.onNodeWithTag("history-time-input").assertIsDisplayed()
+            fixture.capture("generator-time-input")
+            compose.onNode(
+                hasText(fixture.activity.getString(R.string.action_cancel)) and hasAnyAncestor(isDialog()),
+            ).performClick()
+            time.assertIsDisplayed()
+        } finally {
+            fixture.close()
+            welcome.close()
+        }
+    }
 
     @Test fun expressiveFormPreviewsRetainsDraftDeduplicatesExportsAndClearsExplicitly() {
         val fixture = TabletPageFixture(compose)

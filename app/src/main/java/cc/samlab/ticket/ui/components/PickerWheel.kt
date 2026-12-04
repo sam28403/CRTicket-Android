@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Dp
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -72,6 +73,7 @@ internal fun PickerWheel(
     optionDescription: (Int) -> String,
     modifier: Modifier = Modifier,
     colors: ScrollFieldColors = ScrollFieldDefaults.colors(),
+    itemHeight: Dp = ScrollFieldDefaults.ScrollFieldHeight / 3,
     field: @Composable (index: Int, selected: Boolean, enabled: Boolean) -> Unit = { index, selected, enabled ->
         ScrollFieldDefaults.Item(index = index, selected = selected, enabled = enabled, colors = colors)
     },
@@ -101,7 +103,7 @@ internal fun PickerWheel(
     VerticalPager(
         state = pager,
         userScrollEnabled = enabled,
-        pageSize = PageSize.Fixed(ScrollFieldDefaults.ScrollFieldHeight / 3),
+        pageSize = PageSize.Fixed(itemHeight),
         snapPosition = SnapPosition.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         flingBehavior = PagerDefaults.flingBehavior(

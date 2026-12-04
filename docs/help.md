@@ -67,7 +67,7 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 
 车次与车站主题涵盖普通包和离线包、车次时区与开行日历、车站大屏和 PDF 导出，以及新旧车次对比。小测验按当前实现说明联网校验、每日 20 题及本机 365 天防重复范围。
 
-## 0.11.2 帮助更新
+## 0.12.0 帮助更新
 
 「查询」补充了路路通离线方案匹配和同日多方案切换说明。 [路路通离线记录](train-operating-calendar.md#路路通离线记录)
 

@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.sp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.components.rememberPickerWheelState
@@ -79,9 +80,24 @@ internal fun HistoryTimePicker(
         MaterialTheme(
             motionScheme = MaterialTheme.motionScheme,
             typography = typography.copy(
-                displayLarge = typography.displayLarge.copy(fontFamily = projectTitleFont),
-                displayMedium = typography.displayMedium.copy(fontFamily = projectTitleFont),
-                displayLargeEmphasized = typography.displayLargeEmphasized.copy(fontFamily = projectTitleFont),
+                displayLarge = typography.displayLarge.copy(
+                    fontFamily = projectTitleFont,
+                    fontSize = 28.sp,
+                    lineHeight = 32.sp,
+                    letterSpacing = 0.sp,
+                ),
+                displayMedium = typography.displayMedium.copy(
+                    fontFamily = projectTitleFont,
+                    fontSize = 24.sp,
+                    lineHeight = 28.sp,
+                    letterSpacing = 0.sp,
+                ),
+                displayLargeEmphasized = typography.displayLargeEmphasized.copy(
+                    fontFamily = projectTitleFont,
+                    fontSize = 28.sp,
+                    lineHeight = 32.sp,
+                    letterSpacing = 0.sp,
+                ),
             ),
         ) {
             if (hours != null && minutes != null) {

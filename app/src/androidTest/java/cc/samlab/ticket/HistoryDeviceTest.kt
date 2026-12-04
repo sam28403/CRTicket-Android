@@ -51,6 +51,10 @@ class HistoryDeviceTest {
                 .${'$'}router.push('/history').then(() => { window.historyPageReady = true; });
         """.trimIndent())
         compose.waitUntil(10_000) { evaluate("window.historyPageReady") == "true" }
+        val menu = hasAnyAncestor(hasTestTag("navigation-menu"))
+        if (compose.onAllNodesWithTag("navigation-menu").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNode(menu and hasText(activity.getString(R.string.home_history))).performClick()
+        }
         try {
             compose.waitUntil(15_000) {
                 runCatching {
@@ -286,6 +290,7 @@ class HistoryDeviceTest {
             val inputs = compose.onAllNodes(hasSetTextAction() and hasAnyAncestor(isDialog()))
             inputs[0].performTextReplacement("23")
             inputs[1].performTextReplacement("45")
+            capture("history-$mode-time-input")
             compose.onNodeWithText("确定").performClick()
             time.assertTextContains("23:45")
 
