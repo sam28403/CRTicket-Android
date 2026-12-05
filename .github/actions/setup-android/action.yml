@@ -17,6 +17,6 @@ runs:
         cmdline-tools-version: '15859902'
         packages: platform-tools
     - shell: bash
-      run: sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
+      run: sdkmanager 'platforms;android-38.0-beta1' 'build-tools;37.0.0'
     - shell: bash
       run: npm ci --allow-remote=root --prefix web

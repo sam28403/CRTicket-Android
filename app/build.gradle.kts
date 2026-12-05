@@ -16,14 +16,16 @@ android {
     namespace = "cc.samlab.ticket"
     testBuildType = providers.gradleProperty("crticket.testBuildType").getOrElse("debug")
     compileSdk {
-        version = release(37) {
-            minorApiLevel = 2
+        version = beta(38) {
+            minorApiLevel = 0
+            betaVersion = 1
         }
     }
+    buildToolsVersion = "37.0.0"
     defaultConfig {
         applicationId = "cc.samlab.ticket"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 38
         versionCode = gitVersionCode
         versionName = gitVersionName
         buildConfigField("String", "STATION_DATA_VERSION", "\"$stationDataVersion\"")
