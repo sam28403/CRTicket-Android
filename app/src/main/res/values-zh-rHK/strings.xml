@@ -840,6 +840,9 @@
     <string name="map_source_openrailway">OpenRailwayMap</string>
     <string name="failure_title">应用发生异常</string>
     <string name="failure_copy">复制错误报告</string>
+    <string name="failure_history_title">歷史錯誤報告</string>
+    <string name="failure_history_empty">暫無錯誤報告</string>
+    <string name="help_failure_reports">在主頁搜尋 G9999，即可查看已儲存的錯誤報告。</string>
     <string name="failure_restart">重新启动</string>
     <string name="storage_error_logs">错误日志</string>
     <string name="vehicle_photo_unknown">未知</string>

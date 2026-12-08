@@ -13,6 +13,7 @@ internal object ExpressiveRoutes {
         "/", "/home", "/about", "/settings", "/settings/arrival", "/settings/permissions",
         "/settings/storage", "/settings/map",
         "/settings/language", "/settings/sale-reminders", "/search", "/sale-time/reminders",
+        "/error-reports", "/error-reports/detail",
         "/history", "/history/editor", "/list", "/station", "/sale-time", "/train", "/user",
         "/help", "/help/tickets", "/help/query",
         "/help/backup", "/help/arrival", "/help/monitor",
@@ -49,6 +50,7 @@ internal object ExpressiveRoutes {
     }
 
     fun webLocation(location: String): String = when (path(location)) {
+        "/error-reports", "/error-reports/detail" -> "/search"
         "/railfan/quiz", "/railfan/quiz/report" -> "/home"
         "/price", "/price/list" -> "/home"
         "/help/tickets", "/help/query",

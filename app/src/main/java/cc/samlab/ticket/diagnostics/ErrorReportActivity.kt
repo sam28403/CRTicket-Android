@@ -1,7 +1,5 @@
 package cc.samlab.ticket.diagnostics
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Intent
 import android.content.Context
 import cc.samlab.ticket.ui.ThemePreference
@@ -10,12 +8,10 @@ import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.MainActivity
 import cc.samlab.ticket.R
@@ -24,19 +20,21 @@ import cc.samlab.ticket.ui.home.homeColorScheme
 class ErrorReportActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_THEME = "error_report_theme"
+        private const val EXTRA_REPORT_ID = "error_report_id"
 
-        internal fun intent(context: Context): Intent =
+        internal fun intent(context: Context, reportId: String = ErrorReports.LEGACY_ID): Intent =
             Intent(context, ErrorReportActivity::class.java).putExtra(
                 EXTRA_THEME,
                 context.getSharedPreferences("android", Context.MODE_PRIVATE)
                     .getString("themePreference", "classic-system"),
-            )
+            ).putExtra(EXTRA_REPORT_ID, reportId)
     }
 
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val report = runCatching { ErrorReports.file(this).readText() }.getOrDefault("")
+        val reportId = intent.getStringExtra(EXTRA_REPORT_ID) ?: ErrorReports.LEGACY_ID
+        val report = ErrorReports.read(this, reportId).orEmpty()
         // The diagnostics process may still cache preferences from an earlier report.
         val preference = intent.getStringExtra(EXTRA_THEME)
         setContent {
@@ -50,11 +48,9 @@ class ErrorReportActivity : AppCompatActivity() {
                         .padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(stringResource(R.string.failure_title), style = MaterialTheme.typography.headlineMedium)
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Button(onClick = {
-                                getSystemService(ClipboardManager::class.java).setPrimaryClip(
-                                    ClipData.newPlainText(getString(R.string.home_title), report),
-                                )
-                            }) { Text(stringResource(R.string.failure_copy)) }
+                            Button(onClick = { copyErrorReport(this@ErrorReportActivity, report) }) {
+                                Text(stringResource(R.string.failure_copy))
+                            }
                             Button(onClick = {
                                 startActivity(Intent(this@ErrorReportActivity, MainActivity::class.java).apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -62,10 +58,7 @@ class ErrorReportActivity : AppCompatActivity() {
                                 finish()
                             }) { Text(stringResource(R.string.failure_restart)) }
                         }
-                        SelectionContainer(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                            Text(report, fontFamily = FontFamily.Monospace,
-                                style = MaterialTheme.typography.bodySmall)
-                        }
+                        ErrorReportText(report, Modifier.weight(1f).verticalScroll(rememberScrollState()))
                     }
                 }
             }

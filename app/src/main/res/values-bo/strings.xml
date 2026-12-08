@@ -840,6 +840,9 @@
     <string name="map_source_openrailway">OpenRailwayMap</string>
     <string name="failure_title">Application error</string>
     <string name="failure_copy">Copy report</string>
+    <string name="failure_history_title">ནོར་འཁྲུལ་སྙན་ཞུའི་ཟིན་ཐོ།</string>
+    <string name="failure_history_empty">ད་དུང་ནོར་འཁྲུལ་སྙན་ཞུ་མེད།</string>
+    <string name="help_failure_reports">ཉར་ཚགས་བྱས་པའི་ནོར་འཁྲུལ་སྙན་ཞུ་ལྟ་བར་གཙོ་ངོས་སུ་ G9999 འཚོལ།</string>
     <string name="failure_restart">Restart</string>
     <string name="storage_error_logs">Error logs</string>
     <string name="vehicle_photo_unknown">Unknown</string>

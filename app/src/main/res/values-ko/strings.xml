@@ -840,6 +840,9 @@
     <string name="map_source_openrailway">OpenRailwayMap</string>
     <string name="failure_title">Application error</string>
     <string name="failure_copy">Copy report</string>
+    <string name="failure_history_title">오류 보고서 기록</string>
+    <string name="failure_history_empty">아직 오류 보고서가 없습니다</string>
+    <string name="help_failure_reports">저장된 오류 보고서를 보려면 홈 화면에서 G9999를 검색하세요.</string>
     <string name="failure_restart">Restart</string>
     <string name="storage_error_logs">Error logs</string>
     <string name="vehicle_photo_unknown">Unknown</string>

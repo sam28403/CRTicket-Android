@@ -101,6 +101,10 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 应用内帮助同步新建记录的车次限制、T、K、X 车次量程及超量程时的读数显示，覆盖 26 个语言资源目录。
 完整范围和示例见[车速表](speedometer.md)。
 
+## 历史错误报告
+
+在首页搜索框输入 `G9999`，打开「历史错误报告」，再点选一条记录查看或复制。详见[异常报告](failure-reports.md)。
+
 ## 历史验证
 
 2026-10-27题目质量更新：最接近题里程目标为100～5000 km、每100 km一档，候选严格采用±20%范围；

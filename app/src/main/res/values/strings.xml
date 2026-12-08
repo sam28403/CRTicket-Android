@@ -856,6 +856,9 @@
     <string name="map_source_openrailway">OpenRailwayMap</string>
     <string name="failure_title">Application error</string>
     <string name="failure_copy">Copy report</string>
+    <string name="failure_history_title">Error report history</string>
+    <string name="failure_history_empty">No error reports yet</string>
+    <string name="help_failure_reports">Search for G9999 on the home screen to view saved error reports.</string>
     <string name="failure_restart">Restart</string>
     <string name="storage_error_logs">Error logs</string>
     <string name="vehicle_photo_unknown">Unknown</string>

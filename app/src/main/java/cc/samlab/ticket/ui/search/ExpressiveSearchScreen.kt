@@ -23,6 +23,7 @@ import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.settings.NativeSettingsController
 import cc.samlab.ticket.ui.settings.SettingsDialogs
+import cc.samlab.ticket.ui.settings.SettingsRow
 import cc.samlab.ticket.ui.station.StationDiscoveryCard
 import cc.samlab.ticket.ui.trainlist.TrainListItem
 import cc.samlab.ticket.ui.trainlist.NativeTrainListController
@@ -54,10 +55,11 @@ internal fun ExpressiveSearchScreen(
     val list = rememberLazyListState()
     val context = LocalContext.current
     val result = controller.result
+    val reportHistoryQuery = query.trim().equals("G9999", ignoreCase = true)
     val railfanEnabled by RailfanPreferences.rememberEnabled()
     val online = cc.samlab.ticket.network.NetworkFeatures.enabled
-    val lines = rememberLineSearchResults(query, railfanEnabled && online)
-    val assignments = if (railfanEnabled && online) listOfNotNull(
+    val lines = rememberLineSearchResults(query, railfanEnabled && online && !reportHistoryQuery)
+    val assignments = if (railfanEnabled && online && !reportHistoryQuery) listOfNotNull(
         VehicleSearch.forTrain(query), VehicleSearch.parse(query),
     ).distinct() else emptyList()
     val vehicleStates = assignments.associateWith { controller.assignmentState(it) }
@@ -69,7 +71,11 @@ internal fun ExpressiveSearchScreen(
     var vehicleExpanded by rememberSaveable(query) { mutableStateOf(false) }
     var routingExpanded by rememberSaveable(query) { mutableStateOf(false) }
     LaunchedEffect(query, active) {
-        if (active && controller.prepareSearch(query)) {
+        if (!active) return@LaunchedEffect
+        if (reportHistoryQuery) {
+            controller.search("")
+            list.requestScrollToItem(0)
+        } else if (controller.prepareSearch(query)) {
             // Invalidate the previous request before debouncing the next one.
             list.requestScrollToItem(0)
             if (query.isNotBlank()) {
@@ -101,6 +107,7 @@ internal fun ExpressiveSearchScreen(
             dismissKeyboard()
             onNavigate(route)
         }
+        val openReportHistory = { navigateResult("/error-reports") }
 
         LaunchedEffect(active) { if (active && query.isEmpty()) focus.requestFocus() }
         MaterialExpressiveTheme(colorScheme = homeColorScheme(context, dark, pureBlack)) {
@@ -130,7 +137,9 @@ internal fun ExpressiveSearchScreen(
                     // WebViewLayout already resizes the shared native host above the IME.
                     Column(Modifier.widthIn(max = 840.dp).fillMaxSize()) {
                         Box(Modifier.padding(16.dp)) {
-                            SearchField(query, { query = it }, onBack, focus)
+                            SearchField(query, { query = it }, onBack, focus) {
+                                if (reportHistoryQuery) openReportHistory() else keyboard?.hide()
+                            }
                         }
                         LazyColumn(
                             state = list,
@@ -143,6 +152,13 @@ internal fun ExpressiveSearchScreen(
                                 item {
                                     SearchEmptyState(R.string.search_empty, R.string.search_empty_hint,
                                         active, compactEmpty)
+                                }
+                            } else if (reportHistoryQuery) {
+                                item(key = "error-report-history-result") {
+                                    Box(Modifier.testTag("error-report-history-result")) {
+                                        SettingsRow(stringResource(R.string.failure_history_title), "", 0, 1, true,
+                                            onClick = openReportHistory)
+                                    }
                                 }
                             } else {
                                 if (controller.loading) {

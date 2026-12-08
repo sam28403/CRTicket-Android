@@ -58,8 +58,8 @@ internal object FailureMonitor {
 
     private fun report(app: Application, kind: String, thread: Thread, error: Throwable?) {
         if (!reporting.compareAndSet(false, true)) return
-        ErrorReports.save(app, kind, thread, error)
-        app.startActivity(ErrorReportActivity.intent(app).apply {
+        val reportId = ErrorReports.save(app, kind, thread, error)
+        app.startActivity(ErrorReportActivity.intent(app, reportId).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         })
         Process.killProcess(Process.myPid())

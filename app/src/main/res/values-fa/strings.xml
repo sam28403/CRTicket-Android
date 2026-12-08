@@ -840,6 +840,9 @@
     <string name="map_source_openrailway">OpenRailwayMap</string>
     <string name="failure_title">Application error</string>
     <string name="failure_copy">Copy report</string>
+    <string name="failure_history_title">تاریخچه گزارش‌های خطا</string>
+    <string name="failure_history_empty">هنوز گزارش خطایی وجود ندارد</string>
+    <string name="help_failure_reports">برای دیدن گزارش‌های خطای ذخیره‌شده، در صفحه اصلی G9999 را جستجو کنید.</string>
     <string name="failure_restart">Restart</string>
     <string name="storage_error_logs">Error logs</string>
     <string name="vehicle_photo_unknown">Unknown</string>

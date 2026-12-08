@@ -12,6 +12,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import cc.samlab.ticket.R
+import cc.samlab.ticket.diagnostics.ErrorReportDetailScreen
+import cc.samlab.ticket.diagnostics.ErrorReportHistoryScreen
 import cc.samlab.ticket.ui.history.*
 import cc.samlab.ticket.ui.generator.*
 import cc.samlab.ticket.ui.monitor.*
@@ -130,6 +132,12 @@ internal class ExpressivePageContent(
             }
             "/search" -> cc.samlab.ticket.ui.search.ExpressiveSearchScreen(
                 search, settings, dark, pureBlack, active, onBack, onNavigate, trainList,
+            )
+            "/error-reports" -> ErrorReportHistoryScreen(dark, pureBlack, embedded, active, onBack) { id ->
+                onNavigate("/error-reports/detail?id=${android.net.Uri.encode(id)}")
+            }
+            "/error-reports/detail" -> ErrorReportDetailScreen(
+                android.net.Uri.parse(location).getQueryParameter("id").orEmpty(), dark, pureBlack, onBack,
             )
             "/" -> ExpressiveGeneratorScreen(generator, dark, pureBlack, onBack, embedded, active)
             "/home" -> if (embedded) {

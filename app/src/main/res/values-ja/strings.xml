@@ -840,6 +840,9 @@
     <string name="map_source_openrailway">OpenRailwayMap</string>
     <string name="failure_title">Application error</string>
     <string name="failure_copy">Copy report</string>
+    <string name="failure_history_title">エラーレポート履歴</string>
+    <string name="failure_history_empty">エラーレポートはまだありません</string>
+    <string name="help_failure_reports">保存済みのエラーレポートを表示するには、ホーム画面で G9999 を検索してください。</string>
     <string name="failure_restart">Restart</string>
     <string name="storage_error_logs">Error logs</string>
     <string name="vehicle_photo_unknown">Unknown</string>
