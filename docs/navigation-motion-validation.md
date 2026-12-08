@@ -40,6 +40,9 @@
 
 最终验证：63 项单元测试、12 项实机测试通过，lint 无错误。
 
+`NavigationCompositionTest` 另模拟从车次列表进入在线查询并替换为离线查询，
+检查替换后的前几个动画帧内返回时能回到原车次列表，并移除已离开的查询页面。
+
 ## 参考实现
 
 - [AOSP DefaultCrossActivityBackAnimation](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/WindowManager/Shell/src/com/android/wm/shell/back/DefaultCrossActivityBackAnimation.kt)

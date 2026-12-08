@@ -1,5 +1,6 @@
 package cc.samlab.ticket.ui.navigation
 
+import android.annotation.SuppressLint
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +19,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavType
 import androidx.navigation.createGraph
@@ -128,8 +131,18 @@ internal fun ExpressiveNavHost(
                         if (frame.dim > 0f) drawRect(Color.Black.copy(alpha = frame.dim))
                     },
                 ) {
-                    entry.LocalOwnersProvider(savedState) {
-                        latestContent(location, current?.id == entry.id)
+                    val lifecycle = entry.lifecycle
+                    val state by lifecycle.currentStateAsState()
+                    // An interrupted transition can outlive its back stack entry.
+                    // Read the current state as well, in case collection is a frame behind.
+                    @SuppressLint("LifecycleCurrentStateInComposition")
+                    val currentState = lifecycle.currentState
+                    if (state.isAtLeast(Lifecycle.State.CREATED) &&
+                        currentState.isAtLeast(Lifecycle.State.CREATED)
+                    ) {
+                        entry.LocalOwnersProvider(savedState) {
+                            latestContent(location, current?.id == entry.id)
+                        }
                     }
                 }
             }

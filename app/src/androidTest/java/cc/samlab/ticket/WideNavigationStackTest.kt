@@ -7,6 +7,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import cc.samlab.ticket.ui.navigation.ExpressiveNavHost
 import cc.samlab.ticket.ui.navigation.ExpressiveNavigator
 import org.junit.Assert.assertEquals
@@ -70,18 +71,21 @@ class WideNavigationStackTest {
     }
 
     private fun withGraph(largeScreen: Boolean, check: (ExpressiveNavigator) -> Unit) {
-        val navigator = ExpressiveNavigator()
-        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            scenario.onActivity { activity ->
-                activity.findViewById<ComposeView>(R.id.expressive_navigation_view).setContent {
-                    ExpressiveNavHost(navigator, largeScreen, { _, _, _ -> }) { _, _ ->
-                        Box(Modifier.fillMaxSize())
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        WelcomeTestState(context).use {
+            val navigator = ExpressiveNavigator()
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                scenario.onActivity { activity ->
+                    activity.findViewById<ComposeView>(R.id.expressive_navigation_view).setContent {
+                        ExpressiveNavHost(navigator, largeScreen, { _, _, _ -> }) { _, _ ->
+                            Box(Modifier.fillMaxSize())
+                        }
                     }
                 }
+                compose.waitForIdle()
+                scenario.onActivity { check(navigator) }
+                compose.waitForIdle()
             }
-            compose.waitForIdle()
-            scenario.onActivity { check(navigator) }
-            compose.waitForIdle()
         }
     }
 }
