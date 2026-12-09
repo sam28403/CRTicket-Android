@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.ExpressiveEmptyState
+import cc.samlab.ticket.ui.QueryErrorState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,6 +45,8 @@ internal fun MonitorResultsContent(
     ) {
         val state = controller.state
         val rows = state.optJSONArray("filtered")
+        val hasRows = (rows?.length() ?: 0) > 0
+        val error = state.optString("error")
         LazyVerticalGrid(
             columns = GridCells.Adaptive(320.dp),
             state = grid,
@@ -53,10 +56,10 @@ internal fun MonitorResultsContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) { MonitorControls(controller) }
-            if (state.optString("error").isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
+            if (hasRows && error.isNotBlank()) item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(state.optString("error"), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
             }
-            if ((rows?.length() ?: 0) > 0) {
+            if (hasRows) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Text(
                         textResources(R.string.monitor_results_summary, rows!!.length(), state.optInt("ticketCount")),
@@ -67,7 +70,10 @@ internal fun MonitorResultsContent(
                     MonitorTicketCard(rows.getJSONObject(it), state.optJSONArray("columns"))
                 }
             } else item(span = { GridItemSpan(maxLineSpan) }) {
-                ExpressiveEmptyState(
+                if (!controller.loading && error.isNotBlank()) {
+                    QueryErrorState(error, active, Modifier.testTag("monitor-query-error"),
+                        onRetry = { controller.action("refresh") })
+                } else ExpressiveEmptyState(
                     message = when {
                         controller.loading -> textResources(R.string.status_querying)
                         state.optString("queriedAt").isEmpty() -> textResources(R.string.monitor_query_hint)

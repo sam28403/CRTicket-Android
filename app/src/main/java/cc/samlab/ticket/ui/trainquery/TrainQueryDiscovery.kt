@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.i18n.appString
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.trainlist.TrainListItem
@@ -40,6 +41,7 @@ internal fun LazyGridScope.trainQueryDiscovery(
     controller: NativeTrainQueryController,
     state: JSONObject,
     onNavigate: (String) -> Unit,
+    active: Boolean,
 ) {
     fun open(code: String) {
         val today = LocalDate.now(ZoneId.of("Asia/Shanghai"))
@@ -86,13 +88,18 @@ internal fun LazyGridScope.trainQueryDiscovery(
         }
     } else if (state.optString("recommendationError").isNotEmpty()) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            TextButton(onClick = { controller.dispatch("recommendations") }) {
-                Text(appString(R.string.train_discovery_error))
-            }
+            QueryErrorState(
+                appString(R.string.train_discovery_error), active,
+                Modifier.testTag("train-discovery-error"), compact = true,
+                onRetry = { controller.dispatch("recommendations") },
+            )
         }
     } else if (recommendations == null || recommendations.length() == 0) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            Text(appString(R.string.train_discovery_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            QueryErrorState(
+                appString(R.string.train_discovery_empty), active,
+                Modifier.testTag("train-discovery-empty"), compact = true,
+            )
         }
     } else {
         items(recommendations.length()) { index ->

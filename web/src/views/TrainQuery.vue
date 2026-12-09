@@ -113,8 +113,12 @@ async function refresh() {
   if (!hasTrainNumber.value || offlineMode.value || refreshing.value || loading.value) return
   refreshing.value = true
   try {
-    if (schedule.value?.stops.length && delayAvailable.value) await delay.refresh()
-    else await query()
+    if (schedule.value?.stops.length && delayAvailable.value) {
+      const completed = await delay.refresh()
+      if (completed === false && nativeQuery) toast('查询失败，请检查手机网络后重试')
+    } else {
+      await query()
+    }
   } finally {
     refreshing.value = false
   }
@@ -169,7 +173,7 @@ function disabledDate(value) {
 async function query() {
   if (route.path !== '/train' || !hasTrainNumber.value || loading.value || importedTimetable.value === null) return
   if (trainNumberError.value) {
-    error.value = trainNumberError.value
+    if (!nativeQuery || !schedule.value?.stops.length) error.value = trainNumberError.value
     toast(trainNumberError.value)
     return
   }
@@ -193,11 +197,16 @@ async function query() {
   const requestCode = offlineMode.value && record ? record : code
   const includeNotRunning = source === 'llt' && showNonRunningTrains()
   const dataset = selectedDataset(code)
+  const retainResult = nativeQuery && schedule.value?.stops.length &&
+    activeSnapshot?.queryCode === requestCode && route.query.train === code &&
+    route.query.date === selectedDate && (route.query.source === 'llt') === (source === 'llt') &&
+    (route.query.record || undefined) === (record || undefined) &&
+    (route.query.dataset || undefined) === dataset
   train.value = displayTrainCode(code)
   loading.value = true
   error.value = ''
   savePresentation()
-  clearRoutes()
+  if (!retainResult) clearRoutes()
   controller = new AbortController()
   const id = ++requestId
   try {
@@ -226,7 +235,7 @@ async function query() {
         await switchSource()
         return
       }
-      setRoutes(data, code, record)
+      setRoutes(data, code, record, retainResult ? activeSnapshot?.presentation : undefined)
       resultQueryCode.value = requestCode
       activeSnapshot = {
         data,
@@ -238,7 +247,7 @@ async function query() {
     }
   } catch (err) {
     if (id === requestId && err.code !== 'ERR_CANCELED') {
-      if (source !== 'llt') {
+      if (source !== 'llt' && !retainResult) {
         toast(dataset === 'lcr' ? '在线查询不可用，已切换为离线查询' : '在线查询不可用，已切换为路路通离线查询')
         loading.value = false
         await switchSource()

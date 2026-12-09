@@ -65,6 +65,7 @@ class SpeedometerService : Service(), LocationListener {
         }
         if (SpeedometerStore.current != null) return START_NOT_STICKY
         val train = intent?.getStringExtra("train") ?: run {
+            SpeedometerStore.starting = false
             stopSelf()
             return START_NOT_STICKY
         }
@@ -106,6 +107,8 @@ class SpeedometerService : Service(), LocationListener {
             SpeedometerStore.error = true
             SpeedometerStore.current = null
             stopSelf()
+        } finally {
+            SpeedometerStore.starting = false
         }
         return START_NOT_STICKY
     }

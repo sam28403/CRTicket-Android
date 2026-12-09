@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.QueryResultEmptyState
+import cc.samlab.ticket.ui.QueryFailureToast
 import cc.samlab.ticket.ui.trainlist.TrainListRefreshIndicator
 import cc.samlab.ticket.ui.trainlist.TrainListRow
 
@@ -36,6 +37,10 @@ internal fun VehicleQueryResults(
     active: Boolean = true,
 ) {
     val context = LocalContext.current.applicationContext
+    QueryFailureToast(
+        if (error && !loading && rows.isNotEmpty()) stringResource(R.string.vehicle_query_error) else "",
+        active,
+    )
     var photo by remember(query) { mutableStateOf<VehiclePhoto?>(null) }
     val exactPhoto = VehiclePhotoParser.searchKeyword(query.keyword) != null
     LaunchedEffect(query, if (exactPhoto) null else rows, if (exactPhoto) false else loading, active) {
@@ -71,9 +76,6 @@ internal fun VehicleQueryResults(
     ) {
         Column(Modifier.fillMaxSize()) {
             if (loading && !refreshing) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (error && rows.isNotEmpty()) {
-                VehicleQueryMessage(R.string.vehicle_query_error, onRetry)
-            }
             if (rows.isNotEmpty()) VehicleHistoryGrid(
                 rows, query.byTrain, trainRows, Modifier.weight(1f), onVehicle, onNavigate, visiblePhoto,
             ) else {

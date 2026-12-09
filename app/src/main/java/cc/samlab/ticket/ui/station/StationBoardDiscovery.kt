@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.home.projectTitleFont
 import org.json.JSONArray
 
@@ -26,10 +27,11 @@ internal fun StationBoardDiscovery(
     controller: StationBoardState,
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier,
+    active: Boolean = true,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val columns = ((maxWidth - 32.dp + 8.dp) / 328.dp).toInt().coerceAtLeast(1)
-        StationDiscoveryGrid(controller, onNavigate, columns, Modifier.fillMaxSize())
+        StationDiscoveryGrid(controller, onNavigate, columns, active, Modifier.fillMaxSize())
     }
 }
 
@@ -38,6 +40,7 @@ private fun StationDiscoveryGrid(
     controller: StationBoardState,
     onNavigate: (String) -> Unit,
     columns: Int,
+    active: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val textResources = rememberAppText()
@@ -75,6 +78,16 @@ private fun StationDiscoveryGrid(
                 }
             }
         }
+        if (!state.optBoolean("loading") && state.optString("error").isNotEmpty()) {
+            item(key = "station-discovery-error", span = { GridItemSpan(maxLineSpan) }) {
+                QueryErrorState(
+                    textResources(R.string.station_discovery_error), active,
+                    Modifier.testTag("station-discovery-error"), compact = true,
+                    onRetry = { controller.discoveryAction("recommendations") },
+                )
+            }
+            return@LazyVerticalGrid
+        }
         for ((key, title) in listOf(
             "busy" to textResources(R.string.station_discovery_busy),
             "recommendations" to textResources(R.string.discovery_today),
@@ -91,17 +104,11 @@ private fun StationDiscoveryGrid(
                 item(key = "$key-loading", span = { GridItemSpan(maxLineSpan) }) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
-            } else if (state.optString("error").isNotEmpty()) {
-                item(key = "$key-error", span = { GridItemSpan(maxLineSpan) }) {
-                    TextButton(onClick = { controller.discoveryAction("recommendations") }) {
-                        Text(textResources(R.string.station_discovery_error))
-                    }
-                }
             } else if (rows.length() == 0) {
                 item(key = "$key-empty", span = { GridItemSpan(maxLineSpan) }) {
-                    Text(
-                        textResources(R.string.station_discovery_empty),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    QueryErrorState(
+                        textResources(R.string.station_discovery_empty), active,
+                        Modifier.testTag("station-$key-empty"), compact = true,
                     )
                 }
             } else {

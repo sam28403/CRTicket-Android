@@ -3,8 +3,8 @@ package cc.samlab.ticket
 internal fun TabletPageFixture.prepareEmptyStateResponses() {
     val assets = instrumentation.targetContext.assets
     val apiFile = assets.list("web/assets")!!.first { name ->
-        name.startsWith("api-") && assets.open("web/assets/$name")
-            .bufferedReader().use { it.readText().contains("withCredentials") }
+        name.endsWith(".js") && (name.startsWith("api-") || name.startsWith("index-")) &&
+            assets.open("web/assets/$name").bufferedReader().use { it.readText().contains("X-CRTicket-Request") }
     }
     evaluate("""
         window.emptyStateSavedHistory = Object.fromEntries(
@@ -21,10 +21,18 @@ internal fun TabletPageFixture.prepareEmptyStateResponses() {
                 if (['/station', '/llt-trains/detail', '/train-info'].includes(config.url)) {
                     window.emptyStateRequests++;
                     if (window.emptyStateMode === 'failure') throw new Error('Simulated query failure');
+                    if (window.emptyStateMode === 'timeout') {
+                        throw Object.assign(new Error('Simulated request timeout'), {code: 'ECONNABORTED'});
+                    }
+                    const stops = window.emptyStateMode === 'loaded' ? [
+                        {no: '01', station: '测试始发站', departure: '09:00', isFirst: true},
+                        {no: '02', station: '测试终到站', arrival: '13:28', isLast: true},
+                    ] : [];
                     data = {
                         success: true, station: config.params.station,
                         train: config.params.train, date: config.params.date,
-                        from: '', to: '', total: 0, trains: [], stops: [], source: '路路通'
+                        from: stops[0]?.station || '', to: stops[1]?.station || '',
+                        total: 0, trains: [], stops, source: '路路通'
                     };
                 }
                 return {status: 200, statusText: 'OK', headers: {}, config, data};

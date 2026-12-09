@@ -16,6 +16,21 @@ internal fun HistoryDeleteDialog(controller: NativeHistoryController) {
     val textResources = rememberAppText()
     val row = controller.ui.deleting ?: return
     val ui = controller.ui
+    if (ui.error.isNotBlank()) {
+        AlertDialog(
+            modifier = Modifier.testTag("history-delete-retry"),
+            onDismissRequest = { ui.deleting = null },
+            title = { Text(textResources(R.string.history_delete)) },
+            text = { Text(ui.error) },
+            confirmButton = {
+                Button(onClick = controller::confirmDelete) { Text(textResources(R.string.action_retry)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { ui.deleting = null }) { Text(textResources(R.string.action_cancel)) }
+            },
+        )
+        return
+    }
     AlertDialog(
         modifier = Modifier.testTag("history-delete-dialog"),
         onDismissRequest = { if (!ui.busy) ui.deleting = null },
@@ -25,10 +40,6 @@ internal fun HistoryDeleteDialog(controller: NativeHistoryController) {
                 Text("${row.train}  ${row.from} → ${row.to}\n${row.date}")
                 Spacer(Modifier.height(16.dp))
                 Text(textResources(R.string.history_delete_confirm))
-                if (ui.error.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(ui.error, color = MaterialTheme.colorScheme.error)
-                }
             }
         },
         confirmButton = {

@@ -55,7 +55,7 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 | 到站检测 | `ArrivalPlan` 仍为 300 米围栏、30 分钟同站冷却；权限、GMS 及后台限制说明保留。 |
 | 余票监控与追踪 | 按前台服务及追踪退出策略复核，保留手动停止、正晚点刷新与期限说明。 |
 | 起售提醒 | 按 `sale-time-query.md` 复核当天预约、前两分钟提醒、18:00 清理和系统授权条件，现有说明仍适用。 |
-| 测速轨迹 | 按 `SpeedRecording` 和 `SpeedometerService` 复核 60 秒保存门槛、50 米精度、10 秒信号中断、暂停分段，现有说明仍适用。 |
+| 测速轨迹 | 扣除暂停时间后，至少记录 60 秒并取得一个定位点才会保存为历史或纳入备份。各语言的应用内帮助已同步。 |
 | 车辆查询 | `ExpressiveSearchScreen` 独立查询配车和车号；`SearchVehicleAssignment` 初始三条可展开。补充逐层返回、下关站照片唯一匹配、车号别名、宽屏详情和 24 小时拍摄信息缓存。 |
 | 线路与票价 | `LineQueryRepository` 仍为内置目录、联网站表及缓存；按 `OrdinaryFare.gradeForTrain` 补充准确号段和七种席别范围。 |
 | 每日小测验 | 按 `quiz.md` 核对每日 20 题、防重复、完成后总结及分享说明。 |

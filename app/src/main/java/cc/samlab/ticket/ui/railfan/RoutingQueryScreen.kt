@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.ExpressiveEmptyState
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
 
@@ -67,7 +68,10 @@ internal fun RoutingQueryScreen(
                     controller.loading -> Box(
                         Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center,
                     ) { CircularProgressIndicator() }
-                    controller.error -> VehicleQueryMessage(R.string.routing_query_error, controller::search)
+                    controller.error -> QueryErrorState(
+                        stringResource(R.string.routing_query_error), active,
+                        Modifier.weight(1f).testTag("routing-query-error"), onRetry = controller::search,
+                    )
                     controller.submitted.isEmpty() || controller.groups.isEmpty() -> ExpressiveEmptyState(
                         message = stringResource(
                             if (controller.submitted.isEmpty()) R.string.routing_query_welcome

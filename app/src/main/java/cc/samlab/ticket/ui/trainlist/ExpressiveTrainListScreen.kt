@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.components.timetableScrollCacheWindow
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
@@ -110,10 +111,12 @@ internal fun ExpressiveTrainListScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         if (controller.error.isNotEmpty()) item(key = "error") {
-                            Column(Modifier.fillMaxWidth().padding(20.dp)) {
-                                Text(controller.error, color = colors.error)
-                                TextButton(onClick = { controller.request() }) { Text(stringResource(R.string.action_retry)) }
-                            }
+                            if (!controller.loading && controller.rows.isEmpty()) {
+                                QueryErrorState(
+                                    controller.error, true, Modifier.fillParentMaxSize().testTag("train-list-read-error"),
+                                    onRetry = { controller.request() },
+                                )
+                            } else Text(controller.error, Modifier.padding(20.dp), color = colors.error)
                         }
                         if (!controller.loading && controller.error.isEmpty() && controller.rows.isEmpty()) {
                             item(key = "empty") {

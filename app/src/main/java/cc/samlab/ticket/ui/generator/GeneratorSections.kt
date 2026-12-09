@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import cc.samlab.ticket.ui.QueryErrorState
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -18,6 +20,8 @@ import cc.samlab.ticket.ui.history.EditorSection
 import cc.samlab.ticket.ui.history.HistoryChoiceField
 import cc.samlab.ticket.ui.history.HistoryDraft
 import cc.samlab.ticket.ui.history.HistoryTextField
+
+private const val LIVE_PREVIEW_TIMEOUT_MILLIS = 8_000L
 
 @Composable
 internal fun GeneratorOtherFields(
@@ -55,7 +59,23 @@ internal fun GeneratorPreview(controller: NativeGeneratorController, wide: Boole
         Box(width.testTag("generator-preview-section")) {
             EditorSection(textResources(R.string.generator_preview)) {
                 val bitmap = controller.preview
-                if (bitmap == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+                var attempt by remember { mutableIntStateOf(0) }
+                var timedOut by remember { mutableStateOf(false) }
+                LaunchedEffect(bitmap, attempt) {
+                    timedOut = false
+                    if (bitmap == null) {
+                        delay(LIVE_PREVIEW_TIMEOUT_MILLIS)
+                        timedOut = true
+                    }
+                }
+                if (bitmap == null && timedOut) {
+                    QueryErrorState(
+                        textResources(R.string.settings_operation_failed),
+                        active = true,
+                        modifier = Modifier.testTag("generator-preview-error"),
+                        onRetry = { controller.retryPreview(); attempt++ },
+                    )
+                } else if (bitmap == null) LinearProgressIndicator(Modifier.fillMaxWidth())
                 else Image(
                     bitmap.asImageBitmap(),
                     textResources(R.string.generator_preview_description),

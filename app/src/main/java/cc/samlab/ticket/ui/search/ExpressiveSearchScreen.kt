@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.settings.NativeSettingsController
 import cc.samlab.ticket.ui.settings.SettingsDialogs
@@ -225,10 +226,12 @@ internal fun ExpressiveSearchScreen(
                                     }
                                 }
                                 if (!controller.loading && result.optBoolean("error")) {
-                                    item {
-                                        TextButton(onClick = { controller.search(query) }, Modifier.fillMaxWidth()) {
-                                            Text(stringResource(R.string.search_error))
-                                        }
+                                    item(key = "search-error") {
+                                        QueryErrorState(
+                                            stringResource(R.string.search_error), active,
+                                            Modifier.fillParentMaxHeight().testTag("global-search-error"),
+                                            onRetry = { controller.search(query) },
+                                        )
                                     }
                                 } else if (!controller.loading && trains.isEmpty() && stations.isEmpty() && matches.isEmpty()
                                     && lines.isEmpty() && helpMatches.isEmpty() && routing.isEmpty() && !hasVehicles && !loadingVehicles) {

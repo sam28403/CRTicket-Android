@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.ExpressiveEmptyState
 import cc.samlab.ticket.ui.home.homeColorScheme
@@ -186,9 +187,14 @@ internal fun SaleTimeScreen(
                         LinearProgressIndicator(Modifier.fillMaxWidth())
                     }
                     if (error && !dayComplete) item(span = { GridItemSpan(maxLineSpan) }) {
-                        TextButton(onClick = { controller.requestSaleCatalog(); revision++ }) {
-                            Text(text(R.string.sale_retry))
-                        }
+                        QueryErrorState(
+                            text(R.string.sale_retry), active,
+                            Modifier.testTag("sale-load-error"),
+                            onRetry = {
+                                controller.requestSaleCatalog()
+                                revision++
+                            },
+                        )
                     }
                     val visible = if (dayComplete) emptyList() else if (submitted.isEmpty()) rows.filter {
                         it.time == recommendationSlot.toLocalTime()

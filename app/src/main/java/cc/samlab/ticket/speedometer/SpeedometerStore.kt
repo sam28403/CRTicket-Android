@@ -15,6 +15,7 @@ internal object SpeedometerStore {
     var speed by mutableStateOf<Double?>(null)
     var signal by mutableStateOf(false)
     var error by mutableStateOf(false)
+    var starting by mutableStateOf(false)
     private var file: AtomicFile? = null
     private val writer = Executors.newSingleThreadExecutor()
 
@@ -22,14 +23,16 @@ internal object SpeedometerStore {
     fun initialize(context: Context) {
         if (file != null) return
         file = AtomicFile(File(context.filesDir, "speedometer.json"))
-        history = runCatching {
+        val stored = runCatching {
             val array = JSONArray(file!!.openRead().bufferedReader().use { it.readText() })
-            List(array.length()) { decode(array.getJSONObject(it)) }.filter { it.canSave }
+            List(array.length()) { decode(array.getJSONObject(it)) }
         }.getOrDefault(emptyList())
+        history = stored.filter { it.canSave }
+        if (stored.any { it.points.isEmpty() }) persist(history, wait = false)
     }
 
     fun checkpoint() {
-        persist(listOfNotNull(current) + history, wait = false)
+        persist(listOfNotNull(current?.takeIf { it.points.isNotEmpty() }) + history, wait = false)
     }
 
     fun backup(context: Context): JSONArray {
@@ -40,10 +43,10 @@ internal object SpeedometerStore {
 
     fun importHistory(context: Context, rows: JSONArray) {
         initialize(context)
-        val imported = List(rows.length()) { decode(rows.getJSONObject(it)) }
+        val imported = List(rows.length()) { decode(rows.getJSONObject(it)) }.filter { it.canSave }
         val next = (history + imported).filter { it.id != current?.id }
             .distinctBy { it.id }.sortedByDescending { it.started }
-        persist(listOfNotNull(current) + next, wait = true)
+        persist(listOfNotNull(current?.takeIf { it.points.isNotEmpty() }) + next, wait = true)
         history = next
     }
 

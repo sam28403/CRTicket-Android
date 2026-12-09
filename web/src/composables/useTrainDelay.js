@@ -57,6 +57,7 @@ export function useTrainDelay(schedule, queryDelay = queryNativeDelay, available
       if (id !== generation || day !== trainQueryRange().today || error?.code === 'ERR_CANCELED') return
       if (cache.get(key)) timer = setTimeout(refresh, 10 * 60 * 1000)
       else displayEnabled.value = false
+      return false
     }
   }
 
@@ -92,7 +93,7 @@ export function useTrainDelay(schedule, queryDelay = queryNativeDelay, available
         enabled.value = true
         await nextTick()
       } else pending = refresh()
-      await pending
+      return await pending
     },
   }
 }

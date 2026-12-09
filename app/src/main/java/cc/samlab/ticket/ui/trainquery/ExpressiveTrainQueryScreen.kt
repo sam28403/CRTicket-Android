@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.QueryResultEmptyState
+import cc.samlab.ticket.ui.QueryFailureToast
 import cc.samlab.ticket.ui.components.AppSwitch
 import cc.samlab.ticket.ui.components.timetableScrollCacheWindow
 import cc.samlab.ticket.i18n.rememberAppText
@@ -49,6 +50,7 @@ internal fun ExpressiveTrainQueryScreen(
     val stops = result?.optJSONArray("stops")
     val count = stops?.length() ?: 0
     val error = state.optString("error")
+    QueryFailureToast(error.takeIf { count > 0 && !loading }.orEmpty(), active)
     val timing by rememberQueryTiming(state.optJSONObject("timing"), active)
     val operatingDays = state.optJSONArray("operatingDays")
     val international = result?.optString("dataset") == "international"
@@ -117,9 +119,6 @@ internal fun ExpressiveTrainQueryScreen(
                     ) {
                         if (loading) item(span = { GridItemSpan(maxLineSpan) }) {
                             LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(16.dp))
-                        }
-                        if (state.optString("error").isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                            Text(state.optString("error"), Modifier.padding(16.dp), color = colors.error)
                         }
                         if (count > 0 && ((state.optJSONArray("routeOptions")?.length() ?: 0) > 1 ||
                             (state.optJSONArray("timeZoneOptions")?.length() ?: 0) > 0)
@@ -197,7 +196,7 @@ internal fun ExpressiveTrainQueryScreen(
                             }
                         }
                         if (count > 0) {
-                            state.optJSONObject("route")?.let { route ->
+                            state.optJSONObject("route")?.takeIf { (it.optJSONArray("points")?.length() ?: 0) > 0 }?.let { route ->
                                 item(span = { GridItemSpan(maxLineSpan) }) { TrainQueryRouteMap(route, result!!.optString("train")) }
                             }
                             state.optJSONObject("nextRouting")?.takeIf { railfanEnabled }?.let { next ->
@@ -207,7 +206,7 @@ internal fun ExpressiveTrainQueryScreen(
                             }
                         }
                         if (result == null && !loading) {
-                            trainQueryDiscovery(controller, state, onNavigate)
+                            trainQueryDiscovery(controller, state, onNavigate, active)
                         }
                     }
                 }

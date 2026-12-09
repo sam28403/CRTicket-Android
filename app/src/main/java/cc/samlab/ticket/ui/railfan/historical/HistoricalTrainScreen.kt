@@ -166,6 +166,7 @@ internal fun HistoricalTrainScreen(
                             timetable != null && timetable.stops.isNotEmpty() -> HistoricalTrainResults(
                                 web, timetable, dark,
                                 error = if (queryFailed) text(R.string.historical_train_query_error) else null,
+                                active = active,
                             )
                             queryFailed -> QueryResultEmptyState(
                                 text(R.string.historical_train_query_error), active, onRetry = {

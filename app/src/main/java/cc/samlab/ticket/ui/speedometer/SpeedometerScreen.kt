@@ -39,7 +39,13 @@ internal fun SpeedometerScreen(
 ) {
     val context = LocalContext.current
     val uri = Uri.parse(location)
-    val page = uri.path.orEmpty().removePrefix(SPEED_ROUTE)
+    val requestedPage = uri.path.orEmpty().removePrefix(SPEED_ROUTE)
+    val finished = requestedPage == "/live" && SpeedometerStore.current == null &&
+        !SpeedometerStore.error && !SpeedometerStore.starting
+    val page = if (finished) "" else requestedPage
+    LaunchedEffect(active, finished) {
+        if (active && finished) onNavigate(SPEED_ROUTE)
+    }
     remember { SpeedometerStore.initialize(context); true }
     var permissionError by remember { mutableStateOf(false) }
     var gpsError by remember { mutableStateOf(false) }
@@ -65,12 +71,22 @@ internal fun SpeedometerScreen(
             return
         }
         if (SpeedometerStore.current == null) {
-            context.startForegroundService(Intent(context, SpeedometerService::class.java).apply {
-                putExtra("train", uri.getQueryParameter("train"))
-                putExtra("vehicle", uri.getQueryParameter("vehicle"))
-                putExtra("from", uri.getQueryParameter("from"))
-                putExtra("to", uri.getQueryParameter("to"))
-            })
+            SpeedometerStore.error = false
+            SpeedometerStore.starting = true
+            try {
+                context.startForegroundService(Intent(context, SpeedometerService::class.java).apply {
+                    putExtra("train", uri.getQueryParameter("train"))
+                    putExtra("vehicle", uri.getQueryParameter("vehicle"))
+                    putExtra("from", uri.getQueryParameter("from"))
+                    putExtra("to", uri.getQueryParameter("to"))
+                })
+            } catch (_: IllegalStateException) {
+                SpeedometerStore.error = true
+                SpeedometerStore.starting = false
+            } catch (_: SecurityException) {
+                SpeedometerStore.error = true
+                SpeedometerStore.starting = false
+            }
         }
         onNavigate("$SPEED_ROUTE/live")
     }
@@ -112,7 +128,7 @@ internal fun SpeedometerScreen(
                         if (android.os.Build.VERSION.SDK_INT >= 33) requested += Manifest.permission.POST_NOTIFICATIONS
                         permissions.launch(requested.toTypedArray())
                     }
-                    "/live" -> SpeedometerLive { onNavigate(SPEED_ROUTE) }
+                    "/live" -> SpeedometerLive(active) { onNavigate(SPEED_ROUTE) }
                     "/track" -> SpeedometerTrack(
                         SpeedometerStore.history.firstOrNull { it.id == uri.getQueryParameter("id") },
                         onChooseSource = { onNavigate("/settings/map") },

@@ -30,8 +30,6 @@ class NativeGeneratorController(
     internal var showPreview by mutableStateOf(true)
     internal var busy by mutableStateOf(false)
         private set
-    internal var error by mutableStateOf("")
-        private set
     private var currentJson = ""
     private var pendingOperation: String? = null
 
@@ -76,7 +74,8 @@ class NativeGeneratorController(
             if (value.optString("operation") == pendingOperation && pendingOperation != null) {
                 pendingOperation = null
                 busy = false
-                error = value.optString("error")
+                value.optString("error").takeIf { it.isNotBlank() && !activity.isDestroyed }
+                    ?.let { Toast.makeText(activity, it, Toast.LENGTH_LONG).show() }
             }
         }
     }
@@ -100,10 +99,13 @@ class NativeGeneratorController(
         if (!busy) dispatch(JSONObject().put("action", "change").put("ticket", JSONObject(json)))
     }
 
+    internal fun retryPreview() {
+        draft?.let { update(it.json().toString()) }
+    }
+
     internal fun action(action: String) {
         val draft = draft ?: return
         if (busy) return
-        error = ""
         if (action in listOf("pdf", "image") && !draft.validate()) {
             Toast.makeText(
                 activity,
@@ -116,7 +118,6 @@ class NativeGeneratorController(
         val operation = java.util.UUID.randomUUID().toString()
         pendingOperation = operation
         busy = true
-        error = ""
         persist(ticket.toString())
         dispatch(JSONObject().put("action", action).put("ticket", ticket).put("operation", operation))
     }

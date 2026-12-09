@@ -60,9 +60,11 @@ class StorageTimetableDeviceTest {
             database.performClick()
             compose.onNodeWithTag("storage-confirm").performClick()
             compose.waitUntil(10_000) {
-                compose.onAllNodesWithTag("storage-result").fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(
+                    hasText(context.getString(R.string.storage_timetable)) and hasClickAction(),
+                ).fetchSemanticsNodes().isEmpty()
             }
-            compose.onNodeWithTag("storage-result").performScrollTo().assertIsDisplayed()
+            compose.onNodeWithTag("storage-result").assertDoesNotExist()
             assertEquals("\"empty\"", action("exists"))
             assertEquals("\"retained\"", fixture.evaluate("localStorage.getItem('storage-timetable-test')"))
             fixture.capture("storage-timetable-cleared")

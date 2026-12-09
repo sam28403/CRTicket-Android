@@ -10,17 +10,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.speedometer.*
 
 @Composable
-internal fun SpeedometerLive(onBack: () -> Unit) {
+internal fun SpeedometerLive(active: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
     val record = SpeedometerStore.current
     var stop by remember { mutableStateOf(false) }
     if (record == null) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(if (SpeedometerStore.error) R.string.speed_start_error else R.string.speed_finished))
-            Button(onClick = onBack) { Text(stringResource(R.string.about_back)) }
+        if (SpeedometerStore.error) {
+            QueryErrorState(stringResource(R.string.speed_start_error), active, Modifier.fillMaxSize())
+        } else if (SpeedometerStore.starting) {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
         }
         return
     }

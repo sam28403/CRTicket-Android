@@ -35,7 +35,7 @@ class QueryEmptyStateDeviceTest {
             compose.waitUntil(10_000) {
                 fixture.evaluate("location.hash.includes('source=llt')") == "true"
             }
-            awaitTag("train-query-code")
+            awaitTag("train-query-code", enabled = true)
             compose.onNodeWithTag("train-query-code").performTextReplacement("g1")
             compose.onNodeWithTag("train-query-code").assertTextContains("G1")
             compose.onNodeWithTag("train-query-submit").performClick()
@@ -95,6 +95,35 @@ class QueryEmptyStateDeviceTest {
         }
     }
 
+    @Test fun trainTimeoutKeepsTheSameResultAndOmitsMissingRouteMap() {
+        val fixture = TabletPageFixture(compose)
+        try {
+            fixture.prepareEmptyStateResponses()
+            fixture.evaluate("window.emptyStateMode = 'loaded'")
+            fixture.navigate("/train?source=llt")
+            awaitTag("train-query-code", enabled = true)
+            compose.onNodeWithTag("train-query-code").performTextReplacement("G1")
+            compose.onNodeWithTag("train-query-submit").performClick()
+            awaitTag("train-query-summary")
+            compose.onNode(hasText("测试始发站", substring = true) and hasAnyAncestor(hasTestTag("train-query-summary")))
+                .assertExists()
+
+            fixture.evaluate("window.emptyStateMode = 'timeout'")
+            compose.onNodeWithTag("train-query-submit").performClick()
+            compose.waitUntil(10_000) { fixture.evaluate("window.emptyStateRequests") == "2" }
+            awaitTag("train-query-submit", enabled = true)
+            compose.onNodeWithTag("train-query-summary").assertIsDisplayed()
+            compose.onNodeWithTag("train-query-empty").assertDoesNotExist()
+            compose.onNodeWithText("查询超时，请稍后重试").assertDoesNotExist()
+            compose.onNodeWithTag("train-query-content").performScrollToNode(hasTestTag("train-query-export"))
+            compose.onNodeWithTag("train-query-content").performTouchInput { swipeUp() }
+            compose.onNodeWithText(fixture.activity.getString(R.string.train_map_title)).assertDoesNotExist()
+        } finally {
+            fixture.restoreEmptyStateHistory()
+            fixture.close()
+        }
+    }
+
     @Test fun vehicleFailureRetryAndEmptyResultPresentation() {
         val fixture = TabletPageFixture(compose)
         val failed = mutableStateOf(true)
@@ -134,12 +163,14 @@ class QueryEmptyStateDeviceTest {
         }
     }
 
-    private fun awaitTag(tag: String) {
+    private fun awaitTag(tag: String, enabled: Boolean = false) {
+        val tagged = hasTestTag(tag)
+        val expected = if (enabled) tagged and isEnabled() else tagged
         compose.waitUntil(15_000) {
             runCatching {
-                compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(expected).fetchSemanticsNodes().isNotEmpty()
             }.getOrDefault(false)
         }
-        compose.onNodeWithTag(tag).assertIsDisplayed()
+        compose.onNode(expected).assertIsDisplayed()
     }
 }

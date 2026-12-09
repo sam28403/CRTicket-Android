@@ -9,9 +9,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.ExpressiveEmptyState
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
@@ -108,7 +110,10 @@ internal fun LineQueryScreen(
                         stringResource(R.string.line_query_welcome), active,
                         Modifier.fillMaxWidth().weight(1f),
                     )
-                    error -> VehicleQueryMessage(R.string.line_query_error) { retry++ }
+                    error -> QueryErrorState(
+                        stringResource(R.string.line_query_error), active,
+                        Modifier.weight(1f).testTag("line-query-error"), onRetry = { retry++ },
+                    )
                     loading || loaded != selected -> Box(
                         Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center,
                     ) { CircularProgressIndicator() }

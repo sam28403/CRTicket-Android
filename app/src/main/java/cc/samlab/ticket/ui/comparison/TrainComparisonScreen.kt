@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
@@ -196,9 +197,11 @@ private fun TrainComparisonContent(
                 )
                 TrainComparisonSearch(input, { input = it }, data != null, ::search)
                 when {
-                    failed -> TextButton(onClick = { retry++ }) {
-                        Text(stringResource(R.string.train_comparison_error))
-                    }
+                    failed -> QueryErrorState(
+                        stringResource(R.string.train_comparison_error), active,
+                        Modifier.weight(1f).testTag("train-comparison-error"),
+                        onRetry = { retry++ },
+                    )
                     data == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
                     visibleIndices.isEmpty() -> Text(
                         stringResource(R.string.train_comparison_missing),

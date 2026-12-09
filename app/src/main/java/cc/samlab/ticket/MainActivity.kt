@@ -225,7 +225,7 @@ class MainActivity : AppCompatActivity() {
     private fun initialNotificationRoute(): String {
         val station = intent.getStringExtra(ArrivalNotifications.OPEN_STATION)
         val tracking = intent.getStringExtra(TrainTrackingNotifications.OPEN_TRACKING)
-        val speed = intent.getStringExtra(cc.samlab.ticket.speedometer.SpeedometerService.OPEN_RECORDING)
+        val speed = activeSpeedNotificationRoute(intent)
         return when {
             intent.getBooleanExtra(ManageStorageActivity.OPEN_STORAGE, false) -> "#/settings/storage"
             intent.getBooleanExtra(cc.samlab.ticket.sale.SaleReminderReceiver.OPEN_REMINDERS, false) ->
@@ -237,6 +237,10 @@ class MainActivity : AppCompatActivity() {
             else -> "#/home"
         }
     }
+
+    private fun activeSpeedNotificationRoute(intent: Intent): String? =
+        intent.getStringExtra(cc.samlab.ticket.speedometer.SpeedometerService.OPEN_RECORDING)
+            ?.takeIf { cc.samlab.ticket.speedometer.SpeedometerStore.current != null }
 
     private fun clearNotificationRoute() {
         intent.removeExtra(ManageStorageActivity.OPEN_STORAGE)
@@ -332,7 +336,7 @@ class MainActivity : AppCompatActivity() {
             intent.removeExtra(ArrivalNotifications.OPEN_STATION)
         }
         if (intent.getBooleanExtra(MonitorNotifications.OPEN_MONITOR, false)) navigateTo("/monitor")
-        intent.getStringExtra(cc.samlab.ticket.speedometer.SpeedometerService.OPEN_RECORDING)?.let {
+        activeSpeedNotificationRoute(intent)?.let {
             navigateTo(it, notification = true)
         }
         intent.getStringExtra(TrainTrackingNotifications.OPEN_TRACKING)?.let {

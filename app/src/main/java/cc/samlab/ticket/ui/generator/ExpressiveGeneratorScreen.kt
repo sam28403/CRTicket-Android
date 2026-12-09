@@ -103,11 +103,6 @@ private fun GeneratorForm(controller: NativeGeneratorController, draft: HistoryD
                 }
             }
         }
-        if (controller.error.isNotEmpty()) Text(
-            controller.error,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.testTag("generator-error"),
-        )
         GeneratorActions(controller)
         Spacer(Modifier.height(8.dp))
     }

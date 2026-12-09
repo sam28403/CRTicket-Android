@@ -150,7 +150,7 @@ class NativeHistoryController(
             if (!closed && pendingOperation == operation) {
                 pendingOperation = null
                 ui.busy = false
-                ui.error = appString(R.string.history_error_timeout)
+                showMutationFailure(appString(R.string.history_error_timeout))
             }
         }, 60_000)
     }
@@ -172,8 +172,15 @@ class NativeHistoryController(
             if (value.optBoolean("success")) {
                 ui.deleting = null
                 ui.closeDetail()
-            } else ui.error = value.optString("message", appString(R.string.settings_operation_failed))
+            } else showMutationFailure(
+                value.optString("message").ifBlank { appString(R.string.settings_operation_failed) },
+            )
         }
+    }
+
+    private fun showMutationFailure(message: String) {
+        ui.error = message
+        if (!activity.isDestroyed) Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
     }
 
     private fun dispatch(detail: JSONObject) {

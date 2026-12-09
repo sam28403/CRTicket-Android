@@ -99,7 +99,6 @@ internal fun SpeedometerSetup(
                         if (SpeedometerStore.current != null) FilledTonalButton(
                             onClick = { navigate("$SPEED_ROUTE/live") }, modifier = Modifier.fillMaxWidth(),
                         ) { Text(stringResource(R.string.speed_return)) }
-                        if (SpeedometerStore.error) Text(stringResource(R.string.speed_start_error), color = MaterialTheme.colorScheme.error)
                     }
                 }
             }

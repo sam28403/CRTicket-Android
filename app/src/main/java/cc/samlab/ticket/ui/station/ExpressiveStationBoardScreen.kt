@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.QueryResultEmptyState
+import cc.samlab.ticket.ui.QueryFailureToast
 import cc.samlab.ticket.ui.home.homeColorScheme
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -34,6 +35,7 @@ internal fun ExpressiveStationBoardScreen(
     val rows = controller.tabs[tab].orEmpty()
     val hasTrains = controller.tabs[StationTab.ALL].orEmpty().isNotEmpty()
     val failed = !controller.loading && controller.error.isNotEmpty() && !hasTrains
+    QueryFailureToast(controller.error.takeIf { hasTrains && !controller.loading }.orEmpty(), active)
     val textResources = rememberAppText()
     val timing by rememberStationBoardTiming(rows, active, controller.vientiane)
     val index = timing.currentIndex
@@ -53,11 +55,6 @@ internal fun ExpressiveStationBoardScreen(
                     StationBoardHeader(controller, embedded, onBack)
                     if (controller.loading) LinearWavyProgressIndicator(
                         Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag("station-loading"),
-                    )
-                    if (controller.error.isNotEmpty() && hasTrains) Text(
-                        controller.error,
-                        Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
-                        color = colors.error,
                     )
                     if (controller.date.isNotEmpty()) {
                         StationBoardToolbar(
@@ -99,7 +96,7 @@ internal fun ExpressiveStationBoardScreen(
                         Modifier.weight(1f),
                     )
                 } else if (!controller.loading) {
-                    StationBoardDiscovery(controller, onNavigate, Modifier.weight(1f))
+                    StationBoardDiscovery(controller, onNavigate, Modifier.weight(1f), active)
                 }
             }
         }

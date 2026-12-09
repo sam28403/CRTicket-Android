@@ -55,11 +55,13 @@ class SpeedRecordingTest {
         assertEquals("25:00:00", recordingTime(90_000_000))
     }
 
-    @Test fun recordingsRequireAtLeastOneMinuteOfActiveTime() {
-        assertFalse(journey().copy(elapsed = 0).canSave)
-        assertFalse(journey().copy(elapsed = 59_999).canSave)
-        assertTrue(journey().copy(elapsed = 60_000).canSave)
-        assertTrue(journey().copy(elapsed = 60_001).canSave)
+    @Test fun recordingsRequireAtLeastOneMinuteOfActiveTimeAndALocationPoint() {
+        val track = journey().append(SpeedPoint(0.0, 0.0, 1000, 0))
+        assertFalse(track.copy(elapsed = 0).canSave)
+        assertFalse(track.copy(elapsed = 59_999).canSave)
+        assertFalse(journey().copy(elapsed = 60_000).canSave)
+        assertTrue(track.copy(elapsed = 60_000).canSave)
+        assertTrue(track.copy(elapsed = 60_001).canSave)
     }
 
     private fun journey() = SpeedRecording("test", "G1", "北京南", "上海虹桥", 0)

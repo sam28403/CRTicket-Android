@@ -1,6 +1,7 @@
 package cc.samlab.ticket.ui.settings
 
 import android.webkit.WebView
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,8 +21,6 @@ internal class StorageController(
     var busy by mutableStateOf(false)
         private set
     var loaded by mutableStateOf(false)
-        private set
-    var message by mutableStateOf("")
         private set
     private var webReady = false
     private var pendingOperation: Set<StorageKind>? = null
@@ -48,7 +47,6 @@ internal class StorageController(
         }
         if (busy) return
         busy = true
-        message = ""
         selected = kinds
         val id = "storage:${++requestId}"
         val action = if (StorageKind.TIMETABLE in kinds) "clear" else "snapshot"
@@ -88,9 +86,11 @@ internal class StorageController(
                 result.onSuccess {
                     snapshot = it
                     loaded = true
-                    if (kinds.isNotEmpty()) message = activity.getString(R.string.storage_done)
+                    if (kinds.isNotEmpty()) {
+                        Toast.makeText(activity, R.string.storage_done, Toast.LENGTH_SHORT).show()
+                    }
                 }.onFailure {
-                    message = activity.getString(R.string.settings_operation_failed)
+                    showFailure()
                 }
                 busy = false
             }
@@ -100,7 +100,13 @@ internal class StorageController(
     private fun fail() {
         requestId++
         busy = false
-        message = activity.getString(R.string.settings_operation_failed)
+        showFailure()
+    }
+
+    private fun showFailure() {
+        if (!activity.isDestroyed) {
+            Toast.makeText(activity, R.string.settings_operation_failed, Toast.LENGTH_SHORT).show()
+        }
     }
 
     fun close() {

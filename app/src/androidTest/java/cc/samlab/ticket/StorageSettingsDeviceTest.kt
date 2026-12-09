@@ -58,9 +58,10 @@ class StorageSettingsDeviceTest {
             compose.onNodeWithTag("storage-confirm").performClick()
             compose.waitUntil(10_000) { !line.exists() }
             compose.waitUntil(10_000) {
-                compose.onAllNodes(hasText(context.getString(R.string.storage_vehicle_photos)) and hasClickAction())
-                    .fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(hasText(context.getString(R.string.storage_lines)) and hasClickAction())
+                    .fetchSemanticsNodes().isEmpty()
             }
+            compose.onNodeWithTag("storage-result").assertDoesNotExist()
             assertTrue(share.exists())
             assertTrue(export.exists())
             assertTrue(photo.exists())

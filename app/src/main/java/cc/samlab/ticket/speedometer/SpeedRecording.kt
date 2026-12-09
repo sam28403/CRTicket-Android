@@ -20,7 +20,7 @@ internal data class SpeedRecording(
     val points: List<SpeedPoint> = emptyList(),
     val vehicle: String = "",
 ) {
-    val canSave: Boolean get() = elapsed >= 60_000
+    val canSave: Boolean get() = elapsed >= 60_000 && points.isNotEmpty()
     val average: Double get() = if (elapsed > 0) meters * 3600 / elapsed else 0.0
 }
 

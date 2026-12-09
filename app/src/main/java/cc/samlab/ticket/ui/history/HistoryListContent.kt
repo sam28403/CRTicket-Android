@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.ExpressiveEmptyState
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.ui.trainlist.TrainListRefreshIndicator
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,6 +33,13 @@ internal fun HistoryListContent(
 ) {
     val textResources = rememberAppText()
     val colors = MaterialTheme.colorScheme
+    if (!controller.loading && controller.error.isNotBlank() && rows.isEmpty()) {
+        QueryErrorState(
+            controller.error, visible, Modifier.fillMaxSize().testTag("history-read-error"),
+            onRetry = { controller.action("refresh") },
+        )
+        return
+    }
     val pull = rememberPullToRefreshState()
     PullToRefreshBox(
         isRefreshing = controller.loading,

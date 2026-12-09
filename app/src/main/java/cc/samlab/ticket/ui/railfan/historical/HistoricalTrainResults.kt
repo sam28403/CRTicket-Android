@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryFailureToast
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.trainquery.QueryStopHighlight
 import cc.samlab.ticket.ui.trainquery.TrainQueryRouteMap
@@ -29,7 +30,9 @@ internal fun HistoricalTrainResults(
     timetable: HistoricalTimetable,
     dark: Boolean,
     error: String?,
+    active: Boolean = true,
 ) {
+    QueryFailureToast(error.orEmpty(), active)
     val stops = timetable.stops
     val route by produceState<JSONObject?>(null, web, stops) {
         val updated = buildRoute(web, stops)
@@ -42,9 +45,6 @@ internal fun HistoricalTrainResults(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
         modifier = Modifier.fillMaxSize().testTag("historical-train-results"),
     ) {
-        if (error != null) item(span = { GridItemSpan(maxLineSpan) }) {
-            Text(error, Modifier.padding(8.dp), color = MaterialTheme.colorScheme.error)
-        }
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
                 Text(
@@ -60,7 +60,7 @@ internal fun HistoricalTrainResults(
         items(stops.size, key = { it }) { index ->
             TrainQueryStopCard(stops[index], index, stops.size, QueryStopHighlight.NONE, dark, onNavigate = null)
         }
-        route?.let { map ->
+        route?.takeIf { (it.optJSONArray("points")?.length() ?: 0) > 0 }?.let { map ->
             item(key = "route-map", span = { GridItemSpan(maxLineSpan) }) {
                 TrainQueryRouteMap(map, timetable.train, R.string.historical_train_map_disclaimer)
             }

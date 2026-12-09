@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.QueryErrorState
 import cc.samlab.ticket.BuildConfig
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
@@ -95,16 +96,10 @@ internal fun QuizScreen(
                 )
                 val session = state.session
                 when {
-                    state.failed -> Column(
-                        Modifier.fillMaxWidth().weight(1f),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Text(stringResource(R.string.quiz_error))
-                        TextButton(onClick = { scope.launch { state.load(quizToday()) } }) {
-                            Text(stringResource(R.string.action_retry))
-                        }
-                    }
+                    state.failed -> QueryErrorState(
+                        stringResource(R.string.quiz_error), active, Modifier.weight(1f).testTag("quiz-error"),
+                        onRetry = { scope.launch { state.load(quizToday()) } },
+                    )
                     session == null || state.resetting -> Box(
                         Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center,
                     ) {
@@ -151,4 +146,3 @@ internal fun QuizScreen(
         }
     }
 }
-
