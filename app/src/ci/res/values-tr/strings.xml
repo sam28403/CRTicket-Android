@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="failure_debug">Debug</string>
-    <string name="failure_test_main">Simulate main thread crash</string>
-    <string name="failure_test_worker">Simulate background thread crash</string>
-    <string name="failure_test_anr">Simulate unresponsive app</string>
-    <string name="settings_developer">Developer options</string>
-    <string name="debug_tickets_title">Generate sample tickets</string>
-    <string name="debug_tickets_count">Count</string>
-    <string name="debug_tickets_generate">Generate</string>
-    <string name="debug_tickets_empty">No tickets generated yet</string>
-    <string name="debug_tickets_success">Generated %1$d tickets</string>
-    <string name="debug_tickets_failed">Generation failed</string>
+    <string name="failure_debug">Hata ayıklama</string>
+    <string name="failure_test_main">Ana iş parçacığının çökmesini simüle edin</string>
+    <string name="failure_test_worker">Arka planda iş parçacığı çökmesini simüle et</string>
+    <string name="failure_test_anr">Yanıt vermeyen uygulamayı simüle edin</string>
+    <string name="settings_developer">Geliştirici seçenekleri</string>
+    <string name="debug_tickets_title">Örnek biletler oluştur</string>
+    <string name="debug_tickets_count">Saymak</string>
+    <string name="debug_tickets_generate">Oluştur</string>
+    <string name="debug_tickets_empty">Henüz bilet oluşturulmadı</string>
+    <string name="debug_tickets_success">%1$d biletleri oluşturuldu</string>
+    <string name="debug_tickets_failed">Oluşturma başarısız oldu</string>
     <string name="llt_settings_group">LuLuTong data</string>
     <string name="llt_auto_update">Automatically update LuLuTong data</string>
     <string name="llt_import_title">Import LuLuTong database</string>

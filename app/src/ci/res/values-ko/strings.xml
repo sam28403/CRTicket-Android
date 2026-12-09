@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="failure_debug">Debug</string>
-    <string name="failure_test_main">Simulate main thread crash</string>
-    <string name="failure_test_worker">Simulate background thread crash</string>
-    <string name="failure_test_anr">Simulate unresponsive app</string>
-    <string name="settings_developer">Developer options</string>
-    <string name="debug_tickets_title">Generate sample tickets</string>
-    <string name="debug_tickets_count">Count</string>
-    <string name="debug_tickets_generate">Generate</string>
-    <string name="debug_tickets_empty">No tickets generated yet</string>
-    <string name="debug_tickets_success">Generated %1$d tickets</string>
-    <string name="debug_tickets_failed">Generation failed</string>
+    <string name="failure_debug">디버그</string>
+    <string name="failure_test_main">메인 스레드 충돌 시뮬레이션</string>
+    <string name="failure_test_worker">백그라운드 스레드 충돌 시뮬레이션</string>
+    <string name="failure_test_anr">응답하지 않는 앱 시뮬레이션</string>
+    <string name="settings_developer">개발자 옵션</string>
+    <string name="debug_tickets_title">샘플 티켓 생성</string>
+    <string name="debug_tickets_count">세다</string>
+    <string name="debug_tickets_generate">생성하다</string>
+    <string name="debug_tickets_empty">아직 생성된 티켓이 없습니다.</string>
+    <string name="debug_tickets_success">%1$d 티켓 생성됨</string>
+    <string name="debug_tickets_failed">생성 실패</string>
     <string name="llt_settings_group">LuLuTong data</string>
     <string name="llt_auto_update">Automatically update LuLuTong data</string>
     <string name="llt_import_title">Import LuLuTong database</string>

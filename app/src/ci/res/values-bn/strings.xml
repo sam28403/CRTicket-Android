@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="failure_debug">Debug</string>
-    <string name="failure_test_main">Simulate main thread crash</string>
-    <string name="failure_test_worker">Simulate background thread crash</string>
-    <string name="failure_test_anr">Simulate unresponsive app</string>
-    <string name="settings_developer">Developer options</string>
-    <string name="debug_tickets_title">Generate sample tickets</string>
-    <string name="debug_tickets_count">Count</string>
-    <string name="debug_tickets_generate">Generate</string>
-    <string name="debug_tickets_empty">No tickets generated yet</string>
-    <string name="debug_tickets_success">Generated %1$d tickets</string>
-    <string name="debug_tickets_failed">Generation failed</string>
+    <string name="failure_debug">ডিবাগ</string>
+    <string name="failure_test_main">প্রধান থ্রেড ক্র্যাশ অনুকরণ</string>
+    <string name="failure_test_worker">পটভূমি থ্রেড ক্র্যাশ অনুকরণ</string>
+    <string name="failure_test_anr">প্রতিক্রিয়াশীল অ্যাপ্লিকেশন অনুকরণ</string>
+    <string name="settings_developer">বিকাশকারী বিকল্প</string>
+    <string name="debug_tickets_title">নমুনা টিকিট তৈরি করুন</string>
+    <string name="debug_tickets_count">গণনা</string>
+    <string name="debug_tickets_generate">তৈরি করুন</string>
+    <string name="debug_tickets_empty">এখনো কোনো টিকিট জেনারেট হয়নি</string>
+    <string name="debug_tickets_success">%1$d টিকিট তৈরি করা হয়েছে</string>
+    <string name="debug_tickets_failed">জেনারেশন ব্যর্থ হয়েছে</string>
     <string name="llt_settings_group">LuLuTong data</string>
     <string name="llt_auto_update">Automatically update LuLuTong data</string>
     <string name="llt_import_title">Import LuLuTong database</string>

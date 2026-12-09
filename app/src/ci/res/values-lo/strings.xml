@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="failure_debug">Debug</string>
-    <string name="failure_test_main">Simulate main thread crash</string>
-    <string name="failure_test_worker">Simulate background thread crash</string>
-    <string name="failure_test_anr">Simulate unresponsive app</string>
-    <string name="settings_developer">Developer options</string>
-    <string name="debug_tickets_title">Generate sample tickets</string>
-    <string name="debug_tickets_count">Count</string>
-    <string name="debug_tickets_generate">Generate</string>
-    <string name="debug_tickets_empty">No tickets generated yet</string>
-    <string name="debug_tickets_success">Generated %1$d tickets</string>
-    <string name="debug_tickets_failed">Generation failed</string>
+    <string name="failure_debug">ດີບັກ</string>
+    <string name="failure_test_main">ຈຳລອງການຂັດຂ້ອງຂອງກະທູ້ຫຼັກ</string>
+    <string name="failure_test_worker">ຈຳລອງການຂັດຂ້ອງກະທູ້ພື້ນຫຼັງ</string>
+    <string name="failure_test_anr">ຈຳລອງແອັບທີ່ບໍ່ຕອບສະໜອງ</string>
+    <string name="settings_developer">ຕົວເລືອກນັກພັດທະນາ</string>
+    <string name="debug_tickets_title">ສ້າງປີ້ຕົວຢ່າງ</string>
+    <string name="debug_tickets_count">ນັບ</string>
+    <string name="debug_tickets_generate">ສ້າງ</string>
+    <string name="debug_tickets_empty">ບໍ່​ມີ​ການ​ສ້າງ​ປີ້​ເທື່ອ</string>
+    <string name="debug_tickets_success">ສ້າງປີ້ %1$d</string>
+    <string name="debug_tickets_failed">ການຜະລິດລົ້ມເຫລວ</string>
     <string name="llt_settings_group">LuLuTong data</string>
     <string name="llt_auto_update">Automatically update LuLuTong data</string>
     <string name="llt_import_title">Import LuLuTong database</string>

@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="failure_debug">Debug</string>
-    <string name="failure_test_main">Simulate main thread crash</string>
-    <string name="failure_test_worker">Simulate background thread crash</string>
-    <string name="failure_test_anr">Simulate unresponsive app</string>
-    <string name="settings_developer">Developer options</string>
-    <string name="debug_tickets_title">Generate sample tickets</string>
-    <string name="debug_tickets_count">Count</string>
-    <string name="debug_tickets_generate">Generate</string>
-    <string name="debug_tickets_empty">No tickets generated yet</string>
-    <string name="debug_tickets_success">Generated %1$d tickets</string>
-    <string name="debug_tickets_failed">Generation failed</string>
+    <string name="failure_debug">تصحيح</string>
+    <string name="failure_test_main">محاكاة تحطم الموضوع الرئيسي</string>
+    <string name="failure_test_worker">محاكاة تحطم موضوع الخلفية</string>
+    <string name="failure_test_anr">محاكاة التطبيق غير المستجيب</string>
+    <string name="settings_developer">خيارات المطور</string>
+    <string name="debug_tickets_title">إنشاء تذاكر عينة</string>
+    <string name="debug_tickets_count">عدد</string>
+    <string name="debug_tickets_generate">يولد</string>
+    <string name="debug_tickets_empty">لم يتم إنشاء أي تذاكر حتى الآن</string>
+    <string name="debug_tickets_success">تم إنشاء تذاكر %1$d</string>
+    <string name="debug_tickets_failed">فشل الجيل</string>
     <string name="llt_settings_group">LuLuTong data</string>
     <string name="llt_auto_update">Automatically update LuLuTong data</string>
     <string name="llt_import_title">Import LuLuTong database</string>
