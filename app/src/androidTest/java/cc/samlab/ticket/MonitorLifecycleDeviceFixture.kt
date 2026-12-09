@@ -76,7 +76,10 @@ class MonitorLifecycleDeviceFixture(private val instrumentation: Instrumentation
         return alpha
     }
 
-    fun commitBack() = onMain { requireNotNull(activity).onBackPressedDispatcher.onBackPressed() }
+    fun commitBack(times: Int = 1) = onMain {
+        val dispatcher = requireNotNull(activity).onBackPressedDispatcher
+        repeat(times) { dispatcher.onBackPressed() }
+    }
 
     fun evaluate(script: String): String {
         val completed = CountDownLatch(1)

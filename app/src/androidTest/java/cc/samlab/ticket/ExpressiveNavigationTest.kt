@@ -198,6 +198,39 @@ class ExpressiveNavigationTest {
         awaitRoute("/settings")
     }
 
+    @Test fun twoButtonBackEventsInTheSameFramePopBothPages() = fixture.withSnapshot {
+        navigate("/settings")
+        navigate("/about")
+        fixture.commitBack(times = 2)
+        assertRapidBackReachedHome()
+    }
+
+    @Test fun aSecondGestureCanCommitWhileTheFirstReleaseIsAnimating() = fixture.withSnapshot {
+        navigate("/settings")
+        navigate("/about")
+        compose.mainClock.autoAdvance = false
+        try {
+            repeat(2) {
+                fixture.predictiveBack(null)
+                fixture.predictiveBack(0.8f)
+                compose.mainClock.advanceTimeBy(48)
+                fixture.commitBack()
+                compose.mainClock.advanceTimeBy(64)
+            }
+            compose.mainClock.advanceTimeBy(1_000)
+        } finally {
+            compose.mainClock.autoAdvance = true
+        }
+        assertRapidBackReachedHome()
+    }
+
+    private fun assertRapidBackReachedHome() {
+        awaitRoute("/home")
+        compose.onNodeWithTag("navigation-page:/home").assertExists()
+        compose.onNodeWithTag("navigation-page:/settings").assertDoesNotExist()
+        compose.onNodeWithTag("navigation-page:/about").assertDoesNotExist()
+    }
+
     private fun navigate(route: String) {
         fixture.await("Router was not ready") {
             fixture.evaluate("typeof window.crticketNavigate === 'function'") == "true"

@@ -1,7 +1,9 @@
 package cc.samlab.ticket.ui.navigation
 
 import android.annotation.SuppressLint
-import androidx.activity.compose.PredictiveBackHandler
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -62,7 +64,8 @@ internal fun ExpressiveNavHost(
     }
     val stack by composeNavigator.backStack.collectAsState()
     val current = stack.lastOrNull()
-    val motion = remember(nav) { ExpressiveNavigationMotion(nav, composeNavigator) }
+    val motionScope = rememberCoroutineScope()
+    val motion = remember(nav) { ExpressiveNavigationMotion(nav, composeNavigator, motionScope) }
     val savedState = rememberSaveableStateHolder()
     val callback by rememberUpdatedState(onDestination)
     val latestContent by rememberUpdatedState(content)
@@ -93,8 +96,23 @@ internal fun ExpressiveNavHost(
         largeScreen,
         stack.getOrNull(stack.lastIndex - 1)?.let(ExpressiveRoutes::location),
     )
-    PredictiveBackHandler(enabled = canPop) { events ->
-        motion.back { onProgress -> events.collect { onProgress(it) } }
+    val dispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
+    val isLargeScreen by rememberUpdatedState(largeScreen)
+    val backCallback = remember(motion) {
+        object : OnBackPressedCallback(false) {
+            override fun handleOnBackStarted(backEvent: BackEventCompat) = motion.startBack(isLargeScreen)
+            override fun handleOnBackProgressed(backEvent: BackEventCompat) = motion.progressBack(backEvent)
+            override fun handleOnBackCancelled() = motion.cancelBack()
+            override fun handleOnBackPressed() = motion.commitBack(isLargeScreen)
+        }
+    }
+    SideEffect { backCallback.isEnabled = canPop }
+    DisposableEffect(dispatcher, lifecycle, backCallback) {
+        dispatcher.addCallback(lifecycle, backCallback)
+        onDispose {
+            backCallback.remove()
+            motion.disposeBack()
+        }
     }
     Box(
         Modifier.fillMaxSize().clipToBounds()

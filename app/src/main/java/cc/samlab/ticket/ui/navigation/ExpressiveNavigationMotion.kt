@@ -16,18 +16,17 @@ import androidx.compose.ui.unit.IntSize
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.ComposeNavigator
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 
 /** Owns the clock: a committed gesture always gets a fresh system-length release phase. */
 internal class ExpressiveNavigationMotion(
     private val nav: NavHostController,
     private val navigator: ComposeNavigator,
+    private val scope: CoroutineScope,
 ) {
     var scene by mutableStateOf<NavigationScene?>(null)
         private set
@@ -37,7 +36,9 @@ internal class ExpressiveNavigationMotion(
     var density = 1f
     var scrim = 0.8f
     private var normalJob: Job? = null
-    private var settling = false
+    private var gesture: BackGesture? = null
+    private var settleJob: Job? = null
+    private var finishSettle: (() -> Unit)? = null
     private val pendingCompletions = mutableSetOf<NavBackStackEntry>()
 
     private fun completeTransitions(vararg entries: NavBackStackEntry) {
@@ -69,11 +70,22 @@ internal class ExpressiveNavigationMotion(
 
     suspend fun navigate(stack: List<NavBackStackEntry>, system: SystemRouteAnimations) {
         val destination = stack.lastOrNull() ?: return
+        if (settleJob != null && scene?.outgoing?.id != destination.id) {
+            finishBackAnimation()
+        }
+        val active = gesture
+        if (active != null && active.outgoing.id != destination.id) {
+            disposeGesture()
+            if (active.lastEvent != null) {
+                scene = null
+                pendingCompletions.addAll(listOf(active.outgoing, active.incoming))
+            }
+        }
         val source = shown
         val next = pendingScene(stack, system)
         shown = destination
         if (source == null || source.id == destination.id) {
-            navigator.onTransitionComplete(destination)
+            completeTransitions(destination)
             return
         }
         normalJob = currentCoroutineContext()[Job]
@@ -96,90 +108,151 @@ internal class ExpressiveNavigationMotion(
         }
     }
 
-    suspend fun back(collect: suspend (suspend (BackEventCompat) -> Unit) -> Unit) =
-        runBack(collect)
+    private class BackGesture(
+        val outgoing: NavBackStackEntry,
+        val incoming: NavBackStackEntry,
+    ) {
+        val velocityTracker: VelocityTracker = VelocityTracker.obtain()
+        var firstY = 0f
+        var downTime = 0L
+        var lastEvent: BackEventCompat? = null
+    }
 
-    private suspend fun runBack(collect: suspend (suspend (BackEventCompat) -> Unit) -> Unit) {
-        if (settling) {
-            collect { }
+    private fun previousBackEntry(largeScreen: Boolean): NavBackStackEntry? =
+        nav.previousBackStackEntry?.takeIf {
+            WideNavigationPolicy.canPop(largeScreen, ExpressiveRoutes.location(it))
+        }
+
+    fun startBack(largeScreen: Boolean) {
+        // A new gesture selects its entries after any confirmed back has popped.
+        finishBackAnimation()
+        val outgoing = nav.currentBackStackEntry ?: return
+        val incoming = previousBackEntry(largeScreen) ?: return
+        gesture = BackGesture(outgoing, incoming)
+    }
+
+    fun progressBack(event: BackEventCompat) {
+        val active = gesture ?: return
+        val eventTime = event.frameTimeMillis.takeIf { it > 0 } ?: SystemClock.uptimeMillis()
+        if (active.lastEvent == null) {
+            normalJob?.cancel()
+            shown = active.outgoing
+            active.firstY = event.touchY
+            active.downTime = eventTime
+            navigator.prepareForTransition(active.outgoing)
+            navigator.prepareForTransition(active.incoming)
+        }
+        // Shell measures interpolated progress using event timestamps, not dispatch latency.
+        val movement = MotionEvent.obtain(
+            active.downTime, eventTime,
+            MotionEvent.ACTION_MOVE, ExpressiveRouteMotion.gestureProgress(event.progress) * 100f,
+            0f, 0,
+        )
+        active.velocityTracker.addMovement(movement)
+        movement.recycle()
+        active.lastEvent = event
+        val (closing, entering) = ExpressiveRouteMotion.preview(
+            event.progress, event.swipeEdge, event.touchY - active.firstY,
+            size.width.toFloat(), size.height.toFloat(), density, scrim,
+        )
+        scene = NavigationScene(
+            active.outgoing, active.incoming, closing, entering, back = true, predictive = true,
+        )
+    }
+
+    fun commitBack(largeScreen: Boolean) {
+        finishBackAnimation()
+        val active = gesture
+        val event = active?.lastEvent
+        val preview = scene?.takeIf { it.predictive }
+        if (active == null || event == null || preview == null) {
+            disposeGesture()
+            val outgoing = nav.currentBackStackEntry
+            if (outgoing != null && previousBackEntry(largeScreen) != null && nav.popBackStack()) {
+                // Two synchronous button presses can skip composing the intermediate entry.
+                if (outgoing.id == shown?.id || outgoing.id == scene?.outgoing?.id ||
+                    outgoing.id == scene?.incoming?.id
+                ) {
+                    pendingCompletions.add(outgoing)
+                } else {
+                    navigator.onTransitionComplete(outgoing)
+                }
+            }
             return
         }
-        val outgoing = nav.currentBackStackEntry ?: return
-        val incoming = nav.previousBackStackEntry ?: return
-        var firstY: Float? = null
-        var lastEvent: BackEventCompat? = null
-        var downTime = 0L
-        val velocityTracker = VelocityTracker.obtain()
-        try {
-            collect { event ->
-                if (firstY == null) {
-                    normalJob?.cancel()
-                    firstY = event.touchY
-                    downTime = event.frameTimeMillis.takeIf { it > 0 } ?: SystemClock.uptimeMillis()
-                    navigator.prepareForTransition(outgoing)
-                    navigator.prepareForTransition(incoming)
-                }
-                // Shell measures interpolated progress using event timestamps, not dispatch latency.
-                val movement = MotionEvent.obtain(
-                    downTime, event.frameTimeMillis.takeIf { it > 0 } ?: SystemClock.uptimeMillis(),
-                    MotionEvent.ACTION_MOVE, ExpressiveRouteMotion.gestureProgress(event.progress) * 100f,
-                    0f, 0,
+
+        active.velocityTracker.computeCurrentVelocity(1_000)
+        val velocity = active.velocityTracker.xVelocity / 100f
+        disposeGesture()
+        animateBack(active, commit = true) {
+            Animatable(0f).animateTo(
+                ExpressiveRouteMotion.CommitDuration.toFloat(),
+                tween(ExpressiveRouteMotion.CommitDuration, easing = LinearEasing),
+            ) {
+                val (closing, entering) = ExpressiveRouteMotion.commit(
+                    value, preview.closing, preview.entering, density, velocity,
+                    event.progress, size.width.toFloat(), size.height.toFloat(),
                 )
-                velocityTracker.addMovement(movement)
-                movement.recycle()
-                lastEvent = event
-                val (closing, entering) = ExpressiveRouteMotion.preview(
-                    event.progress, event.swipeEdge, event.touchY - requireNotNull(firstY),
-                    size.width.toFloat(), size.height.toFloat(), density, scrim,
-                )
-                scene = NavigationScene(outgoing, incoming, closing, entering, back = true, predictive = true)
-            }
-            val preview = scene?.takeIf { it.predictive }
-            if (preview != null) {
-                settling = true
-                velocityTracker.computeCurrentVelocity(1_000)
-                val velocity = velocityTracker.xVelocity / 100f
-                Animatable(0f).animateTo(
-                    ExpressiveRouteMotion.CommitDuration.toFloat(),
-                    tween(ExpressiveRouteMotion.CommitDuration, easing = LinearEasing),
-                ) {
-                    val (closing, entering) = ExpressiveRouteMotion.commit(
-                        value, preview.closing, preview.entering, density, velocity,
-                        lastEvent?.progress ?: 0f, size.width.toFloat(), size.height.toFloat(),
-                    )
-                    scene = preview.copy(closing = closing, entering = entering)
-                }
-                shown = incoming
-                scene = null
-            }
-            nav.popBackStack()
-        } catch (cancelled: CancellationException) {
-            val preview = scene?.takeIf { it.predictive }
-            if (preview != null) withContext(NonCancellable) {
-                settling = true
-                // Same critically damped spring as framework BackProgressAnimator.
-                val event = lastEvent
-                Animatable(event?.progress ?: 0f).animateTo(
-                    0f, spring(dampingRatio = 1f, stiffness = 1_500f, visibilityThreshold = 0.0001f),
-                ) {
-                    val (closing, entering) = ExpressiveRouteMotion.preview(
-                        value, event?.swipeEdge ?: BackEventCompat.EDGE_LEFT,
-                        (event?.touchY ?: 0f) - (firstY ?: 0f),
-                        size.width.toFloat(), size.height.toFloat(), density, scrim,
-                    )
-                    scene = preview.copy(
-                        closing = closing, entering = entering,
-                    )
-                }
-                scene = null
-            }
-        } finally {
-            velocityTracker.recycle()
-            settling = false
-            // A button back starts an ordinary pop; that animation owns completion.
-            if (firstY != null) withContext(NonCancellable + Dispatchers.Main.immediate) {
-                completeTransitions(outgoing, incoming)
+                scene = preview.copy(closing = closing, entering = entering)
             }
         }
+    }
+
+    fun cancelBack() {
+        val active = gesture ?: return
+        val event = active.lastEvent
+        val preview = scene?.takeIf { it.predictive }
+        disposeGesture()
+        if (event == null || preview == null) return
+        animateBack(active, commit = false) {
+            // Same critically damped spring as framework BackProgressAnimator.
+            Animatable(event.progress).animateTo(
+                0f, spring(dampingRatio = 1f, stiffness = 1_500f, visibilityThreshold = 0.0001f),
+            ) {
+                val (closing, entering) = ExpressiveRouteMotion.preview(
+                    value, event.swipeEdge, event.touchY - active.firstY,
+                    size.width.toFloat(), size.height.toFloat(), density, scrim,
+                )
+                scene = preview.copy(closing = closing, entering = entering)
+            }
+        }
+    }
+
+    private fun animateBack(active: BackGesture, commit: Boolean, animation: suspend () -> Unit) {
+        finishSettle = {
+            scene = null
+            if (commit && nav.currentBackStackEntry?.id == active.outgoing.id &&
+                nav.previousBackStackEntry?.id == active.incoming.id
+            ) {
+                shown = active.incoming
+                nav.popBackStack()
+            }
+            completeTransitions(active.outgoing, active.incoming)
+        }
+        settleJob = scope.launch {
+            animation()
+            settleJob = null
+            finishBackAnimation()
+        }
+    }
+
+    private fun finishBackAnimation() {
+        settleJob?.cancel()
+        settleJob = null
+        val finish = finishSettle
+        finishSettle = null
+        finish?.invoke()
+    }
+
+    private fun disposeGesture() {
+        gesture?.velocityTracker?.recycle()
+        gesture = null
+    }
+
+    fun disposeBack() {
+        disposeGesture()
+        settleJob?.cancel()
+        settleJob = null
+        finishSettle = null
     }
 }

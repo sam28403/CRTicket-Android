@@ -91,7 +91,10 @@ export function initializePlatform(router) {
   if (!native) return
   window.crticketBuildTrainRoute = stops => buildTrainRouteData(stops)
   const hasNativeHome = typeof native.setHomeVisible === 'function'
-  window.crticketNavigate = route => router.push(route)
+  window.crticketNavigate = async route => {
+    await router.isReady()
+    return router.push(route)
+  }
   window.crticketSyncNativeRoute = createNativeRouteSync({
     router,
     acknowledge: route => native.setNativePage(route),

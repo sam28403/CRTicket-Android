@@ -27,17 +27,31 @@ test('query form replacements retain one entry while links push distinct entries
   ])
 })
 
-function fixture(current, previous) {
+function fixture(current, previous, { deferBack = false } = {}) {
   const calls = []
+  let afterEach
   const router = {
     currentRoute: { value: { path: current.split('?')[0], fullPath: current } },
     isReady: async () => {},
     push: route => calls.push(['push', route]),
     replace: route => calls.push(['replace', route]),
-    back: () => calls.push(['back']),
+    afterEach: callback => {
+      afterEach = callback
+      return () => { afterEach = undefined }
+    },
+    onError: () => () => {},
+    back: () => {
+      calls.push(['back'])
+      if (!deferBack) afterEach({ fullPath: previous })
+    },
   }
   return {
     calls,
+    finishBack(route, back) {
+      router.currentRoute.value.fullPath = route
+      previous = back
+      afterEach({ fullPath: route })
+    },
     sync: createNativeRouteSync({
       router, readBack: () => previous,
       acknowledge: route => calls.push(['acknowledge', route]),
@@ -55,6 +69,22 @@ test('native back reuses web history instead of inserting another settings page'
   const f = fixture('/monitor/settings', '/settings')
   await f.sync('/settings', true)
   assert.deepEqual(f.calls, [['back']])
+})
+
+test('rapid native backs wait for each browser history traversal', async () => {
+  const f = fixture('/about', '/settings', { deferBack: true })
+  const first = f.sync('/settings', true)
+  const second = f.sync('/home', true)
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(f.calls, [['back']])
+
+  f.finishBack('/settings', '/home')
+  await first
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(f.calls, [['back'], ['back']])
+
+  f.finishBack('/home', null)
+  await second
 })
 
 test('a restored native back stack replaces an incompatible web destination', async () => {
