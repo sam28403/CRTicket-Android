@@ -934,4 +934,7 @@
     <string name="monitor_berth_lower">Lower berth</string>
     <string name="monitor_show_count">Show availability</string>
     <string name="monitor_show_fare">Show fare</string>
+    <string name="vehicle_query_source">Source</string>
+    <string name="vehicle_load_more">Load more</string>
+    <string name="vehicle_query_source_rules">Li Hugang is the default. Search by train number (G1) or full trainset number (CR400AF-C-2214). Results show recent assignments. Coupled trainsets appear under the same date.\n\nFor a numeric trainset suffix (2214) or a model fragment (BF5), choose rail.re.\n\nWhen available, tap Load more at the bottom of the results to see earlier records.</string>
 </resources>

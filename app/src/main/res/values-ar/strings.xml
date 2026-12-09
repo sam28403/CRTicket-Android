@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">السرير السفلي</string>
     <string name="monitor_show_count">عرض التوفر</string>
     <string name="monitor_show_fare">عرض السعر</string>
+    <string name="vehicle_query_source">المصدر</string>
+    <string name="vehicle_load_more">تحميل المزيد</string>
+    <string name="vehicle_query_source_rules">Li Hugang هو المصدر الافتراضي. ابحث برقم القطار (G1) أو برقم مجموعة القطار الكامل (CR400AF-C-2214). تعرض النتائج أحدث التعيينات، وتظهر مجموعات القطارات المقترنة تحت التاريخ نفسه.\n\nللبحث بالجزء الرقمي من رقم المجموعة (2214) أو بجزء من الطراز (BF5)، اختر rail.re.\n\nإذا ظهر خيار تحميل المزيد أسفل النتائج، فاضغط عليه لعرض السجلات الأقدم.</string>
 </resources>

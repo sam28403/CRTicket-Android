@@ -59,7 +59,7 @@ internal fun ExpressiveCreditsScreen(
                 }
                 LazyVerticalGrid(
                     columns = GridCells.Adaptive(280.dp),
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    modifier = Modifier.weight(1f).fillMaxWidth().testTag("credits-list"),
                     contentPadding = PaddingValues(24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),

@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">ຕຽງລຸ່ມ</string>
     <string name="monitor_show_count">ສະແດງປີ້ທີ່ເຫຼືອ</string>
     <string name="monitor_show_fare">ສະແດງລາຄາ</string>
+    <string name="vehicle_query_source">ແຫຼ່ງຂໍ້ມູນ</string>
+    <string name="vehicle_load_more">ໂຫຼດເພີ່ມ</string>
+    <string name="vehicle_query_source_rules">Li Hugang ແມ່ນແຫຼ່ງຂໍ້ມູນເລີ່ມຕົ້ນ. ຄົ້ນຫາດ້ວຍເລກຂະບວນລົດໄຟ (G1) ຫຼືເລກຊຸດລົດໄຟເຕັມ (CR400AF-C-2214). ຜົນການຄົ້ນຫາສະແດງບັນທຶກການໃຊ້ງານຫຼ້າສຸດ. ຊຸດລົດໄຟທີ່ພ່ວງກັນສະແດງຢູ່ໃຕ້ວັນທີດຽວກັນ.\n\nຖ້າຈະຄົ້ນຫາດ້ວຍຕົວເລກທ້າຍ (2214) ຫຼືບາງສ່ວນຂອງຊື່ຮຸ່ນ (BF5), ໃຫ້ເລືອກ rail.re.\n\nຖ້າມີປຸ່ມໂຫຼດເພີ່ມຢູ່ລຸ່ມຜົນການຄົ້ນຫາ ໃຫ້ແຕະເພື່ອເບິ່ງບັນທຶກເກົ່າກວ່າ.</string>
 </resources>

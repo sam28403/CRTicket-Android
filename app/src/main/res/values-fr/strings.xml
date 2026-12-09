@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Couchette inférieure</string>
     <string name="monitor_show_count">Afficher les places</string>
     <string name="monitor_show_fare">Afficher le tarif</string>
+    <string name="vehicle_query_source">Source</string>
+    <string name="vehicle_load_more">Charger plus</string>
+    <string name="vehicle_query_source_rules">Li Hugang est la source par défaut. Recherchez par numéro de train (G1) ou par numéro complet de rame (CR400AF-C-2214). Les résultats affichent les affectations récentes. Les rames couplées figurent sous la même date.\n\nPour rechercher par les derniers chiffres du numéro de rame (2214) ou par une partie du modèle (BF5), choisissez rail.re.\n\nSi le bouton Charger plus apparaît au bas des résultats, appuyez dessus pour consulter les relevés plus anciens.</string>
 </resources>

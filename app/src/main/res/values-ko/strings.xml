@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">아래층 침대</string>
     <string name="monitor_show_count">잔여석 표시</string>
     <string name="monitor_show_fare">운임 표시</string>
+    <string name="vehicle_query_source">데이터 출처</string>
+    <string name="vehicle_load_more">더 불러오기</string>
+    <string name="vehicle_query_source_rules">기본 출처는 Li Hugang입니다. 열차 번호(G1) 또는 전체 편성 번호(CR400AF-C-2214)로 검색하세요. 최근 운용 기록이 표시되며, 연결 운행한 편성은 같은 날짜에 표시됩니다.\n\n편성 번호의 뒷자리(2214)나 형식명의 일부(BF5)로 검색하려면 rail.re를 선택하세요.\n\n결과 하단에 더 불러오기가 표시되면 눌러서 이전 기록을 확인할 수 있습니다.</string>
 </resources>

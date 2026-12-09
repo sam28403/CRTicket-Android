@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Доод ор</string>
     <string name="monitor_show_count">Үлдсэн тасалбарыг харуулах</string>
     <string name="monitor_show_fare">Үнийг харуулах</string>
+    <string name="vehicle_query_source">Эх сурвалж</string>
+    <string name="vehicle_load_more">Илүүг ачаалах</string>
+    <string name="vehicle_query_source_rules">Li Hugang нь үндсэн эх сурвалж. Галт тэрэгний дугаар (G1) эсвэл бүрэлдэхүүний бүтэн дугаар (CR400AF-C-2214)-аар хайна уу. Сүүлийн үеийн ашиглалтын бүртгэлүүд гарна. Холбож явуулсан бүрэлдэхүүнүүд нэг огнооны дор харагдана.\n\nБүрэлдэхүүний дугаарын сүүлийн цифрүүд (2214) эсвэл загварын нэрийн хэсгээр (BF5) хайх бол rail.re-г сонгоно уу.\n\nҮр дүнгийн доор «Илүүг ачаалах» товч харагдвал дарж өмнөх бүртгэлүүдийг үзнэ үү.</string>
 </resources>

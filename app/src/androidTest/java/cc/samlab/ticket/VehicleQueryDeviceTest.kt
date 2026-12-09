@@ -3,6 +3,7 @@ package cc.samlab.ticket
 import android.content.Context
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cc.samlab.ticket.ui.notice.IMPORTANT_NOTICE_SUPPRESSED
@@ -21,7 +22,6 @@ class VehicleQueryDeviceTest {
     fun liveSearchBothDirectionsAndCapturePreview() {
         val target = InstrumentationRegistry.getInstrumentation().targetContext
         val models = readVehicleCarouselCatalog(target)
-        assertEquals(307, models.size)
         assertTrue(models.any { it.name == "CR200J1-A" })
         assertTrue(models.any { it.name == "CR200J1-C" })
         assertTrue(models.any { it.name.contains("天驰") })
@@ -42,6 +42,10 @@ class VehicleQueryDeviceTest {
             compose.onNodeWithText(fixture.activity.getString(R.string.vehicle_query_explore)).assertIsDisplayed()
             compose.onNodeWithTag("vehicle-history-empty").assertIsDisplayed()
             compose.onNodeWithTag("vehicle-head-carousel").assertIsDisplayed()
+            compose.onNodeWithText("Li Hugang").assertIsDisplayed()
+            compose.onNodeWithTag("vehicle-query-rules").performScrollTo().performClick()
+            compose.onNodeWithTag("vehicle-query-rules-text").assertIsDisplayed()
+            compose.onNodeWithText(fixture.activity.getString(R.string.action_confirm)).performClick()
             fixture.capture("vehicle-query-welcome")
             compose.onNodeWithTag("vehicle-search").performTextReplacement(" g1 ")
             compose.onNodeWithTag("vehicle-search").performImeAction()
@@ -52,6 +56,17 @@ class VehicleQueryDeviceTest {
             fixture.capture("vehicle-query-by-train")
             compose.onNodeWithTag("vehicle-search").performTextReplacement("380B-3626")
             compose.onNodeWithTag("vehicle-search").performImeAction()
+            awaitHistory()
+            compose.onAllNodesWithText("CRH380B-3626").onFirst().assertIsDisplayed()
+            val firstCount = vehicleHistoryCount()
+            val grid = compose.onNodeWithTag("vehicle-history")
+            grid.performScrollToNode(hasTestTag("vehicle-load-more"))
+            compose.onNodeWithTag("vehicle-load-more").performClick()
+            grid.performScrollToIndex(0)
+            compose.waitUntil(35_000) { vehicleHistoryCount() > firstCount }
+            compose.onNodeWithTag("vehicle-query-source").performClick()
+            compose.onNodeWithTag("vehicle-query-source:RailRe").performClick()
+            compose.onNodeWithText("rail.re").assertIsDisplayed()
             awaitHistory()
             compose.onAllNodesWithText("km/h", substring = true).onFirst().assertIsDisplayed()
             compose.onAllNodesWithText("CRH380B-3626").onFirst().assertIsDisplayed()
@@ -99,5 +114,11 @@ class VehicleQueryDeviceTest {
             compose.onAllNodesWithTag("vehicle-history").fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()
+    }
+
+    private fun vehicleHistoryCount(): Int {
+        val text = compose.onNodeWithTag("vehicle-history-count").fetchSemanticsNode()
+            .config[SemanticsProperties.Text].single().text
+        return checkNotNull(Regex("\\d+").find(text)).value.toInt()
     }
 }

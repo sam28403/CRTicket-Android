@@ -80,6 +80,9 @@ internal fun ExpressiveHelpScreen(
                                 }
                             }
                             SettingsGroup(stringResource(R.string.help_rules)) {
+                                if (topic.id == "vehicle") {
+                                    HelpTextCard(null, stringResource(R.string.vehicle_query_source_rules))
+                                }
                                 HelpTextCard(null, stringResource(topic.rules))
                                 if (cc.samlab.ticket.BuildConfig.CI_BUILD && topic.id == "backup") {
                                     HelpTextCard(null, stringResource(R.string.help_developer_timetables))

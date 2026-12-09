@@ -6,6 +6,7 @@ import android.os.PowerManager
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.closeSoftKeyboard
@@ -70,14 +72,19 @@ class CreditsDeviceTest {
             awaitTag("credits-screen")
             compose.onNodeWithText("Kotlin").assertIsDisplayed()
             capture("cards")
+            val creditName = "Open CRH Tracker (Li Hugang)"
+            compose.onNodeWithTag("credits-list").performScrollToNode(hasText(creditName))
+            compose.onNodeWithText(creditName).assertIsDisplayed()
+            compose.onNodeWithText("https://crh.lihugang.top/").assertIsDisplayed()
             val filter = android.content.IntentFilter(android.content.Intent.ACTION_VIEW).apply {
                 addDataScheme("https")
+                addDataAuthority("crh.lihugang.top", null)
             }
             val monitor = instrumentation.addMonitor(
                 filter, android.app.Instrumentation.ActivityResult(0, null), true,
             )
             try {
-                compose.onNodeWithText("Kotlin").performClick()
+                compose.onNodeWithText(creditName).performClick()
                 compose.waitForIdle()
                 org.junit.Assert.assertTrue(monitor.hits > 0)
             } finally {

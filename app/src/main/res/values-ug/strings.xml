@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">تۆۋەنكى كارىۋات</string>
     <string name="monitor_show_count">قالغان بېلەتنى كۆرسىتىش</string>
     <string name="monitor_show_fare">بېلەت باھاسىنى كۆرسىتىش</string>
+    <string name="vehicle_query_source">مەنبە</string>
+    <string name="vehicle_load_more">تېخىمۇ كۆپ يۈكلەش</string>
+    <string name="vehicle_query_source_rules">Li Hugang سۈكۈتتىكى مەنبە. پويىز نۆۋەت نومۇرى (G1) ياكى پويىز گۇرۇپپىسىنىڭ تولۇق نومۇرى (CR400AF-C-2214) بىلەن ئىزدەڭ. نەتىجىدە يېقىنقى قاتناش خاتىرىلىرى كۆرسىتىلىدۇ. ئۇلانغان پويىز گۇرۇپپىلىرى ئوخشاش كۈننىڭ ئاستىدا كۆرسىتىلىدۇ.\n\nگۇرۇپپا نومۇرىنىڭ ئاخىرقى رەقەملىرى (2214) ياكى مودېل نامىنىڭ بىر قىسمى (BF5) بىلەن ئىزدەش ئۈچۈن rail.re نى تاللاڭ.\n\nنەتىجىلەرنىڭ ئاستىدا تېخىمۇ كۆپ يۈكلەش كۇنۇپكىسى كۆرۈنسە، بۇرۇنقى خاتىرىلەرنى كۆرۈش ئۈچۈن ئۇنى بېسىڭ.</string>
 </resources>

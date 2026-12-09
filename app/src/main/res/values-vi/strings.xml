@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Giường tầng dưới</string>
     <string name="monitor_show_count">Hiện số chỗ còn lại</string>
     <string name="monitor_show_fare">Hiện giá vé</string>
+    <string name="vehicle_query_source">Nguồn dữ liệu</string>
+    <string name="vehicle_load_more">Tải thêm</string>
+    <string name="vehicle_query_source_rules">Li Hugang là nguồn mặc định. Tìm theo số hiệu tàu (G1) hoặc số hiệu đầy đủ của đoàn tàu (CR400AF-C-2214). Kết quả hiển thị các lượt vận hành gần đây. Các đoàn tàu ghép nối được hiển thị dưới cùng một ngày.\n\nĐể tìm theo các chữ số cuối của số hiệu đoàn tàu (2214) hoặc một phần tên mẫu (BF5), hãy chọn rail.re.\n\nNếu có nút Tải thêm ở cuối danh sách kết quả, hãy chạm để xem các bản ghi cũ hơn.</string>
 </resources>

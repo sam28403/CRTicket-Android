@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">下鋪</string>
     <string name="monitor_show_count">顯示餘票</string>
     <string name="monitor_show_fare">顯示票價</string>
+    <string name="vehicle_query_source">查詢來源</string>
+    <string name="vehicle_load_more">載入更多</string>
+    <string name="vehicle_query_source_rules">預設使用 Li Hugang，可按車次（G1）或完整車組編號（CR400AF-C-2214）查詢。結果顯示近期運用記錄，重聯車組在同一日期下顯示。\n\n如要按車組編號末尾數字（2214）或車型名稱的部分字元（BF5）搜尋，請選擇 rail.re。\n\n結果底部如有「載入更多」，可點按查看較早的記錄。</string>
 </resources>

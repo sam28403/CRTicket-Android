@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">下段</string>
     <string name="monitor_show_count">残席数を表示</string>
     <string name="monitor_show_fare">運賃を表示</string>
+    <string name="vehicle_query_source">データソース</string>
+    <string name="vehicle_load_more">さらに読み込む</string>
+    <string name="vehicle_query_source_rules">初期設定は Li Hugang です。列車番号（G1）または完全な編成番号（CR400AF-C-2214）で検索できます。最近の運用記録が表示され、併結された編成は同じ日付の下に並びます。\n\n編成番号の末尾（2214）や形式名の一部（BF5）で検索する場合は rail.re を選んでください。\n\n検索結果の末尾に「さらに読み込む」が表示されたら、タップして過去の記録を表示できます。</string>
 </resources>

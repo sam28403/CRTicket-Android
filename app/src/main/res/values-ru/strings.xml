@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Нижняя полка</string>
     <string name="monitor_show_count">Показать наличие мест</string>
     <string name="monitor_show_fare">Показать цену</string>
+    <string name="vehicle_query_source">Источник</string>
+    <string name="vehicle_load_more">Загрузить ещё</string>
+    <string name="vehicle_query_source_rules">По умолчанию выбран Li Hugang. Ищите по номеру поезда (G1) или полному номеру состава (CR400AF-C-2214). В результатах показаны недавние назначения. Сцепленные составы показаны под одной датой.\n\nДля поиска по последним цифрам номера состава (2214) или части названия модели (BF5) выберите rail.re.\n\nЕсли внизу списка есть кнопка «Загрузить ещё», нажмите её, чтобы увидеть более ранние записи.</string>
 </resources>

@@ -29,11 +29,16 @@ internal object VehicleQueryRepository {
         .build()
     private val images = LruCache<String, ImageBitmap>(32)
 
-    private suspend fun bytes(url: String): ByteArray = suspendCancellableCoroutine { task ->
-        val call = client.newCall(Request.Builder().url(url)
-            .header("User-Agent", "CRTicketAndroid")
-            .header("Referer", "https://www.china-emu.cn/Trains/ALL/")
-            .build())
+    private suspend fun bytes(url: String): ByteArray = request(Request.Builder().url(url)
+        .header("User-Agent", "CRTicketAndroid")
+        .header("Referer", "https://www.china-emu.cn/Trains/ALL/")
+        .build()) ?: throw IOException("HTTP 404")
+
+    private suspend fun request(
+        request: Request,
+        allowMissing: Boolean = false,
+    ): ByteArray? = suspendCancellableCoroutine { task ->
+        val call = client.newCall(request)
         task.invokeOnCancellation { call.cancel() }
         call.enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -43,8 +48,11 @@ internal object VehicleQueryRepository {
             override fun onResponse(call: Call, response: Response) {
                 response.use {
                     try {
-                        if (!it.isSuccessful) throw IOException("HTTP ${it.code}")
-                        val data = it.body.bytes()
+                        val data = when {
+                            it.isSuccessful -> it.body.bytes()
+                            allowMissing && it.code == 404 -> null
+                            else -> throw IOException("HTTP ${it.code}")
+                        }
                         if (task.isActive) task.resume(data)
                     } catch (error: Exception) {
                         if (task.isActive) task.resumeWithException(error)
@@ -53,6 +61,24 @@ internal object VehicleQueryRepository {
             }
         })
     }
+
+    suspend fun firstPage(query: VehicleSearch, source: VehicleQuerySource): VehicleHistoryPage =
+        withContext(Dispatchers.IO) {
+            when (source) {
+                VehicleQuerySource.LiHugang -> LiHugangVehicleHistory.search(query, ::historyJson)
+                VehicleQuerySource.RailRe -> VehicleHistoryPage(search(query))
+            }
+        }
+
+    suspend fun loadMore(continuation: LiHugangVehicleHistory.Continuation): VehicleHistoryPage =
+        withContext(Dispatchers.IO) {
+            LiHugangVehicleHistory.loadMore(continuation, ::historyJson)
+        }
+
+    private suspend fun historyJson(url: String): String? = request(
+        Request.Builder().url(url).header("User-Agent", "CRTicketAndroid").build(),
+        allowMissing = true,
+    )?.toString(Charsets.UTF_8)
 
     suspend fun search(query: VehicleSearch): List<VehicleHistory> = withContext(Dispatchers.IO) {
         val rows = JSONArray(bytes("https://api.rail.re/${query.path}").toString(Charsets.UTF_8))

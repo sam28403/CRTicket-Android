@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">เตียงล่าง</string>
     <string name="monitor_show_count">แสดงจำนวนที่ว่าง</string>
     <string name="monitor_show_fare">แสดงราคา</string>
+    <string name="vehicle_query_source">แหล่งข้อมูล</string>
+    <string name="vehicle_load_more">โหลดเพิ่มเติม</string>
+    <string name="vehicle_query_source_rules">Li Hugang เป็นแหล่งข้อมูลเริ่มต้น ค้นหาด้วยหมายเลขขบวนรถ (G1) หรือหมายเลขชุดรถไฟแบบเต็ม (CR400AF-C-2214) ผลการค้นหาจะแสดงประวัติการเดินรถล่าสุด ชุดรถไฟที่พ่วงกันจะแสดงใต้วันที่เดียวกัน\n\nหากต้องการค้นหาด้วยเลขท้ายของชุดรถไฟ (2214) หรือบางส่วนของชื่อรุ่น (BF5) ให้เลือก rail.re\n\nหากมีปุ่มโหลดเพิ่มเติมที่ด้านล่างของผลการค้นหา ให้แตะเพื่อดูบันทึกก่อนหน้า</string>
 </resources>

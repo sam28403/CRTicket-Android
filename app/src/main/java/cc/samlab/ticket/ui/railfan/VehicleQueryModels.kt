@@ -3,6 +3,11 @@ package cc.samlab.ticket.ui.railfan
 import java.util.Locale
 import cc.samlab.ticket.railway.TrainNumberRules
 
+internal enum class VehicleQuerySource(val label: String) {
+    LiHugang("Li Hugang"),
+    RailRe("rail.re"),
+}
+
 internal data class VehicleSearch(val keyword: String, val byTrain: Boolean) {
     val path: String get() = "${if (byTrain) "train" else "emu"}/$keyword"
 

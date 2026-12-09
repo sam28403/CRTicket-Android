@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Litera inferior</string>
     <string name="monitor_show_count">Mostrar disponibilidad</string>
     <string name="monitor_show_fare">Mostrar precio</string>
+    <string name="vehicle_query_source">Fuente</string>
+    <string name="vehicle_load_more">Cargar más</string>
+    <string name="vehicle_query_source_rules">Li Hugang es la fuente predeterminada. Busca por número de tren (G1) o número completo de la unidad (CR400AF-C-2214). Se muestran las asignaciones recientes. Las unidades acopladas aparecen en la misma fecha.\n\nPara buscar por las últimas cifras de la unidad (2214) o por parte del modelo (BF5), elige rail.re.\n\nSi aparece Cargar más al final de los resultados, toca el botón para ver registros anteriores.</string>
 </resources>

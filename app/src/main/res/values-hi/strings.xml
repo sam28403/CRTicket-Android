@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">निचली बर्थ</string>
     <string name="monitor_show_count">उपलब्धता दिखाएँ</string>
     <string name="monitor_show_fare">किराया दिखाएँ</string>
+    <string name="vehicle_query_source">स्रोत</string>
+    <string name="vehicle_load_more">और लोड करें</string>
+    <string name="vehicle_query_source_rules">Li Hugang डिफ़ॉल्ट स्रोत है। ट्रेन नंबर (G1) या पूरे ट्रेनसेट नंबर (CR400AF-C-2214) से खोजें। नतीजों में हाल की तैनाती दिखती है। जुड़े हुए ट्रेनसेट एक ही तारीख के अंतर्गत दिखते हैं।\n\nट्रेनसेट नंबर के आखिरी अंक (2214) या मॉडल के हिस्से (BF5) से खोजने के लिए rail.re चुनें।\n\nनतीजों के नीचे और लोड करें बटन दिखे, तो पुराने रिकॉर्ड देखने के लिए उसे दबाएँ।</string>
 </resources>

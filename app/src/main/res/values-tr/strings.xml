@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Alt yatak</string>
     <string name="monitor_show_count">Boş yerleri göster</string>
     <string name="monitor_show_fare">Ücreti göster</string>
+    <string name="vehicle_query_source">Kaynak</string>
+    <string name="vehicle_load_more">Daha fazla yükle</string>
+    <string name="vehicle_query_source_rules">Varsayılan kaynak Li Hugang. Tren numarasını (G1) veya tren setinin tam numarasını (CR400AF-C-2214) kullanarak arayın. Sonuçlarda yakın tarihli görevlendirmeler gösterilir. Birbirine bağlanan setler aynı tarih altında görünür.\n\nSet numarasının son rakamlarıyla (2214) veya model adının bir bölümüyle (BF5) aramak için rail.re seçeneğini kullanın.\n\nSonuçların altında Daha fazla yükle düğmesi görünüyorsa önceki kayıtları görmek için düğmeye dokunun.</string>
 </resources>

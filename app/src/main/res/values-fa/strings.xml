@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">تخت پایین</string>
     <string name="monitor_show_count">نمایش ظرفیت</string>
     <string name="monitor_show_fare">نمایش قیمت</string>
+    <string name="vehicle_query_source">منبع</string>
+    <string name="vehicle_load_more">بارگیری بیشتر</string>
+    <string name="vehicle_query_source_rules">Li Hugang منبع پیش‌فرض است. با شماره قطار (G1) یا شماره کامل قطارِ چندواحدی (CR400AF-C-2214) جست‌وجو کنید. نتایج تخصیص‌های اخیر را نشان می‌دهند. واحدهای متصل زیر یک تاریخ نمایش داده می‌شوند.\n\nبرای جست‌وجو با ارقام پایانی شماره واحد (2214) یا بخشی از مدل (BF5)، rail.re را انتخاب کنید.\n\nاگر گزینهٔ بارگیری بیشتر در پایین نتایج نمایش داده شد، برای دیدن سوابق قدیمی‌تر روی آن بزنید.</string>
 </resources>

@@ -35,6 +35,8 @@ internal fun VehicleQueryResults(
     onVehicle: (String) -> Unit,
     onNavigate: (String) -> Unit,
     active: Boolean = true,
+    onLoadMore: (() -> Unit)? = null,
+    loadingMore: Boolean = false,
 ) {
     val context = LocalContext.current.applicationContext
     QueryFailureToast(
@@ -78,6 +80,9 @@ internal fun VehicleQueryResults(
             if (loading && !refreshing) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (rows.isNotEmpty()) VehicleHistoryGrid(
                 rows, query.byTrain, trainRows, Modifier.weight(1f), onVehicle, onNavigate, visiblePhoto,
+                onLoadMore = onLoadMore,
+                paginationBusy = loading || loadingMore,
+                loadingMore = loadingMore,
             ) else {
                 visiblePhoto?.let {
                     VehiclePhotoCard(it, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))

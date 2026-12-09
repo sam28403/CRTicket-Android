@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">নিচের শয্যা</string>
     <string name="monitor_show_count">খালি আসন দেখান</string>
     <string name="monitor_show_fare">ভাড়া দেখান</string>
+    <string name="vehicle_query_source">উৎস</string>
+    <string name="vehicle_load_more">আরও দেখুন</string>
+    <string name="vehicle_query_source_rules">Li Hugang ডিফল্ট উৎস। ট্রেন নম্বর (G1) বা সম্পূর্ণ ট্রেনসেট নম্বর (CR400AF-C-2214) দিয়ে খুঁজুন। ফলাফলে সাম্প্রতিক বরাদ্দ দেখায়। সংযুক্ত ট্রেনসেটগুলি একই তারিখের অধীনে দেখানো হয়।\n\nট্রেনসেট নম্বরের শেষের অঙ্ক (2214) বা মডেলের অংশ (BF5) দিয়ে খুঁজতে rail.re বেছে নিন।\n\nআগের রেকর্ড দেখতে ফলাফলের নিচে আরও দেখুন বোতামটি থাকলে সেটি চাপুন।</string>
 </resources>

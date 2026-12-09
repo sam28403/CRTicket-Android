@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Untere Liege</string>
     <string name="monitor_show_count">Verfügbarkeit anzeigen</string>
     <string name="monitor_show_fare">Fahrpreis anzeigen</string>
+    <string name="vehicle_query_source">Datenquelle</string>
+    <string name="vehicle_load_more">Mehr laden</string>
+    <string name="vehicle_query_source_rules">Li Hugang ist voreingestellt. Suchen Sie nach Zugnummer (G1) oder vollständiger Triebzugnummer (CR400AF-C-2214). Die Ergebnisse zeigen aktuelle Einsätze. Gekuppelte Triebzüge erscheinen unter demselben Datum.\n\nFür die Endziffern der Triebzugnummer (2214) oder einen Teil der Modellbezeichnung (BF5) wählen Sie rail.re.\n\nWenn unten in der Ergebnisliste „Mehr laden“ angezeigt wird, tippen Sie darauf, um ältere Einträge zu sehen.</string>
 </resources>

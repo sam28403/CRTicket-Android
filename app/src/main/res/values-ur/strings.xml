@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">نچلی برتھ</string>
     <string name="monitor_show_count">دستیابی دکھائیں</string>
     <string name="monitor_show_fare">کرایہ دکھائیں</string>
+    <string name="vehicle_query_source">ذریعہ</string>
+    <string name="vehicle_load_more">مزید لوڈ کریں</string>
+    <string name="vehicle_query_source_rules">Li Hugang پہلے سے منتخب ذریعہ ہے۔ ٹرین نمبر (G1) یا ٹرین سیٹ کے مکمل نمبر (CR400AF-C-2214) سے تلاش کریں۔ نتائج حالیہ تعیناتیوں کو دکھاتے ہیں۔ جڑے ہوئے ٹرین سیٹ ایک ہی تاریخ کے تحت دکھائے جاتے ہیں۔\n\nسیٹ نمبر کے آخری ہندسوں (2214) یا ماڈل کے کسی حصے (BF5) سے تلاش کے لیے rail.re منتخب کریں۔\n\nاگر نتائج کے نیچے مزید لوڈ کریں کا بٹن دکھائی دے تو پرانے ریکارڈ دیکھنے کے لیے اسے دبائیں۔</string>
 </resources>

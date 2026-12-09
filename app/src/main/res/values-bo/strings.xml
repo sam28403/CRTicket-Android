@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">ཉལ་ཁྲི་འོག་མ།</string>
     <string name="monitor_show_count">ལྷག་འཛིན་སྟོན།</string>
     <string name="monitor_show_fare">གོང་ཚད་སྟོན།</string>
+    <string name="vehicle_query_source">གཞི་ཁུངས།</string>
+    <string name="vehicle_load_more">མང་དུ་འདོན།</string>
+    <string name="vehicle_query_source_rules">Li Hugang ནི་སྔོན་སྒྲིག་གི་གཞི་ཁུངས་ཡིན། མེ་འཁོར་ཨང་ (G1) ཡང་ན་མེ་འཁོར་ཚོ་སྡེའི་ཨང་ཆ་ཚང་ (CR400AF-C-2214) ཡིས་འཚོལ། འབྲས་བུར་ཉེ་ཆར་གྱི་བཀོལ་སྤྱོད་ཐོ་འགོད་སྟོན། མཉམ་དུ་མཐུད་པའི་མེ་འཁོར་ཚོ་སྡེ་ཚེས་གྲངས་གཅིག་གི་འོག་ཏུ་སྟོན།\n\nཨང་གི་མཇུག་ཆ་ (2214) ཡང་ན་དཔེ་རིགས་ཀྱི་ཆ་ཤས་ (BF5) ཡིས་འཚོལ་བར་ rail.re འདེམས།\n\nའབྲས་བུའི་མཐིལ་དུ་མང་དུ་འདོན་པའི་མཐེབ་གནོན་ཡོད་ན་དེ་གནོན་ནས་སྔོན་གྱི་ཐོ་འགོད་ལ་ལྟོས།</string>
 </resources>

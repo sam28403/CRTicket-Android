@@ -43,6 +43,9 @@ class NativeTrainListController(
     internal var vehicleRows by mutableStateOf<Map<String, TrainListRow>>(emptyMap())
         private set
     private var vehicleRequestId = 0
+    private val vehicleBatches = ArrayDeque<List<VehicleHistory>>()
+    private var vehicleBatchInFlight = false
+    private var replaceVehicleRows = false
     @Volatile private var closed = false
     internal val routing = cc.samlab.ticket.ui.railfan.RoutingQueryController(activity, webView, worker)
     internal val travelCards = TravelCardLookup(webView)
@@ -113,7 +116,34 @@ class NativeTrainListController(
     }
 
     internal fun requestVehicleRows(history: List<VehicleHistory>, keepExisting: Boolean = false) {
+        vehicleRequestId++
+        vehicleBatches.clear()
+        vehicleBatchInFlight = false
+        replaceVehicleRows = true
         if (!keepExisting) vehicleRows = emptyMap()
+        enqueueVehicleRows(history)
+    }
+
+    internal fun appendVehicleRows(history: List<VehicleHistory>, restored: Map<String, TrainListRow>?) {
+        if (restored != null) {
+            vehicleRequestId++
+            vehicleBatches.clear()
+            vehicleBatchInFlight = false
+            replaceVehicleRows = false
+            vehicleRows = restored
+        }
+        enqueueVehicleRows(history)
+    }
+
+    private fun enqueueVehicleRows(history: List<VehicleHistory>) {
+        vehicleBatches.addAll(history.distinctBy { it.day to it.train }.chunked(200).ifEmpty { listOf(emptyList()) })
+        requestNextVehicleBatch()
+    }
+
+    private fun requestNextVehicleBatch() {
+        if (closed || vehicleBatchInFlight) return
+        val history = vehicleBatches.removeFirstOrNull() ?: return
+        vehicleBatchInFlight = true
         val detail = JSONObject().put("requestId", ++vehicleRequestId).put(
             "records", JSONArray().apply {
                 history.forEach { put(JSONObject().put("train", it.train).put("date", it.day)) }
@@ -134,7 +164,12 @@ class NativeTrainListController(
                 data.getJSONObject(index).getString("key") to row
             }.toMap()
             activity.runOnUiThread {
-                if (!closed && value.optInt("requestId") == vehicleRequestId) vehicleRows = result
+                if (!closed && value.optInt("requestId") == vehicleRequestId) {
+                    vehicleRows = if (replaceVehicleRows) result else vehicleRows + result
+                    replaceVehicleRows = false
+                    vehicleBatchInFlight = false
+                    requestNextVehicleBatch()
+                }
             }
         }
     }

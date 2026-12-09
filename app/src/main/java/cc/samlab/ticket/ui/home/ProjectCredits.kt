@@ -34,6 +34,7 @@ internal val projectCredits = listOf(
     ProjectCredit("路路通", "http://www.lltskb.com/"),
     ProjectCredit("RailLog", "https://raillog.top/"),
     ProjectCredit("Laos Bus Tickets", "https://laosbustickets.com/train-tickets-laos/#timetable"),
+    ProjectCredit("Open CRH Tracker (Li Hugang)", "https://crh.lihugang.top/"),
     ProjectCredit("rail.re", "https://rail.re/"),
     ProjectCredit("下关站", "http://www.xiaguanzhan.com/"),
     ProjectCredit("中国动车组（China-EMU）", "https://www.china-emu.cn/"),

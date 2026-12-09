@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Beliche inferior</string>
     <string name="monitor_show_count">Mostrar disponibilidade</string>
     <string name="monitor_show_fare">Mostrar preço</string>
+    <string name="vehicle_query_source">Fonte</string>
+    <string name="vehicle_load_more">Carregar mais</string>
+    <string name="vehicle_query_source_rules">Li Hugang é a fonte predefinida. Pesquise pelo número do trem (G1) ou pelo número completo da composição (CR400AF-C-2214). Os resultados mostram as atribuições recentes. As composições acopladas aparecem na mesma data.\n\nPara pesquisar pelos algarismos finais do número da composição (2214) ou por parte do modelo (BF5), escolha rail.re.\n\nSe o botão Carregar mais aparecer no fim dos resultados, toque nele para ver registros anteriores.</string>
 </resources>

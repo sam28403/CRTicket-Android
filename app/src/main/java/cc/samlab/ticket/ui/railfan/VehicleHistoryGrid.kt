@@ -37,6 +37,9 @@ internal fun VehicleHistoryGrid(
     onVehicle: (String) -> Unit,
     onNavigate: (String) -> Unit,
     photo: VehiclePhoto? = null,
+    onLoadMore: (() -> Unit)? = null,
+    paginationBusy: Boolean = false,
+    loadingMore: Boolean = false,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val formatter = remember(locale) {
@@ -45,14 +48,14 @@ internal fun VehicleHistoryGrid(
         } else DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)
     }
     val groups = remember(rows) { rows.groupBy { it.day } }
-    val images = remember(rows) { mutableStateMapOf<String, ImageBitmap?>() }
+    val images = remember { mutableStateMapOf<String, ImageBitmap?>() }
     val context = LocalContext.current.applicationContext
     val artwork = remember(context) { VehicleArtworkOverrides.load(context) }
     val imageKeys = remember(rows, artwork) {
         rows.associateWith { artwork.resolve(it.vehicle) ?: it.imageKey }
     }
     LaunchedEffect(rows, byTrain) {
-        if (byTrain) rows.distinctBy { imageKeys[it] }.forEach { row ->
+        if (byTrain) rows.distinctBy { imageKeys[it] }.filterNot { imageKeys[it] in images.keys }.forEach { row ->
             launch {
                 images[imageKeys.getValue(row)] = try {
                     VehicleQueryRepository.image(context, row.modelKey, row.vehicle)
@@ -82,7 +85,7 @@ internal fun VehicleHistoryGrid(
                         if (byTrain) R.string.vehicle_query_vehicle_count else R.string.vehicle_query_train_count,
                         rows.size,
                     ),
-                    Modifier.padding(start = 4.dp, top = 12.dp),
+                    Modifier.padding(start = 4.dp, top = 12.dp).testTag("vehicle-history-count"),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -96,13 +99,27 @@ internal fun VehicleHistoryGrid(
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
-                items(history) { row ->
+                items(history, key = { "${it.date}|${it.train}|${it.vehicle}" }) { row ->
                     if (byTrain) VehicleHistoryCard(
                         row, images[imageKeys[row]], !images.containsKey(imageKeys[row]),
                     ) { onVehicle(row.displayVehicle) }
                     else VehicleTrainHistoryCard(
                         row, trainRows["${row.day}|${row.train}"], onVehicle, onNavigate,
                     )
+                }
+            }
+            if (onLoadMore != null) item(key = "load-more", span = { GridItemSpan(maxLineSpan) }) {
+                Box(
+                    Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    FilledTonalButton(
+                        onClick = onLoadMore,
+                        enabled = !paginationBusy,
+                        modifier = Modifier.testTag("vehicle-load-more"),
+                    ) {
+                        Text(stringResource(if (loadingMore) R.string.status_loading else R.string.vehicle_load_more))
+                    }
                 }
             }
         }
@@ -137,7 +154,7 @@ internal fun VehicleHistoryCard(
                     color = colors.primary,
                 )
                 Text(
-                    "${row.train} · ${row.time}",
+                    if (row.time.isEmpty()) row.train else "${row.train} · ${row.time}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )

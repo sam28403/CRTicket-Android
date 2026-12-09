@@ -39,6 +39,7 @@ internal fun VehicleQueryScreen(
     var input by rememberSaveable { mutableStateOf("") }
     var submitted by rememberSaveable { mutableStateOf("") }
     var submittedByTrain by rememberSaveable { mutableStateOf(false) }
+    var source by rememberSaveable { mutableStateOf(VehicleQuerySource.LiHugang) }
     var revision by remember { mutableIntStateOf(0) }
     val pages = remember { mutableStateListOf<VehicleQueryPage>() }
     val pageState = rememberSaveableStateHolder()
@@ -46,7 +47,9 @@ internal fun VehicleQueryScreen(
     var generation by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf<VehicleSearch?>(null) }
     var rows by remember { mutableStateOf<List<VehicleHistory>>(emptyList()) }
+    var continuation by remember { mutableStateOf<LiHugangVehicleHistory.Continuation?>(null) }
     var loading by remember { mutableStateOf(false) }
+    var loadingMore by remember { mutableStateOf(false) }
     var refreshing by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     var invalid by remember { mutableStateOf(false) }
@@ -58,13 +61,20 @@ internal fun VehicleQueryScreen(
         forceTrain: Boolean = false,
         refresh: Boolean = false,
         rememberPrevious: Boolean = true,
+        searchSource: VehicleQuerySource = source,
     ) {
-        val parsed = if (forceTrain) VehicleSearch(value, true) else VehicleSearch.parse(value)
+        val parsed = when {
+            forceTrain -> VehicleSearch(value, true)
+            searchSource == VehicleQuerySource.LiHugang ->
+                VehicleSearch.forTrain(value) ?: VehicleSearch.parse(value)
+            else -> VehicleSearch.parse(value)
+        }
         invalid = parsed == null
         if (parsed == null) return
-        if (!refresh && rememberPrevious && parsed != query) {
+        if (!refresh && rememberPrevious && (parsed != query || source != searchSource)) {
             pages.add(VehicleQueryPage(
-                revision, query, rows, restoredTrainRows ?: timetable.vehicleRows.toMap(), error, loading,
+                revision, query, source, rows, continuation,
+                restoredTrainRows ?: timetable.vehicleRows.toMap(), error, loading,
             ))
         }
         job?.cancel()
@@ -72,23 +82,27 @@ internal fun VehicleQueryScreen(
         input = parsed.keyword
         submitted = parsed.keyword
         submittedByTrain = parsed.byTrain
+        source = searchSource
         query = parsed
         if (!refresh) history = historyStore.add(parsed.keyword)
         loading = true
+        loadingMore = false
         refreshing = refresh
         error = false
         if (!refresh) {
             rows = emptyList()
+            continuation = null
             revision++
         }
         val token = ++generation
         job = scope.launch {
             try {
-                val result = VehicleQueryRepository.search(parsed)
+                val result = VehicleQueryRepository.firstPage(parsed, searchSource)
                 if (token == generation) {
-                    rows = result
+                    rows = result.rows
+                    continuation = result.continuation
                     restoredTrainRows = null
-                    if (!parsed.byTrain) timetable.requestVehicleRows(result, keepExisting = refresh)
+                    if (!parsed.byTrain) timetable.requestVehicleRows(result.rows, keepExisting = refresh)
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -99,6 +113,35 @@ internal fun VehicleQueryScreen(
                     loading = false
                     refreshing = false
                 }
+            }
+        }
+    }
+
+    fun loadMore() {
+        val page = continuation ?: return
+        if (loading || loadingMore) return
+        val token = ++generation
+        loadingMore = true
+        error = false
+        job = scope.launch {
+            try {
+                val next = VehicleQueryRepository.loadMore(page)
+                if (token == generation) {
+                    val existing = rows.toHashSet()
+                    val added = next.rows.filterNot { it in existing }
+                    rows = rows + added
+                    continuation = next.continuation
+                    if (!page.byTrain && added.isNotEmpty()) {
+                        timetable.appendVehicleRows(added, restoredTrainRows)
+                        restoredTrainRows = null
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (token == generation) error = true
+            } finally {
+                if (token == generation) loadingMore = false
             }
         }
     }
@@ -114,13 +157,16 @@ internal fun VehicleQueryScreen(
         val previous = pages.removeAt(pages.lastIndex)
         revision = previous.id
         query = previous.query
+        source = previous.source
         input = previous.query?.keyword.orEmpty()
         submitted = input
         submittedByTrain = previous.query?.byTrain ?: false
         rows = previous.rows
+        continuation = previous.continuation
         restoredTrainRows = previous.trainRows
         error = previous.error
         loading = false
+        loadingMore = false
         refreshing = false
         invalid = false
         if (previous.loading && previous.query != null) {
@@ -141,7 +187,9 @@ internal fun VehicleQueryScreen(
         submittedByTrain = false
         query = null
         rows = emptyList()
+        continuation = null
         loading = false
+        loadingMore = false
         refreshing = false
         error = false
         invalid = false
@@ -170,15 +218,40 @@ internal fun VehicleQueryScreen(
                     windowInsets = WindowInsets(0, 0, 0, 0),
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = colors.surfaceContainer),
                 )
-                VehicleSearchField(
-                    input, invalid,
-                    onEdit = { input = it; invalid = false },
-                    onClear = ::clearSearch,
-                    onSearch = {
-                        val sameTrain = submittedByTrain && input.trim().equals(submitted, ignoreCase = true)
-                        search(input.trim().uppercase(), forceTrain = sameTrain)
-                    },
-                )
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    VehicleSearchField(
+                        input, invalid,
+                        onEdit = { input = it; invalid = false },
+                        onClear = ::clearSearch,
+                        onSearch = {
+                            val sameTrain = submittedByTrain && input.trim().equals(submitted, ignoreCase = true)
+                            search(input, forceTrain = sameTrain)
+                        },
+                        modifier = Modifier.weight(1f),
+                        compact = true,
+                        showCompactClear = submitted.isNotEmpty() && input == submitted,
+                        placeholder = "G1",
+                    )
+                    VehicleQuerySourcePicker(
+                        source,
+                        onSourceChange = { selected ->
+                            if (selected != source) {
+                                if (query != null) {
+                                    val draft = input
+                                    val sameInput = draft.trim().equals(submitted, ignoreCase = true)
+                                    search(submitted, forceTrain = submittedByTrain, searchSource = selected)
+                                    if (!sameInput) input = draft
+                                } else {
+                                    source = selected
+                                }
+                            }
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
                 pageState.SaveableStateProvider(revision) {
                     if (query == null) VehicleQueryWelcome(
                             history, active, Modifier.weight(1f),
@@ -194,6 +267,8 @@ internal fun VehicleQueryScreen(
                             onVehicle = { search(it) },
                             onNavigate = onNavigate,
                             active = active,
+                            onLoadMore = if (continuation == null) null else ::loadMore,
+                            loadingMore = loadingMore,
                         )
                     }
                 }

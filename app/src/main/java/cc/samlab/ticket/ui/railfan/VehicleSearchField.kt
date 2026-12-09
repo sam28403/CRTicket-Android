@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 
@@ -28,6 +29,9 @@ internal fun VehicleSearchField(
     onEdit: (String) -> Unit,
     onClear: () -> Unit,
     onSearch: () -> Unit,
+    modifier: Modifier = Modifier.fillMaxWidth().padding(16.dp, 8.dp),
+    compact: Boolean = false,
+    showCompactClear: Boolean = false,
     @StringRes label: Int = R.string.vehicle_query_hint,
     @StringRes invalidMessage: Int = R.string.vehicle_query_invalid,
     placeholder: String = "G1 / 380B-3626",
@@ -41,9 +45,9 @@ internal fun VehicleSearchField(
     OutlinedTextField(
         value = input,
         onValueChange = onEdit,
-        modifier = Modifier.fillMaxWidth().padding(16.dp, 8.dp).testTag(tag),
-        label = { Text(stringResource(label)) },
-        placeholder = { Text(placeholder) },
+        modifier = modifier.testTag(tag),
+        label = { Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        placeholder = { Text(placeholder, maxLines = 1) },
         singleLine = true,
         shape = RoundedCornerShape(28.dp),
         isError = invalid,
@@ -53,17 +57,21 @@ internal fun VehicleSearchField(
             imeAction = ImeAction.Search,
         ),
         keyboardActions = KeyboardActions(onSearch = { submit() }),
-        leadingIcon = { Icon(Icons.Default.Train, null) },
+        leadingIcon = if (compact) null else ({ Icon(Icons.Default.Train, null) }),
         trailingIcon = {
             Row {
-                if (input.isNotEmpty()) IconButton(onClick = {
-                    focus.clearFocus()
-                    onClear()
-                }) {
-                    Icon(Icons.Default.Close, stringResource(R.string.vehicle_query_clear))
+                if (input.isNotEmpty() && (!compact || showCompactClear)) {
+                    IconButton(onClick = {
+                        focus.clearFocus()
+                        onClear()
+                    }) {
+                        Icon(Icons.Default.Close, stringResource(R.string.vehicle_query_clear))
+                    }
                 }
-                IconButton(onClick = ::submit, enabled = input.isNotBlank()) {
-                    Icon(Icons.Default.Search, stringResource(R.string.action_query))
+                if (!compact || !showCompactClear || input.isEmpty()) {
+                    IconButton(onClick = ::submit, enabled = input.isNotBlank()) {
+                        Icon(Icons.Default.Search, stringResource(R.string.action_query))
+                    }
                 }
             }
         },

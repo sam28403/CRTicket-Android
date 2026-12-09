@@ -927,4 +927,7 @@
     <string name="monitor_berth_lower">Katil bawah</string>
     <string name="monitor_show_count">Tunjukkan kekosongan</string>
     <string name="monitor_show_fare">Tunjukkan tambang</string>
+    <string name="vehicle_query_source">Sumber</string>
+    <string name="vehicle_load_more">Muat lagi</string>
+    <string name="vehicle_query_source_rules">Li Hugang ialah sumber lalai. Cari menggunakan nombor kereta api (G1) atau nombor set tren penuh (CR400AF-C-2214). Hasil memaparkan tugasan terkini. Set tren yang digandingkan dipaparkan di bawah tarikh yang sama.\n\nUntuk mencari menggunakan angka akhir nombor set (2214) atau sebahagian nama model (BF5), pilih rail.re.\n\nJika butang Muat lagi muncul di bawah hasil, ketiknya untuk melihat rekod terdahulu.</string>
 </resources>
