@@ -78,6 +78,9 @@ test('在线来源将范围外日期改为今天，离线来源保留原日期',
   const options = { train: 'D7976', date: '2000-01-01' }
   assert.equal(trainQuerySourceLocation({ ...options, offline: false }).query.date, date)
   assert.equal(trainQuerySourceLocation({ ...options, offline: true }).query.date, options.date)
+  assert.equal(trainQuerySourceLocation({
+    ...options, offline: false, unrestrictedDates: true,
+  }).query.date, options.date)
 })
 
 test('尚未输入车次也可以切换来源', () => {

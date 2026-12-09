@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">གཞི་གྲངས་མཛོད་མང་པོ་སུབ།</string>
     <string name="llt_delete_warning">བདམས་པའི་གཞི་གྲངས་མཛོད་ %1$d སུབ་བམ།</string>
+    <string name="developer_unrestricted_date_selection">ཚེས་གྲངས་འདེམས་པའི་ཚད་བཀག་མེད་པར་བཟོ།</string>
+    <string name="developer_remove_restrictions">ཚད་བཀག་མེད་པར་བཟོ།</string>
 </resources>

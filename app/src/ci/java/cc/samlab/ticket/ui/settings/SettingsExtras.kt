@@ -85,10 +85,12 @@ internal fun ExtraSettingsContent(
 }
 
 internal class CiSettingsBridge(private val activity: ComponentActivity) {
-    private val preferences = activity.getSharedPreferences("developer-options", 0)
+    private val preferences = activity.getSharedPreferences(DEVELOPER_OPTIONS_PREFERENCES, 0)
     @JavascriptInterface fun networkEnabled(): Boolean = NetworkFeatures.isAllowed()
     @JavascriptInterface fun lltAutoUpdate(): Boolean =
         NetworkFeatures.isAllowed() && preferences.getBoolean("lltAutoUpdate", true)
     @JavascriptInterface fun showNonRunningTrains(): Boolean =
         preferences.getBoolean("showNonRunningTrains", false)
+    @JavascriptInterface fun unrestrictedDateSelection(): Boolean =
+        unrestrictedDateSelectionEnabled(activity)
 }

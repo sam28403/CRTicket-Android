@@ -22,6 +22,7 @@ import { useTrainDelay } from '@/composables/useTrainDelay.js'
 import { matchingTrainRecord, trainQueryRouteLabel, trainRecordCacheKey } from '@/utils/trainQueryRecord.js'
 import { loadLltDatabase } from '@/android/railway/lltLoader.js'
 import { showNonRunningTrains } from '@/android/timetableVisibility.js'
+import { unrestrictedDateSelection } from '@/android/dateSelection.js'
 
 defineOptions({ name: 'TrainQuery' })
 
@@ -130,6 +131,7 @@ async function switchSource() {
     train: train.value,
     date: date.value,
     offline: !offlineMode.value,
+    unrestrictedDates: unrestrictedDateSelection(),
     offlineRecord: offlineRecord.value,
     record: route.query.record,
     dataset: selectedDataset(train.value.trim().toUpperCase()),
@@ -161,7 +163,7 @@ async function exportData() {
 }
 
 function disabledDate(value) {
-  if (offlineMode.value) return false
+  if (offlineMode.value || unrestrictedDateSelection()) return false
   const localDate = [
     value.getFullYear(),
     String(value.getMonth() + 1).padStart(2, '0'),
@@ -186,7 +188,7 @@ async function query() {
     toast('请输入完整车次并选择始发日期')
     return
   }
-  if (!offlineMode.value && !isTrainQueryDateInRange(date.value)) {
+  if (!offlineMode.value && !unrestrictedDateSelection() && !isTrainQueryDateInRange(date.value)) {
     toast('请选择今天前 2 天至后 14 天内的始发日期')
     return
   }
@@ -287,7 +289,7 @@ watch(
       router.replace({ path: '/train', query: { ...route.query, source: 'llt' } })
       return
     }
-    const offlineEntry = trainQueryEntryLocation(route.query)
+    const offlineEntry = unrestrictedDateSelection() ? null : trainQueryEntryLocation(route.query)
     if (offlineEntry) {
       router.replace(offlineEntry)
       return

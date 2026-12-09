@@ -24,7 +24,7 @@ class TicketMonitorService : Service() {
 
         fun start(context: Context, payload: String) {
             cc.samlab.ticket.network.NetworkFeatures.requireEnabled()
-            val config = TicketMonitorConfig.parse(payload)
+            val config = TicketMonitorConfig.parse(payload, context)
             TicketMonitorStore.save(context, JSONObject()
                 .put("active", true).put("config", config.json())
                 .put("revision", UUID.randomUUID().toString())
@@ -34,7 +34,7 @@ class TicketMonitorService : Service() {
 
         fun update(context: Context, payload: String) {
             cc.samlab.ticket.network.NetworkFeatures.requireEnabled()
-            val config = TicketMonitorConfig.parse(payload)
+            val config = TicketMonitorConfig.parse(payload, context)
             val state = TicketMonitorStore.read(context)
             if (!state.optBoolean("active")) return
             TicketMonitorStore.save(context, state.put("config", config.json())
@@ -57,7 +57,7 @@ class TicketMonitorService : Service() {
             val state = TicketMonitorStore.read(context)
             if (!state.optBoolean("active")) return
             if (runCatching {
-                    TicketMonitorConfig.parse(state.getJSONObject("config").toString())
+                    TicketMonitorConfig.parse(state.getJSONObject("config").toString(), context)
                 }.isFailure) {
                 stop(context)
                 return
@@ -103,7 +103,7 @@ class TicketMonitorService : Service() {
             return START_NOT_STICKY
         }
         val config = runCatching {
-            TicketMonitorConfig.parse(state.getJSONObject("config").toString())
+            TicketMonitorConfig.parse(state.getJSONObject("config").toString(), this)
         }.getOrElse {
             stop(this)
             return START_NOT_STICKY
@@ -132,7 +132,7 @@ class TicketMonitorService : Service() {
         val state = TicketMonitorStore.read(this)
         if (!state.optBoolean("active")) return
         val config = runCatching {
-            TicketMonitorConfig.parse(state.getJSONObject("config").toString())
+            TicketMonitorConfig.parse(state.getJSONObject("config").toString(), this)
         }.getOrElse {
             stop(this)
             return

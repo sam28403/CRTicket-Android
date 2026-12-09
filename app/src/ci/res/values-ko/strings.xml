@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">여러 데이터베이스 삭제</string>
     <string name="llt_delete_warning">선택한 데이터베이스 %1$d개를 삭제할까요?</string>
+    <string name="developer_unrestricted_date_selection">날짜 선택 제한 해제</string>
+    <string name="developer_remove_restrictions">제한 해제</string>
 </resources>

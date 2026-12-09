@@ -42,6 +42,8 @@ class DeveloperSearchPrivacyDeviceTest {
                 R.string.failure_test_anr, R.string.network_features_enabled,
                 R.string.llt_auto_update, R.string.llt_import_title,
                 R.string.developer_show_non_running_trains,
+                R.string.developer_unrestricted_date_selection,
+                R.string.developer_remove_restrictions,
             ).map(context::getString)
             val field = compose.onNodeWithTag("global-search-field")
             for (query in hiddenTitles + listOf("开发者", "调试", "developer", "debug",

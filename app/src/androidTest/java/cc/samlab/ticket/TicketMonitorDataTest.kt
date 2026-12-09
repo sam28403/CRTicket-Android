@@ -99,7 +99,9 @@ class TicketMonitorDataTest {
             .put("selectedDepartureStations", JSONArray().put("北京南"))
             .put("selectedArrivalStations", JSONArray().put("上海虹桥"))
             .put("timeRange", JSONArray().put(8).put(12)))
-        val config = TicketMonitorConfig.parse(configJson.toString())
+        val config = TicketMonitorConfig.parse(
+            configJson.toString(), InstrumentationRegistry.getInstrumentation().targetContext,
+        )
         val state = JSONObject().put("queriedAt", "2026-10-13T12:00:00Z")
         val rows = JSONArray().put(row("G97", "3"))
 

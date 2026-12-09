@@ -3,6 +3,7 @@ import { ElMessage } from 'element-plus'
 import api from '../api.js'
 import { stations } from './useTicketShared.js'
 import { createBrowserTicketMonitor } from './browserTicketMonitor.js'
+import { unrestrictedDateSelection } from '../android/dateSelection.js'
 import {
   publishMonitorNotification,
   requestMonitorNotificationPermission,
@@ -283,6 +284,7 @@ export function useTicketMonitor() {
   })
 
   function disabledDate(value) {
+    if (unrestrictedDateSelection()) return false
     const key = [
       value.getFullYear(),
       String(value.getMonth() + 1).padStart(2, '0'),

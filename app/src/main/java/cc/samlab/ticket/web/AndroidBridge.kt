@@ -304,7 +304,7 @@ class AndroidBridge(
 
     @JavascriptInterface
     fun request(id: String, method: String, path: String, body: String) {
-        phoneHttp.enqueue(id, method, path)
+        phoneHttp.enqueue(id, method, path, body)
     }
 
     @JavascriptInterface

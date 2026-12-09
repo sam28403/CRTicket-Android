@@ -5,7 +5,7 @@ export async function nativeFetch(url, options = {}) {
     requireNetwork()
     let result
     try {
-        result = await nativeRequest('GET', String(url), '', {
+        result = await nativeRequest(options.method ?? 'GET', String(url), options.body ?? '', {
             timeout: options.timeout ?? 45000,
             signal: options.signal,
         })

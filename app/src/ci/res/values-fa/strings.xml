@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">حذف چند پایگاه داده</string>
     <string name="llt_delete_warning">پایگاه‌های دادهٔ انتخاب‌شده (%1$d) حذف شوند؟</string>
+    <string name="developer_unrestricted_date_selection">برداشتن محدودیت انتخاب تاریخ</string>
+    <string name="developer_remove_restrictions">برداشتن محدودیت‌ها</string>
 </resources>

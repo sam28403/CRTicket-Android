@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">حذف عدة قواعد بيانات</string>
     <string name="llt_delete_warning">هل تريد حذف قواعد البيانات المحددة (%1$d)؟</string>
+    <string name="developer_unrestricted_date_selection">إلغاء قيود اختيار التاريخ</string>
+    <string name="developer_remove_restrictions">إلغاء القيود</string>
 </resources>

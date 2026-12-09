@@ -1,5 +1,5 @@
 import stationData from '../../station_name.js'
-import { isTrainQueryDateInRange } from '../../utils/trainQueryDate.js'
+import { isTrainQueryDateInRange, trainQueryRange } from '../../utils/trainQueryDate.js'
 import { normalizeStationName } from '../../utils/stationName.js'
 import { loadLltDatabase } from './lltLoader.js'
 import { clockMinutes } from './clock.js'
@@ -7,6 +7,8 @@ import { queryLcrTimetable } from './lcrTimetable.js'
 import { combineTrainResults, lcrTrainDetail } from './lcrOffline.js'
 import { findInternationalDomesticRecord, internationalTrainDetail } from './internationalTrain.js'
 import { runsOnDate } from './lltList.js'
+import { unrestrictedDateSelection } from '../dateSelection.js'
+import { fetchMobileTrainTimetable } from './mobileTrainTimetable.js'
 
 const origin = 'https://kyfw.12306.cn'
 const stationCodes = new Map(stationData.split('@').filter(Boolean).map(row => {
@@ -18,8 +20,12 @@ export function validateTrainQuery({ train, date }, now = Date.now()) {
   if (typeof train !== 'string' || !/^[A-Z]?\d{1,5}$/.test(train)) return '请输入完整车次，例如 G1、D3068 或 V6061'
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '请选择始发日期'
   const parsed = new Date(`${date}T00:00:00Z`)
-  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) return '始发日期无效'
-  if (!isTrainQueryDateInRange(date, now)) return '请选择今天前 2 天至后 14 天内的始发日期'
+  if (date.startsWith('0000-') || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    return '始发日期无效'
+  }
+  if (!unrestrictedDateSelection() && !isTrainQueryDateInRange(date, now)) {
+    return '请选择今天前 2 天至后 14 天内的始发日期'
+  }
   return ''
 }
 
@@ -135,7 +141,22 @@ export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabas
   const lcrRequest = loadLcr && queryLcrTrainInfo(train, date, loadLcr)
   let online
   let onlineError
-  try { online = await query12306(train, date, fetchImpl) } catch (error) { onlineError = error }
+  if (unrestrictedDateSelection() && date < trainQueryRange().min) {
+    try {
+      const timetable = await fetchMobileTrainTimetable(train, date, fetchImpl)
+      if (timetable && (matchesTrain(timetable.code, train) ||
+          timetable.rows.some(row => matchesTrain(row.station_train_code, train)))) {
+        const stops = normalizeStops(timetable.rows, timetable.code || train)
+        online = { train: timetable.code || train, date, from: stops[0].station, to: stops.at(-1).station,
+          source: '12306', stops, warnings: [] }
+      }
+    } catch {
+      // 小程序暂不可用时继续走网页查询。
+    }
+  }
+  if (!online) {
+    try { online = await query12306(train, date, fetchImpl) } catch (error) { onlineError = error }
+  }
   const lcr = await lcrRequest
   if (lcr?.stops.length && !online?.stops.length) return lcr
 

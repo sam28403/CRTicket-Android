@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">ลบฐานข้อมูลหลายรายการ</string>
     <string name="llt_delete_warning">ลบฐานข้อมูลที่เลือก %1$d รายการไหม</string>
+    <string name="developer_unrestricted_date_selection">ยกเลิกข้อจำกัดการเลือกวันที่</string>
+    <string name="developer_remove_restrictions">ยกเลิกข้อจำกัด</string>
 </resources>

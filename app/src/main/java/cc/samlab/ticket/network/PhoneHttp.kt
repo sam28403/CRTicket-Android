@@ -34,18 +34,22 @@ class PhoneHttp(
     private val active = ConcurrentHashMap.newKeySet<String>()
     private val cancelled = ConcurrentHashMap.newKeySet<String>()
 
-    fun enqueue(id: String, method: String, address: String) {
+    fun enqueue(id: String, method: String, address: String, body: String) {
         active.add(id)
         worker.execute {
             val result = JSONObject()
             try {
-                require(method == "GET") { appString(R.string.network_error_read_only) }
                 val url = UpstreamPolicy.validate(address)
+                val mobileTimetable = url.host == "mobile.12306.cn"
+                require(method == if (mobileTimetable) "POST" else "GET") {
+                    appString(R.string.network_error_read_only)
+                }
                 require(!cancelled.contains(id)) { appString(R.string.network_error_cancelled) }
                 val builder = Request.Builder()
                     .url(url)
                     .header("User-Agent", "Mozilla/5.0 CRTicketAndroid/3.0")
                     .header("Accept", "application/json,text/html,*/*")
+                if (mobileTimetable) builder.post(mobileTrainTimetableForm(body))
                 if (url.host.endsWith("12306.cn")) {
                     val referer = when {
                         url.encodedPath.startsWith("/otn/leftTicket") ->

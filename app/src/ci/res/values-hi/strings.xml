@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">एक से अधिक डेटाबेस हटाएँ</string>
     <string name="llt_delete_warning">चुने गए डेटाबेस (%1$d) हटाएँ?</string>
+    <string name="developer_unrestricted_date_selection">तारीख चुनने की सीमाएँ हटाएँ</string>
+    <string name="developer_remove_restrictions">सीमाएँ हटाएँ</string>
 </resources>

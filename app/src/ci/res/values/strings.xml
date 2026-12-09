@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">显示当日不开行车次</string>
     <string name="llt_delete_multiple">Delete multiple databases</string>
     <string name="llt_delete_warning">Delete all selected databases (%1$d)?</string>
+    <string name="developer_unrestricted_date_selection">Remove date selection limits</string>
+    <string name="developer_remove_restrictions">Remove restrictions</string>
 </resources>

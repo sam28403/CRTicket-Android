@@ -1,5 +1,6 @@
 package cc.samlab.ticket.network
 
+import cc.samlab.ticket.BuildConfig
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.appString
 import okhttp3.HttpUrl
@@ -13,6 +14,8 @@ object UpstreamPolicy {
             appString(R.string.network_error_url_format)
         }
         val allowed = when (url.host) {
+            "mobile.12306.cn" -> BuildConfig.CI_BUILD && url.scheme == "https" && url.port == 443 &&
+                url.encodedPath == MOBILE_TRAIN_TIMETABLE_PATH && url.query == null
             "laosbustickets.com" -> url.scheme == "https" && url.port == 443 &&
                 url.encodedPath == "/data/laos-train-timetable.json" && url.query == null
             "search.12306.cn" -> url.scheme == "https" && url.port == 443 &&

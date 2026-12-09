@@ -18,7 +18,9 @@ export function requiresOfflineTrainQuery(source, result) {
   )
 }
 
-export function trainQuerySourceLocation({ train, date, offline, offlineRecord = '', record = '', dataset }) {
+export function trainQuerySourceLocation({
+  train, date, offline, unrestrictedDates = false, offlineRecord = '', record = '', dataset,
+}) {
   const entered = train.trim().toUpperCase()
   const selectedRecord = matchingTrainRecord(entered, record)
   const recordedTrain = displayTrainCode(offlineRecord)
@@ -33,7 +35,7 @@ export function trainQuerySourceLocation({ train, date, offline, offlineRecord =
     path: '/train',
     query: {
       train: code || undefined,
-      date: !offline && !isTrainQueryDateInRange(date) ? trainQueryRange().today : date,
+      date: !offline && !unrestrictedDates && !isTrainQueryDateInRange(date) ? trainQueryRange().today : date,
       source: offline ? 'llt' : undefined,
       ...(selectedRecord ? { record: selectedRecord } : {}),
       ...(dataset === 'lcr' ? { dataset } : {}),

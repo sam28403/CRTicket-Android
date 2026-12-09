@@ -13,9 +13,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
-import cc.samlab.ticket.ui.components.ExpressiveDatePickerDialog
+import cc.samlab.ticket.ui.components.DateSelectionDialog
 import cc.samlab.ticket.ui.history.HistoryRecordCard
-import java.time.*
+import java.time.LocalDate
+import java.time.ZoneId
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -77,23 +78,13 @@ internal fun DebugTicketsContent(controller: DebugTicketsController, visible: Bo
     }
     if (choosingDate) {
         val today = LocalDate.now(ZoneId.of("Asia/Shanghai"))
-        val state = rememberDatePickerState(
-            initialSelectedDateMillis = LocalDate.parse(controller.date)
-                .atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli(),
-            selectableDates = object : SelectableDates {
-                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                    val date = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate()
-                    return !date.isBefore(today.minusDays(2)) && date.isBefore(today.plusDays(14))
-                }
-            },
-        )
-        ExpressiveDatePickerDialog(
-            state = state,
+        DateSelectionDialog(
+            initial = LocalDate.parse(controller.date),
             modifier = Modifier.testTag("debug-tickets-date-dialog"),
-            wheelRange = today.minusDays(2)..today.plusDays(13),
+            range = today.minusDays(2)..today.plusDays(13),
             onDismiss = { choosingDate = false },
-            onSelect = { millis ->
-                controller.date = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString()
+            onSelect = {
+                controller.date = it.toString()
                 choosingDate = false
             },
         )

@@ -1,10 +1,42 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { queryLeftTicket, parseTrains } from './leftTicket.js'
-import { normalizeStops, matchesTrain, queryTrainInfo } from './trainInfo.js'
+import { queryLeftTicket, parseTrains, validateQuery } from './leftTicket.js'
+import { normalizeStops, matchesTrain, queryTrainInfo, validateTrainQuery } from './trainInfo.js'
 import { requiresOfflineTrainQuery } from '../../utils/trainQuerySource.js'
 
 const date = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10)
+
+test('CI date setting permits out-of-range railway requests and keeps calendar validation', async () => {
+    const original = globalThis.CRTicketDeveloper
+    const date = '2200-07-01'
+    const ticket = { from: 'BJP', to: 'SHH', date }
+    const train = { train: 'G1', date }
+    const datesRequested = []
+    const upstream = async address => {
+        const url = new URL(address)
+        if (url.pathname.endsWith('/init')) return new Response("var CLeftTicketUrl = 'leftTicket/queryG'")
+        datesRequested.push(url.searchParams.get('leftTicketDTO.train_date'))
+        return Response.json({ status: true, data: { result: [], map: {} } })
+    }
+    try {
+        delete globalThis.CRTicketDeveloper
+        assert.notEqual(validateTrainQuery(train), '')
+        await assert.rejects(queryLeftTicket(ticket, upstream), /15 天/)
+        globalThis.CRTicketDeveloper = { unrestrictedDateSelection: () => true }
+        assert.equal(validateTrainQuery(train), '')
+        for (const date of ['2200-07-01', '1999-01-01']) {
+            await queryLeftTicket({ ...ticket, date }, upstream)
+        }
+        assert.deepEqual(datesRequested, ['2200-07-01', '1999-01-01'])
+        for (const date of ['2200-02-30', '0000-01-01']) {
+            assert.notEqual(validateTrainQuery({ ...train, date }), '')
+            assert.notEqual(validateQuery({ ...ticket, date }), '')
+        }
+    } finally {
+        if (original === undefined) delete globalThis.CRTicketDeveloper
+        else globalThis.CRTicketDeveloper = original
+    }
+})
 
 test('S2101 enters offline mode for empty and inaccessible 12306 results', async () => {
     const database = { version: '20261024', trains: new Map([['S2101', {
@@ -22,6 +54,45 @@ test('S2101 enters offline mode for empty and inaccessible 12306 results', async
         assert.equal(result.offlineFallback, true)
         assert.equal(requiresOfflineTrainQuery(undefined, result), true)
         assert.equal(result.stops.length, 2)
+    }
+})
+
+test('historical train queries use the mobile schedule only for the selected train and date', async () => {
+    const original = globalThis.CRTicketDeveloper
+    const date = '2026-01-10'
+    const paths = []
+    const fetchImpl = async (address, options) => {
+        const { pathname } = new URL(address)
+        paths.push(pathname)
+        if (!pathname.endsWith('travelServiceQrcodeTrainInfo')) return Response.json({ data: [] })
+        assert.equal(options.method, 'POST')
+        assert.deepEqual(options.body, { trainCode: 'G1', startDay: '20260110' })
+        return Response.json({ status: true, data: {
+            startTrainDate: requestedDate, startTrainCode: 'G1',
+            trainDetail: { stationTrainCodeAll: 'G1', stopTime: [
+                { stationName: '北京南', stationTrainCode: 'G1', startTime: '2350' },
+                { stationName: '上海虹桥', stationTrainCode: 'G1', arriveTime: '0510' },
+            ] },
+        } })
+    }
+    const loadDatabase = async () => ({ trains: new Map() })
+    let requestedDate = '20260110'
+    try {
+        globalThis.CRTicketDeveloper = { unrestrictedDateSelection: () => true }
+        const result = await queryTrainInfo('G1', date, fetchImpl, loadDatabase)
+        assert.equal(paths.length, 1)
+        assert.equal(result.date, date)
+        assert.equal(result.stops[0].departure, '23:50')
+        assert.equal(result.stops[1].arrival, '05:10')
+        assert.equal(result.stops[1].arrivalDay, 1)
+
+        requestedDate = '20260111'
+        const mismatched = await queryTrainInfo('G1', date, fetchImpl, loadDatabase)
+        assert.equal(mismatched.stops.length, 0)
+        assert.equal(paths.at(-1), '/search/v1/train/search')
+    } finally {
+        if (original === undefined) delete globalThis.CRTicketDeveloper
+        else globalThis.CRTicketDeveloper = original
     }
 })
 

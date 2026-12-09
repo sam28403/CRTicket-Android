@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">متعدد ڈیٹابیس حذف کریں</string>
     <string name="llt_delete_warning">منتخب ڈیٹابیس (%1$d) حذف کریں؟</string>
+    <string name="developer_unrestricted_date_selection">تاریخ منتخب کرنے کی پابندیاں ہٹائیں</string>
+    <string name="developer_remove_restrictions">پابندیاں ہٹائیں</string>
 </resources>

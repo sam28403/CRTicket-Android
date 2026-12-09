@@ -1,4 +1,6 @@
 import stationData from '../../station_name.js'
+import { trainQueryRange } from '../../utils/trainQueryDate.js'
+import { unrestrictedDateSelection } from '../dateSelection.js'
 import { actualBerthFaresBySeat, actualFaresBySeat } from './leftTicketFares.js'
 import { parseSeatDetails, parseSeats, seatLabelOverrides } from './leftTicketSeats.js'
 import { nativeFetch } from './nativeFetch.js'
@@ -40,12 +42,11 @@ export function validateQuery({ from, to, date }) {
     if (!stationCodes.has(from) || !stationCodes.has(to)) return '请选择有效的出发站和到达站'
     if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '出发日期格式错误'
     const parsed = new Date(`${date}T00:00:00Z`)
-    if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    if (date.startsWith('0000-') || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
         return '出发日期无效'
     }
-    const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10)
-    const end = new Date(Date.parse(today) + 14 * 86400000).toISOString().slice(0, 10)
-    return date < today || date > end ? '请选择今天起 15 天内的出发日期' : ''
+    const { today, max } = trainQueryRange()
+    return !unrestrictedDateSelection() && (date < today || date > max) ? '请选择今天起 15 天内的出发日期' : ''
 }
 
 export async function queryLeftTicket(query, fetchImpl = nativeFetch, signal) {

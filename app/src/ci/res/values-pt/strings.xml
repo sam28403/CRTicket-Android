@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">Excluir vários bancos de dados</string>
     <string name="llt_delete_warning">Excluir os bancos de dados selecionados (%1$d)?</string>
+    <string name="developer_unrestricted_date_selection">Remover limites da seleção de datas</string>
+    <string name="developer_remove_restrictions">Remover restrições</string>
 </resources>

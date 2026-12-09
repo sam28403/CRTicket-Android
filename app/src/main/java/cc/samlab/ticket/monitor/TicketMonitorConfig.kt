@@ -1,8 +1,10 @@
 package cc.samlab.ticket.monitor
 
+import android.content.Context
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.appString
 import cc.samlab.ticket.railway.TrainNumberRules
+import cc.samlab.ticket.ui.settings.unrestrictedDateSelectionEnabled
 import java.time.LocalDate
 import java.time.ZoneId
 import org.json.JSONObject
@@ -24,7 +26,7 @@ data class TicketMonitorConfig(
         .put("interval", interval).put("filters", filters)
 
     companion object {
-        fun parse(payload: String): TicketMonitorConfig {
+        fun parse(payload: String, context: Context): TicketMonitorConfig {
             val json = JSONObject(payload)
             val from = json.getString("from")
             val to = json.getString("to")
@@ -34,8 +36,10 @@ data class TicketMonitorConfig(
             val date = json.getString("date")
             val parsed = LocalDate.parse(date)
             val today = LocalDate.now(ZoneId.of("Asia/Shanghai"))
-            require(parsed.toString() == date && !parsed.isBefore(today) &&
-                !parsed.isAfter(today.plusDays(14))) { appString(R.string.monitor_error_date_range) }
+            val withinRange = unrestrictedDateSelectionEnabled(context) || parsed in today..today.plusDays(14)
+            require(parsed.year in 1..9999 && parsed.toString() == date && withinRange) {
+                appString(R.string.monitor_error_date_range)
+            }
             val filters = json.optJSONObject("filters") ?: JSONObject()
             val trains = filters.optJSONArray("trainFilters")
             for (index in 0 until (trains?.length() ?: 0)) {

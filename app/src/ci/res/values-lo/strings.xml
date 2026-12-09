@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">ລຶບຫຼາຍຖານຂໍ້ມູນ</string>
     <string name="llt_delete_warning">ລຶບຖານຂໍ້ມູນທີ່ເລືອກ (%1$d) ບໍ?</string>
+    <string name="developer_unrestricted_date_selection">ຍົກເລີກຂໍ້ຈຳກັດການເລືອກວັນທີ</string>
+    <string name="developer_remove_restrictions">ຍົກເລີກຂໍ້ຈຳກັດ</string>
 </resources>

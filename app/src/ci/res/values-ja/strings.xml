@@ -32,4 +32,6 @@
     <string name="developer_show_non_running_trains">Show trains not running today</string>
     <string name="llt_delete_multiple">複数のデータベースを削除</string>
     <string name="llt_delete_warning">選択したデータベース（%1$d 件）を削除しますか？</string>
+    <string name="developer_unrestricted_date_selection">日付選択の制限を解除</string>
+    <string name="developer_remove_restrictions">制限を解除</string>
 </resources>
