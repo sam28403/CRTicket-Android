@@ -1,6 +1,5 @@
 package cc.samlab.ticket
 
-import android.content.Intent
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -12,34 +11,21 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class ExpressiveTrainQueryTest {
     @get:Rule val compose = createEmptyComposeRule()
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private lateinit var activity: MainActivity
-
     @Test fun nativeQueryFallbackStopsDateAndMap() {
-        activity = instrumentation.startActivitySync(
-            Intent(instrumentation.targetContext, MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-        ) as MainActivity
+        val fixture = TabletPageFixture(compose)
+        val activity = fixture.activity
+        val evaluate = fixture::evaluate
         try {
-            instrumentation.runOnMainSync {
-                activity.setShowWhenLocked(true)
-                activity.setTurnScreenOn(true)
-            }
-            compose.waitUntil(20_000) { evaluate("Boolean(window.crticketNavigate)") == "true" }
-            evaluate("window.crticketNavigate('/train')")
+            fixture.navigate("/train")
             compose.waitUntil(20_000) {
                 compose.onAllNodesWithTag("train-query-code").fetchSemanticsNodes().isNotEmpty()
             }
-            val apiFile = instrumentation.targetContext.assets.list("web/assets")!!.first { name ->
-                name.startsWith("api-") && instrumentation.targetContext.assets.open("web/assets/$name")
-                    .bufferedReader().use { it.readText().contains("withCredentials") }
-            }
+            val apiFile = instrumentation.targetContext.assets.trainQueryApiAsset()
             evaluate("""
                 window.queryFixtureReady = false;
                 import('https://appassets.androidplatform.net/assets/$apiFile').then(module => {
@@ -144,17 +130,9 @@ class ExpressiveTrainQueryTest {
             compose.waitUntil(10_000) {
                 evaluate("new URLSearchParams(location.hash.split('?')[1]).get('station')") == JSONObject.quote("上海虹桥")
             }
-        } finally { instrumentation.runOnMainSync { activity.finish() } }
-    }
-
-    private fun evaluate(script: String): String {
-        val latch = CountDownLatch(1)
-        var value = ""
-        instrumentation.runOnMainSync {
-            activity.webView.evaluateJavascript(script) { value = it; latch.countDown() }
+        } finally {
+            fixture.close()
         }
-        assertTrue(latch.await(10, TimeUnit.SECONDS))
-        return value
     }
 
     private fun capture(name: String) {

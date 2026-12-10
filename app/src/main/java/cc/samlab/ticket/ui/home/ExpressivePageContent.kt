@@ -18,6 +18,7 @@ import cc.samlab.ticket.ui.history.*
 import cc.samlab.ticket.ui.generator.*
 import cc.samlab.ticket.ui.monitor.*
 import cc.samlab.ticket.ui.navigation.ExpressiveRoutes
+import cc.samlab.ticket.ui.railfan.VehicleQuerySource
 import cc.samlab.ticket.ui.settings.*
 import cc.samlab.ticket.ui.station.*
 import cc.samlab.ticket.ui.statistics.*
@@ -115,6 +116,9 @@ internal class ExpressivePageContent(
                 trainList, dark, pureBlack, embedded, active, onBack, onNavigate,
                 initialTrain = android.net.Uri.parse(location).getQueryParameter("train").orEmpty(),
                 initialVehicle = android.net.Uri.parse(location).getQueryParameter("vehicle").orEmpty(),
+                initialSource = VehicleQuerySource.entries.firstOrNull {
+                    it.name == android.net.Uri.parse(location).getQueryParameter("source")
+                } ?: VehicleQuerySource.LiHugang,
             )
             "/railfan/visits" -> cc.samlab.ticket.ui.railfan.VisitedStationsScreen(
                 station, dark, pureBlack, embedded, active, onBack, onNavigate,

@@ -32,6 +32,7 @@ internal fun VehicleQueryScreen(
     onNavigate: (String) -> Unit,
     initialTrain: String = "",
     initialVehicle: String = "",
+    initialSource: VehicleQuerySource = VehicleQuerySource.LiHugang,
 ) {
     val context = LocalContext.current.applicationContext
     val historyStore = remember(context) { VehicleSearchHistory(context) }
@@ -39,7 +40,7 @@ internal fun VehicleQueryScreen(
     var input by rememberSaveable { mutableStateOf("") }
     var submitted by rememberSaveable { mutableStateOf("") }
     var submittedByTrain by rememberSaveable { mutableStateOf(false) }
-    var source by rememberSaveable { mutableStateOf(VehicleQuerySource.LiHugang) }
+    var source by rememberSaveable { mutableStateOf(initialSource) }
     var revision by remember { mutableIntStateOf(0) }
     val pages = remember { mutableStateListOf<VehicleQueryPage>() }
     val pageState = rememberSaveableStateHolder()
@@ -195,11 +196,15 @@ internal fun VehicleQueryScreen(
         invalid = false
     }
 
-    LaunchedEffect(initialTrain, initialVehicle) {
-        val initial = VehicleSearch.forTrain(initialTrain)
-        if (initial != null) search(initial.keyword, forceTrain = true)
-        else if (VehicleSearch.parse(initialVehicle) != null) search(initialVehicle)
-        else if (submitted.isNotEmpty() && query == null) search(submitted, submittedByTrain)
+    LaunchedEffect(initialTrain, initialVehicle, initialSource) {
+        val initial = VehicleSearch.forTrainRoute(initialTrain)
+        if (submitted.isNotEmpty() && query == null) {
+            search(submitted, submittedByTrain, rememberPrevious = false)
+        } else if (initial != null) {
+            search(initial.keyword, forceTrain = true, searchSource = initialSource)
+        } else if (VehicleSearch.parse(initialVehicle) != null) {
+            search(initialVehicle, searchSource = initialSource)
+        }
     }
     MaterialExpressiveTheme(colorScheme = homeColorScheme(LocalContext.current, dark, pureBlack)) {
         val colors = MaterialTheme.colorScheme

@@ -69,13 +69,35 @@ class GlobalVehicleSearchDeviceTest {
             compose.waitUntil(40_000) {
                 runCatching { results.performScrollToNode(hasTestTag("global-vehicle-search")) }.isSuccess
             }
-            compose.waitUntil(40_000) {
-                runCatching { results.performScrollToNode(hasTestTag("global-vehicle-latest")) }.isSuccess
+            val query = VehicleSearch.forTrain("G1")!!
+            val latest = runBlocking {
+                VehicleQueryRepository.firstPage(query, VehicleQuerySource.RailRe).rows.first()
             }
-            val latest = runBlocking { VehicleQueryRepository.search(VehicleSearch.forTrain("G1")!!).first() }
-            results.performScrollToNode(hasTestTag("global-vehicle-latest"))
-            compose.onAllNodesWithTag("global-vehicle-latest").onFirst().assertIsDisplayed()
-            compose.onAllNodesWithText(latest.displayVehicle).onFirst().assertExists()
+            VehicleQuerySource.entries.forEach { source ->
+                val row = if (source == VehicleQuerySource.RailRe) latest else runBlocking {
+                    VehicleQueryRepository.firstPage(query, source).rows.first()
+                }
+                val tag = "global-vehicle-latest:${source.name}"
+                compose.waitUntil(40_000) {
+                    runCatching { results.performScrollToNode(hasTestTag(tag)) }.isSuccess
+                }
+                compose.onNodeWithTag(tag).assertIsDisplayed()
+                    .assertTextContains(source.label)
+                    .assertTextContains(row.displayVehicle)
+                    .assertTextContains(row.day.replace('-', '.'))
+                    .performClick()
+                compose.waitUntil(20_000) {
+                    compose.onAllNodesWithTag("vehicle-search").fetchSemanticsNodes().isNotEmpty()
+                }
+                compose.onNodeWithTag("vehicle-search").assertTextContains("G1")
+                compose.onNodeWithTag("vehicle-query-source").assertTextContains(source.label)
+                fixture.navigate("/search")
+                compose.waitUntil(20_000) {
+                    compose.onAllNodesWithTag("global-search-field").fetchSemanticsNodes().isNotEmpty()
+                }
+                field.performTextReplacement("G1")
+                field.performImeAction()
+            }
             fixture.capture("global-vehicle-preview")
             results.performScrollToNode(hasTestTag("search-routing-title"))
             results.performScrollToNode(hasTestTag("global-vehicle-search"))
@@ -85,8 +107,9 @@ class GlobalVehicleSearchDeviceTest {
             compose.onNodeWithTag("search-routing-title").assertDoesNotExist()
             compose.onNodeWithTag("global-vehicle-search").assertDoesNotExist()
             fixture.instrumentation.runOnMainSync { RailfanPreferences.setEnabled(context, true) }
-            results.performScrollToNode(hasTestTag("global-vehicle-search"))
-            compose.onNodeWithTag("global-vehicle-search").performClick()
+            val liHugangCard = "global-vehicle-latest:${VehicleQuerySource.LiHugang.name}"
+            results.performScrollToNode(hasTestTag(liHugangCard))
+            compose.onNodeWithTag(liHugangCard).performClick()
             compose.waitUntil(20_000) {
                 runCatching { compose.onNodeWithTag("vehicle-search").assertIsDisplayed() }.isSuccess
             }

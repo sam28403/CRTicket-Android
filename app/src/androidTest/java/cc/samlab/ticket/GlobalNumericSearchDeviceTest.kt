@@ -47,6 +47,7 @@ class GlobalNumericSearchDeviceTest {
                 compose.onAllNodesWithTag("vehicle-search").fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("vehicle-search").assertTextContains("5033")
+            compose.onNodeWithTag("vehicle-query-source").assertTextContains("rail.re")
             compose.waitUntil(40_000) {
                 compose.onAllNodesWithTag("vehicle-history").fetchSemanticsNodes().isNotEmpty()
             }

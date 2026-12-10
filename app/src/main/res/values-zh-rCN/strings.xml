@@ -512,6 +512,7 @@
     <string name="routing_query_welcome">输入车次，查看所属交路的全部车次</string>
     <string name="routing_query_empty">未找到该车次的交路信息</string>
     <string name="routing_query_error">交路数据加载失败，请重试</string>
+    <string name="train_query_recent_vehicle">最近担当车辆</string>
     <string name="train_query_next_routing">下一担当车次</string>
     <string name="routing_disclaimer">交路数据仅供参考</string>
     <string name="speed_description">实测车速、里程，记录旅途轨迹</string>
@@ -634,7 +635,7 @@
     <string name="help_vehicle_title">车迷工具与车辆查询</string>
     <string name="help_vehicle_question">配车入口或历史车辆查不到怎么办？</string>
     <string name="help_vehicle_answer">先在设置开启车迷工具。首页搜索可独立查询车号、车型片段，以及符合规则的 G、D、C、S 车次配车，无需先完成时刻表查询；仅在返回记录时显示车辆结果。车辆历史受上游覆盖限制，无记录不代表从未担当。实拍照片独立加载，缺图或加载缓慢不影响历史查询。</string>
-    <string name="help_vehicle_rules">历史展示接口返回的记录，车次摘要采用记录对应日期的时刻表。首页搜索初始展示三条记录，支持展开。车辆查询历史在本机去重保留最近 10 条，下拉刷新保留已有结果。逐层返回会恢复上一条查询和结果，再回到搜索初始页。\n\n下关站实拍照片仅在车号匹配唯一时显示，无历史记录也可显示照片。CR400AFA1001、CR400AFA-1001 与 CR400AF-A-1001 视为同一车号。匹配有歧义或下载失败时隐藏照片。详情保留出处和作者，宽屏在图片旁直接展示。图片与拍摄信息在本机缓存，拍摄信息缓存 24 小时，可在设置中清理车辆照片缓存。车型图、涂装和照片不代表当前实际配属。</string>
+    <string name="help_vehicle_rules">车次详情优先显示 Li Hugang 的最近担当记录，未取得结果时查询 rail.re。 历史展示接口返回的记录，车次摘要采用记录对应日期的时刻表。首页搜索车次时，各数据源有记录才显示首条配车，点击卡片可进入对应数据源查询。车辆查询历史在本机去重保留最近 10 条，下拉刷新保留已有结果。逐层返回会恢复上一条查询和结果，再回到搜索初始页。\n\n下关站实拍照片仅在车号匹配唯一时显示，无历史记录也可显示照片。CR400AFA1001、CR400AFA-1001 与 CR400AF-A-1001 视为同一车号。匹配有歧义或下载失败时隐藏照片。详情保留出处和作者，宽屏在图片旁直接展示。图片与拍摄信息在本机缓存，拍摄信息缓存 24 小时，可在设置中清理车辆照片缓存。车型图、涂装和照片不代表当前实际配属。</string>
     <string name="help_general_title">外观、隐私与问题反馈</string>
     <string name="help_general_question">如何调整界面或反馈问题？</string>
     <string name="help_general_answer">在设置调整语言、主题和纯黑模式。界面随窗口尺寸适配，部分功能受设备硬件及系统能力影响。仍有问题时，在关于中选择报告错误，描述操作步骤、预期和实际结果；可选择附带机型和系统版本，前往 GitHub 确认发布。\n\n启动出现 WebView 版本警告时，请更新系统实际启用的 WebView。确认警告后可以继续使用，但旧版本可能导致部分页面或功能无法正常加载。</string>

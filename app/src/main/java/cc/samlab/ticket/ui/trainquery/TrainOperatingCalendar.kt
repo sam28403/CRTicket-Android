@@ -1,6 +1,5 @@
 package cc.samlab.ticket.ui.trainquery
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -80,7 +79,7 @@ internal fun TrainOperatingCalendar(
                 it > month && (!wide || it < months.last())
             }
             Column(
-                Modifier.animateContentSize().padding(16.dp),
+                Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

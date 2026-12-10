@@ -3,7 +3,6 @@ package cc.samlab.ticket.ui.search
 import android.webkit.WebView
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.*
-import cc.samlab.ticket.ui.railfan.VehicleSearch
 import org.json.JSONObject
 
 internal class NativeSearchController(
@@ -20,12 +19,12 @@ internal class NativeSearchController(
     private var requestId = 0
     private var dispatched = false
     private var closed = false
-    private val vehicleStates = mutableMapOf<VehicleSearch, SearchVehicleState>()
+    private val vehicleStates = mutableMapOf<SearchVehicleLookup, SearchVehicleState>()
 
-    fun assignmentState(query: VehicleSearch): SearchVehicleState {
-        vehicleStates[query]?.let { return it }
-        if (vehicleStates.size >= 16) vehicleStates.remove(vehicleStates.keys.first())
-        return SearchVehicleState().also { vehicleStates[query] = it }
+    fun assignmentState(lookup: SearchVehicleLookup): SearchVehicleState {
+        vehicleStates[lookup]?.let { return it }
+        if (vehicleStates.size >= 32) vehicleStates.remove(vehicleStates.keys.first())
+        return SearchVehicleState().also { vehicleStates[lookup] = it }
     }
 
     fun prepareSearch(query: String): Boolean {

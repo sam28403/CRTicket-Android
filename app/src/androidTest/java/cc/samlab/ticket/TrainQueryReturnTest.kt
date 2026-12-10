@@ -27,11 +27,7 @@ class TrainQueryReturnTest {
                 }
                 compose.waitForIdle()
             }
-            val assets = fixture.instrumentation.targetContext.assets
-            val apiFile = assets.list("web/assets")!!.first { name ->
-                name.startsWith("api-") && assets.open("web/assets/$name")
-                    .bufferedReader().use { it.readText().contains("withCredentials") }
-            }
+            val apiFile = fixture.instrumentation.targetContext.assets.trainQueryApiAsset()
             val data = currentTrainQueryFixture()
             fixture.evaluate("window.returnFixture = $data")
             fixture.evaluate("""

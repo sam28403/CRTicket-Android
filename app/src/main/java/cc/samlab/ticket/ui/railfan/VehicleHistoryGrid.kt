@@ -131,12 +131,15 @@ internal fun VehicleHistoryCard(
     row: VehicleHistory,
     image: ImageBitmap?,
     imageLoading: Boolean,
+    modifier: Modifier = Modifier,
+    subtitle: String = if (row.time.isEmpty()) row.train else "${row.train} · ${row.time}",
+    sourceLabel: String? = null,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         color = colors.surfaceContainerLowest,
     ) {
@@ -146,6 +149,13 @@ internal fun VehicleHistoryCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (sourceLabel != null) {
+                    Text(
+                        sourceLabel,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
                 Text(
                     row.displayVehicle,
                     style = MaterialTheme.typography.titleLarge,
@@ -154,7 +164,7 @@ internal fun VehicleHistoryCard(
                     color = colors.primary,
                 )
                 Text(
-                    if (row.time.isEmpty()) row.train else "${row.train} · ${row.time}",
+                    subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
                 )

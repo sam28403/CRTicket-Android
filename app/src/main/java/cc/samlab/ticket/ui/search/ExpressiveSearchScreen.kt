@@ -32,7 +32,6 @@ import cc.samlab.ticket.ui.trainlist.parseTrainListRows
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
-import cc.samlab.ticket.ui.railfan.VehicleSearch
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -60,12 +59,12 @@ internal fun ExpressiveSearchScreen(
     val railfanEnabled by RailfanPreferences.rememberEnabled()
     val online = cc.samlab.ticket.network.NetworkFeatures.enabled
     val lines = rememberLineSearchResults(query, railfanEnabled && online && !reportHistoryQuery)
-    val assignments = if (railfanEnabled && online && !reportHistoryQuery) listOfNotNull(
-        VehicleSearch.forTrain(query), VehicleSearch.parse(query),
-    ).distinct() else emptyList()
-    val vehicleStates = assignments.associateWith { controller.assignmentState(it) }
-    vehicleStates.forEach { (assignment, state) ->
-        LoadSearchVehicle(assignment, active, state, timetable)
+    val vehicleLookups = if (railfanEnabled && online && !reportHistoryQuery) {
+        searchVehicleLookups(query)
+    } else emptyList()
+    val vehicleStates = vehicleLookups.associateWith { controller.assignmentState(it) }
+    vehicleStates.forEach { (lookup, state) ->
+        key(lookup) { LoadSearchVehicle(lookup, active, state, timetable) }
     }
     val hasVehicles = vehicleStates.values.any { it.rows.value.isNotEmpty() }
     val loadingVehicles = vehicleStates.values.any { it.loading.value }
@@ -122,8 +121,8 @@ internal fun ExpressiveSearchScreen(
                 query.isNotBlank() && (it.title.contains(query.trim(), true)
                     || it.keywords.contains(query.trim(), true))
             }
-            val vehicleTitle = stringResource(R.string.railfan_vehicle)
             val routingTitle = stringResource(R.string.railfan_routing)
+            val vehicleTitle = stringResource(R.string.railfan_vehicle)
             val linesTitle = stringResource(R.string.railfan_lines)
             val matches = searchSettings(settings, railfanEnabled, navigateResult).filter {
                 query.isNotBlank() && (it.title.contains(query.trim(), ignoreCase = true)
@@ -199,32 +198,10 @@ internal fun ExpressiveSearchScreen(
                                         }
                                     }
                                 }
-                                assignments.forEach { assignment ->
-                                    val rows = vehicleStates.getValue(assignment).rows.value
-                                    if (rows.isNotEmpty()) {
-                                        val route = "/railfan/vehicle?${if (assignment.byTrain) "train" else "vehicle"}=${Uri.encode(assignment.keyword)}"
-                                        item(key = "vehicle-link:${assignment.path}") {
-                                            TextButton(
-                                                onClick = { navigateResult(route) },
-                                                modifier = Modifier.fillMaxWidth().testTag("global-vehicle-search"),
-                                            ) { Text("$vehicleTitle ${assignment.keyword}") }
-                                        }
-                                        searchResultGroup("vehicle:${assignment.path}", vehicleTitle, query,
-                                            rows, vehicleExpanded, { vehicleExpanded = !vehicleExpanded }) { row, _, _ ->
-                                            Box(Modifier.testTag("global-vehicle-latest")) {
-                                                if (assignment.byTrain) {
-                                                    cc.samlab.ticket.ui.railfan.VehicleAssignmentCard(row) { navigateResult(route) }
-                                                } else {
-                                                    cc.samlab.ticket.ui.railfan.VehicleTrainHistoryCard(
-                                                        row, timetable.vehicleRows["${row.day}|${row.train}"],
-                                                        { train -> navigateResult("/railfan/vehicle?train=${Uri.encode(train)}") },
-                                                        navigateResult,
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+                                searchVehicleResults(
+                                    vehicleStates, vehicleTitle, timetable, vehicleExpanded,
+                                    { vehicleExpanded = !vehicleExpanded }, navigateResult,
+                                )
                                 if (!controller.loading && result.optBoolean("error")) {
                                     item(key = "search-error") {
                                         QueryErrorState(

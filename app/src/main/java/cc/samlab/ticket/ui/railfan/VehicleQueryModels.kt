@@ -1,5 +1,6 @@
 package cc.samlab.ticket.ui.railfan
 
+import android.net.Uri
 import java.util.Locale
 import cc.samlab.ticket.railway.TrainNumberRules
 
@@ -10,6 +11,11 @@ internal enum class VehicleQuerySource(val label: String) {
 
 internal data class VehicleSearch(val keyword: String, val byTrain: Boolean) {
     val path: String get() = "${if (byTrain) "train" else "emu"}/$keyword"
+
+    fun route(source: VehicleQuerySource): String {
+        val parameter = if (byTrain) "train" else "vehicle"
+        return "/railfan/vehicle?$parameter=${Uri.encode(keyword)}&source=${source.name}"
+    }
 
     companion object {
         fun forVehicle(input: String): VehicleSearch? {
@@ -23,6 +29,12 @@ internal data class VehicleSearch(val keyword: String, val byTrain: Boolean) {
             return keyword.takeIf {
                 it.firstOrNull() in listOf('G', 'D', 'C', 'S') && TrainNumberRules.isValid(it)
             }?.let { VehicleSearch(it, true) }
+        }
+
+        fun forTrainRoute(input: String): VehicleSearch? {
+            val keyword = input.trim().uppercase(Locale.ROOT)
+            return if (TrainNumberRules.isValid(keyword)) VehicleSearch(keyword, true)
+                else parse(keyword)?.takeIf { it.byTrain }
         }
 
         fun parse(input: String): VehicleSearch? {

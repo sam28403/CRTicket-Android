@@ -1,83 +1,77 @@
 package cc.samlab.ticket.ui.search
 
 import android.net.Uri
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Train
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
-import cc.samlab.ticket.ui.railfan.*
+import cc.samlab.ticket.ui.railfan.VehicleAssignmentCard
+import cc.samlab.ticket.ui.railfan.VehicleHistory
+import cc.samlab.ticket.ui.railfan.VehicleQueryRepository
+import cc.samlab.ticket.ui.railfan.VehicleTrainHistoryCard
 import cc.samlab.ticket.ui.trainlist.NativeTrainListController
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
-@Composable
-internal fun SearchVehicleAssignment(
-    query: VehicleSearch,
-    active: Boolean,
+internal fun LazyListScope.searchVehicleResults(
+    states: Map<SearchVehicleLookup, SearchVehicleState>,
+    vehicleTitle: String,
+    timetable: NativeTrainListController?,
+    expanded: Boolean,
+    onExpand: () -> Unit,
     onNavigate: (String) -> Unit,
-    onFailure: () -> Unit,
-    search: suspend (VehicleSearch) -> List<VehicleHistory> = VehicleQueryRepository::search,
-    timetable: NativeTrainListController? = null,
-    state: SearchVehicleState = remember(query) { SearchVehicleState() },
-    load: Boolean = true,
 ) {
-    if (load) LoadSearchVehicle(query, active, state, timetable, search, onFailure)
-    val rows by state.rows
-    val loading by state.loading
-    var expanded by remember(query) { mutableStateOf(false) }
-    if (rows.isEmpty()) return
-
-    val route = "/railfan/vehicle?${if (query.byTrain) "train" else "vehicle"}=${Uri.encode(query.keyword)}"
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Surface(
-            onClick = { onNavigate(route) },
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            modifier = Modifier.fillMaxWidth().testTag("global-vehicle-search"),
-        ) {
-            Row(
-                Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Default.Train, null)
-                Text(
-                    if (query.byTrain) {
-                        stringResource(R.string.vehicle_query_search_assignment, query.keyword)
-                    } else "${stringResource(R.string.railfan_vehicle)} ${query.keyword}",
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, null)
+    val results = states.mapValues { (_, state) -> state.rows.value }.filterValues { it.isNotEmpty() }
+    val assignments = results.filterKeys { it.query.byTrain }
+    if (assignments.isNotEmpty()) {
+        val train = assignments.keys.first().query.keyword
+        item(key = "vehicle-assignments:$train") {
+            Text(
+                stringResource(R.string.vehicle_query_search_assignment, train),
+                Modifier.padding(start = 8.dp, top = 16.dp, bottom = 4.dp)
+                    .testTag("global-vehicle-search"),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        assignments.forEach { (lookup, rows) ->
+            item(key = "vehicle-assignment:$train:${lookup.source.name}") {
+                VehicleAssignmentCard(
+                    rows.first(), lookup.source,
+                    Modifier.animateItem().testTag("global-vehicle-latest:${lookup.source.name}"),
+                ) { onNavigate(lookup.query.route(lookup.source)) }
             }
         }
-        when {
-            loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            rows.isNotEmpty() -> {
-                val visible = if (expanded) rows else rows.take(3)
-                visible.forEach { row ->
-                    Box(Modifier.testTag("global-vehicle-latest")) {
-                        if (query.byTrain) VehicleAssignmentCard(row) { onNavigate(route) }
-                        else VehicleTrainHistoryCard(
-                            history = row,
-                            train = timetable?.vehicleRows?.get("${row.day}|${row.train}"),
-                            onVehicle = { train -> onNavigate("/railfan/vehicle?train=${Uri.encode(train)}") },
-                            onNavigate = onNavigate,
-                        )
-                    }
-                }
-                if (rows.size > 3) TextButton(onClick = { expanded = !expanded }) {
-                    Text(stringResource(if (expanded) R.string.search_collapse else R.string.search_expand))
-                }
+    }
+
+    results.filterKeys { !it.query.byTrain }.forEach { (lookup, rows) ->
+        val query = lookup.query
+        item(key = "vehicle-link:${query.path}") {
+            TextButton(
+                onClick = { onNavigate(query.route(lookup.source)) },
+                modifier = Modifier.fillMaxWidth().testTag("global-vehicle-search"),
+            ) { Text("${stringResource(R.string.railfan_vehicle)} ${query.keyword}") }
+        }
+        searchResultGroup(
+            "vehicle:${query.path}", vehicleTitle, query.keyword,
+            rows, expanded, onExpand,
+        ) { row, _, _ ->
+            Box(Modifier.testTag("global-vehicle-latest")) {
+                VehicleTrainHistoryCard(
+                    row, timetable?.vehicleRows?.get("${row.day}|${row.train}"),
+                    { train -> onNavigate("/railfan/vehicle?train=${Uri.encode(train)}") },
+                    onNavigate,
+                )
             }
         }
     }
@@ -85,33 +79,29 @@ internal fun SearchVehicleAssignment(
 
 @Composable
 internal fun LoadSearchVehicle(
-    query: VehicleSearch,
+    lookup: SearchVehicleLookup,
     active: Boolean,
     state: SearchVehicleState,
     timetable: NativeTrainListController? = null,
-    search: suspend (VehicleSearch) -> List<VehicleHistory> = VehicleQueryRepository::search,
-    onFailure: () -> Unit = {},
+    search: suspend (SearchVehicleLookup) -> List<VehicleHistory> = {
+        VehicleQueryRepository.firstPage(it.query, it.source).rows
+    },
 ) {
-    var rows by state.rows
-    var loading by state.loading
-    var error by state.error
-    LaunchedEffect(query, active, state) {
+    LaunchedEffect(lookup, active, state) {
         if (!active || state.completed) return@LaunchedEffect
-        loading = true
-        error = false
+        state.loading.value = true
         try {
             delay(250)
-            rows = search(query)
-            if (!query.byTrain) timetable?.requestVehicleRows(rows)
+            val rows = search(lookup)
+            state.rows.value = if (lookup.query.byTrain) rows.take(1) else rows
+            if (!lookup.query.byTrain) timetable?.requestVehicleRows(rows)
             state.completed = true
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            error = true
-            rows = emptyList()
-            onFailure()
+            state.rows.value = emptyList()
         } finally {
-            loading = false
+            state.loading.value = false
         }
     }
 }

@@ -22,6 +22,7 @@ import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
+import cc.samlab.ticket.ui.railfan.VehicleSearch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -51,6 +52,14 @@ internal fun ExpressiveTrainQueryScreen(
     val count = stops?.length() ?: 0
     val error = state.optString("error")
     QueryFailureToast(error.takeIf { count > 0 && !loading }.orEmpty(), active)
+    val assignmentQuery = if (railfanEnabled && online && count > 0 &&
+        !loading && !refreshing && error.isEmpty()
+    ) {
+        VehicleSearch.forTrainRoute(result?.optString("train").orEmpty().substringBefore('/'))
+    } else null
+    val recentAssignment = assignmentQuery?.let {
+        rememberRecentTrainVehicle(it, result?.optString("date").orEmpty(), active)
+    }
     val timing by rememberQueryTiming(state.optJSONObject("timing"), active)
     val operatingDays = state.optJSONArray("operatingDays")
     val international = result?.optString("dataset") == "international"
@@ -174,34 +183,41 @@ internal fun ExpressiveTrainQueryScreen(
                                         result.optString("displayTimeZone").isNotEmpty(),
                                 )
                             }
-                            item(span = { GridItemSpan(maxLineSpan) }) {
-                                Button(
-                                    onClick = { controller.dispatch("export") },
-                                    shapes = ButtonDefaults.shapes(),
-                                    enabled = !state.optBoolean("exporting"),
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                        .testTag("train-query-export"),
-                                ) { Text(textResources(R.string.train_query_export)) }
-                            }
-                        } else if (!loading) item(span = { GridItemSpan(maxLineSpan) }) {
-                            Text(
-                                if (result != null) textResources(R.string.train_query_empty) else textResources(R.string.train_query_hint),
-                                Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-                                color = colors.onSurfaceVariant,
-                            )
                         }
-                        if (operatingCalendar.days != null && result != null) item(span = { GridItemSpan(maxLineSpan) }) {
-                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                                TrainOperatingCalendar(operatingCalendar, result.optString("date"), dark)
-                            }
-                        }
-                        if (count > 0) {
-                            state.optJSONObject("route")?.takeIf { (it.optJSONArray("points")?.length() ?: 0) > 0 }?.let { route ->
-                                item(span = { GridItemSpan(maxLineSpan) }) { TrainQueryRouteMap(route, result!!.optString("train")) }
-                            }
-                            state.optJSONObject("nextRouting")?.takeIf { railfanEnabled }?.let { next ->
-                                item(span = { GridItemSpan(maxLineSpan) }) {
-                                    TrainQueryNextRouting(next, result!!.optString("date"), onNavigate)
+                        if (count > 0 || !loading || (result != null && operatingCalendar.days != null)) {
+                            item(key = "train-query-footer", span = { GridItemSpan(maxLineSpan) }) {
+                                Column {
+                                    if (count > 0) {
+                                        Button(
+                                            onClick = { controller.dispatch("export") },
+                                            shapes = ButtonDefaults.shapes(),
+                                            enabled = !state.optBoolean("exporting"),
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                                .testTag("train-query-export"),
+                                        ) { Text(textResources(R.string.train_query_export)) }
+                                    } else if (!loading) {
+                                        Text(
+                                            textResources(if (result != null) R.string.train_query_empty
+                                                else R.string.train_query_hint),
+                                            Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+                                            color = colors.onSurfaceVariant,
+                                        )
+                                    }
+                                    TrainQuerySupplementalSections(
+                                        train = result?.optString("train").orEmpty(),
+                                        date = result?.optString("date"),
+                                        dark = dark,
+                                        calendar = operatingCalendar,
+                                        route = if (count > 0) state.optJSONObject("route") else null,
+                                        recentAssignment = recentAssignment,
+                                        nextRouting = if (count > 0 && railfanEnabled) {
+                                            state.optJSONObject("nextRouting")
+                                        } else null,
+                                        onVehicle = { source ->
+                                            assignmentQuery?.let { onNavigate(it.route(source)) }
+                                        },
+                                        onNavigate = onNavigate,
+                                    )
                                 }
                             }
                         }

@@ -1,6 +1,7 @@
 package cc.samlab.ticket
 
 import android.content.Context
+import android.content.res.AssetManager
 import cc.samlab.ticket.ui.trainquery.routeFeaturePolygons
 import org.json.JSONArray
 import org.json.JSONObject
@@ -9,6 +10,11 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
+
+internal fun AssetManager.trainQueryApiAsset(): String = list("web/assets").orEmpty().first { name ->
+    name.endsWith(".js") && (name.startsWith("api-") || name.startsWith("index-")) &&
+        open("web/assets/$name").bufferedReader().use { it.readText().contains("X-CRTicket-Request") }
+}
 
 internal fun currentTrainQueryFixture(): JSONObject {
     val zone = ZoneId.of("Asia/Shanghai")
