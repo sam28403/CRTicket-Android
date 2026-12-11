@@ -23,7 +23,6 @@ export function lcrTrainDetail(train, date) {
     source: lcrText.offlineSource,
     dataset: 'lcr',
     timeZone: 'beijing',
-    defaultTimeZone: 'vientiane',
     from: stops[0]?.station || '',
     to: stops.at(-1)?.station || '',
     stops,

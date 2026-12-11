@@ -92,7 +92,7 @@ test('从中老铁路车次入口优先显示在线时刻，缺少可用在线�
   assert.deepEqual(await queryLcrTrainInfo('C85', '2026-11-12', load), {
     ...lcrTrainDetail('C85', '2026-11-12'), offlineFallback: true,
   })
-  const unavailable = await queryLcrTrainInfo('C85', '2027-01-16', load)
+  const unavailable = await queryLcrTrainInfo('C85', '2026-12-28', load)
   assert.deepEqual(unavailable.stops, [])
   assert.equal(unavailable.dataset, 'lcr')
 

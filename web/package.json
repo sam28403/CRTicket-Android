@@ -1,6 +1,6 @@
 {
   "name": "crticket",
-  "version": "261205",
+  "version": "261213",
   "private": false,
   "type": "module",
   "engines": {
@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vite-plugin-vue-devtools": "^8.2.1"
   },
   "allowScripts": {

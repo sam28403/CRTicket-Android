@@ -21,15 +21,26 @@ class TrainNumberRulesTest : StringResourceTest() {
     }
 
     @Test fun backgroundMonitorUsesTheSameOrdinaryTrainBoundariesAsTheWeb() {
+        val date = "2026-12-27"
         for (train in listOf(
             "C1", "C999", "C4001", "C4699", " c4699 ", "D300", "S2999", "Z1", "N1", "V6501", "Y1025",
         )) {
-            assertTrue(train, TicketMonitorMatches.ordinary(train))
+            assertTrue(train, TicketMonitorMatches.ordinary(train, date))
         }
         for (train in listOf(
             "C0", "C1000", "C4000", "C4700", "C4999", "C4699A", "G1", "X1", "T1", "K1", "L1", "1461",
         )) {
-            assertFalse(train, TicketMonitorMatches.ordinary(train))
+            assertFalse(train, TicketMonitorMatches.ordinary(train, date))
+        }
+    }
+
+    @Test fun backgroundMonitorUsesInitialLettersFromDecember28() {
+        val date = "2026-12-28"
+        for (train in listOf("D301", " c4700 ", "S3000", "Z1", "N1", "V6501", "Y1025")) {
+            assertTrue(train, TicketMonitorMatches.ordinary(train, date))
+        }
+        for (train in listOf("C4699A", "G1", "X1", "T1", "K1", "1461")) {
+            assertFalse(train, TicketMonitorMatches.ordinary(train, date))
         }
     }
 }

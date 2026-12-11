@@ -120,7 +120,7 @@ APK 可以直接安装，APKS 是按设备配置拆分的 APK 集合，可通过
 Android versionName 继续采用项目原有的版本号、Git 提交与上游日期组合。
 versionCode 根据完整 Git 历史计数，因此 checkout 使用 `fetch-depth: 0`。
 正式发布沿同一主分支推进，避免重写历史导致 versionCode 倒退。
-构建默认从仓库内 `web/src/views/MainView.vue` 获取上游日期，
+构建默认从仓库内 `web/package.json` 的 `version` 获取上游日期，
 仍可通过 Gradle 的 `-Pcrticket.upstreamMainView=...` 显式覆盖来源。
 
 签名步骤结束后会删除 Runner 临时目录中的密钥和密码文件。

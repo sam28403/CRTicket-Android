@@ -5,8 +5,8 @@ import { lcrOperatingDays } from './lcrOperatingDays.js'
 test('老挝班次日历使用原规则的开行区间和星期', () => {
   const daily = new Map(lcrOperatingDays({ train: 'C85', dataset: 'lcr' }))
   assert.equal(daily.get('20261101'), '1')
-  assert.equal(daily.get('20270115'), '1')
-  assert.equal(daily.has('20270116'), false)
+  assert.equal(daily.get('20261227'), '1')
+  assert.equal(daily.has('20261228'), false)
 
   const c95 = new Map(lcrOperatingDays({ train: 'C95', timeZone: 'vientiane' }))
   assert.equal(c95.get('20261112'), '1')
@@ -23,8 +23,8 @@ test('老挝班次日历使用原规则的开行区间和星期', () => {
   const v159 = new Map(lcrOperatingDays({ train: 'V159', dataset: 'lcr' }))
   assert.equal(v159.has('20261124'), false)
   assert.equal(v159.get('20261125'), '1')
-  assert.equal(v159.get('20270115'), '1')
-  assert.equal(v159.has('20270116'), false)
+  assert.equal(v159.get('20261227'), '1')
+  assert.equal(v159.has('20261228'), false)
 })
 
 test('同号国内线路与 D 字头不使用老挝段离线规则', () => {

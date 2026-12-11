@@ -26,6 +26,8 @@ import org.json.JSONArray
 internal fun MonitorSettingsDialog(
     controller: NativeTicketMonitorController,
     key: String,
+    highSpeedLabel: String,
+    ordinaryLabel: String,
     onDismiss: () -> Unit,
 ) {
     val textResources = rememberAppText()
@@ -102,8 +104,8 @@ internal fun MonitorSettingsDialog(
                         }
                         "trainType" -> listOf(
                             textResources(R.string.monitor_train_all),
-                            textResources(R.string.monitor_train_high_speed),
-                            textResources(R.string.monitor_train_ordinary),
+                            highSpeedLabel,
+                            ordinaryLabel,
                         ).forEachIndexed { index, label ->
                             Row(
                                 Modifier.fillMaxWidth().clickable { type = index }.padding(vertical = 4.dp),

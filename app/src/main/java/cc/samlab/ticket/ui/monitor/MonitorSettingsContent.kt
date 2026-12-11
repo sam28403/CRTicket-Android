@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.testTag
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.components.AppSwitch
 import cc.samlab.ticket.i18n.rememberAppText
+import cc.samlab.ticket.monitor.TicketMonitorMatches
 import cc.samlab.ticket.ui.settings.SettingsGroup
 import cc.samlab.ticket.ui.settings.SettingsPanel
 import cc.samlab.ticket.ui.settings.SettingsRow
@@ -19,6 +20,13 @@ internal fun MonitorSettingsContent(
 ) {
     val textResources = rememberAppText()
     val state = controller.state
+    val speedCategories = TicketMonitorMatches.usesSpeedCategories(state.optString("date"))
+    val highSpeedLabel = textResources(
+        if (speedCategories) R.string.monitor_train_above_200 else R.string.monitor_train_high_speed,
+    )
+    val ordinaryLabel = textResources(
+        if (speedCategories) R.string.monitor_train_below_200 else R.string.monitor_train_ordinary,
+    )
     var dialog by remember { mutableStateOf("") }
     val enabled = state.has("restoring") && !state.optBoolean("restoring")
     val selected: (String) -> String = { key ->
@@ -76,8 +84,8 @@ internal fun MonitorSettingsContent(
             SettingsRow(
                 textResources(R.string.monitor_train_type_filter),
                 when {
-                    state.optBoolean("highSpeedOnly") -> textResources(R.string.monitor_train_high_speed)
-                    state.optBoolean("ordinaryOnly") -> textResources(R.string.monitor_train_ordinary)
+                    state.optBoolean("highSpeedOnly") -> highSpeedLabel
+                    state.optBoolean("ordinaryOnly") -> ordinaryLabel
                     else -> textResources(R.string.monitor_train_all)
                 },
                 2, 4, enabled, { dialog = "trainType" },
@@ -95,5 +103,7 @@ internal fun MonitorSettingsContent(
             }
         }
     }
-    if (dialog.isNotEmpty()) MonitorSettingsDialog(controller, dialog) { dialog = "" }
+    if (dialog.isNotEmpty()) {
+        MonitorSettingsDialog(controller, dialog, highSpeedLabel, ordinaryLabel) { dialog = "" }
+    }
 }

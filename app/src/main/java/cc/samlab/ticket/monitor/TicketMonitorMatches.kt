@@ -4,13 +4,18 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object TicketMonitorMatches {
+    private val belowSpeedThreshold = Regex("[DCSZNVY]\\d+")
+
+    fun usesSpeedCategories(date: String): Boolean = date >= "2026-12-28"
+
     private fun selections(filters: JSONObject, key: String): List<String> {
         val values = filters.optJSONArray(key) ?: return emptyList()
         return (0 until values.length()).map { values.optString(it) }
     }
 
-    fun ordinary(train: String): Boolean {
+    fun ordinary(train: String, date: String): Boolean {
         val normalized = train.trim().uppercase()
+        if (usesSpeedCategories(date)) return belowSpeedThreshold.matches(normalized)
         if (Regex("[ZNVY]\\d+").matches(normalized)) return true
         if (!Regex("[DCS]\\d+").matches(normalized)) return false
         val number = normalized.drop(1).toIntOrNull() ?: return false
@@ -22,13 +27,13 @@ object TicketMonitorMatches {
         }
     }
 
-    fun matches(row: JSONObject, filters: JSONObject): Boolean {
+    fun matches(row: JSONObject, filters: JSONObject, date: String): Boolean {
         val train = row.optString("train").trim().uppercase()
         val trains = selections(filters, "trainFilters").map { it.trim().uppercase() }
         if (trains.isNotEmpty() && train !in trains) return false
         val highSpeed = filters.optBoolean("highSpeedOnly")
         val ordinary = filters.optBoolean("ordinaryOnly")
-        if ((highSpeed || ordinary) && !(if (ordinary(train)) ordinary else highSpeed)) return false
+        if ((highSpeed || ordinary) && !(if (ordinary(train, date)) ordinary else highSpeed)) return false
         for ((key, field) in listOf(
             "selectedDepartureStations" to "from", "selectedArrivalStations" to "to",
         )) {
@@ -54,7 +59,7 @@ object TicketMonitorMatches {
         val events = mutableListOf<JSONObject>()
         for (i in 0 until rows.length()) {
             val row = rows.getJSONObject(i)
-            if (!matches(row, filters) || !row.optBoolean("canBuy")) continue
+            if (!matches(row, filters, config.date) || !row.optBoolean("canBuy")) continue
             val seats = row.getJSONObject("seats")
             val available = columns.filterKeys { TicketSeats.available(seats.optString(it)) }
             if (available.isEmpty()) continue

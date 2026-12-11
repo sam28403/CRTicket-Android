@@ -4,6 +4,7 @@ import { useNativeTicketMonitor } from '@/composables/useNativeTicketMonitor.js'
 defineOptions({ name: 'TicketMonitor' })
 
 import AppBrand from '@/components/AppBrand.vue'
+import { computed } from 'vue'
 import { Refresh } from '@element-plus/icons-vue'
 import LeftTicketCard from '@/components/LeftTicketCard.vue'
 import { queryStationSearch } from '@/composables/useTicketShared.js'
@@ -21,6 +22,7 @@ const {
   ticketCount, nativeMonitoring, restoring, query, stop, disabledDate,
   swapStations, selectTrainType,
 } = monitor
+const typeLabels = computed(() => trainTypeLabels(date.value))
 
 const timeMarks = { 0: '0点', 6: '6点', 12: '12点', 18: '18点', 24: '24点' }
 const formatHour = value => `${String(value).padStart(2, '0')}:00`
@@ -237,16 +239,16 @@ const time = value => value
               />
             </el-select>
             <div class="train-type-switches" aria-label="车种筛选">
-              <span>{{ trainTypeLabels.highSpeed }}</span>
+              <span>{{ typeLabels.highSpeed }}</span>
               <el-switch
                 v-model="highSpeedOnly"
-                :aria-label="`仅显示${trainTypeLabels.highSpeed}`"
+                :aria-label="`仅显示${typeLabels.highSpeed}`"
                 @change="selectTrainType('highSpeed', $event)"
               />
-              <span>{{ trainTypeLabels.ordinary }}</span>
+              <span>{{ typeLabels.ordinary }}</span>
               <el-switch
                 v-model="ordinaryOnly"
-                :aria-label="`仅显示${trainTypeLabels.ordinary}`"
+                :aria-label="`仅显示${typeLabels.ordinary}`"
                 @change="selectTrainType('ordinary', $event)"
               />
             </div>

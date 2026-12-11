@@ -1,29 +1,33 @@
 import { normalizeStationName } from './stationName.js'
-import { displayTrainCode } from './trainDisplay.js'
 import { isVientianeStation, shiftClock, timeZoneOffsets } from './stationTimeZone.js'
 import { lcrText } from './lcrText.js'
 import { internationalText } from './internationalText.js'
 
-export const trainTimeZones = [
+const trainTimeZones = [
   { value: 'local', label: lcrText.local },
   { value: 'beijing', label: lcrText.beijing },
   { value: 'vientiane', label: lcrText.vientiane },
 ]
 
-export function internationalTrainTimeZones(zone) {
+function internationalTrainTimeZones(zone) {
   return [
     ...trainTimeZones.slice(0, 2),
     { value: zone, label: internationalText[zone] },
   ]
 }
 
-export function hasTrainTimeZoneOptions(code) {
-  const parts = displayTrainCode(code).toUpperCase().split('/')
-  const prefix = parts[0].match(/^[A-Z]+/)?.[0] || ''
-  return parts.some(part => {
-    const train = /^\d+$/.test(part) ? prefix + part : part
-    return /^(D8[3-8]|Y102[5-8])$/.test(train)
-  })
+export function trainTimeZoneSettings(result) {
+  if (!result?.stops?.length) return null
+  if (result.foreignTimeZone) {
+    return { options: internationalTrainTimeZones(result.foreignTimeZone), defaultZone: 'local' }
+  }
+
+  const laosStops = result.stops.filter(stop => isVientianeStation(stop.station)).length
+  if (laosStops === 0) return null
+  if (laosStops === result.stops.length) {
+    return { options: trainTimeZones.slice(1), defaultZone: 'vientiane' }
+  }
+  return { options: trainTimeZones, defaultZone: 'local' }
 }
 
 function shiftStop(stop, offset) {
@@ -50,12 +54,13 @@ export function trainStopsInTimeZone(stops, zone, sourceZone = 'beijing') {
       ? stops.map(stop => shiftStop(stop, offset - stop.utcOffsetMinutes))
       : stops
   }
-  if (sourceZone === 'vientiane') {
-    return zone === 'beijing' ? stops.map(stop => shiftStop(stop, 60)) : stops
+  const sourceOffset = timeZoneOffsets[sourceZone] ?? timeZoneOffsets.beijing
+  if (zone === 'beijing' || zone === 'vientiane') {
+    const offset = timeZoneOffsets[zone] - sourceOffset
+    return offset ? stops.map(stop => shiftStop(stop, offset)) : stops
   }
-  if (zone === 'beijing') return stops
 
-  // 12306 和路路通的跨境时刻按北京时间记录，包含两个口岸时按站序识别老挝段。
+  // 包含两个口岸时按站序识别老挝段，包括站名表尚未收录的停靠站。
   const stations = stops.map(stop => normalizeStationName(stop.station))
   const mohan = stations.indexOf('磨憨')
   const boten = stations.indexOf('磨丁')
@@ -64,6 +69,7 @@ export function trainStopsInTimeZone(stops, zone, sourceZone = 'beijing') {
     const inLaos = mohan >= 0 && boten >= 0
       ? (boten > mohan ? index >= boten : index <= boten)
       : isVientianeStation(stations[index])
-    return zone === 'vientiane' || inLaos ? shiftStop(stop, -60) : stop
+    const offset = timeZoneOffsets[inLaos ? 'vientiane' : 'beijing'] - sourceOffset
+    return offset ? shiftStop(stop, offset) : stop
   })
 }

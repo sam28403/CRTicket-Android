@@ -25,6 +25,21 @@ class WelcomeVersionDeviceTest {
     private val context = instrumentation.targetContext
     private val preferences = context.getSharedPreferences("welcome", Context.MODE_PRIVATE)
 
+    @Test fun aboutShowsTheInstalledBuildVersion() {
+        WelcomeTestState(context).use {
+            val fixture = TabletPageFixture(compose)
+            try {
+                fixture.navigate("/about")
+                val version = fixture.activity.getString(R.string.about_version, appVersionLabel)
+                compose.waitUntil(15_000) {
+                    compose.onAllNodesWithText(version).fetchSemanticsNodes().isNotEmpty()
+                }
+            } finally {
+                fixture.close()
+            }
+        }
+    }
+
     @Test fun versionNumbersIncludingDowngradesAndLegacyRecordsRequireWelcome() {
         WelcomeTestState(context).use {
             assertFalse(WelcomeState.required(context))

@@ -72,7 +72,7 @@ export function useTicketMonitor() {
   const filterValues = () => Object.fromEntries(
     Object.entries(filters).map(([key, value]) => [key, value.value])
   )
-  const matches = row => matchesTicketMonitor(row, filterValues())
+  const matches = row => matchesTicketMonitor(row, filterValues(), date.value)
   const watchedColumns = computed(() => watchedTicketColumns(filterValues()))
   const hasTicket = row => rowHasTicket(row, watchedColumns.value)
   const filtered = computed(() => state.rows.value.filter(

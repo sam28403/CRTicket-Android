@@ -1,24 +1,29 @@
+import groovy.json.JsonSlurper
+
 // x.y.z is user-managed; only the Git hash and original project's date are automatic.
 val semanticVersion = providers.gradleProperty("crticket.version").orNull
 check(semanticVersion != null && semanticVersion.matches(Regex("[0-9]+\\.[0-9]+\\.[0-9]+"))) {
     "Set crticket.version to x.y.z in gradle.properties."
 }
-val upstreamPath = checkNotNull(providers.gradleProperty("crticket.upstreamMainView").orNull) {
-    "Set crticket.upstreamMainView to the original project's MainView.vue."
+fun readVersionSource(path: String): String = checkNotNull(
+    providers.fileContents(rootProject.layout.projectDirectory.file(path)).asText.orNull,
+) { "Cannot read upstream version source: $path" }
+
+val upstreamDate = providers.gradleProperty("crticket.upstreamMainView").orNull?.let { path ->
+    val dates = Regex(
+        """<h3\b[^>]*>\s*Version\s+([0-9]{6})\s*</h3>""",
+        RegexOption.IGNORE_CASE,
+    ).findAll(readVersionSource(path)).toList()
+    check(dates.size == 1) { "Expected one <h3>Version YYMMDD</h3> in $path." }
+    dates.single().groupValues[1]
+} ?: run {
+    val manifest = JsonSlurper().parseText(readVersionSource("web/package.json")) as? Map<*, *>
+    val date = manifest?.get("version") as? String
+    check(date != null && date.matches(Regex("[0-9]{6}"))) {
+        "Expected a YYMMDD version in web/package.json."
+    }
+    date
 }
-val upstreamSource = checkNotNull(providers.fileContents(
-    rootProject.layout.projectDirectory.file(upstreamPath)
-).asText.orNull) {
-    "Cannot read the original project's MainView.vue: $upstreamPath"
-}
-val dateMatches = Regex(
-    """<h3\b[^>]*>\s*Version\s+([0-9]{6})\s*</h3>""",
-    RegexOption.IGNORE_CASE,
-).findAll(upstreamSource).toList()
-check(dateMatches.size == 1) {
-    "Expected one <h3>Version YYMMDD</h3> in $upstreamPath."
-}
-val upstreamDate = dateMatches.single().groupValues[1]
 val previousAndroidVersionCode = 6
 
 fun gitOutput(vararg arguments: String): String? {

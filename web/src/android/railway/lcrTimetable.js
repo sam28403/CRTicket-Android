@@ -86,7 +86,7 @@ export async function fetchLcrTimetable(fetchImpl = fetch) {
   return response.json()
 }
 
-export function createLcrTimetableLoader(fetchImpl = fetch, now = Date.now) {
+export function createLcrTimetableLoader(fetchImpl = fetch, now = () => Date.now()) {
   let cached
   let pending
   let refreshAt = 0

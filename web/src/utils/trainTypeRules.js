@@ -1,16 +1,22 @@
-export const trainTypeLabels = {
+const legacyTrainTypeLabels = {
   highSpeed: '高速动车',
   ordinary: '普速列车',
 }
 
-// 新规则 2 启用时，用以下定义替换上方 trainTypeLabels，并同步替换下方分类函数。
-// export const trainTypeLabels = {
-//   highSpeed: '200 km/h以上',
-//   ordinary: '200 km/h以下',
-// }
+const speedTrainTypeLabels = {
+  highSpeed: '200 km/h以上',
+  ordinary: '200 km/h以下',
+}
 
-export function isOrdinaryTrain(trainNo) {
+const usesSpeedCategories = date => date >= '2026-12-28'
+
+export function trainTypeLabels(date) {
+  return usesSpeedCategories(date) ? speedTrainTypeLabels : legacyTrainTypeLabels
+}
+
+export function isOrdinaryTrain(trainNo, date) {
   const normalized = String(trainNo || '').trim().toUpperCase()
+  if (usesSpeedCategories(date)) return /^[DCSZNVY]\d+$/.test(normalized)
   if (/^[ZNVY]\d+$/.test(normalized)) return true
 
   const dTrain = normalized.match(/^D(\d+)$/)
@@ -33,10 +39,3 @@ export function isOrdinaryTrain(trainNo) {
 
   return false
 }
-
-// 新规则 2：用以下函数替换上方 isOrdinaryTrain，并同步替换顶部标签。
-// 此阶段按字头分组：D、C、S、Z、N、V、Y 归入“200 km/h以下”，其余归入“200 km/h以上”。
-// export function isOrdinaryTrain(trainNo) {
-//   const normalized = String(trainNo || '').trim().toUpperCase()
-//   return /^[DCSZNVY]\d+$/.test(normalized)
-// }

@@ -131,8 +131,8 @@ APK 输出为 `app/build/outputs/apk/ci/app-ci.apk`。
 ### 版本规则
 
 在 `gradle.properties` 中修改 `crticket.version` 管理语义版本。
-仅在升级版本号时撰写更新日志，将上一版本以来的全部更新汇总至
-`changelogs/x.x.x.md`；日常开发不持续改写版本日志，已发布的日志保持不变。
+将开发版的更新写入对应的 `changelogs/x.x.x.md`。升级版本时核对上一版本以来的全部更新，
+已发布的日志保持不变。
 更新欢迎页会读取对应版本的 Markdown 文件，详见 [更新日志维护](changelogs/README.md)。
 构建会附加 Git 提交短哈希及上游版本日期，内部版本号随提交数递增。
 关于页显示完整版本名称和括号内的版本数值；每次版本数值变化后，首次启动展示更新完成欢迎页。
@@ -142,8 +142,8 @@ APK 输出为 `app/build/outputs/apk/ci/app-ci.apk`。
 .\gradlew.bat :app:printAndroidVersion
 ```
 
-上游日期来源由 `crticket.upstreamMainView` 指定。换开发环境时，可在用户 Gradle 配置中
-设置此属性，或通过 `-Pcrticket.upstreamMainView=<文件路径>` 覆盖。
+构建默认从 `web/package.json` 的 `version` 读取上游日期。需要从指定的上游页面读取时，
+可通过 `-Pcrticket.upstreamMainView=<文件路径>` 覆盖来源。
 
 ## 检查
 

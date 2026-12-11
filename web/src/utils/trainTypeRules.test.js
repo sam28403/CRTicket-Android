@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { isOrdinaryTrain, trainTypeLabels } from './trainTypeRules.js'
+import { matchesTicketMonitor } from './ticketMonitorFilters.js'
 
 test('当前 C 字头普速范围截至 C4699，保留 C1 至 C999', () => {
   for (const train of ['C1', 'C999', 'C4001', 'C4699', ' c4699 ']) {
@@ -26,5 +27,33 @@ test('规则 1 的普速类别包含 Z、N、V、Y 字头及指定 D、S 号段'
   ]) {
     assert.equal(isOrdinaryTrain(train), false, train)
   }
-  assert.deepEqual(trainTypeLabels, { highSpeed: '高速动车', ordinary: '普速列车' })
+})
+
+test('监控按出发日期切换标签和筛选结果', () => {
+  const before = '2026-12-27'
+  const start = '2026-12-28'
+  assert.deepEqual(trainTypeLabels(before), { highSpeed: '高速动车', ordinary: '普速列车' })
+  assert.deepEqual(trainTypeLabels(start), { highSpeed: '200 km/h以上', ordinary: '200 km/h以下' })
+
+  const filters = {
+    trainFilters: [],
+    highSpeedOnly: false,
+    ordinaryOnly: false,
+    selectedDepartureStations: [],
+    selectedArrivalStations: [],
+    timeRange: [0, 24],
+  }
+  for (const train of ['D301', ' c4700 ', 'S3000']) {
+    const row = { train, departure: '08:00' }
+    assert.equal(matchesTicketMonitor(row, { ...filters, ordinaryOnly: true }, before), false, train)
+    assert.equal(matchesTicketMonitor(row, { ...filters, ordinaryOnly: true }, start), true, train)
+    assert.equal(matchesTicketMonitor(row, { ...filters, highSpeedOnly: true }, before), true, train)
+    assert.equal(matchesTicketMonitor(row, { ...filters, highSpeedOnly: true }, start), false, train)
+  }
+  for (const train of ['Z1', 'N1', 'V6501', 'Y1']) {
+    assert.equal(isOrdinaryTrain(train, start), true, train)
+  }
+  for (const train of ['G1', 'X1', 'T1', 'K1', '1461', 'C4699A']) {
+    assert.equal(isOrdinaryTrain(train, '2027-01-01'), false, train)
+  }
 })
