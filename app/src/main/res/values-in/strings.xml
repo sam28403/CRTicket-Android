@@ -613,7 +613,6 @@
     <string name="help_query_question">Bagaimana jika kueri gagal atau hasilnya berbeda?</string>
     <string name="help_query_answer">Periksa koneksi, tanggal dan nomor kereta lengkap atau nama stasiun. Di Kueri Kereta, alihkan ke mode offline untuk menggunakan jadwal lokal. APK offline mencakup jadwal. Standar APK memerlukan koneksi untuk mengunduhnya untuk pertama kali. Periksa versi jadwal di Tentang.</string>
     <string name="help_query_rules">Hasil online bergantung pada API upstream; daftar offline dan papan stasiun menggunakan jadwal spesifik tanggal. Waktu cache dan pembaruan mungkin berbeda. Prediksi penundaan yang valid dipertahankan hingga tengah malam Beijing ketika penyegaran gagal atau mengembalikan sebagian data; hasil kereta online dapat menyegarkan prediksi penundaan dengan tombol kanan atas. Informasi resmi kereta api diutamakan untuk pembatalan, penundaan, ketersediaan dan perubahan penjualan.\n\nDi stasiun di mana kereta berganti nomor, papan stasiun offline menunjukkan nomor untuk segmen tersebut; membuka detailnya menyimpan catatan kereta lengkap.\n\nUntuk layanan Kereta Api Laos-Tiongkok, beralih antar rute jika nomor kereta digunakan bersama. Pilihan zona waktu bergantung pada pemberhentian di Laos. Perjalanan dalam wilayah Laos menggunakan waktu Vientiane secara default dan dapat dialihkan ke waktu Beijing. Perjalanan lintas batas menggunakan waktu setempat tiap stasiun secara default, dengan pilihan waktu Beijing atau Vientiane. Kalender pengoperasian menunjukkan hari yang dijadwalkan, dan PDF jadwal kereta menggunakan zona waktu yang dipilih. Papan stasiun di Laos menggunakan waktu Vientiane.\n\nDi alat penggemar kereta, buka Jadwal kereta historis. Masukkan hingga lima karakter berupa angka dan maksimal satu huruf Inggris, lalu pilih tanggal dari daftar RailLog. Jika daftar tidak dapat diperbarui, gunakan salinan terakhir yang tersimpan. Pencarian jadwal memerlukan koneksi internet. Ketuk Muat ulang atau tarik ke bawah untuk mengulangi pencarian terakhir. Peta menampilkan lokasi stasiun saat ini, yang mungkin berbeda dari lokasi historisnya. Gunakan panah di sebelah tombol muat ulang untuk mencari kereta saat ini pada tanggal tersedia sebelumnya atau berikutnya.\n\nUntuk kereta internasional tertentu, Anda dapat beralih antara jadwal domestik dan internasional jika keduanya tersedia. Jadwal internasional digunakan sebagai referensi.\n\nSaat kembali dari papan stasiun, rute dan zona waktu yang dipilih dipulihkan. Selisih hari pada jadwal internasional ditampilkan di samping waktu tiba pada halaman pencarian. PDF memakai jadwal resmi sesuai zona waktu yang dipilih dan tidak mencantumkan selisih hari.\n\nPencarian luring mencocokkan jadwal berdasarkan tanggal keberangkatan yang dipilih. Jika ada beberapa versi yang cocok, pilih salah satunya di atas hasil.</string>
-    <string name="help_comparison_answer">Di layar utama, cari dengan nomor kereta lama atau baru. Ketuk kartu untuk membuka jadwal. Nomor yang dicoret berarti kereta tidak beroperasi hari ini. Kartu merah berarti jadwal tidak ditemukan. Saat kembali, posisi sebelumnya dalam daftar dipulihkan. Gunakan filter di kanan atas untuk mempersempit daftar.</string>
     <string name="help_backup_title">Cadangkan, pulihkan, dan data lokal</string>
     <string name="help_backup_question">Bagaimana cara mencadangkan, memulihkan, atau membersihkan penyimpanan?</string>
     <string name="help_backup_answer">Ekspor cadangan JSON di Pengaturan sebelum memindahkan perangkat atau menghapus data. Pilih isinya, lalu atur kata sandi minimal 8 karakter; enkripsi diaktifkan secara default. Simpan file dan kata sandinya: kata sandi yang terlupa tidak dapat dipulihkan. Impor memeriksa kata sandi dan integritas sebelum menawarkan kategori pemulihan; cadangan teks biasa yang lebih lama didukung. Pilih setidaknya satu kategori.\n\nPembersihan penyimpanan di Pengaturan menunjukkan penggunaan dan meminta konfirmasi sebelum membersihkan satu kategori atau semua cache. Ini mencakup cache web dan peta, foto kendaraan dan metadata foto, jadwal offline, cache jalur kereta api, gambar bersama, dan ekspor sementara. Hanya kategori yang menggunakan ruang penyimpanan yang ditampilkan.</string>
@@ -864,12 +863,6 @@
     <string name="backup_update_recommended">Cadangan ini dibuat oleh versi aplikasi yang lebih baru dan berhasil diimpor. Harap perbarui aplikasi segera.</string>
     <string name="train_query_turn_station">Terbalik di sini</string>
     <string name="arrival_google_services_required">Anda harus mengaktifkan layanan Google untuk menggunakan fitur ini.</string>
-    <string name="train_comparison_title">Perbandingan nomor kereta</string>
-    <string name="train_comparison_description">Cari nomor kereta lama dan baru</string>
-    <string name="train_comparison_hint">Nomor kereta lama atau baru</string>
-    <string name="train_comparison_invalid">Masukkan nomor kereta yang valid</string>
-    <string name="train_comparison_missing">Kereta yang cocok tidak ditemukan</string>
-    <string name="train_comparison_error">Data tidak dapat dimuat. Coba lagi</string>
     <string name="vehicle_query_hint">Nomor kendaraan atau layanan</string>
     <string name="vehicle_query_description">Cari riwayat kendaraan dan layanan</string>
     <string name="vehicle_query_search_assignment">Cari penugasan kendaraan %1$s</string>
@@ -905,14 +898,9 @@
     <string name="travel_title">Wisata Kereta Api</string>
     <string name="travel_description">Baca artikel perjalanan kereta api</string>
     <string name="help_travel_answer">Buka Wisata Kereta Api dari layar utama dan pilih artikel. Ketuk kartu kereta atau stasiun dalam artikel untuk membuka halaman pencariannya.</string>
-    <string name="help_developer_timetables">Nonaktifkan pembaruan jadwal otomatis di opsi pengembang untuk mengimpor basis data atau memilih beberapa versi impor untuk dihapus. Periksa jumlahnya sebelum mengonfirmasi penghapusan. Ketuk Urungkan pada pesan di bawah untuk memulihkan semua versi yang dihapus.</string>
     <string name="train_query_international_reference">Jadwal internasional sebagai referensi</string>
     <string name="train_query_hanoi_time">Waktu Hanoi</string>
     <string name="train_query_pyongyang_time">Waktu Pyongyang</string>
-    <string name="train_comparison_filter">Filter kereta</string>
-    <string name="train_comparison_filter_all">Semua kereta</string>
-    <string name="train_comparison_filter_operating">Hanya kereta beroperasi</string>
-    <string name="train_comparison_filter_stopped">Hanya kereta yang dihentikan</string>
     <string name="monitor_seat_boxcar">Gerbong barang tertutup</string>
     <string name="monitor_seat_compartment_hard">Ranjang keras dalam kompartemen</string>
     <string name="monitor_seat_mixed_hard_seat">Kursi keras campuran</string>

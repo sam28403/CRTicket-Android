@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">ลบฐานข้อมูลที่เลือก %1$d รายการไหม</string>
     <string name="developer_unrestricted_date_selection">ยกเลิกข้อจำกัดการเลือกวันที่</string>
     <string name="developer_remove_restrictions">ยกเลิกข้อจำกัด</string>
+    <string name="settings_deprecated_features">ฟีเจอร์ที่เลิกใช้แล้ว</string>
+    <string name="train_comparison_title">เปรียบเทียบเลขขบวนรถเก่าและใหม่</string>
+    <string name="train_comparison_hint">เลขขบวนรถเก่าหรือใหม่</string>
+    <string name="train_comparison_invalid">กรุณาป้อนเลขขบวนรถที่ถูกต้อง</string>
+    <string name="train_comparison_missing">ไม่พบขบวนรถที่ตรงกัน</string>
+    <string name="train_comparison_error">โหลดข้อมูลไม่ได้ กรุณาลองอีกครั้ง</string>
+    <string name="train_comparison_filter">กรองขบวนรถ</string>
+    <string name="train_comparison_filter_all">ทุกขบวน</string>
+    <string name="train_comparison_filter_operating">เฉพาะขบวนที่เดินรถ</string>
+    <string name="train_comparison_filter_stopped">เฉพาะขบวนที่งดเดินรถ</string>
 </resources>

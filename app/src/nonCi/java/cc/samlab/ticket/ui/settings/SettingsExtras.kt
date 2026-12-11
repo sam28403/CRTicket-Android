@@ -7,6 +7,17 @@ import org.json.JSONObject
 
 internal class SettingsExtras(activity: ComponentActivity, web: WebView) {
     fun receive(result: JSONObject): Boolean = false
+    @Composable
+    fun renderDestination(
+        page: SettingsPage,
+        dark: Boolean,
+        pureBlack: Boolean,
+        embedded: Boolean,
+        active: Boolean,
+        onBack: () -> Unit,
+        onNavigate: (String) -> Unit,
+    ): Boolean = false
+
     fun close() = Unit
 }
 

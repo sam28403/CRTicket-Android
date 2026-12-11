@@ -23,7 +23,6 @@
 - [车次开行日历](train-operating-calendar.md)
 - [正晚点查询与缓存](train-delay.md)
 - [车次调向标签](train-turn-stations.md)
-- [新旧车次对比](train-number-comparison.md)
 - [车站大屏分段车次](station-train-segments.md)
 - [中老铁路老挝段时刻表](lcr-timetable.md)
 - [国际联运参考时刻表](international-timetable.md)

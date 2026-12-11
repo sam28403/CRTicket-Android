@@ -72,9 +72,6 @@ internal fun ExpressiveHelpScreen(
                                 }
                             }
                             if (topic.id == "query") {
-                                SettingsGroup(stringResource(R.string.train_comparison_title)) {
-                                    HelpTextCard(null, stringResource(R.string.help_comparison_answer))
-                                }
                                 SettingsGroup(stringResource(R.string.travel_title)) {
                                     HelpTextCard(null, stringResource(R.string.help_travel_answer))
                                 }
@@ -84,9 +81,6 @@ internal fun ExpressiveHelpScreen(
                                     HelpTextCard(null, stringResource(R.string.vehicle_query_source_rules))
                                 }
                                 HelpTextCard(null, stringResource(topic.rules))
-                                if (cc.samlab.ticket.BuildConfig.CI_BUILD && topic.id == "backup") {
-                                    HelpTextCard(null, stringResource(R.string.help_developer_timetables))
-                                }
                             }
                         }
                         androidx.compose.foundation.layout.Spacer(

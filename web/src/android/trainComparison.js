@@ -99,7 +99,7 @@ export function comparisonTrainStatuses(database, trains, date, {
 }
 
 export function useTrainComparison() {
-  if (typeof native?.trainListResult !== 'function') return
+  if (typeof native?.settingsResult !== 'function') return
   async function request({ detail: { requestId, trains } }) {
     try {
       const database = await loadLltDatabase()
@@ -111,9 +111,9 @@ export function useTrainComparison() {
         imported: loadLltDatabase.usingImported,
         vientianeDate: stationClock(now, '万象').date,
       })
-      native.trainListResult(JSON.stringify({ kind: 'trainComparison', requestId, date, statuses }))
+      native.settingsResult(JSON.stringify({ id: 'train-comparison:' + requestId, statuses }))
     } catch {
-      native.trainListResult(JSON.stringify({ kind: 'trainComparison', requestId }))
+      native.settingsResult(JSON.stringify({ id: 'train-comparison:' + requestId }))
     }
   }
   window.addEventListener('crticket-train-comparison-request', request)

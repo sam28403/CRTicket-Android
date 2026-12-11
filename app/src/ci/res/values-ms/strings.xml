@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">Padam pangkalan data yang dipilih (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Alih keluar had pemilihan tarikh</string>
     <string name="developer_remove_restrictions">Alih keluar sekatan</string>
+    <string name="settings_deprecated_features">Ciri lapuk</string>
+    <string name="train_comparison_title">Perbandingan nombor kereta api</string>
+    <string name="train_comparison_hint">Nombor kereta api lama atau baharu</string>
+    <string name="train_comparison_invalid">Masukkan nombor kereta api yang sah</string>
+    <string name="train_comparison_missing">Tiada kereta api yang sepadan ditemui</string>
+    <string name="train_comparison_error">Data tidak dapat dimuatkan. Cuba lagi</string>
+    <string name="train_comparison_filter">Tapis tren</string>
+    <string name="train_comparison_filter_all">Semua tren</string>
+    <string name="train_comparison_filter_operating">Tren beroperasi sahaja</string>
+    <string name="train_comparison_filter_stopped">Tren yang digantung sahaja</string>
 </resources>

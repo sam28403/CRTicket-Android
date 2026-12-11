@@ -613,7 +613,6 @@
     <string name="help_query_question">Bir sorgu başarısız olursa veya sonuçlar farklı olursa ne olur?</string>
     <string name="help_query_answer">Bağlantıyı, tarihi ve tam tren numarasını veya istasyon adını kontrol edin. Train Query\'de yerel tarifeyi kullanmak için çevrimdışı moda geçin. Çevrimdışı APK bir zaman çizelgesi içerir. APK standardının ilk kez indirilmesi için bağlantıya ihtiyacı var. Hakkında bölümünden zaman çizelgesi sürümünü kontrol edin.</string>
     <string name="help_query_rules">Çevrimiçi sonuçlar yukarı akış API\'lerine bağlıdır; çevrimdışı listeler ve istasyon panoları tarihe özel tarifeleri kullanır. Önbellek ve güncelleme süreleri farklılık gösterebilir. Geçerli gecikme tahminleri, yenilemelerin başarısız olduğu veya kısmi veriler döndüğü Pekin gece yarısına kadar korunur; çevrimiçi tren sonuçları, sağ üstteki düğmeyi kullanarak gecikme tahminlerini yenileyebilir. İptaller, gecikmeler, müsaitlik durumu ve satış değişikliklerinde resmi demiryolu bilgileri önceliklidir.\n\nBir trenin numara değiştirdiği istasyonlarda, çevrimdışı istasyon panosu o segmentin numarasını gösterir; ayrıntılarının açılması tüm tren kaydını korur.\n\nLaos-Çin Demiryolu hizmetlerinde tren numarası paylaşılıyorsa güzergahlar arasında geçiş yapın. Saat dilimi seçenekleri Laos’taki duraklara bağlıdır. Laos içindeki yolculuklarda varsayılan olarak Vientiane saati gösterilir ve Pekin saati seçilebilir. Sınır ötesi yolculuklarda varsayılan olarak her istasyonun yerel saati gösterilir ve Pekin veya Vientiane saati seçilebilir. Çalışma takvimi planlanan günleri gösterir ve tren tarifesi PDF\'leri seçilen saat dilimini kullanır. Laos\'taki istasyon panoları Vientiane saatini kullanır.\n\nDemiryolu meraklılarına yönelik araçlardan Geçmiş tren tarifeleri’ni açın. Rakam ve en fazla bir İngilizce harf kullanarak beş karaktere kadar tren numarası girin, ardından RailLog listesinden bir tarih seçin. Liste güncellenemezse son kaydedilen kopyayı kullanabilirsiniz. Tarife sorgusu internet bağlantısı gerektirir. Son sorguyu yinelemek için yenileme düğmesine dokunun veya aşağı çekin. Harita istasyonların güncel konumlarını gösterir ve bunlar geçmişteki konumlardan farklı olabilir. Mevcut treni önceki veya sonraki uygun tarihte sorgulamak için yenileme düğmesinin yanındaki okları kullanın.\n\nBazı uluslararası trenlerde her iki tarife de mevcutsa yurt içi ve uluslararası tarifeler arasında geçiş yapabilirsiniz. Uluslararası tarife bilgi amaçlıdır.\n\nİstasyon panosundan dönüldüğünde seçilen güzergâh ve saat dilimi geri yüklenir. Uluslararası tarifedeki gün farkı sorgu sayfasında varış saatinin yanında gösterilir. PDF, seçilen saat dilimindeki planlı saatleri gün farkı olmadan gösterir.\n\nÇevrimdışı sorgu, seçilen kalkış tarihine ait sefer çizelgelerini eşleştirir. Birden fazla çizelge eşleşirse sonuçların üstünden birini seçin.</string>
-    <string name="help_comparison_answer">Ana ekranda eski veya yeni tren numarasıyla arama yapın. Sefer saatlerini açmak için karta dokunun. Üzeri çizili numara trenin bugün çalışmadığını, kırmızı kart ise sefer saatlerinin bulunamadığını gösterir. Geri döndüğünüzde listedeki konumunuz korunur. Listeyi daraltmak için sağ üstteki filtreyi kullanın.</string>
     <string name="help_backup_title">Yedekleme, geri yükleme ve yerel veriler</string>
     <string name="help_backup_question">Depolamayı nasıl yedeklerim, geri yüklerim veya temizlerim?</string>
     <string name="help_backup_answer">Cihazları taşımadan veya verileri temizlemeden önce Ayarlar\'da bir JSON yedeğini dışa aktarın. İçeriği seçin, ardından en az 8 karakterden oluşan bir şifre belirleyin; şifreleme varsayılan olarak etkindir. Hem dosyayı hem de şifreyi saklayın: unutulan şifre kurtarılamaz. İçe aktarma, geri yükleme kategorileri sunmadan önce şifreyi ve bütünlüğü kontrol eder; daha eski düz metin yedeklemeleri desteklenir. En az bir kategori seçin.\n\nAyarlar\'daki depolama temizleme, kullanımı gösterir ve bir kategoriyi veya tüm önbellekleri temizlemeden önce onay ister. Web ve harita önbelleğini, araç fotoğraflarını ve fotoğraf meta verilerini, çevrimdışı tarifeleri, demiryolu hattı önbelleğini, paylaşılan görüntüleri ve geçici dışa aktarmaları içerir. Yalnızca depolama alanı kullanan kategoriler gösterilir.</string>
@@ -864,12 +863,6 @@
     <string name="backup_update_recommended">Bu yedekleme daha yeni bir uygulama sürümü tarafından oluşturuldu ve başarıyla içe aktarıldı. Lütfen uygulamayı kısa süre içinde güncelleyin.</string>
     <string name="train_query_turn_station">Burada tersine dönüyor</string>
     <string name="arrival_google_services_required">Bu özelliği kullanabilmek için Google hizmetlerini etkinleştirmeniz gerekir.</string>
-    <string name="train_comparison_title">Eski ve yeni tren numaralarını karşılaştır</string>
-    <string name="train_comparison_description">Eski ve yeni tren numaralarının eşleşmesini bul</string>
-    <string name="train_comparison_hint">Eski veya yeni tren numarası</string>
-    <string name="train_comparison_invalid">Geçerli bir tren numarası girin</string>
-    <string name="train_comparison_missing">Eşleşen tren bulunamadı</string>
-    <string name="train_comparison_error">Veriler yüklenemedi. Tekrar deneyin</string>
     <string name="vehicle_query_hint">Araç veya sefer numarası</string>
     <string name="vehicle_query_description">Araç ve sefer geçmişini ara</string>
     <string name="vehicle_query_search_assignment">%1$s için araç atamalarını ara</string>
@@ -905,14 +898,9 @@
     <string name="travel_title">Demiryolu Turizmi</string>
     <string name="travel_description">Tren yolculuğu yazılarını okuyun</string>
     <string name="help_travel_answer">Ana ekrandan Demiryolu Turizmi bölümünü açın ve bir yazı seçin. İlgili sorgu sayfasını açmak için yazıdaki tren veya istasyon kartına dokunun.</string>
-    <string name="help_developer_timetables">Veritabanlarını içe aktarmak veya içe aktarılan birden fazla sürümü seçip silmek için geliştirici seçeneklerinde otomatik tarife güncellemelerini kapatın. Silme işlemini onaylamadan önce sayıyı kontrol edin. Silinen tüm sürümleri geri yüklemek için alttaki iletide Geri al seçeneğine dokunun.</string>
     <string name="train_query_international_reference">Uluslararası referans sefer saatleri</string>
     <string name="train_query_hanoi_time">Hanoi saati</string>
     <string name="train_query_pyongyang_time">Pyongyang saati</string>
-    <string name="train_comparison_filter">Trenleri filtrele</string>
-    <string name="train_comparison_filter_all">Tüm trenler</string>
-    <string name="train_comparison_filter_operating">Yalnızca çalışan trenler</string>
-    <string name="train_comparison_filter_stopped">Yalnızca seferi durdurulanlar</string>
     <string name="monitor_seat_boxcar">Kapalı yük vagonu</string>
     <string name="monitor_seat_compartment_hard">Kompartımanlı sert yatak</string>
     <string name="monitor_seat_mixed_hard_seat">Karma vagonda sert koltuk</string>

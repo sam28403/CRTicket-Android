@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">Удалить выбранные базы данных (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Снять ограничения выбора даты</string>
     <string name="developer_remove_restrictions">Снять ограничения</string>
+    <string name="settings_deprecated_features">Устаревшие функции</string>
+    <string name="train_comparison_title">Сравнение номеров поездов</string>
+    <string name="train_comparison_hint">Старый или новый номер поезда</string>
+    <string name="train_comparison_invalid">Введите допустимый номер поезда</string>
+    <string name="train_comparison_missing">Подходящий поезд не найден</string>
+    <string name="train_comparison_error">Не удалось загрузить данные. Повторите попытку</string>
+    <string name="train_comparison_filter">Фильтр поездов</string>
+    <string name="train_comparison_filter_all">Все поезда</string>
+    <string name="train_comparison_filter_operating">Только действующие</string>
+    <string name="train_comparison_filter_stopped">Только отменённые</string>
 </resources>

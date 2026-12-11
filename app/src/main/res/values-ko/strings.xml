@@ -613,7 +613,6 @@
     <string name="help_query_question">쿼리가 실패하거나 결과가 다른 경우에는 어떻게 되나요?</string>
     <string name="help_query_answer">연결편, 날짜, 전체 열차 번호 또는 역 이름을 확인하세요. Train Query에서 현지 시간표를 사용하려면 오프라인 모드로 전환하세요. 오프라인 APK에는 시간표가 포함되어 있습니다. 표준 APK을 처음 다운로드하려면 연결이 필요합니다. 시간표 버전은 About에서 확인하세요.</string>
     <string name="help_query_rules">온라인 결과는 업스트림 API에 따라 다릅니다. 오프라인 목록과 역 게시판은 날짜별 시간표를 사용합니다. 캐시 및 업데이트 시간은 다를 수 있습니다. 새로 고침이 실패하거나 부분 데이터가 반환되는 경우 베이징 자정까지 유효한 지연 예측이 유지됩니다. 온라인 열차 결과는 오른쪽 상단 버튼을 사용하여 지연 예측을 새로 고칠 수 있습니다. 취소, 지연, 이용 가능 여부 및 판매 변경에 대해서는 공식 철도 정보가 우선적으로 적용됩니다.\n\n열차 번호가 변경되는 역에서는 오프라인 역 게시판에 해당 구간의 번호가 표시됩니다. 세부 정보를 열면 전체 열차 기록이 유지됩니다.\n\n라오스-중국 철도 서비스의 경우 열차 번호가 공유되는 경우 노선을 전환하세요. 시간대 옵션은 라오스의 정차역에 따라 결정됩니다. 라오스 국내 열차는 기본적으로 비엔티안 시간을 표시하며 베이징 시간으로 바꿀 수 있습니다. 국경을 넘는 열차는 기본적으로 각 역의 현지 시간을 표시하며 베이징 또는 비엔티안 시간으로 바꿀 수 있습니다. 운행 달력에는 예정된 날짜가 표시되며 열차 시간표 PDF는 선택한 시간대를 사용합니다. 라오스의 역 보드는 비엔티안 시간을 ​​사용합니다.\n\n철도 애호가 도구에서 과거 열차 시간표를 여세요. 숫자와 최대 한 개의 영문자를 사용해 다섯 글자까지 입력한 다음 RailLog 목록에서 날짜를 선택하세요. 목록을 갱신할 수 없으면 마지막으로 저장된 목록을 사용할 수 있습니다. 시간표 조회에는 인터넷 연결이 필요합니다. 새로고침을 누르거나 아래로 당겨 마지막 조회를 다시 실행하세요. 지도는 현재 역 위치를 표시하므로 과거 위치와 다를 수 있습니다. 새로고침 버튼 옆의 화살표를 누르면 현재 열차를 조회할 수 있는 이전 또는 다음 날짜로 이동해 조회합니다.\n\n일부 국제열차는 국내 시간표와 국제 시간표가 모두 있는 경우 전환할 수 있습니다. 국제 시간표는 참고용입니다.\n\n역 안내 화면에서 돌아오면 선택한 노선과 시간대가 복원됩니다. 국제열차 시간표의 날짜 차이는 조회 화면의 도착 시각 옆에 표시됩니다. PDF에는 선택한 시간대의 예정 시각이 표시되며 날짜 차이는 생략됩니다.\n\n오프라인 조회는 선택한 출발일의 시간표를 찾습니다. 일치하는 시간표가 여러 개라면 결과 위에서 선택할 수 있습니다.</string>
-    <string name="help_comparison_answer">홈 화면에서 이전 또는 새 열차 번호로 검색하세요. 카드를 누르면 시간표가 열립니다. 취소선이 있는 번호는 오늘 운행하지 않는 열차를, 빨간색 카드는 시간표를 찾을 수 없는 열차를 뜻합니다. 돌아오면 목록의 이전 위치가 복원됩니다. 오른쪽 위의 필터로 목록을 좁힐 수 있습니다.</string>
     <string name="help_backup_title">백업, 복원 및 로컬 데이터</string>
     <string name="help_backup_question">스토리지를 백업, 복원 또는 정리하려면 어떻게 해야 합니까?</string>
     <string name="help_backup_answer">장치를 이동하거나 데이터를 삭제하기 전에 설정에서 JSON 백업을 내보내세요. 내용을 선택한 후 비밀번호를 8자 이상으로 설정하세요. 암호화는 기본적으로 활성화되어 있습니다. 파일과 비밀번호를 모두 보관하세요. 잊어버린 비밀번호는 복구할 수 없습니다. 가져오기는 복원 카테고리를 제공하기 전에 비밀번호와 무결성을 확인합니다. 이전 일반 텍스트 백업이 지원됩니다. 카테고리를 하나 이상 선택하세요.\n\n설정의 저장소 정리는 사용량을 표시하고 하나의 범주 또는 모든 캐시를 지우기 전에 확인을 요청합니다. 여기에는 웹 및 지도 캐시, 차량 사진 및 사진 메타데이터, 오프라인 시간표, 철도 노선 캐시, 공유 이미지 및 임시 내보내기가 포함됩니다. 저장 공간을 사용 중인 항목만 표시됩니다.</string>
@@ -864,12 +863,6 @@
     <string name="backup_update_recommended">이 백업은 최신 앱 버전에서 생성되었으며 성공적으로 가져왔습니다. 빨리 앱을 업데이트해주세요.</string>
     <string name="train_query_turn_station">여기서 반전</string>
     <string name="arrival_google_services_required">이 기능을 사용하려면 Google 서비스를 활성화해야 합니다.</string>
-    <string name="train_comparison_title">신구 열차 번호 비교</string>
-    <string name="train_comparison_description">기존 및 새 열차 번호의 대응 관계 검색</string>
-    <string name="train_comparison_hint">기존 또는 새 열차 번호</string>
-    <string name="train_comparison_invalid">올바른 열차 번호를 입력하세요</string>
-    <string name="train_comparison_missing">일치하는 열차를 찾을 수 없습니다</string>
-    <string name="train_comparison_error">데이터를 불러오지 못했습니다. 다시 시도하세요</string>
     <string name="vehicle_query_hint">차량 또는 열차 번호</string>
     <string name="vehicle_query_description">차량 및 열차 운행 이력 검색</string>
     <string name="vehicle_query_search_assignment">%1$s 차량 배정 검색</string>
@@ -905,14 +898,9 @@
     <string name="travel_title">철도 여행</string>
     <string name="travel_description">철도 여행 기사 읽기</string>
     <string name="help_travel_answer">홈 화면에서 철도 여행을 열고 글을 선택하세요. 글에 있는 열차나 역 카드를 누르면 해당 조회 화면이 열립니다.</string>
-    <string name="help_developer_timetables">개발자 옵션에서 시간표 자동 업데이트를 끄면 데이터베이스를 가져오거나 가져온 버전을 여러 개 선택해 삭제할 수 있습니다. 삭제를 확인하기 전에 개수를 확인하세요. 하단 메시지에서 실행 취소를 누르면 삭제한 버전이 모두 복원됩니다.</string>
     <string name="train_query_international_reference">국제열차 참고 시간표</string>
     <string name="train_query_hanoi_time">하노이 시간</string>
     <string name="train_query_pyongyang_time">평양 시간</string>
-    <string name="train_comparison_filter">열차 필터</string>
-    <string name="train_comparison_filter_all">모든 열차</string>
-    <string name="train_comparison_filter_operating">운행 열차만</string>
-    <string name="train_comparison_filter_stopped">운휴 열차만</string>
     <string name="monitor_seat_boxcar">유개 화차</string>
     <string name="monitor_seat_compartment_hard">객실형 경침대</string>
     <string name="monitor_seat_mixed_hard_seat">혼합 편성 경좌석</string>

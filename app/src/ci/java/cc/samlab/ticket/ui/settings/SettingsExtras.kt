@@ -9,18 +9,41 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import cc.samlab.ticket.R
 import cc.samlab.ticket.network.NetworkFeatures
+import cc.samlab.ticket.ui.comparison.TrainComparisonLookup
+import cc.samlab.ticket.ui.comparison.TrainComparisonScreen
 import org.json.JSONObject
 
 internal class SettingsExtras(activity: ComponentActivity, web: WebView) {
     val developer = DeveloperOptionsState(activity)
     val timetable = TimetableSettingsController(activity, web)
     val debugTickets = DebugTicketsController(activity, web)
+    private val trainComparison = TrainComparisonLookup(web)
 
     init { web.addJavascriptInterface(CiSettingsBridge(activity), "CRTicketDeveloper") }
 
     fun receive(result: JSONObject): Boolean {
-        if (!result.optString("id").startsWith("timetable:")) return false
+        val id = result.optString("id")
+        if (id.startsWith("train-comparison:")) {
+            trainComparison.receive(result)
+            return true
+        }
+        if (!id.startsWith("timetable:")) return false
         timetable.receive(result)
+        return true
+    }
+
+    @Composable
+    fun renderDestination(
+        page: SettingsPage,
+        dark: Boolean,
+        pureBlack: Boolean,
+        embedded: Boolean,
+        active: Boolean,
+        onBack: () -> Unit,
+        onNavigate: (String) -> Unit,
+    ): Boolean {
+        if (page != SettingsPage.TRAIN_COMPARISON) return false
+        TrainComparisonScreen(dark, pureBlack, embedded, active, trainComparison, onBack, onNavigate)
         return true
     }
 
@@ -31,14 +54,18 @@ internal val NativeSettingsController.developer get() = extras.developer
 internal val NativeSettingsController.timetable get() = extras.timetable
 internal val NativeSettingsController.debugTickets get() = extras.debugTickets
 
+internal const val TRAIN_COMPARISON_ROUTE = "/settings/developer/train-comparison"
+
 internal val extraSettingsRoutes = setOf(
     "/settings/developer", "/settings/developer/tickets", "/settings/developer/timetable",
+    TRAIN_COMPARISON_ROUTE,
 )
 
 internal fun extraSettingsRoute(page: SettingsPage): String = when (page) {
     SettingsPage.DEVELOPER -> "/settings/developer"
     SettingsPage.DEBUG_TICKETS -> "/settings/developer/tickets"
     SettingsPage.LLT_IMPORT -> "/settings/developer/timetable"
+    SettingsPage.TRAIN_COMPARISON -> TRAIN_COMPARISON_ROUTE
     else -> "/settings"
 }
 
@@ -46,6 +73,7 @@ internal fun extraSettingsPage(route: String): SettingsPage? = when (route) {
     "/settings/developer" -> SettingsPage.DEVELOPER
     "/settings/developer/tickets" -> SettingsPage.DEBUG_TICKETS
     "/settings/developer/timetable" -> SettingsPage.LLT_IMPORT
+    TRAIN_COMPARISON_ROUTE -> SettingsPage.TRAIN_COMPARISON
     else -> null
 }
 
@@ -77,6 +105,12 @@ internal fun ExtraSettingsContent(
                 TimetableVisibilityGroup(controller)
                 NetworkSettingsGroup(controller)
                 TimetableDeveloperGroup(controller.timetable, controller.ui::openLltImport)
+                SettingsGroup(stringResource(R.string.settings_deprecated_features)) {
+                    SettingsRow(
+                        stringResource(R.string.train_comparison_title), "", 0, 1, true,
+                        controller.ui::openTrainComparison,
+                    )
+                }
                 SettingsDiagnostics()
             }
         }

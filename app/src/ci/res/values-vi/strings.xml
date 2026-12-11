@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">Xóa các cơ sở dữ liệu đã chọn (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Bỏ giới hạn chọn ngày</string>
     <string name="developer_remove_restrictions">Bỏ giới hạn</string>
+    <string name="settings_deprecated_features">Tính năng đã lỗi thời</string>
+    <string name="train_comparison_title">Đối chiếu số hiệu tàu cũ và mới</string>
+    <string name="train_comparison_hint">Số hiệu tàu cũ hoặc mới</string>
+    <string name="train_comparison_invalid">Nhập số hiệu tàu hợp lệ</string>
+    <string name="train_comparison_missing">Không tìm thấy tàu phù hợp</string>
+    <string name="train_comparison_error">Không tải được dữ liệu. Vui lòng thử lại</string>
+    <string name="train_comparison_filter">Lọc tàu</string>
+    <string name="train_comparison_filter_all">Tất cả các tàu</string>
+    <string name="train_comparison_filter_operating">Chỉ tàu đang chạy</string>
+    <string name="train_comparison_filter_stopped">Chỉ tàu đã ngừng chạy</string>
 </resources>

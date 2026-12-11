@@ -95,6 +95,7 @@ android {
         assets.directories.add(layout.buildDirectory.dir("generated/ci-branding/assets").get().asFile.path)
     }
     sourceSets.getByName("ciOffline").kotlin.directories.add(file("src/ci/java").path)
+    sourceSets.getByName("ciOffline").assets.directories.add(file("src/ci/assets").path)
     listOf("ci", "ciOffline").forEach { variant ->
         sourceSets.getByName(variant).assets.directories.add(
             layout.buildDirectory.dir("generated/web-ci").get().asFile.path,

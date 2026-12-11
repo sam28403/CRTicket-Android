@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">選択したデータベース（%1$d 件）を削除しますか？</string>
     <string name="developer_unrestricted_date_selection">日付選択の制限を解除</string>
     <string name="developer_remove_restrictions">制限を解除</string>
+    <string name="settings_deprecated_features">非推奨の機能</string>
+    <string name="train_comparison_title">新旧列車番号の比較</string>
+    <string name="train_comparison_hint">旧または新しい列車番号</string>
+    <string name="train_comparison_invalid">有効な列車番号を入力してください</string>
+    <string name="train_comparison_missing">該当する列車が見つかりません</string>
+    <string name="train_comparison_error">データを読み込めませんでした。再試行してください</string>
+    <string name="train_comparison_filter">列車を絞り込む</string>
+    <string name="train_comparison_filter_all">すべての列車</string>
+    <string name="train_comparison_filter_operating">運行列車のみ</string>
+    <string name="train_comparison_filter_stopped">運休列車のみ</string>
 </resources>

@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">선택한 데이터베이스 %1$d개를 삭제할까요?</string>
     <string name="developer_unrestricted_date_selection">날짜 선택 제한 해제</string>
     <string name="developer_remove_restrictions">제한 해제</string>
+    <string name="settings_deprecated_features">더 이상 사용되지 않는 기능</string>
+    <string name="train_comparison_title">신구 열차 번호 비교</string>
+    <string name="train_comparison_hint">기존 또는 새 열차 번호</string>
+    <string name="train_comparison_invalid">올바른 열차 번호를 입력하세요</string>
+    <string name="train_comparison_missing">일치하는 열차를 찾을 수 없습니다</string>
+    <string name="train_comparison_error">데이터를 불러오지 못했습니다. 다시 시도하세요</string>
+    <string name="train_comparison_filter">열차 필터</string>
+    <string name="train_comparison_filter_all">모든 열차</string>
+    <string name="train_comparison_filter_operating">운행 열차만</string>
+    <string name="train_comparison_filter_stopped">운휴 열차만</string>
 </resources>

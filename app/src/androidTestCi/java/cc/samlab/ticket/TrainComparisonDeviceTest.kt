@@ -10,6 +10,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import cc.samlab.ticket.network.NetworkFeatures
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
 import cc.samlab.ticket.ui.comparison.loadTrainComparison
+import cc.samlab.ticket.ui.settings.TRAIN_COMPARISON_ROUTE
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -40,7 +41,7 @@ class TrainComparisonDeviceTest {
             if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
                 compose.onNodeWithTag("important-notice-confirm").performClick()
             }
-            fixture.navigate("/train-comparison")
+            fixture.navigate(TRAIN_COMPARISON_ROUTE)
             compose.waitUntil(30_000) {
                 compose.onAllNodes(hasTestTag("train-card:Z3") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
             }
@@ -99,7 +100,7 @@ class TrainComparisonDeviceTest {
             val field = compose.onNodeWithTag("train-comparison-query")
             val search = hasTestTag("train-comparison-search") and isEnabled()
             for ((card, target) in listOf("V159" to "V159", "V160" to "V160", "V212" to "V209")) {
-                fixture.navigate("/train-comparison")
+                fixture.navigate(TRAIN_COMPARISON_ROUTE)
                 compose.waitUntil(20_000) { compose.onAllNodes(search).fetchSemanticsNodes().isNotEmpty() }
                 field.performTextReplacement(card)
                 compose.onNode(search).performClick()
@@ -108,13 +109,27 @@ class TrainComparisonDeviceTest {
                 compose.onNode(enabledCard).performClick()
                 val laos = card == target
                 val date = if (laos) "2026-12-02" else "2026-12-03"
-                compose.waitUntil(20_000) {
-                    compose.onAllNodesWithTag("train-query-summary").fetchSemanticsNodes().isNotEmpty()
+                val matchesRoute = """
+                    (() => {
+                        const parameters = new URLSearchParams(location.hash.split('?')[1]);
+                        const train = parameters.get('train');
+                        const matchesTrain = train === '$target' || (
+                            '$card' === 'V212' && train === 'V212' && parameters.get('record') === 'V209/V212'
+                        );
+                        return matchesTrain && parameters.get('date') === '$date'
+                            && parameters.get('source') === 'llt' && (parameters.get('dataset') === 'lcr') === $laos;
+                    })()
+                """.trimIndent()
+                try {
+                    compose.waitUntil(20_000) {
+                        fixture.evaluate(matchesRoute) == "true" &&
+                            compose.onAllNodesWithTag("train-query-summary").fetchSemanticsNodes().isNotEmpty()
+                    }
+                } catch (error: ComposeTimeoutException) {
+                    val route = fixture.evaluate("location.hash")
+                    throw AssertionError("Expected $card to open $target on $date, got $route", error)
                 }
-                assertTrue(fixture.evaluate("""
-                    location.hash.includes('train=$target') && location.hash.includes('date=$date')
-                        && location.hash.includes('source=llt') && location.hash.includes('dataset=lcr') === $laos
-                """.trimIndent()) == "true")
+                compose.onNodeWithTag("train-query-summary").assertIsDisplayed()
             }
         } finally {
             fixture.evaluate("indexedDB.deleteDatabase('train-comparison-lcr-test'); null")
@@ -142,7 +157,7 @@ class TrainComparisonDeviceTest {
             if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
                 compose.onNodeWithTag("important-notice-confirm").performClick()
             }
-            fixture.navigate("/train-comparison")
+            fixture.navigate(TRAIN_COMPARISON_ROUTE)
             compose.waitUntil(30_000) {
                 compose.onAllNodes(hasTestTag("train-card:Z3") and isEnabled())
                     .fetchSemanticsNodes().isNotEmpty()
@@ -189,7 +204,7 @@ class TrainComparisonDeviceTest {
             val indices = rows.mapIndexed { index, row -> "train-card:${row.new}" to index }.toMap()
             val firstTag = "train-card:${rows.first().new}"
             val lastTag = "train-card:${rows.last().new}"
-            fixture.navigate("/train-comparison")
+            fixture.navigate(TRAIN_COMPARISON_ROUTE)
             compose.waitUntil(20_000) {
                 compose.onAllNodesWithTag(firstTag).fetchSemanticsNodes().isNotEmpty()
             }
@@ -253,7 +268,7 @@ class TrainComparisonDeviceTest {
     @Test fun searchesOldAndNewNumbersAndKeepsListLazy() {
         val fixture = TabletPageFixture(compose)
         try {
-            fixture.navigate("/train-comparison")
+            fixture.navigate(TRAIN_COMPARISON_ROUTE)
             compose.waitUntil(20_000) {
                 compose.onAllNodesWithTag("train-comparison-search")
                     .fetchSemanticsNodes().any {

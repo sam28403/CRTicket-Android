@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">منتخب ڈیٹابیس (%1$d) حذف کریں؟</string>
     <string name="developer_unrestricted_date_selection">تاریخ منتخب کرنے کی پابندیاں ہٹائیں</string>
     <string name="developer_remove_restrictions">پابندیاں ہٹائیں</string>
+    <string name="settings_deprecated_features">متروک خصوصیات</string>
+    <string name="train_comparison_title">پرانے اور نئے ٹرین نمبروں کا موازنہ</string>
+    <string name="train_comparison_hint">پرانا یا نیا ٹرین نمبر</string>
+    <string name="train_comparison_invalid">درست ٹرین نمبر درج کریں</string>
+    <string name="train_comparison_missing">کوئی مماثل ٹرین نہیں ملی</string>
+    <string name="train_comparison_error">ڈیٹا لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں</string>
+    <string name="train_comparison_filter">ٹرینیں فلٹر کریں</string>
+    <string name="train_comparison_filter_all">تمام ٹرینیں</string>
+    <string name="train_comparison_filter_operating">صرف چلنے والی ٹرینیں</string>
+    <string name="train_comparison_filter_stopped">صرف معطل ٹرینیں</string>
 </resources>

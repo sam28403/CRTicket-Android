@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">Excluir os bancos de dados selecionados (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Remover limites da seleção de datas</string>
     <string name="developer_remove_restrictions">Remover restrições</string>
+    <string name="settings_deprecated_features">Recursos obsoletos</string>
+    <string name="train_comparison_title">Comparação de números de trem</string>
+    <string name="train_comparison_hint">Número de trem antigo ou novo</string>
+    <string name="train_comparison_invalid">Insira um número de trem válido</string>
+    <string name="train_comparison_missing">Nenhum trem correspondente encontrado</string>
+    <string name="train_comparison_error">Não foi possível carregar os dados. Tente novamente</string>
+    <string name="train_comparison_filter">Filtrar comboios</string>
+    <string name="train_comparison_filter_all">Todos os comboios</string>
+    <string name="train_comparison_filter_operating">Só comboios em serviço</string>
+    <string name="train_comparison_filter_stopped">Só comboios suspensos</string>
 </resources>

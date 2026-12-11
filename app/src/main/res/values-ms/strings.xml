@@ -613,7 +613,6 @@
     <string name="help_query_question">Bagaimana jika pertanyaan gagal atau keputusan berbeza?</string>
     <string name="help_query_answer">Semak sambungan, tarikh dan nombor penuh kereta api atau nama stesen. Dalam Train Query, tukar kepada mod luar talian untuk menggunakan jadual waktu tempatan. APK luar talian termasuk jadual waktu. Standard APK memerlukan sambungan untuk memuat turunnya buat kali pertama. Semak versi jadual waktu dalam Perihal.</string>
     <string name="help_query_rules">Keputusan dalam talian bergantung pada API huluan; senarai luar talian dan papan stesen menggunakan jadual waktu khusus tarikh. Cache dan masa kemas kini mungkin berbeza. Ramalan kelewatan yang sah dikekalkan sehingga tengah malam Beijing apabila penyegaran gagal atau mengembalikan data separa; keputusan kereta api dalam talian boleh menyegarkan semula ramalan kelewatan dengan butang kanan atas. Maklumat rasmi kereta api diutamakan untuk pembatalan, kelewatan, ketersediaan dan perubahan jualan.\n\nDi stesen tempat kereta api menukar nombor, papan stesen luar talian menunjukkan nombor untuk segmen itu; membuka butirannya mengekalkan rekod kereta api yang lengkap.\n\nUntuk perkhidmatan Kereta Api Laos-China, tukar antara laluan jika nombor kereta api dikongsi. Pilihan zon waktu bergantung pada hentian di Laos. Perjalanan sepenuhnya di Laos menggunakan waktu Vientiane secara lalai dan boleh ditukar kepada waktu Beijing. Perjalanan rentas sempadan menggunakan waktu tempatan setiap stesen secara lalai dengan pilihan waktu Beijing atau Vientiane. Kalendar operasi menunjukkan hari yang dijadualkan, dan jadual waktu kereta api PDF menggunakan zon waktu yang dipilih. Papan stesen di Laos menggunakan masa Vientiane.\n\nDalam alat peminat kereta api, buka Jadual kereta api bersejarah. Masukkan sehingga lima aksara menggunakan angka dan paling banyak satu huruf Inggeris, kemudian pilih tarikh daripada senarai RailLog. Jika senarai tidak dapat dikemas kini, salinan terakhir yang disimpan boleh digunakan. Carian jadual memerlukan sambungan internet. Ketik Muat semula atau tarik ke bawah untuk mengulangi carian terakhir. Peta menunjukkan lokasi stesen semasa, yang mungkin berbeza daripada lokasi dahulu. Gunakan anak panah di sebelah butang muat semula untuk mencari tren semasa pada tarikh sebelumnya atau seterusnya yang tersedia.\n\nUntuk tren antarabangsa tertentu, anda boleh bertukar antara jadual domestik dan antarabangsa jika kedua-duanya tersedia. Jadual antarabangsa adalah untuk rujukan.\n\nApabila kembali daripada papan stesen, laluan dan zon waktu yang dipilih dipulihkan. Anjakan hari bagi jadual antarabangsa ditunjukkan di sebelah waktu tiba pada halaman carian. PDF memaparkan waktu berjadual dalam zon waktu yang dipilih tanpa anjakan hari.\n\nCarian luar talian memadankan jadual bagi tarikh berlepas yang dipilih. Jika beberapa versi sepadan, pilih satu di atas hasil carian.</string>
-    <string name="help_comparison_answer">Pada skrin utama, cari nombor tren lama atau baharu. Ketik kad untuk membuka jadual. Nombor yang dipotong menandakan tren tidak beroperasi hari ini. Kad merah menandakan jadual tidak ditemui. Apabila kembali, kedudukan asal dalam senarai dipulihkan. Gunakan penapis di penjuru kanan atas untuk mengecilkan senarai.</string>
     <string name="help_backup_title">Sandaran, pulihkan dan data setempat</string>
     <string name="help_backup_question">Bagaimanakah cara saya membuat sandaran, memulihkan atau membersihkan storan?</string>
     <string name="help_backup_answer">Eksport sandaran JSON dalam Tetapan sebelum mengalihkan peranti atau mengosongkan data. Pilih kandungan, kemudian tetapkan kata laluan sekurang-kurangnya 8 aksara; penyulitan didayakan secara lalai. Simpan kedua-dua fail dan kata laluan: kata laluan yang terlupa tidak boleh dipulihkan. Import menyemak kata laluan dan integriti sebelum menawarkan kategori pemulihan; sandaran teks biasa yang lebih lama disokong. Pilih sekurang-kurangnya satu kategori.\n\nPembersihan storan dalam Tetapan menunjukkan penggunaan dan meminta pengesahan sebelum mengosongkan satu kategori atau semua cache. Ia termasuk cache web dan peta, foto kenderaan dan metadata foto, jadual waktu luar talian, cache laluan kereta api, imej kongsi dan eksport sementara. Hanya kategori yang menggunakan ruang storan dipaparkan.</string>
@@ -864,12 +863,6 @@
     <string name="backup_update_recommended">Sandaran ini telah dibuat oleh versi apl yang lebih baharu dan telah berjaya diimport. Sila kemas kini apl tidak lama lagi.</string>
     <string name="train_query_turn_station">Terbalik di sini</string>
     <string name="arrival_google_services_required">Anda perlu mendayakan perkhidmatan Google untuk menggunakan ciri ini.</string>
-    <string name="train_comparison_title">Perbandingan nombor kereta api</string>
-    <string name="train_comparison_description">Cari nombor kereta api lama dan baharu</string>
-    <string name="train_comparison_hint">Nombor kereta api lama atau baharu</string>
-    <string name="train_comparison_invalid">Masukkan nombor kereta api yang sah</string>
-    <string name="train_comparison_missing">Tiada kereta api yang sepadan ditemui</string>
-    <string name="train_comparison_error">Data tidak dapat dimuatkan. Cuba lagi</string>
     <string name="vehicle_query_hint">Nombor kenderaan atau perkhidmatan</string>
     <string name="vehicle_query_description">Cari sejarah kenderaan dan perkhidmatan</string>
     <string name="vehicle_query_search_assignment">Cari penugasan kenderaan %1$s</string>
@@ -905,14 +898,9 @@
     <string name="travel_title">Pelancongan Kereta Api</string>
     <string name="travel_description">Baca artikel perjalanan kereta api</string>
     <string name="help_travel_answer">Buka Pelancongan Kereta Api dari skrin utama dan pilih artikel. Ketik kad kereta api atau stesen dalam artikel untuk membuka halaman carian yang berkaitan.</string>
-    <string name="help_developer_timetables">Matikan kemas kini jadual automatik dalam pilihan pembangun untuk mengimport pangkalan data atau memilih beberapa versi yang diimport untuk dipadam. Semak bilangannya sebelum mengesahkan pemadaman. Ketik Buat asal pada mesej di bawah untuk memulihkan semua versi yang dipadam.</string>
     <string name="train_query_international_reference">Jadual waktu antarabangsa untuk rujukan</string>
     <string name="train_query_hanoi_time">Waktu Hanoi</string>
     <string name="train_query_pyongyang_time">Waktu Pyongyang</string>
-    <string name="train_comparison_filter">Tapis tren</string>
-    <string name="train_comparison_filter_all">Semua tren</string>
-    <string name="train_comparison_filter_operating">Tren beroperasi sahaja</string>
-    <string name="train_comparison_filter_stopped">Tren yang digantung sahaja</string>
     <string name="monitor_seat_boxcar">Gerabak barang bertutup</string>
     <string name="monitor_seat_compartment_hard">Katil keras dalam petak</string>
     <string name="monitor_seat_mixed_hard_seat">Tempat duduk keras campuran</string>

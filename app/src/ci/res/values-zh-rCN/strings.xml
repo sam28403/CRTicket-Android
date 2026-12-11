@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">确定删除选中的 %1$d 个数据库吗？</string>
     <string name="developer_unrestricted_date_selection">取消日期选择限制</string>
     <string name="developer_remove_restrictions">取消限制</string>
+    <string name="settings_deprecated_features">弃用功能</string>
+    <string name="train_comparison_title">新旧车号对比</string>
+    <string name="train_comparison_hint">新旧车次</string>
+    <string name="train_comparison_invalid">请输入有效车次</string>
+    <string name="train_comparison_missing">未找到对应车次</string>
+    <string name="train_comparison_error">数据加载失败，请重试</string>
+    <string name="train_comparison_filter">筛选车次</string>
+    <string name="train_comparison_filter_all">全部车次</string>
+    <string name="train_comparison_filter_operating">只看开行</string>
+    <string name="train_comparison_filter_stopped">只看停运</string>
 </resources>

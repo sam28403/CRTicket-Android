@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">Сонгосон %1$d өгөгдлийн санг устгах уу?</string>
     <string name="developer_unrestricted_date_selection">Огноо сонгох хязгаарлалтыг арилгах</string>
     <string name="developer_remove_restrictions">Хязгаарлалтыг арилгах</string>
+    <string name="settings_deprecated_features">Хуучирсан функцүүд</string>
+    <string name="train_comparison_title">Галт тэрэгний хуучин, шинэ дугаарын харьцуулалт</string>
+    <string name="train_comparison_hint">Галт тэрэгний хуучин эсвэл шинэ дугаар</string>
+    <string name="train_comparison_invalid">Галт тэрэгний зөв дугаар оруулна уу</string>
+    <string name="train_comparison_missing">Тохирох галт тэрэг олдсонгүй</string>
+    <string name="train_comparison_error">Өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу</string>
+    <string name="train_comparison_filter">Галт тэрэг шүүх</string>
+    <string name="train_comparison_filter_all">Бүх галт тэрэг</string>
+    <string name="train_comparison_filter_operating">Зөвхөн явдаг галт тэрэг</string>
+    <string name="train_comparison_filter_stopped">Зөвхөн зогссон галт тэрэг</string>
 </resources>

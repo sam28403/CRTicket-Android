@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import cc.samlab.ticket.R
-import cc.samlab.ticket.ui.comparison.TrainComparisonLookup
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.ExecutorService
@@ -49,7 +48,6 @@ class NativeTrainListController(
     @Volatile private var closed = false
     internal val routing = cc.samlab.ticket.ui.railfan.RoutingQueryController(activity, webView, worker)
     internal val travelCards = TravelCardLookup(webView)
-    internal val trainComparison = TrainComparisonLookup(webView)
 
     fun request(selected: String = date) {
         if (loading && selected == date) return
@@ -63,11 +61,6 @@ class NativeTrainListController(
     // Called on the bridge thread. Parse and format the full snapshot off the UI thread.
     fun receive(payload: String) {
         if (payload.length > 16 * 1024 * 1024) return
-        if (payload.startsWith("{\"kind\":\"trainComparison\"")) {
-            val value = runCatching { JSONObject(payload) }.getOrNull() ?: return
-            activity.runOnUiThread { if (!closed) trainComparison.receive(value) }
-            return
-        }
         if (payload.startsWith("{\"kind\":\"travelCards\"")) {
             val value = runCatching { JSONObject(payload) }.getOrNull() ?: return
             activity.runOnUiThread { if (!closed) travelCards.receive(value) }

@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">चुने गए डेटाबेस (%1$d) हटाएँ?</string>
     <string name="developer_unrestricted_date_selection">तारीख चुनने की सीमाएँ हटाएँ</string>
     <string name="developer_remove_restrictions">सीमाएँ हटाएँ</string>
+    <string name="settings_deprecated_features">अप्रचलित सुविधाएँ</string>
+    <string name="train_comparison_title">पुराने और नए ट्रेन नंबरों की तुलना</string>
+    <string name="train_comparison_hint">पुराना या नया ट्रेन नंबर</string>
+    <string name="train_comparison_invalid">मान्य ट्रेन नंबर दर्ज करें</string>
+    <string name="train_comparison_missing">कोई मेल खाती ट्रेन नहीं मिली</string>
+    <string name="train_comparison_error">डेटा लोड नहीं हो सका। फिर कोशिश करें</string>
+    <string name="train_comparison_filter">ट्रेनें फ़िल्टर करें</string>
+    <string name="train_comparison_filter_all">सभी ट्रेनें</string>
+    <string name="train_comparison_filter_operating">केवल चलने वाली ट्रेनें</string>
+    <string name="train_comparison_filter_stopped">केवल निलंबित ट्रेनें</string>
 </resources>

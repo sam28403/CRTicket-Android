@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">ລຶບຖານຂໍ້ມູນທີ່ເລືອກ (%1$d) ບໍ?</string>
     <string name="developer_unrestricted_date_selection">ຍົກເລີກຂໍ້ຈຳກັດການເລືອກວັນທີ</string>
     <string name="developer_remove_restrictions">ຍົກເລີກຂໍ້ຈຳກັດ</string>
+    <string name="settings_deprecated_features">ຄຸນສົມບັດທີ່ເລີກໃຊ້ແລ້ວ</string>
+    <string name="train_comparison_title">ປຽບທຽບເລກລົດໄຟເກົ່າແລະໃໝ່</string>
+    <string name="train_comparison_hint">ເລກລົດໄຟເກົ່າຫຼືໃໝ່</string>
+    <string name="train_comparison_invalid">ກະລຸນາປ້ອນເລກລົດໄຟທີ່ຖືກຕ້ອງ</string>
+    <string name="train_comparison_missing">ບໍ່ພົບລົດໄຟທີ່ກົງກັນ</string>
+    <string name="train_comparison_error">ບໍ່ສາມາດໂຫຼດຂໍ້ມູນໄດ້. ກະລຸນາລອງໃໝ່</string>
+    <string name="train_comparison_filter">ກັ່ນຕອງຂະບວນລົດໄຟ</string>
+    <string name="train_comparison_filter_all">ຂະບວນລົດໄຟທັງໝົດ</string>
+    <string name="train_comparison_filter_operating">ສະເພາະຂະບວນທີ່ແລ່ນ</string>
+    <string name="train_comparison_filter_stopped">ສະເພາະຂະບວນທີ່ງົດແລ່ນ</string>
 </resources>

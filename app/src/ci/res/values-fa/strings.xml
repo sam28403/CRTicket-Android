@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">پایگاه‌های دادهٔ انتخاب‌شده (%1$d) حذف شوند؟</string>
     <string name="developer_unrestricted_date_selection">برداشتن محدودیت انتخاب تاریخ</string>
     <string name="developer_remove_restrictions">برداشتن محدودیت‌ها</string>
+    <string name="settings_deprecated_features">قابلیت‌های منسوخ</string>
+    <string name="train_comparison_title">مقایسه شماره‌های قدیم و جدید قطار</string>
+    <string name="train_comparison_hint">شماره قدیم یا جدید قطار</string>
+    <string name="train_comparison_invalid">شماره قطار معتبری وارد کنید</string>
+    <string name="train_comparison_missing">قطار مطابقی پیدا نشد</string>
+    <string name="train_comparison_error">بارگیری داده‌ها ممکن نشد. دوباره تلاش کنید</string>
+    <string name="train_comparison_filter">فیلتر قطارها</string>
+    <string name="train_comparison_filter_all">همهٔ قطارها</string>
+    <string name="train_comparison_filter_operating">فقط قطارهای فعال</string>
+    <string name="train_comparison_filter_stopped">فقط قطارهای متوقف</string>
 </resources>

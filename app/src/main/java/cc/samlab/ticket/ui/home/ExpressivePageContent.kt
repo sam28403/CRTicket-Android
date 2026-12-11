@@ -87,9 +87,6 @@ internal class ExpressivePageContent(
                 dark, pureBlack, embedded, onBack, onNavigate,
             )
             "/price/list" -> cc.samlab.ticket.ui.fare.FareTableScreen(dark, pureBlack, onBack)
-            "/train-comparison" -> cc.samlab.ticket.ui.comparison.TrainComparisonScreen(
-                dark, pureBlack, embedded, active, trainList.trainComparison, onBack, onNavigate,
-            )
             "/travel", "/travel/article" -> TravelScreen(
                 location, dark, pureBlack, embedded, trainList.travelCards, onBack, onNavigate,
             )
@@ -175,10 +172,15 @@ internal class ExpressivePageContent(
                     onNavigate("/sale-time/reminders")
                 }
             }
-            in extraSettingsRoutes -> ExpressiveSettingsScreen(
-                dark, settings, onBack, pureBlack, active, embedded,
-                extraSettingsPage(ExpressiveRoutes.path(location)) ?: SettingsPage.MAIN,
-            )
+            in extraSettingsRoutes -> {
+                val page = extraSettingsPage(ExpressiveRoutes.path(location)) ?: SettingsPage.MAIN
+                val rendered = settings.extras.renderDestination(
+                    page, dark, pureBlack, embedded, active, onBack, onNavigate,
+                )
+                if (!rendered) {
+                    ExpressiveSettingsScreen(dark, settings, onBack, pureBlack, active, embedded, page)
+                }
+            }
             "/monitor", "/monitor/settings" -> ExpressiveTicketMonitorScreen(
                 monitor, dark, pureBlack, location == "/monitor/settings", onBack,
                 { onNavigate("/monitor/settings") }, embedded, active,

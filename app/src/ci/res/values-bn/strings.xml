@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">নির্বাচিত ডেটাবেসগুলি (%1$d) মুছবেন?</string>
     <string name="developer_unrestricted_date_selection">তারিখ নির্বাচনের সীমা সরান</string>
     <string name="developer_remove_restrictions">সীমাবদ্ধতা সরান</string>
+    <string name="settings_deprecated_features">অপ্রচলিত সুবিধা</string>
+    <string name="train_comparison_title">পুরোনো ও নতুন ট্রেন নম্বরের তুলনা</string>
+    <string name="train_comparison_hint">পুরোনো বা নতুন ট্রেন নম্বর</string>
+    <string name="train_comparison_invalid">একটি বৈধ ট্রেন নম্বর লিখুন</string>
+    <string name="train_comparison_missing">কোনো মিলে যাওয়া ট্রেন পাওয়া যায়নি</string>
+    <string name="train_comparison_error">ডেটা লোড করা যায়নি। আবার চেষ্টা করুন</string>
+    <string name="train_comparison_filter">ট্রেন বাছাই করুন</string>
+    <string name="train_comparison_filter_all">সব ট্রেন</string>
+    <string name="train_comparison_filter_operating">শুধু চলাচলরত ট্রেন</string>
+    <string name="train_comparison_filter_stopped">শুধু বন্ধ ট্রেন</string>
 </resources>

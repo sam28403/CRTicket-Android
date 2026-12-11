@@ -616,7 +616,6 @@
     <string name="help_query_question">What if a query fails or results differ?</string>
     <string name="help_query_answer">Check the connection, date and full train number or station name. In Train Query, switch to offline mode to use the local timetable. The offline APK includes a timetable. The standard APK needs a connection to download it for the first time. Check the timetable version in About.</string>
     <string name="help_query_rules">Online results depend on upstream APIs; offline lists and station boards use date-specific timetables. Cache and update times may differ. Valid delay predictions are retained until Beijing midnight when refreshes fail or return partial data; online train results can refresh delay predictions with the top-right button. Official railway information takes precedence for cancellations, delays, availability and sale changes.\n\nAt stations where a train changes number, the offline station board shows the number for that segment; opening its details retains the complete train record.\n\nFor Laos-China Railway services, switch between routes if the train number is shared. Time-zone options depend on the stops in Laos. Laos-only routes default to Vientiane time and can switch to Beijing time. Cross-border routes default to each station’s local time, with Beijing and Vientiane time also available. The operating calendar shows scheduled days, and train timetable PDFs use the selected time zone. Station boards in Laos use Vientiane time.\n\nIn Railfan Tools, open Historical Train Timetables. Enter up to five characters, using digits and at most one English letter, then select a date from the RailLog list. The date list can use the last saved copy if it cannot be updated. Looking up a timetable requires an internet connection. Tap Refresh or pull down to repeat the last query. Map locations reflect current station data and may differ from historical locations. Use the arrows beside Refresh to query the current train on the previous or next available date.\n\nFor selected international trains, you can switch between domestic and international timetables when both are available. The international timetable is for reference.\n\nWhen you return from the station board, the selected route and time zone are restored. International timetable day offsets appear beside arrival times on the query page. The PDF uses scheduled times in the selected time zone and omits day offsets.\n\nOffline queries match timetable records for the selected departure date. If several versions match, choose one above the results.</string>
-    <string name="help_comparison_answer">On the home screen, look up either the old or the new train number. Tap a card to open its timetable. A crossed-out number indicates a train that is not scheduled today. A red card indicates that no timetable record was found. Going back restores your place in the list. Use the filter in the upper-right corner to narrow the list.</string>
     <string name="help_backup_title">Backup, restore and local data</string>
     <string name="help_backup_question">How do I back up, restore or clean up storage?</string>
     <string name="help_backup_answer">Export a JSON backup in Settings before moving devices or clearing data. Choose the contents, then set a password of at least 8 characters; encryption is enabled by default. Keep both the file and password: a forgotten password cannot be recovered. Import checks the password and integrity before offering restore categories; older plaintext backups are supported. Select at least one category.\n\nStorage cleanup in Settings shows usage and asks for confirmation before clearing one category or all caches. It includes web and map cache, vehicle photos and photo metadata, offline timetables, railway line cache, shared images, and temporary exports. Only categories using storage are shown.</string>
@@ -880,12 +879,6 @@
     <string name="backup_update_recommended">This backup was created by a newer app version and was imported successfully. Please update the app soon.</string>
     <string name="train_query_turn_station">Reverses here</string>
     <string name="arrival_google_services_required">You need to enable Google services to use this feature.</string>
-    <string name="train_comparison_title">Train number comparison</string>
-    <string name="train_comparison_description">Find old and new train numbers</string>
-    <string name="train_comparison_hint">Old or new train number</string>
-    <string name="train_comparison_invalid">Enter a valid train number</string>
-    <string name="train_comparison_missing">No matching train found</string>
-    <string name="train_comparison_error">Unable to load data. Please retry</string>
     <string name="vehicle_query_hint">Vehicle / service number</string>
     <string name="vehicle_query_description">Search vehicle and service history</string>
     <string name="vehicle_query_search_assignment">Search %1$s vehicle assignments</string>
@@ -912,14 +905,9 @@
     <string name="travel_title">Railway Travel</string>
     <string name="travel_description">Read railway travel articles</string>
     <string name="help_travel_answer">Open Railway Travel from the home screen and choose an article. Tap a train or station card in the article to open its query page.</string>
-    <string name="help_developer_timetables">Turn off automatic timetable updates in Developer options to import databases or select multiple imported versions for deletion. Check the count before confirming deletion. Tap Undo in the bottom message to restore the entire batch.</string>
     <string name="train_query_international_reference">International reference timetable</string>
     <string name="train_query_hanoi_time">Hanoi time</string>
     <string name="train_query_pyongyang_time">Pyongyang time</string>
-    <string name="train_comparison_filter">Filter trains</string>
-    <string name="train_comparison_filter_all">All trains</string>
-    <string name="train_comparison_filter_operating">Running only</string>
-    <string name="train_comparison_filter_stopped">Suspended only</string>
     <string name="monitor_seat_boxcar">Boxcar</string>
     <string name="monitor_seat_compartment_hard">Compartment hard sleeper</string>
     <string name="monitor_seat_mixed_hard_seat">Mixed hard seat</string>

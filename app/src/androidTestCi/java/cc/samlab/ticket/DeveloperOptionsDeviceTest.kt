@@ -34,6 +34,10 @@ class DeveloperOptionsDeviceTest {
             fixture = first
             val title = context.getString(R.string.settings_developer)
             val debugTitle = context.getString(R.string.failure_test_main)
+            val comparisonTitle = context.getString(R.string.train_comparison_title)
+            val deprecatedTitle = context.getString(R.string.settings_deprecated_features)
+            first.navigate("/home")
+            compose.onAllNodesWithText(comparisonTitle).assertCountEquals(0)
             first.navigate("/settings")
             compose.onAllNodes(hasText(title) and !hasSetTextAction()).assertCountEquals(0)
             compose.onAllNodesWithText(debugTitle).assertCountEquals(0)
@@ -44,6 +48,9 @@ class DeveloperOptionsDeviceTest {
             assertFalse(preferences.getBoolean("visible", false))
             first.navigate("/search")
             val field = compose.onNodeWithTag("global-search-field")
+            field.performTextReplacement(comparisonTitle)
+            field.performImeAction()
+            compose.onAllNodes(hasText(comparisonTitle) and !hasSetTextAction()).assertCountEquals(0)
             for (query in listOf("G896", "g8964", "G8964 ", "CR400AF-T-280", title, debugTitle)) {
                 field.performTextReplacement(query)
                 compose.waitForIdle()
@@ -63,6 +70,11 @@ class DeveloperOptionsDeviceTest {
             compose.onNodeWithText(debugTitle).performScrollTo().assertIsDisplayed()
             compose.waitUntil(5_000) { preferences.getBoolean("visible", false) }
             first.capture("developer-options")
+            compose.onNodeWithText(deprecatedTitle).performScrollTo().assertIsDisplayed()
+            compose.onNode(hasText(comparisonTitle) and hasClickAction()).performScrollTo().performClick()
+            compose.onNodeWithTag("train-comparison-query").assertIsDisplayed()
+            pressBack()
+            compose.onNodeWithTag("settings-developer").assertIsDisplayed()
             pressBack()
             compose.waitUntil(10_000) {
                 runCatching { compose.onNodeWithTag("global-search-screen").assertIsDisplayed() }.isSuccess

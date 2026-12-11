@@ -68,8 +68,8 @@ class HelpTopicHeaderTest {
                 }
                 compose.onNodeWithTag("help-content-end").performScrollTo().assertIsDisplayed()
                 if (topic.id == "query") {
-                    val comparison = fixture.activity.getString(R.string.help_comparison_answer)
-                    compose.onNodeWithText(comparison).performScrollTo().assertIsDisplayed()
+                    val travel = fixture.activity.getString(R.string.help_travel_answer)
+                    compose.onNodeWithText(travel).performScrollTo().assertIsDisplayed()
                 }
             }
             fixture.capture("help-content-scrolled")

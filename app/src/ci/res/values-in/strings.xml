@@ -34,4 +34,14 @@
     <string name="llt_delete_warning">Hapus basis data yang dipilih (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Hapus batas pemilihan tanggal</string>
     <string name="developer_remove_restrictions">Hapus batasan</string>
+    <string name="settings_deprecated_features">Fitur usang</string>
+    <string name="train_comparison_title">Perbandingan nomor kereta</string>
+    <string name="train_comparison_hint">Nomor kereta lama atau baru</string>
+    <string name="train_comparison_invalid">Masukkan nomor kereta yang valid</string>
+    <string name="train_comparison_missing">Kereta yang cocok tidak ditemukan</string>
+    <string name="train_comparison_error">Data tidak dapat dimuat. Coba lagi</string>
+    <string name="train_comparison_filter">Filter kereta</string>
+    <string name="train_comparison_filter_all">Semua kereta</string>
+    <string name="train_comparison_filter_operating">Hanya kereta beroperasi</string>
+    <string name="train_comparison_filter_stopped">Hanya kereta yang dihentikan</string>
 </resources>

@@ -33,6 +33,7 @@ export default defineConfig({
     ...(!ci ? [
       publicAlias(/^.*\/(?:networkFeatures|timetableVisibility|debugGeneration|timetableSettings)\.js$/,
         './src/android/publicFeatureDefaults.js'),
+      publicAlias(/^.*\/trainComparison\.js$/, './src/android/publicFeatureDefaults.js'),
       publicAlias(/^.*\/use(?:NetworkFeatures|TimetableVisibility)\.js$/,
         './src/composables/publicFeatureDefaults.js'),
     ] : []),

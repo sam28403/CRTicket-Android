@@ -63,6 +63,7 @@ internal class TrainComparisonLookup(private val web: WebView) {
     }
 
     fun receive(result: JSONObject) {
-        pending[result.optInt("requestId")]?.complete(result)
+        val id = result.optString("id").removePrefix("train-comparison:").toIntOrNull() ?: return
+        pending[id]?.complete(result)
     }
 }
