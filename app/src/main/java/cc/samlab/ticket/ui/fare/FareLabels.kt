@@ -16,24 +16,18 @@ internal val FareAir.label: Int get() = when (this) {
 
 internal val FareSeat.label: Int get() = when (this) {
     FareSeat.HARD_SEAT -> R.string.seat_hard
-    FareSeat.SOFT_SEAT -> R.string.seat_soft
     FareSeat.HARD_LOWER -> R.string.fare_hard_lower
     FareSeat.HARD_MIDDLE -> R.string.fare_hard_middle
     FareSeat.HARD_UPPER -> R.string.fare_hard_upper
-    FareSeat.SOFT_LOWER -> R.string.fare_soft_lower
-    FareSeat.SOFT_UPPER -> R.string.fare_soft_upper
     FareSeat.COMPARTMENT_HARD_UPPER -> R.string.fare_compartment_hard_upper
     FareSeat.COMPARTMENT_HARD_LOWER -> R.string.fare_compartment_hard_lower
 }
 
 internal val FareSeat.shortLabel: Int get() = when (this) {
     FareSeat.HARD_SEAT -> R.string.seat_hard
-    FareSeat.SOFT_SEAT -> R.string.seat_soft
     FareSeat.HARD_LOWER -> R.string.fare_hard_lower_short
     FareSeat.HARD_MIDDLE -> R.string.fare_hard_middle_short
     FareSeat.HARD_UPPER -> R.string.fare_hard_upper_short
-    FareSeat.SOFT_LOWER -> R.string.fare_soft_lower_short
-    FareSeat.SOFT_UPPER -> R.string.fare_soft_upper_short
     FareSeat.COMPARTMENT_HARD_UPPER -> R.string.fare_compartment_hard_upper_short
     FareSeat.COMPARTMENT_HARD_LOWER -> R.string.fare_compartment_hard_lower_short
 }

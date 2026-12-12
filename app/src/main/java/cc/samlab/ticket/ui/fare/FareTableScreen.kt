@@ -22,7 +22,6 @@ internal fun FareTableScreen(dark: Boolean, pureBlack: Boolean, onBack: () -> Un
     var grade by rememberSaveable { mutableStateOf(FareGrade.FAST) }
     var air by rememberSaveable { mutableStateOf(FareAir.NEW) }
     val list = rememberLazyListState()
-    LaunchedEffect(grade, air) { list.scrollToItem(0) }
     AndroidView(
         factory = { TrainListScrollView(it).apply { id = R.id.expressive_fare_table_view } },
         modifier = Modifier.fillMaxSize(),

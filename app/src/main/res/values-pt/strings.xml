@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Beliche rígido inferior</string>
     <string name="fare_hard_middle">Beliche rígido central</string>
     <string name="fare_hard_upper">Beliche rígido superior</string>
-    <string name="fare_soft_lower">Beliche macio inferior</string>
-    <string name="fare_soft_upper">Beliche macio superior</string>
     <string name="fare_locked">Ative primeiro as ferramentas ferroviárias</string>
-    <string name="fare_table_currency">Tarifas de referência (CNY)</string>
     <string name="fare_calculator_notice">Estas tarifas não se aplicam a trens de velocidade mista nem a trens sujeitos a acréscimos da linha Qinghai–Tibete ou do Grupo Ferroviário de Guangzhou.</string>
     <string name="fare_table_notice">Estas tarifas não se aplicam a trens de velocidade mista nem a trens sujeitos a acréscimos da linha Qinghai–Tibete ou do Grupo Ferroviário de Guangzhou.</string>
     <string name="fare_hard_lower_short">Beliche rígido inferior</string>
     <string name="fare_hard_middle_short">Beliche rígido central</string>
     <string name="fare_hard_upper_short">Beliche rígido superior</string>
-    <string name="fare_soft_lower_short">Beliche macio inferior</string>
-    <string name="fare_soft_upper_short">Beliche macio superior</string>
     <string name="fare_compartment_hard_upper">Beliche duro superior em cabine</string>
     <string name="fare_compartment_hard_lower">Beliche duro inferior em cabine</string>
     <string name="fare_compartment_hard_upper_short">Cab. sup.</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Linhas ferroviárias e tarifas normais</string>
     <string name="help_lines_question">Como posso visualizar estações de linha, quilometragem e tarifas de referência?</string>
     <string name="help_lines_answer">Habilite as ferramentas railfan, abra a pesquisa de linha e escolha uma linha por nome. A página mostra estações e quilometragem acumulada; janelas largas organizam a linha em várias linhas conectadas. A pesquisa inicial também encontra linhas ferroviárias. O cálculo da tarifa normal aceita número de trem, quilometragem e tipo de ar condicionado. Altere o tipo de ar condicionado para recalcular ou abra a tabela completa de quilometragem e preço.</string>
-    <string name="help_lines_rules">Os dados integrados do Lulutong permitem pesquisar linhas e consultar as estações e distâncias sem ligação à Internet. A quilometragem acumulada em linha não é uma distância em linha reta e não garante a distância tarifária oficial para uma rota de trem específica. As tarifas normais são estimativas, não a disponibilidade de bilhetes ou um preço de venda. A tabela completa cobre de 1 a 5.000 km; os preços reais dos bilhetes seguem as informações ferroviárias oficiais.\n\nOs dados e tarifas da linha são referências de terceiros. A calculadora aceita Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 e V7001–V7998, com distâncias inteiras de 1 a 5.000 km. A estimativa inclui assentos duros e macios, beliches duros e macios e os beliches duros superiores e inferiores em cabine. Estas tarifas não se aplicam a trens de velocidade mista nem a trens sujeitos a acréscimos da linha Qinghai–Tibete ou do Grupo Ferroviário de Guangzhou.</string>
+    <string name="help_lines_rules">Os dados integrados do Lulutong permitem pesquisar linhas e consultar as estações e distâncias sem ligação à Internet. A quilometragem acumulada em linha não é uma distância em linha reta e não garante a distância tarifária oficial para uma rota de trem específica. As tarifas normais são estimativas, não a disponibilidade de bilhetes ou um preço de venda. A tabela completa cobre de 1 a 5.000 km; os preços reais dos bilhetes seguem as informações ferroviárias oficiais.\n\nOs dados e tarifas da linha são referências de terceiros. A calculadora aceita Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 e V7001–V7998, com distâncias inteiras de 1 a 5.000 km. A estimativa inclui assentos duros, beliches duros e os beliches duros superiores e inferiores em cabine. Estas tarifas não se aplicam a trens de velocidade mista nem a trens sujeitos a acréscimos da linha Qinghai–Tibete ou do Grupo Ferroviário de Guangzhou.</string>
     <string name="quiz_reset_loading">Preparando perguntas</string>
     <string name="quiz_summary_heading">Resultados do questionário</string>
     <string name="quiz_summary_perfect">Pontuação perfeita</string>

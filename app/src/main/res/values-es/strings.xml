@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Litera dura inferior</string>
     <string name="fare_hard_middle">Litera dura central</string>
     <string name="fare_hard_upper">Litera dura superior</string>
-    <string name="fare_soft_lower">Litera blanda inferior</string>
-    <string name="fare_soft_upper">Litera blanda superior</string>
     <string name="fare_locked">Activa primero las herramientas ferroviarias</string>
-    <string name="fare_table_currency">Tarifas de referencia (CNY)</string>
     <string name="fare_calculator_notice">Estas tarifas no se aplican a trenes de velocidad mixta ni a trenes con recargos de la línea Qinghai–Tíbet o del Grupo Ferroviario de Guangzhou.</string>
     <string name="fare_table_notice">Estas tarifas no se aplican a trenes de velocidad mixta ni a trenes con recargos de la línea Qinghai–Tíbet o del Grupo Ferroviario de Guangzhou.</string>
     <string name="fare_hard_lower_short">Litera dura inferior</string>
     <string name="fare_hard_middle_short">Litera dura central</string>
     <string name="fare_hard_upper_short">Litera dura superior</string>
-    <string name="fare_soft_lower_short">Litera blanda inferior</string>
-    <string name="fare_soft_upper_short">Litera blanda superior</string>
     <string name="fare_compartment_hard_upper">Litera dura superior en compartimento</string>
     <string name="fare_compartment_hard_lower">Litera dura inferior en compartimento</string>
     <string name="fare_compartment_hard_upper_short">Cab. sup.</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Líneas ferroviarias y tarifas ordinarias</string>
     <string name="help_lines_question">¿Cómo veo estaciones de línea, kilometraje y tarifas de referencia?</string>
     <string name="help_lines_answer">Habilite las herramientas Railfan, abra la búsqueda de líneas y elija una línea por nombre. La página muestra estaciones y kilometraje acumulado; Las amplias ventanas organizan la línea en varias filas conectadas. La búsqueda de inicio también encuentra líneas ferroviarias. El cálculo de la tarifa ordinaria acepta un número de tren, kilometraje y tipo de aire acondicionado. Cambie el tipo de aire acondicionado para recalcular o abra la tabla completa de kilometraje y precios.</string>
-    <string name="help_lines_rules">Los datos de Lulutong incluidos permiten buscar líneas y consultar sus estaciones y distancias sin conexión. El kilometraje acumulado en línea no es una distancia en línea recta y no garantiza la distancia de tarifa oficial para una ruta de tren en particular. Las tarifas ordinarias son estimaciones, no disponibilidad de boletos ni precio de venta. La tabla completa cubre de 1 a 5000 km; Los precios reales de los billetes siguen la información ferroviaria oficial.\n\nLos datos de líneas y tarifas son referencias de terceros. La calculadora acepta Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 y V7001–V7998, con distancias enteras de 1 a 5000 km. Los cálculos incluyen asientos duros y blandos, literas duras y blandas y las literas duras superiores e inferiores en compartimento. Estas tarifas no se aplican a trenes de velocidad mixta ni a trenes con recargos de la línea Qinghai–Tíbet o del Grupo Ferroviario de Guangzhou.</string>
+    <string name="help_lines_rules">Los datos de Lulutong incluidos permiten buscar líneas y consultar sus estaciones y distancias sin conexión. El kilometraje acumulado en línea no es una distancia en línea recta y no garantiza la distancia de tarifa oficial para una ruta de tren en particular. Las tarifas ordinarias son estimaciones, no disponibilidad de boletos ni precio de venta. La tabla completa cubre de 1 a 5000 km; Los precios reales de los billetes siguen la información ferroviaria oficial.\n\nLos datos de líneas y tarifas son referencias de terceros. La calculadora acepta Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 y V7001–V7998, con distancias enteras de 1 a 5000 km. Los cálculos incluyen asientos duros, literas duras y las literas duras superiores e inferiores en compartimento. Estas tarifas no se aplican a trenes de velocidad mixta ni a trenes con recargos de la línea Qinghai–Tíbet o del Grupo Ferroviario de Guangzhou.</string>
     <string name="quiz_reset_loading">Preparando preguntas</string>
     <string name="quiz_summary_heading">Resultados del cuestionario</string>
     <string name="quiz_summary_perfect">puntuación perfecta</string>

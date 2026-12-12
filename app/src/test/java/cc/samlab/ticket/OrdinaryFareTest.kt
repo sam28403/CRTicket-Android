@@ -41,11 +41,11 @@ class OrdinaryFareTest {
         }
     }
 
-    @Test fun calibratedShortTripsAndNineSeatPrices() {
+    @Test fun calibratedShortTripsAndSixSeatPrices() {
         listOf(108 to 16.5, 162 to 24.5, 147 to 23.5, 36 to 9.0, 63 to 12.5).forEach { (km, price) ->
             assertEquals(price, OrdinaryFare.calculate(FareGrade.FAST, FareAir.NEW, km).first().price, 0.0)
         }
-        assertEquals(listOf(128.5, 204.5, 237.5, 230.5, 222.5, 363.5, 348.5, 257.5, 267.5),
+        assertEquals(listOf(128.5, 237.5, 230.5, 222.5, 257.5, 267.5),
             OrdinaryFare.calculate(FareGrade.FAST, FareAir.NEW, 1000).map { it.price })
         assertEquals(FareSeat.entries, OrdinaryFare.calculate(FareGrade.LOCAL, FareAir.NONE, 1).map { it.seat })
     }

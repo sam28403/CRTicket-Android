@@ -5,17 +5,13 @@ import java.util.Locale
 internal enum class FareGrade { FAST, EXPRESS, LOCAL }
 internal enum class FareAir { NONE, ORDINARY, NEW }
 internal enum class FareSeat(
-    val soft: Boolean = false,
     val berthRate: Int = 0,
     val compartment: Boolean = false,
 ) {
     HARD_SEAT,
-    SOFT_SEAT(soft = true),
     HARD_LOWER(berthRate = 7619),
     HARD_MIDDLE(berthRate = 7033),
     HARD_UPPER(berthRate = 6447),
-    SOFT_LOWER(soft = true, berthRate = 11429),
-    SOFT_UPPER(soft = true, berthRate = 10257),
     COMPARTMENT_HARD_UPPER(berthRate = 7033, compartment = true),
     COMPARTMENT_HARD_LOWER(berthRate = 7619, compartment = true),
 }
@@ -80,8 +76,11 @@ internal object OrdinaryFare {
             val whole = if (compartment) (base * 13 + 5) / 10 else base
             return if (air == FareAir.NEW) whole + (whole + 1) / 2 else whole
         }
-        val insuranceJiao = (rawFare(distance, 20, 5861) + 4_999_999) / 5_000_000
-        val insuranceMicros = insuranceJiao * 100_000
+        val baseTicket = rawFare(distance, 20, 5861)
+        val insuranceJiao = (baseTicket + 4_999_999) / 5_000_000
+        val ticket = component(baseTicket + insuranceJiao * 100_000)
+        val ticketFeeHalf = if (ticket > 5) 2 else 1
+        val waitingFee = if (distance > 200) 1 else 0
         val insuranceHalf = (insuranceJiao + 4) / 5
         val speedFactor = when (grade) {
             FareGrade.FAST -> 2
@@ -95,12 +94,9 @@ internal object OrdinaryFare {
             FareAir.NEW -> maxOf(2, component(rawFare(distance, 20, 1465)))
         }
         return FareSeat.entries.map { seat ->
-            val ticket = component(rawFare(distance, 20, if (seat.soft) 11722 else 5861) + insuranceMicros)
             val berth = if (seat.berthRate > 0) {
                 component(rawFare(distance, 400, seat.berthRate), seat.compartment)
             } else 0
-            val ticketFeeHalf = if (ticket > 5) 2 else 1
-            val waitingFee = if (!seat.soft && distance > 200) 1 else 0
             val berthFee = if (seat.berthRate > 0) 10 else 0
             val priceHalf = (ticket + speed + cooling + berth + waitingFee + berthFee) * 2 +
                 ticketFeeHalf - insuranceHalf

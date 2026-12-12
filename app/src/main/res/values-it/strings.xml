@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Cuccetta rigida bassa</string>
     <string name="fare_hard_middle">Cuccetta rigida media</string>
     <string name="fare_hard_upper">Cuccetta rigida alta</string>
-    <string name="fare_soft_lower">Cuccetta morbida bassa</string>
-    <string name="fare_soft_upper">Cuccetta morbida alta</string>
     <string name="fare_locked">Attiva prima gli strumenti ferroviari</string>
-    <string name="fare_table_currency">Tariffe indicative (CNY)</string>
     <string name="fare_calculator_notice">Queste tariffe non si applicano ai treni a velocità mista o ai treni soggetti ai supplementi della linea Qinghai–Tibet o del gruppo ferroviario di Guangzhou.</string>
     <string name="fare_table_notice">Queste tariffe non si applicano ai treni a velocità mista o ai treni soggetti ai supplementi della linea Qinghai–Tibet o del gruppo ferroviario di Guangzhou.</string>
     <string name="fare_hard_lower_short">Cuccetta rigida bassa</string>
     <string name="fare_hard_middle_short">Cuccetta rigida media</string>
     <string name="fare_hard_upper_short">Cuccetta rigida alta</string>
-    <string name="fare_soft_lower_short">Cuccetta morbida bassa</string>
-    <string name="fare_soft_upper_short">Cuccetta morbida alta</string>
     <string name="fare_compartment_hard_upper">Cuccetta rigida superiore in scompartimento</string>
     <string name="fare_compartment_hard_lower">Cuccetta rigida inferiore in scompartimento</string>
     <string name="fare_compartment_hard_upper_short">Sc. alta</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Linee ferroviarie e tariffe ordinarie</string>
     <string name="help_lines_question">Come posso visualizzare le stazioni di linea, il chilometraggio e le tariffe di riferimento?</string>
     <string name="help_lines_answer">Abilita gli strumenti Railfan, apri Ricerca linea e scegli una linea per nome. La pagina mostra le stazioni e il chilometraggio cumulativo; ampie finestre dispongono la linea su più file collegate. La ricerca domestica trova anche le linee ferroviarie. Il calcolo della tariffa ordinaria accetta il numero del treno, il chilometraggio e il tipo di aria condizionata. Cambia il tipo di aria condizionata per ricalcolare, oppure apri la tabella completa dei chilometri e dei prezzi.</string>
-    <string name="help_lines_rules">I dati Lulutong integrati permettono di cercare le linee e consultarne stazioni e distanze offline. Il chilometraggio cumulativo in linea non è una distanza in linea retta e non garantisce la distanza tariffaria ufficiale per una particolare tratta ferroviaria. Le tariffe ordinarie sono stime, non la disponibilità dei biglietti o un prezzo scontato. La tabella completa copre da 1 a 5000 km; i prezzi effettivi dei biglietti seguono le informazioni ufficiali delle ferrovie.\n\nI dati della linea e le tariffe sono riferimenti di terze parti. La calcolatrice accetta Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 e V7001–V7998, con distanze intere da 1 a 5000 km. Le stime includono sedili rigidi e imbottiti, cuccette rigide e morbide e cuccette rigide superiori e inferiori in scompartimento. Queste tariffe non si applicano ai treni a velocità mista o ai treni soggetti ai supplementi della linea Qinghai–Tibet o del gruppo ferroviario di Guangzhou.</string>
+    <string name="help_lines_rules">I dati Lulutong integrati permettono di cercare le linee e consultarne stazioni e distanze offline. Il chilometraggio cumulativo in linea non è una distanza in linea retta e non garantisce la distanza tariffaria ufficiale per una particolare tratta ferroviaria. Le tariffe ordinarie sono stime, non la disponibilità dei biglietti o un prezzo scontato. La tabella completa copre da 1 a 5000 km; i prezzi effettivi dei biglietti seguono le informazioni ufficiali delle ferrovie.\n\nI dati della linea e le tariffe sono riferimenti di terze parti. La calcolatrice accetta Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 e V7001–V7998, con distanze intere da 1 a 5000 km. Le stime includono sedili rigidi, cuccette rigide e cuccette rigide superiori e inferiori in scompartimento. Queste tariffe non si applicano ai treni a velocità mista o ai treni soggetti ai supplementi della linea Qinghai–Tibet o del gruppo ferroviario di Guangzhou.</string>
     <string name="quiz_reset_loading">Preparazione delle domande</string>
     <string name="quiz_summary_heading">Risultati del quiz</string>
     <string name="quiz_summary_perfect">Punteggio perfetto</string>

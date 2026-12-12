@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Sert alt yatak</string>
     <string name="fare_hard_middle">Sert orta yatak</string>
     <string name="fare_hard_upper">Sert üst yatak</string>
-    <string name="fare_soft_lower">Yumuşak alt yatak</string>
-    <string name="fare_soft_upper">Yumuşak üst yatak</string>
     <string name="fare_locked">Önce demiryolu araçlarını etkinleştirin</string>
-    <string name="fare_table_currency">Referans ücretler (CNY)</string>
     <string name="fare_calculator_notice">Bu ücretler, karma hızlı trenlerde veya Çinghay–Tibet hattı ya da Guangzhou Demiryolu Grubu ek ücreti uygulanan trenlerde geçerli değildir.</string>
     <string name="fare_table_notice">Bu ücretler, karma hızlı trenlerde veya Çinghay–Tibet hattı ya da Guangzhou Demiryolu Grubu ek ücreti uygulanan trenlerde geçerli değildir.</string>
     <string name="fare_hard_lower_short">Sert alt yatak</string>
     <string name="fare_hard_middle_short">Sert orta yatak</string>
     <string name="fare_hard_upper_short">Sert üst yatak</string>
-    <string name="fare_soft_lower_short">Yumuşak alt yatak</string>
-    <string name="fare_soft_upper_short">Yumuşak üst yatak</string>
     <string name="fare_compartment_hard_upper">Kompartımanlı üst sert yatak</string>
     <string name="fare_compartment_hard_lower">Kompartımanlı alt sert yatak</string>
     <string name="fare_compartment_hard_upper_short">Komp. üst</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Demiryolu hatları ve normal ücretler</string>
     <string name="help_lines_question">Hat istasyonlarını, kilometreyi ve referans ücretlerini nasıl görüntüleyebilirim?</string>
     <string name="help_lines_answer">Railfan araçlarını etkinleştirin, Hat aramayı açın ve adına göre bir hat seçin. Sayfa istasyonları ve toplam kilometreyi gösterir; geniş pencereler, çizgiyi birbirine bağlı birkaç sıra boyunca düzenler. Ev araması aynı zamanda demiryolu hatlarını da bulur. Normal ücret hesaplamasında tren numarası, kilometre ve klima türü kabul edilir. Yeniden hesaplamak için klima tipini değiştirin veya kilometre ve fiyat tablosunun tamamını açın.</string>
-    <string name="help_lines_rules">Uygulamaya dahil edilen Lulutong verileriyle çevrimdışı olarak hatları arayabilir, istasyonları ve mesafeleri görüntüleyebilirsiniz. Kümülatif hat kilometresi düz hat mesafesi değildir ve belirli bir tren rotası için resmi ücret mesafesini garanti etmez. Normal ücretler tahminidir, biletlerin kullanılabilirliği veya satış fiyatı değildir. Tablonun tamamı 1 ile 5000 km arası mesafeyi kapsar; gerçek bilet fiyatları resmi demiryolu bilgilerini takip etmektedir.\n\nHat verileri ve ücretler üçüncü taraf referanslarıdır. Hesap makinesi şunları kabul eder: Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 ve V7001–V7998, 1\'den 5000 km\'ye kadar tamsayı mesafelerle. Tahmin, sert ve yumuşak koltukları ve yatakları, ayrıca kompartımanlı üst ve alt sert yatakları kapsar. Bu ücretler, karma hızlı trenlerde veya Çinghay–Tibet hattı ya da Guangzhou Demiryolu Grubu ek ücreti uygulanan trenlerde geçerli değildir.</string>
+    <string name="help_lines_rules">Uygulamaya dahil edilen Lulutong verileriyle çevrimdışı olarak hatları arayabilir, istasyonları ve mesafeleri görüntüleyebilirsiniz. Kümülatif hat kilometresi düz hat mesafesi değildir ve belirli bir tren rotası için resmi ücret mesafesini garanti etmez. Normal ücretler tahminidir, biletlerin kullanılabilirliği veya satış fiyatı değildir. Tablonun tamamı 1 ile 5000 km arası mesafeyi kapsar; gerçek bilet fiyatları resmi demiryolu bilgilerini takip etmektedir.\n\nHat verileri ve ücretler üçüncü taraf referanslarıdır. Hesap makinesi şunları kabul eder: Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 ve V7001–V7998, 1\'den 5000 km\'ye kadar tamsayı mesafelerle. Tahmin, sert koltukları ve yatakları, ayrıca kompartımanlı üst ve alt sert yatakları kapsar. Bu ücretler, karma hızlı trenlerde veya Çinghay–Tibet hattı ya da Guangzhou Demiryolu Grubu ek ücreti uygulanan trenlerde geçerli değildir.</string>
     <string name="quiz_reset_loading">Soru hazırlama</string>
     <string name="quiz_summary_heading">Test sonuçları</string>
     <string name="quiz_summary_perfect">Mükemmel puan</string>

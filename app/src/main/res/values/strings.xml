@@ -698,17 +698,12 @@
     <string name="fare_hard_lower">Hard sleeper lower</string>
     <string name="fare_hard_middle">Hard sleeper middle</string>
     <string name="fare_hard_upper">Hard sleeper upper</string>
-    <string name="fare_soft_lower">Soft sleeper lower</string>
-    <string name="fare_soft_upper">Soft sleeper upper</string>
     <string name="fare_locked">Enable railfan tools first</string>
-    <string name="fare_table_currency">Reference fares (CNY)</string>
     <string name="fare_calculator_notice">These fares do not apply to mixed-speed trains or trains subject to Qinghai–Tibet or Guangzhou Railway Group fare surcharges.</string>
     <string name="fare_table_notice">These fares do not apply to mixed-speed trains or trains subject to Qinghai–Tibet or Guangzhou Railway Group fare surcharges.</string>
     <string name="fare_hard_lower_short">Hard lower</string>
     <string name="fare_hard_middle_short">Hard middle</string>
     <string name="fare_hard_upper_short">Hard upper</string>
-    <string name="fare_soft_lower_short">Soft lower</string>
-    <string name="fare_soft_upper_short">Soft upper</string>
     <string name="fare_compartment_hard_upper">Compartment hard sleeper upper</string>
     <string name="fare_compartment_hard_lower">Compartment hard sleeper lower</string>
     <string name="fare_compartment_hard_upper_short">Cabin upper</string>
@@ -826,7 +821,7 @@
     <string name="help_lines_title">Railway lines and ordinary fares</string>
     <string name="help_lines_question">How do I view line stations, mileage and reference fares?</string>
     <string name="help_lines_answer">Enable railfan tools, open Line search and choose a line by name. The page shows stations and cumulative mileage; wide windows arrange the line across several connected rows. Home search also finds railway lines. Ordinary fare calculation accepts a train number, mileage and air-conditioning type. Change the air-conditioning type to recalculate, or open the complete mileage and price table.</string>
-    <string name="help_lines_rules">The bundled Lulutong line catalog, station lists and mileage are available offline. Cumulative line mileage is not straight-line distance and does not guarantee the official fare distance for a particular train route. Ordinary fares are estimates, not ticket availability or a sale price. The full table covers 1 to 5000 km; actual ticket prices follow official railway information.\n\nLine data and fares are third-party references. The calculator accepts Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 and V7001–V7998, with integer distances from 1 to 5000 km. Estimates cover hard and soft seats, hard and soft sleepers, and upper and lower berths in hard-sleeper compartments. These fares do not apply to mixed-speed trains or trains subject to Qinghai–Tibet or Guangzhou Railway Group fare surcharges.</string>
+    <string name="help_lines_rules">The bundled Lulutong line catalog, station lists and mileage are available offline. Cumulative line mileage is not straight-line distance and does not guarantee the official fare distance for a particular train route. Ordinary fares are estimates, not ticket availability or a sale price. The full table covers 1 to 5000 km; actual ticket prices follow official railway information.\n\nLine data and fares are third-party references. The calculator accepts Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 and V7001–V7998, with integer distances from 1 to 5000 km. Estimates cover hard seats, hard sleepers, and upper and lower berths in hard-sleeper compartments. These fares do not apply to mixed-speed trains or trains subject to Qinghai–Tibet or Guangzhou Railway Group fare surcharges.</string>
     <string name="quiz_reset_loading">Preparing questions</string>
     <string name="quiz_summary_heading">Quiz results</string>
     <string name="quiz_summary_perfect">Perfect score</string>

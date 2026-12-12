@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Katil keras bawah</string>
     <string name="fare_hard_middle">Katil keras tengah</string>
     <string name="fare_hard_upper">Katil keras atas</string>
-    <string name="fare_soft_lower">Katil empuk bawah</string>
-    <string name="fare_soft_upper">Katil empuk atas</string>
     <string name="fare_locked">Aktifkan alat peminat kereta api dahulu</string>
-    <string name="fare_table_currency">Tambang rujukan (CNY)</string>
     <string name="fare_calculator_notice">Tambang ini tidak terpakai untuk kereta api berkelajuan campuran atau kereta api yang dikenakan surcaj laluan Qinghai–Tibet atau Kumpulan Kereta Api Guangzhou.</string>
     <string name="fare_table_notice">Tambang ini tidak terpakai untuk kereta api berkelajuan campuran atau kereta api yang dikenakan surcaj laluan Qinghai–Tibet atau Kumpulan Kereta Api Guangzhou.</string>
     <string name="fare_hard_lower_short">Katil keras bawah</string>
     <string name="fare_hard_middle_short">Katil keras tengah</string>
     <string name="fare_hard_upper_short">Katil keras atas</string>
-    <string name="fare_soft_lower_short">Katil empuk bawah</string>
-    <string name="fare_soft_upper_short">Katil empuk atas</string>
     <string name="fare_compartment_hard_upper">Katil keras atas dalam petak</string>
     <string name="fare_compartment_hard_lower">Katil keras bawah dalam petak</string>
     <string name="fare_compartment_hard_upper_short">Petak atas</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Laluan kereta api dan tambang biasa</string>
     <string name="help_lines_question">Bagaimanakah cara saya melihat stesen talian, perbatuan dan tambang rujukan?</string>
     <string name="help_lines_answer">Dayakan alat railfan, buka carian Talian dan pilih baris mengikut nama. Halaman menunjukkan stesen dan perbatuan terkumpul; tingkap lebar menyusun garisan merentasi beberapa baris yang bersambung. Carian rumah juga menemui laluan kereta api. Pengiraan tambang biasa menerima nombor kereta api, perbatuan dan jenis penyaman udara. Tukar jenis penyaman udara untuk mengira semula, atau buka jadual perbatuan dan harga yang lengkap.</string>
-    <string name="help_lines_rules">Data Lulutong terbina dalam membolehkan anda mencari laluan dan menyemak senarai stesen serta jarak di luar talian. Perbatuan garis kumulatif bukanlah jarak garis lurus dan tidak menjamin jarak tambang rasmi untuk laluan kereta api tertentu. Tambang biasa adalah anggaran, bukan ketersediaan tiket atau harga jualan. Jadual penuh meliputi 1 hingga 5000 km; harga tiket sebenar mengikut maklumat rasmi kereta api.\n\nData talian dan tambang adalah rujukan pihak ketiga. Kalkulator menerima Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 dan V7001–V7998, dengan jarak integer dari 1 hingga 5000 km. Anggaran merangkumi tempat duduk keras dan empuk, katil keras dan empuk, serta katil keras atas dan bawah dalam petak. Tambang ini tidak terpakai untuk kereta api berkelajuan campuran atau kereta api yang dikenakan surcaj laluan Qinghai–Tibet atau Kumpulan Kereta Api Guangzhou.</string>
+    <string name="help_lines_rules">Data Lulutong terbina dalam membolehkan anda mencari laluan dan menyemak senarai stesen serta jarak di luar talian. Perbatuan garis kumulatif bukanlah jarak garis lurus dan tidak menjamin jarak tambang rasmi untuk laluan kereta api tertentu. Tambang biasa adalah anggaran, bukan ketersediaan tiket atau harga jualan. Jadual penuh meliputi 1 hingga 5000 km; harga tiket sebenar mengikut maklumat rasmi kereta api.\n\nData talian dan tambang adalah rujukan pihak ketiga. Kalkulator menerima Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 dan V7001–V7998, dengan jarak integer dari 1 hingga 5000 km. Anggaran merangkumi tempat duduk keras, katil keras, serta katil keras atas dan bawah dalam petak. Tambang ini tidak terpakai untuk kereta api berkelajuan campuran atau kereta api yang dikenakan surcaj laluan Qinghai–Tibet atau Kumpulan Kereta Api Guangzhou.</string>
     <string name="quiz_reset_loading">Menyediakan soalan</string>
     <string name="quiz_summary_heading">Keputusan kuiz</string>
     <string name="quiz_summary_perfect">Skor sempurna</string>

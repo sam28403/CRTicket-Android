@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Couchette dure basse</string>
     <string name="fare_hard_middle">Couchette dure centrale</string>
     <string name="fare_hard_upper">Couchette dure haute</string>
-    <string name="fare_soft_lower">Couchette souple basse</string>
-    <string name="fare_soft_upper">Couchette souple haute</string>
     <string name="fare_locked">Activez les outils ferroviaires</string>
-    <string name="fare_table_currency">Tarifs indicatifs (CNY)</string>
     <string name="fare_calculator_notice">Ces tarifs ne s’appliquent ni aux trains à vitesse mixte ni aux trains soumis aux suppléments de la ligne Qinghai–Tibet ou du groupe ferroviaire de Guangzhou.</string>
     <string name="fare_table_notice">Ces tarifs ne s’appliquent ni aux trains à vitesse mixte ni aux trains soumis aux suppléments de la ligne Qinghai–Tibet ou du groupe ferroviaire de Guangzhou.</string>
     <string name="fare_hard_lower_short">Couchette dure basse</string>
     <string name="fare_hard_middle_short">Couchette dure centrale</string>
     <string name="fare_hard_upper_short">Couchette dure haute</string>
-    <string name="fare_soft_lower_short">Couchette souple basse</string>
-    <string name="fare_soft_upper_short">Couchette souple haute</string>
     <string name="fare_compartment_hard_upper">Couchette dure supérieure en compartiment</string>
     <string name="fare_compartment_hard_lower">Couchette dure inférieure en compartiment</string>
     <string name="fare_compartment_hard_upper_short">Comp. haut</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Lignes ferroviaires et tarifs ordinaires</string>
     <string name="help_lines_question">Comment puis-je consulter les stations, le kilométrage et les tarifs de référence ?</string>
     <string name="help_lines_answer">Activez les outils Railfan, ouvrez la recherche de ligne et choisissez une ligne par son nom. La page affiche les stations et le kilométrage cumulé ; de larges fenêtres organisent la ligne sur plusieurs rangées connectées. La recherche à domicile trouve également des lignes de chemin de fer. Le calcul du tarif ordinaire accepte un numéro de train, un kilométrage et un type de climatisation. Changez le type de climatisation pour recalculer, ou ouvrez le tableau complet des kilométrages et des prix.</string>
-    <string name="help_lines_rules">Les données Lulutong intégrées permettent de rechercher les lignes et de consulter leurs gares et distances hors connexion. Le kilométrage cumulé de la ligne n\'est pas une distance en ligne droite et ne garantit pas la distance tarifaire officielle pour un itinéraire ferroviaire particulier. Les tarifs ordinaires sont des estimations, et non la disponibilité des billets ou un prix de vente. Le tableau complet couvre de 1 à 5 000 km ; les prix réels des billets suivent les informations officielles des chemins de fer.\n\nLes données de ligne et les tarifs sont des références tierces. La calculatrice accepte Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 et V7001–V7998, avec des distances entières de 1 à 5000 km. Les estimations couvrent les places et couchettes dures et souples ainsi que les couchettes dures supérieures et inférieures en compartiment. Ces tarifs ne s’appliquent ni aux trains à vitesse mixte ni aux trains soumis aux suppléments de la ligne Qinghai–Tibet ou du groupe ferroviaire de Guangzhou.</string>
+    <string name="help_lines_rules">Les données Lulutong intégrées permettent de rechercher les lignes et de consulter leurs gares et distances hors connexion. Le kilométrage cumulé de la ligne n\'est pas une distance en ligne droite et ne garantit pas la distance tarifaire officielle pour un itinéraire ferroviaire particulier. Les tarifs ordinaires sont des estimations, et non la disponibilité des billets ou un prix de vente. Le tableau complet couvre de 1 à 5 000 km ; les prix réels des billets suivent les informations officielles des chemins de fer.\n\nLes données de ligne et les tarifs sont des références tierces. La calculatrice accepte Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 et V7001–V7998, avec des distances entières de 1 à 5000 km. Les estimations couvrent les places et couchettes dures ainsi que les couchettes dures supérieures et inférieures en compartiment. Ces tarifs ne s’appliquent ni aux trains à vitesse mixte ni aux trains soumis aux suppléments de la ligne Qinghai–Tibet ou du groupe ferroviaire de Guangzhou.</string>
     <string name="quiz_reset_loading">Préparation des questions</string>
     <string name="quiz_summary_heading">Résultats du quiz</string>
     <string name="quiz_summary_perfect">Note parfaite</string>

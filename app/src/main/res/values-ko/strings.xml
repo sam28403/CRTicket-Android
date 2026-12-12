@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">경침 하단</string>
     <string name="fare_hard_middle">경침 중단</string>
     <string name="fare_hard_upper">경침 상단</string>
-    <string name="fare_soft_lower">연침 하단</string>
-    <string name="fare_soft_upper">연침 상단</string>
     <string name="fare_locked">철도 팬 도구를 먼저 켜세요</string>
-    <string name="fare_table_currency">참고 운임 (위안)</string>
     <string name="fare_calculator_notice">쾌속·보통 혼합 열차와 칭짱철도 또는 광저우 철도 그룹의 할증 운임이 적용되는 열차에는 사용할 수 없습니다.</string>
     <string name="fare_table_notice">쾌속·보통 혼합 열차와 칭짱철도 또는 광저우 철도 그룹의 할증 운임이 적용되는 열차에는 사용할 수 없습니다.</string>
     <string name="fare_hard_lower_short">경침 하단</string>
     <string name="fare_hard_middle_short">경침 중단</string>
     <string name="fare_hard_upper_short">경침 상단</string>
-    <string name="fare_soft_lower_short">연침 하단</string>
-    <string name="fare_soft_upper_short">연침 상단</string>
     <string name="fare_compartment_hard_upper">객실형 경침대 위층</string>
     <string name="fare_compartment_hard_lower">객실형 경침대 아래층</string>
     <string name="fare_compartment_hard_upper_short">객실 상</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">철도 노선과 보통 운임</string>
     <string name="help_lines_question">노선 역, 마일리지, 참조 요금은 어떻게 확인하나요?</string>
     <string name="help_lines_answer">Railfan 도구를 활성화하고 라인 검색을 열고 이름으로 라인을 선택하세요. 페이지에는 역과 누적 마일리지가 표시됩니다. 넓은 창은 연결된 여러 행에 걸쳐 선을 정렬합니다. 홈 검색에서는 철도 노선도 검색됩니다. 일반 요금 계산에는 열차 번호, 마일리지, 에어컨 유형이 적용됩니다. 에어컨 종류를 변경하여 다시 계산하거나 전체 마일리지 및 가격표를 열어보세요.</string>
-    <string name="help_lines_rules">내장된 Lulutong 데이터로 오프라인에서도 노선을 검색하고 역 목록과 거리를 확인할 수 있습니다. 누적 노선 마일리지는 직선 거리가 아니며 특정 열차 노선의 공식 요금 거리를 보장하지 않습니다. 일반 운임은 추정치이며 티켓 가용성이나 판매 가격이 아닙니다. 전체 표는 1~5000km를 포괄합니다. 실제 티켓 가격은 공식 철도 정보를 따릅니다.\n\n노선 데이터 및 요금은 제3자 참조입니다. 계산기는 Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 및 V7001–V7998, 정수 거리는 1~5000km입니다. 예상 운임에는 경좌석, 연좌석, 경침대, 연침대, 객실형 경침대의 위층과 아래층이 포함됩니다. 쾌속·보통 혼합 열차와 칭짱철도 또는 광저우 철도 그룹의 할증 운임이 적용되는 열차에는 사용할 수 없습니다.</string>
+    <string name="help_lines_rules">내장된 Lulutong 데이터로 오프라인에서도 노선을 검색하고 역 목록과 거리를 확인할 수 있습니다. 누적 노선 마일리지는 직선 거리가 아니며 특정 열차 노선의 공식 요금 거리를 보장하지 않습니다. 일반 운임은 추정치이며 티켓 가용성이나 판매 가격이 아닙니다. 전체 표는 1~5000km를 포괄합니다. 실제 티켓 가격은 공식 철도 정보를 따릅니다.\n\n노선 데이터 및 요금은 제3자 참조입니다. 계산기는 Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 및 V7001–V7998, 정수 거리는 1~5000km입니다. 예상 운임에는 경좌석, 경침대, 객실형 경침대의 위층과 아래층이 포함됩니다. 쾌속·보통 혼합 열차와 칭짱철도 또는 광저우 철도 그룹의 할증 운임이 적용되는 열차에는 사용할 수 없습니다.</string>
     <string name="quiz_reset_loading">질문 준비하기</string>
     <string name="quiz_summary_heading">퀴즈 결과</string>
     <string name="quiz_summary_perfect">만점</string>

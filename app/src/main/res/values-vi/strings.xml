@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Giường cứng dưới</string>
     <string name="fare_hard_middle">Giường cứng giữa</string>
     <string name="fare_hard_upper">Giường cứng trên</string>
-    <string name="fare_soft_lower">Giường mềm dưới</string>
-    <string name="fare_soft_upper">Giường mềm trên</string>
     <string name="fare_locked">Bật công cụ người yêu đường sắt trước</string>
-    <string name="fare_table_currency">Giá vé tham khảo (CNY)</string>
     <string name="fare_calculator_notice">Mức giá này không áp dụng cho tàu chạy xen kẽ đoạn nhanh và chậm hoặc tàu chịu phụ thu của tuyến Thanh Hải–Tây Tạng hay Tập đoàn Đường sắt Quảng Châu.</string>
     <string name="fare_table_notice">Mức giá này không áp dụng cho tàu chạy xen kẽ đoạn nhanh và chậm hoặc tàu chịu phụ thu của tuyến Thanh Hải–Tây Tạng hay Tập đoàn Đường sắt Quảng Châu.</string>
     <string name="fare_hard_lower_short">Giường cứng dưới</string>
     <string name="fare_hard_middle_short">Giường cứng giữa</string>
     <string name="fare_hard_upper_short">Giường cứng trên</string>
-    <string name="fare_soft_lower_short">Giường mềm dưới</string>
-    <string name="fare_soft_upper_short">Giường mềm trên</string>
     <string name="fare_compartment_hard_upper">Giường cứng tầng trên trong khoang</string>
     <string name="fare_compartment_hard_lower">Giường cứng tầng dưới trong khoang</string>
     <string name="fare_compartment_hard_upper_short">Khoang trên</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Các tuyến đường sắt và giá vé thông thường</string>
     <string name="help_lines_question">Làm cách nào để xem các trạm đường, số dặm và giá vé tham khảo?</string>
     <string name="help_lines_answer">Bật công cụ Railfan, mở Tìm kiếm dòng và chọn một dòng theo tên. Trang hiển thị các trạm và số dặm tích lũy; cửa sổ rộng sắp xếp đường thẳng qua nhiều hàng được kết nối. Tìm kiếm tại nhà cũng tìm thấy các tuyến đường sắt. Tính toán giá vé thông thường chấp nhận số tàu, quãng đường và loại điều hòa không khí. Thay đổi loại điều hòa để tính toán lại hoặc mở bảng giá và quãng đường đầy đủ.</string>
-    <string name="help_lines_rules">Dữ liệu Lulutong đi kèm cho phép tìm tuyến đường sắt và xem danh sách ga cùng cự ly khi không có mạng. Số dặm đường tích lũy không phải là khoảng cách đường thẳng và không đảm bảo khoảng cách giá vé chính thức cho một tuyến tàu cụ thể. Giá vé thông thường là giá ước tính, không phải giá vé còn trống hay giá bán. Bảng đầy đủ bao gồm 1 đến 5000 km; giá vé thực tế theo thông tin đường sắt chính thức.\n\nDữ liệu tuyến và giá vé là tài liệu tham khảo của bên thứ ba. Máy tính chấp nhận Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 và V7001–V7998, với khoảng cách nguyên từ 1 đến 5000 km. Giá ước tính gồm ghế cứng, ghế mềm, giường cứng, giường mềm và giường cứng tầng trên, tầng dưới trong khoang. Mức giá này không áp dụng cho tàu chạy xen kẽ đoạn nhanh và chậm hoặc tàu chịu phụ thu của tuyến Thanh Hải–Tây Tạng hay Tập đoàn Đường sắt Quảng Châu.</string>
+    <string name="help_lines_rules">Dữ liệu Lulutong đi kèm cho phép tìm tuyến đường sắt và xem danh sách ga cùng cự ly khi không có mạng. Số dặm đường tích lũy không phải là khoảng cách đường thẳng và không đảm bảo khoảng cách giá vé chính thức cho một tuyến tàu cụ thể. Giá vé thông thường là giá ước tính, không phải giá vé còn trống hay giá bán. Bảng đầy đủ bao gồm 1 đến 5000 km; giá vé thực tế theo thông tin đường sắt chính thức.\n\nDữ liệu tuyến và giá vé là tài liệu tham khảo của bên thứ ba. Máy tính chấp nhận Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 và V7001–V7998, với khoảng cách nguyên từ 1 đến 5000 km. Giá ước tính gồm ghế cứng, giường cứng và giường cứng tầng trên, tầng dưới trong khoang. Mức giá này không áp dụng cho tàu chạy xen kẽ đoạn nhanh và chậm hoặc tàu chịu phụ thu của tuyến Thanh Hải–Tây Tạng hay Tập đoàn Đường sắt Quảng Châu.</string>
     <string name="quiz_reset_loading">Chuẩn bị câu hỏi</string>
     <string name="quiz_summary_heading">Kết quả bài kiểm tra</string>
     <string name="quiz_summary_perfect">Điểm tuyệt đối</string>

@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Harte Liege unten</string>
     <string name="fare_hard_middle">Harte Liege Mitte</string>
     <string name="fare_hard_upper">Harte Liege oben</string>
-    <string name="fare_soft_lower">Weiche Liege unten</string>
-    <string name="fare_soft_upper">Weiche Liege oben</string>
     <string name="fare_locked">Zuerst Eisenbahnfan-Werkzeuge aktivieren</string>
-    <string name="fare_table_currency">Richtpreise (CNY)</string>
     <string name="fare_calculator_notice">Die Fahrpreise gelten nicht für Züge mit gemischter Geschwindigkeit oder Züge mit Zuschlägen der Qinghai–Tibet-Bahn oder der Guangzhou Railway Group.</string>
     <string name="fare_table_notice">Die Fahrpreise gelten nicht für Züge mit gemischter Geschwindigkeit oder Züge mit Zuschlägen der Qinghai–Tibet-Bahn oder der Guangzhou Railway Group.</string>
     <string name="fare_hard_lower_short">Harte Liege unten</string>
     <string name="fare_hard_middle_short">Harte Liege Mitte</string>
     <string name="fare_hard_upper_short">Harte Liege oben</string>
-    <string name="fare_soft_lower_short">Weiche Liege unten</string>
-    <string name="fare_soft_upper_short">Weiche Liege oben</string>
     <string name="fare_compartment_hard_upper">Obere Hartliege im Abteil</string>
     <string name="fare_compartment_hard_lower">Untere Hartliege im Abteil</string>
     <string name="fare_compartment_hard_upper_short">Abt. oben</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Bahnlinien und normale Fahrpreise</string>
     <string name="help_lines_question">Wie kann ich Linienstationen, Kilometerstand und Referenztarife einsehen?</string>
     <string name="help_lines_answer">Aktivieren Sie die Railfan-Tools, öffnen Sie die Liniensuche und wählen Sie eine Linie nach Namen aus. Auf der Seite werden Stationen und der Gesamtkilometerstand angezeigt. breite Fenster ordnen die Linie über mehrere zusammenhängende Reihen. Die Home-Suche findet auch Eisenbahnlinien. Bei der normalen Fahrpreisberechnung werden Zugnummer, Kilometerstand und Klimaanlagentyp berücksichtigt. Ändern Sie den Klimaanlagentyp, um eine Neuberechnung durchzuführen, oder öffnen Sie die vollständige Kilometer- und Preistabelle.</string>
-    <string name="help_lines_rules">Mit den integrierten Lulutong-Daten lassen sich Strecken, ihre Stationen und Entfernungen offline abrufen. Die kumulierte Streckenkilometerzahl ist keine geradlinige Entfernung und garantiert nicht die offizielle Fahrpreisentfernung für eine bestimmte Zugstrecke. Bei den Normalpreisen handelt es sich um Schätzungen, nicht um die Verfügbarkeit von Tickets oder einen Verkaufspreis. Die vollständige Tabelle deckt 1 bis 5000 km ab; Die tatsächlichen Ticketpreise richten sich nach den offiziellen Bahninformationen.\n\nBei Liniendaten und Tarifen handelt es sich um Referenzen Dritter. Der Rechner akzeptiert Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 und V7001–V7998, mit ganzzahligen Entfernungen von 1 bis 5000 km. Die Schätzung umfasst Hart- und Polstersitze, Hart- und Polsterliegen sowie obere und untere Hartliegen im Abteil. Die Fahrpreise gelten nicht für Züge mit gemischter Geschwindigkeit oder Züge mit Zuschlägen der Qinghai–Tibet-Bahn oder der Guangzhou Railway Group.</string>
+    <string name="help_lines_rules">Mit den integrierten Lulutong-Daten lassen sich Strecken, ihre Stationen und Entfernungen offline abrufen. Die kumulierte Streckenkilometerzahl ist keine geradlinige Entfernung und garantiert nicht die offizielle Fahrpreisentfernung für eine bestimmte Zugstrecke. Bei den Normalpreisen handelt es sich um Schätzungen, nicht um die Verfügbarkeit von Tickets oder einen Verkaufspreis. Die vollständige Tabelle deckt 1 bis 5000 km ab; Die tatsächlichen Ticketpreise richten sich nach den offiziellen Bahninformationen.\n\nBei Liniendaten und Tarifen handelt es sich um Referenzen Dritter. Der Rechner akzeptiert Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 und V7001–V7998, mit ganzzahligen Entfernungen von 1 bis 5000 km. Die Schätzung umfasst Hartsitze, Hartliegen sowie obere und untere Hartliegen im Abteil. Die Fahrpreise gelten nicht für Züge mit gemischter Geschwindigkeit oder Züge mit Zuschlägen der Qinghai–Tibet-Bahn oder der Guangzhou Railway Group.</string>
     <string name="quiz_reset_loading">Fragen vorbereiten</string>
     <string name="quiz_summary_heading">Quizergebnisse</string>
     <string name="quiz_summary_perfect">Perfekte Punktzahl</string>

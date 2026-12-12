@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">Tempat tidur keras bawah</string>
     <string name="fare_hard_middle">Tempat tidur keras tengah</string>
     <string name="fare_hard_upper">Tempat tidur keras atas</string>
-    <string name="fare_soft_lower">Tempat tidur empuk bawah</string>
-    <string name="fare_soft_upper">Tempat tidur empuk atas</string>
     <string name="fare_locked">Aktifkan alat penggemar kereta terlebih dahulu</string>
-    <string name="fare_table_currency">Tarif referensi (CNY)</string>
     <string name="fare_calculator_notice">Tarif ini tidak berlaku untuk kereta berkecepatan campuran atau kereta yang dikenai biaya tambahan jalur Qinghai–Tibet atau Guangzhou Railway Group.</string>
     <string name="fare_table_notice">Tarif ini tidak berlaku untuk kereta berkecepatan campuran atau kereta yang dikenai biaya tambahan jalur Qinghai–Tibet atau Guangzhou Railway Group.</string>
     <string name="fare_hard_lower_short">Tempat tidur keras bawah</string>
     <string name="fare_hard_middle_short">Tempat tidur keras tengah</string>
     <string name="fare_hard_upper_short">Tempat tidur keras atas</string>
-    <string name="fare_soft_lower_short">Tempat tidur empuk bawah</string>
-    <string name="fare_soft_upper_short">Tempat tidur empuk atas</string>
     <string name="fare_compartment_hard_upper">Ranjang keras atas dalam kompartemen</string>
     <string name="fare_compartment_hard_lower">Ranjang keras bawah dalam kompartemen</string>
     <string name="fare_compartment_hard_upper_short">Kom. atas</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">Jalur kereta api dan tarif biasa</string>
     <string name="help_lines_question">Bagaimana cara melihat stasiun jalur, jarak tempuh dan tarif referensi?</string>
     <string name="help_lines_answer">Aktifkan alat railfan, buka pencarian Jalur dan pilih jalur berdasarkan nama. Halaman tersebut menunjukkan stasiun dan jarak tempuh kumulatif; jendela lebar menyusun garis melintasi beberapa baris yang terhubung. Pencarian rumah juga menemukan jalur kereta api. Perhitungan tarif biasa menerima nomor kereta, jarak tempuh dan jenis AC. Ubah jenis AC untuk menghitung ulang, atau buka tabel jarak tempuh dan harga lengkap.</string>
-    <string name="help_lines_rules">Data Lulutong bawaan dapat digunakan secara offline untuk mencari jalur serta melihat daftar stasiun dan jaraknya. Jarak tempuh jalur kumulatif bukanlah jarak garis lurus dan tidak menjamin jarak tarif resmi untuk suatu rute kereta api tertentu. Tarif biasa hanyalah perkiraan, bukan ketersediaan tiket atau harga jual. Tabel lengkap mencakup 1 hingga 5000 km; harga tiket sebenarnya mengikuti informasi resmi kereta api.\n\nData jalur dan tarif adalah referensi pihak ketiga. Kalkulator menerima Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 dan V7001–V7998, dengan jarak bilangan bulat dari 1 hingga 5000 km. Perkiraan mencakup kursi keras dan empuk, ranjang keras dan empuk, serta ranjang keras atas dan bawah dalam kompartemen. Tarif ini tidak berlaku untuk kereta berkecepatan campuran atau kereta yang dikenai biaya tambahan jalur Qinghai–Tibet atau Guangzhou Railway Group.</string>
+    <string name="help_lines_rules">Data Lulutong bawaan dapat digunakan secara offline untuk mencari jalur serta melihat daftar stasiun dan jaraknya. Jarak tempuh jalur kumulatif bukanlah jarak garis lurus dan tidak menjamin jarak tarif resmi untuk suatu rute kereta api tertentu. Tarif biasa hanyalah perkiraan, bukan ketersediaan tiket atau harga jual. Tabel lengkap mencakup 1 hingga 5000 km; harga tiket sebenarnya mengikuti informasi resmi kereta api.\n\nData jalur dan tarif adalah referensi pihak ketiga. Kalkulator menerima Z1–Z1998, N1–N1998, Y1–Y998, Y1001–Y9998, V1–V5998, V6001–V6998 dan V7001–V7998, dengan jarak bilangan bulat dari 1 hingga 5000 km. Perkiraan mencakup kursi keras, ranjang keras, serta ranjang keras atas dan bawah dalam kompartemen. Tarif ini tidak berlaku untuk kereta berkecepatan campuran atau kereta yang dikenai biaya tambahan jalur Qinghai–Tibet atau Guangzhou Railway Group.</string>
     <string name="quiz_reset_loading">Mempersiapkan pertanyaan</string>
     <string name="quiz_summary_heading">Hasil kuis</string>
     <string name="quiz_summary_perfect">Skor sempurna</string>

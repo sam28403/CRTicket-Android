@@ -20,37 +20,32 @@ import cc.samlab.ticket.R
 
 @Composable
 internal fun FareTableHeader() {
-    Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-        Text(stringResource(R.string.fare_table_currency),
-            Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-            style = MaterialTheme.typography.titleSmall)
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val fullLabels = listOf(stringResource(R.string.ticket_distance)) +
-                FareSeat.entries.map { stringResource(it.label) }
-            val shortLabels = listOf(stringResource(R.string.fare_distance_short)) +
-                FareSeat.entries.map { stringResource(it.shortLabel) }
-            val style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
-            val measurer = rememberTextMeasurer()
-            val cellWidth = with(LocalDensity.current) {
-                ((maxWidth - 24.dp) / fullLabels.size - 4.dp).toPx()
-            }
-            val compact = fullLabels.any {
-                measurer.measure(it, style, softWrap = false, maxLines = 1).size.width > cellWidth
-            }
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .padding(start = 8.dp, end = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                (if (compact) shortLabels else fullLabels).forEach { label ->
-                    BasicText(label, Modifier.weight(1f).padding(horizontal = 2.dp, vertical = 8.dp),
-                        style = style.copy(textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface),
-                        maxLines = 2,
-                        autoSize = TextAutoSize.StepBased(
-                            minFontSize = 10.sp, maxFontSize = 12.sp, stepSize = 0.5.sp,
-                        ))
-                }
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        val fullLabels = listOf(stringResource(R.string.ticket_distance)) +
+            FareSeat.entries.map { stringResource(it.label) }
+        val shortLabels = listOf(stringResource(R.string.fare_distance_short)) +
+            FareSeat.entries.map { stringResource(it.shortLabel) }
+        val style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold)
+        val measurer = rememberTextMeasurer()
+        val cellWidth = with(LocalDensity.current) {
+            ((maxWidth - 24.dp) / fullLabels.size - 4.dp).toPx()
+        }
+        val compact = fullLabels.any {
+            measurer.measure(it, style, softWrap = false, maxLines = 1).size.width > cellWidth
+        }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .padding(start = 8.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            (if (compact) shortLabels else fullLabels).forEach { label ->
+                BasicText(label, Modifier.weight(1f).padding(horizontal = 2.dp, vertical = 8.dp),
+                    style = style.copy(textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurface),
+                    maxLines = 2,
+                    autoSize = TextAutoSize.StepBased(
+                        minFontSize = 10.sp, maxFontSize = 12.sp, stepSize = 0.5.sp,
+                    ))
             }
         }
     }

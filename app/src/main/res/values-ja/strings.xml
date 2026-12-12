@@ -691,17 +691,12 @@
     <string name="fare_hard_lower">硬寝下段</string>
     <string name="fare_hard_middle">硬寝中段</string>
     <string name="fare_hard_upper">硬寝上段</string>
-    <string name="fare_soft_lower">軟寝下段</string>
-    <string name="fare_soft_upper">軟寝上段</string>
     <string name="fare_locked">鉄道ファンツールを有効にしてください</string>
-    <string name="fare_table_currency">参考運賃（人民元）</string>
     <string name="fare_calculator_notice">快速と普通の区間が混在する列車や、青蔵鉄道または広州鉄路集団の割増運賃が適用される列車には使えません。</string>
     <string name="fare_table_notice">快速と普通の区間が混在する列車や、青蔵鉄道または広州鉄路集団の割増運賃が適用される列車には使えません。</string>
     <string name="fare_hard_lower_short">硬寝下段</string>
     <string name="fare_hard_middle_short">硬寝中段</string>
     <string name="fare_hard_upper_short">硬寝上段</string>
-    <string name="fare_soft_lower_short">軟寝下段</string>
-    <string name="fare_soft_upper_short">軟寝上段</string>
     <string name="fare_compartment_hard_upper">個室硬臥の上段</string>
     <string name="fare_compartment_hard_lower">個室硬臥の下段</string>
     <string name="fare_compartment_hard_upper_short">個室上</string>
@@ -810,7 +805,7 @@
     <string name="help_lines_title">鉄道路線と普通運賃</string>
     <string name="help_lines_question">路線の駅、走行距離、参考運賃を確認するにはどうすればよいですか?</string>
     <string name="help_lines_answer">Railfan ツールを有効にし、路線検索を開き、名前で路線を選択します。このページにはステーションと累積走行距離が表示されます。幅の広いウィンドウでは、接続された複数の行にわたってラインが配置されます。住宅検索では鉄道路線も検索できます。普通運賃計算では、列車番号、走行距離、エアコンの種類を入力します。エアコンのタイプを変更して再計算するか、完全な走行距離と価格の表を開いてください。</string>
-    <string name="help_lines_rules">内蔵の路路通データを使い、オフラインで路線を検索して駅一覧や距離を確認できます。累計路線走行距離は直線距離ではなく、特定の鉄道路線の正式な運賃距離を保証するものではありません。 普通運賃は概算であり、航空券の在庫状況や販売価格ではありません。 完全な表は 1 ～ 5000 km をカバーしています。実際のチケット価格は鉄道の公式情報に従います。\n\n路線データと運賃はサードパーティの参照情報です。 電卓はZ1–Z1998、N1–N1998、Y1–Y998、Y1001–Y9998、V1–V5998、 V6001–V6998 および V7001–V7998、距離は 1 ～ 5000 km の整数です。 概算は硬座、軟座、硬臥、軟臥、個室硬臥の上段と下段に対応します。 快速と普通の区間が混在する列車や、青蔵鉄道または広州鉄路集団の割増運賃が適用される列車には使えません。</string>
+    <string name="help_lines_rules">内蔵の路路通データを使い、オフラインで路線を検索して駅一覧や距離を確認できます。累計路線走行距離は直線距離ではなく、特定の鉄道路線の正式な運賃距離を保証するものではありません。 普通運賃は概算であり、航空券の在庫状況や販売価格ではありません。 完全な表は 1 ～ 5000 km をカバーしています。実際のチケット価格は鉄道の公式情報に従います。\n\n路線データと運賃はサードパーティの参照情報です。 電卓はZ1–Z1998、N1–N1998、Y1–Y998、Y1001–Y9998、V1–V5998、 V6001–V6998 および V7001–V7998、距離は 1 ～ 5000 km の整数です。 概算は硬座、硬臥、個室硬臥の上段と下段に対応します。 快速と普通の区間が混在する列車や、青蔵鉄道または広州鉄路集団の割増運賃が適用される列車には使えません。</string>
     <string name="quiz_reset_loading">質問の準備</string>
     <string name="quiz_summary_heading">クイズ結果</string>
     <string name="quiz_summary_perfect">満点</string>

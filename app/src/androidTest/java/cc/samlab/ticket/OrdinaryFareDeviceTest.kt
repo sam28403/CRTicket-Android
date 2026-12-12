@@ -47,12 +47,15 @@ class OrdinaryFareDeviceTest {
             calculator.performScrollToNode(hasTestTag("fare-result-HARD_SEAT"))
             compose.onNodeWithTag("fare-result-HARD_SEAT").assert(hasAnyDescendant(hasText("¥16.5")))
             assertEquals(compose.onNodeWithTag("fare-result-HARD_SEAT").fetchSemanticsNode().boundsInRoot.top,
-                compose.onNodeWithTag("fare-result-SOFT_SEAT").fetchSemanticsNode().boundsInRoot.top, 1f)
+                compose.onNodeWithTag("fare-result-HARD_LOWER").fetchSemanticsNode().boundsInRoot.top, 1f)
+            for (seat in listOf("SOFT_SEAT", "SOFT_LOWER", "SOFT_UPPER")) {
+                compose.onNodeWithTag("fare-result-$seat").assertDoesNotExist()
+            }
             val gridWidth = calculator.fetchSemanticsNode().boundsInRoot.width /
                 fixture.activity.resources.displayMetrics.density - 32
             if (gridWidth >= 540) {
                 assertEquals(compose.onNodeWithTag("fare-result-HARD_SEAT").fetchSemanticsNode().boundsInRoot.top,
-                    compose.onNodeWithTag("fare-result-HARD_LOWER").fetchSemanticsNode().boundsInRoot.top, 1f)
+                    compose.onNodeWithTag("fare-result-HARD_MIDDLE").fetchSemanticsNode().boundsInRoot.top, 1f)
             }
             calculator.performScrollToIndex(0)
             compose.onNodeWithTag("fare-air-NONE").performClick()
@@ -75,6 +78,7 @@ class OrdinaryFareDeviceTest {
             }
             val table = compose.onNodeWithTag("fare-table")
             val firstRow = compose.onNodeWithTag("fare-distance-1")
+            firstRow.onChildren().assertCountEquals(7)
             for (price in listOf("8.0", "71.0", "75.0")) {
                 firstRow.assert(hasAnyDescendant(hasText(price)))
             }
@@ -99,17 +103,19 @@ class OrdinaryFareDeviceTest {
             capture(fixture, "fare-table-last")
             dragRail(fixture, 1f, 0.5f)
             compose.waitForIdle()
-            val middle = table.onChildren().fetchSemanticsNodes().mapNotNull {
+            fun firstDistance() = table.onChildren().fetchSemanticsNodes().mapNotNull {
                 it.config.getOrElse(SemanticsProperties.TestTag) { "" }
                     .removePrefix("fare-distance-").toIntOrNull()
             }.first()
+            val middle = firstDistance()
             assertTrue("Fast scroll must reach the middle: $middle", middle in 2300..2700)
             capture(fixture, "fare-table-middle")
             compose.onNodeWithTag("fare-grade-selector").performClick()
             compose.onNodeWithTag("fare-grade-LOCAL").performClick()
-            compose.onNodeWithTag("fare-distance-1").assertIsDisplayed()
+            assertEquals(middle, firstDistance())
             compose.onNodeWithTag("fare-air-selector").performClick()
             compose.onNodeWithTag("fare-air-NONE").performClick()
+            assertEquals(middle, firstDistance())
             table.performScrollToIndex(107)
             compose.onNodeWithTag("fare-distance-108")
                 .assert(hasAnyDescendant(hasText("6.5")))

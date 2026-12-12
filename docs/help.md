@@ -77,7 +77,7 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 
 余票监控按所选出发日期切换车种筛选，2026-12-28 起使用 200 km/h 分组。 [车种筛选范围](train-list-order.md)
 
-「线路资料与普速票价」补充包厢硬卧上、下铺，以及快慢列车、青藏线和广铁上浮票价的适用范围。 [普速票价计算](ordinary-fare.md)
+「线路资料与普速票价」说明硬座、硬卧和包厢硬卧的参考票价，以及快慢列车、青藏线和广铁上浮票价的适用范围。 [普速票价计算](ordinary-fare.md)
 
 国际联运在查询页的到站时刻旁显示跨日标记。PDF 按所选时区导出图定时刻，省略跨日标记。从车站大屏返回时恢复所选线路和时区。详见[国际联运时刻表](international-timetable.md)。
 
