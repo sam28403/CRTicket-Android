@@ -58,7 +58,7 @@ internal fun ExpressiveSearchScreen(
     val reportHistoryQuery = query.trim().equals("G9999", ignoreCase = true)
     val railfanEnabled by RailfanPreferences.rememberEnabled()
     val online = cc.samlab.ticket.network.NetworkFeatures.enabled
-    val lines = rememberLineSearchResults(query, railfanEnabled && online && !reportHistoryQuery)
+    val lines = rememberLineSearchResults(query, railfanEnabled && !reportHistoryQuery)
     val vehicleLookups = if (railfanEnabled && online && !reportHistoryQuery) {
         searchVehicleLookups(query)
     } else emptyList()

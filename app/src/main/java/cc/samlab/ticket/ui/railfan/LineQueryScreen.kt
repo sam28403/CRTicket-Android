@@ -49,13 +49,6 @@ internal fun LineQueryScreen(
 
     LaunchedEffect(repository) {
         lines = repository.catalog()
-        try {
-            lines = repository.refreshCatalog()
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            // The bundled catalog remains searchable when the source is unavailable.
-        }
     }
     LaunchedEffect(selected, retry) {
         stops = emptyList()

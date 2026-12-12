@@ -35,6 +35,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     sourceSets.getByName("main").assets.directories.add(layout.buildDirectory.dir("welcome-assets").get().asFile.path)
+    sourceSets.getByName("main").assets.directories.add(
+        layout.buildDirectory.dir("generated/railway-line-assets").get().asFile.path,
+    )
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -124,6 +127,7 @@ android {
 apply(from = rootProject.file("gradle/web-assets.gradle.kts"))
 apply(from = rootProject.file("gradle/ci-branding.gradle.kts"))
 apply(from = rootProject.file("gradle/offline-assets.gradle.kts"))
+apply(from = rootProject.file("gradle/railway-line-assets.gradle.kts"))
 
 dependencies {
     implementation(libs.konfetti.compose)

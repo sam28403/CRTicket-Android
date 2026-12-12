@@ -1,17 +1,19 @@
 package cc.samlab.ticket.ui.settings
 
 import android.content.Context
+import android.util.Log
 import cc.samlab.ticket.BuildConfig
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.railfan.VehiclePhotoCache
 import cc.samlab.ticket.ui.travel.TravelCache
 import cc.samlab.ticket.diagnostics.ErrorReports
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.LinkOption
 
 internal enum class StorageKind(val title: Int) {
     WEB(R.string.storage_web),
     TIMETABLE(R.string.storage_timetable),
-    LINES(R.string.storage_lines),
     VEHICLE_PHOTOS(R.string.storage_vehicle_photos),
     SHARES(R.string.storage_shares),
     EXPORTS(R.string.storage_exports),
@@ -38,7 +40,6 @@ internal class StorageRepository(private val context: Context) {
             TravelCache.directory(context),
         )
         StorageKind.VEHICLE_PHOTOS -> listOf(VehiclePhotoCache.directory(context))
-        StorageKind.LINES -> listOf(File(context.cacheDir, "railway-lines"))
         StorageKind.SHARES -> listOf(File(context.cacheDir, "quiz-share"))
         StorageKind.EXPORTS -> context.cacheDir.listFiles().orEmpty().filter {
             it.isFile && it.name.startsWith("export-") && it.extension == "tmp"
@@ -88,23 +89,37 @@ internal class StorageRepository(private val context: Context) {
         }
     }
 
-    private fun delete(file: File) {
-        if (java.nio.file.Files.isSymbolicLink(file.toPath())) {
-            check(file.delete())
-            return
-        }
-        if (!file.exists()) return
-        if (file.isDirectory) {
-            checkNotNull(file.listFiles()).forEach(::delete)
-        }
-        check(file.delete())
-    }
-
     private fun size(file: File): Long {
         if (!file.exists()) return 0
         // Do not follow symbolic links outside the app's storage.
-        if (java.nio.file.Files.isSymbolicLink(file.toPath())) return 0
+        if (Files.isSymbolicLink(file.toPath())) return 0
         return if (file.isFile) file.length()
         else file.listFiles().orEmpty().sumOf(::size)
+    }
+
+    companion object {
+        fun removeLegacyRailwayLineCache(context: Context) {
+            val cache = File(context.cacheDir, "railway-lines")
+            if (!Files.exists(cache.toPath(), LinkOption.NOFOLLOW_LINKS)) return
+            Thread({
+                try {
+                    delete(cache)
+                } catch (error: Exception) {
+                    Log.w("StorageRepository", "Could not remove obsolete railway line cache", error)
+                }
+            }, "RailwayLineCacheCleanup").start()
+        }
+
+        private fun delete(file: File) {
+            if (Files.isSymbolicLink(file.toPath())) {
+                check(file.delete())
+                return
+            }
+            if (!file.exists()) return
+            if (file.isDirectory) {
+                checkNotNull(file.listFiles()).forEach(::delete)
+            }
+            check(file.delete())
+        }
     }
 }

@@ -75,6 +75,12 @@ class GlobalLineSearchDeviceTest {
             }
             compose.onNodeWithTag("global-search-field").assertTextContains("沪昆")
             compose.onNodeWithTag("search-line:沪昆线").assertIsDisplayed()
+            compose.onNodeWithTag("global-search-field").performTextReplacement("巢马")
+            compose.onNodeWithTag("global-search-field").performImeAction()
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("search-line:巢马高铁").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("search-line:巢马高铁").assertIsDisplayed()
             fixture.instrumentation.runOnMainSync { RailfanPreferences.setEnabled(fixture.activity, false) }
             compose.onNodeWithTag("search-lines-group").assertDoesNotExist()
         } finally {

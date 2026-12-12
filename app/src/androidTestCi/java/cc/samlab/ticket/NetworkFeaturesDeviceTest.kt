@@ -183,13 +183,12 @@ class NetworkFeaturesDeviceTest {
             fixture.capture("network-station-map-disabled")
 
             fixture.navigate("/home")
-            for (id in listOf(R.string.home_monitor, R.string.railfan_vehicle,
-                R.string.railfan_lines, R.string.quiz_title)) {
+            for (id in listOf(R.string.home_monitor, R.string.railfan_vehicle, R.string.quiz_title)) {
                 compose.onNode(hasText(context.getString(id)) and hasClickAction())
                     .performScrollTo().assertIsNotEnabled()
             }
             fixture.capture("network-home-disabled")
-            for (route in listOf("/monitor", "/railfan/vehicle", "/railfan/lines", "/railfan/quiz")) {
+            for (route in listOf("/monitor", "/railfan/vehicle", "/railfan/quiz")) {
                 fixture.navigate(route)
                 compose.onNodeWithText(context.getString(R.string.network_features_disabled)).assertExists()
             }
@@ -233,6 +232,65 @@ class NetworkFeaturesDeviceTest {
                 RailfanPreferences.setEnabled(context, railfan)
             }
             fixture.close()
+        }
+    }
+
+    @Test fun disabledNetworkingAllowsLineToolAndGlobalLineSearch() {
+        val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val preferences = context.getSharedPreferences("developer-options", 0)
+        val saved = listOf("networkEnabled", "lltAutoUpdate").associateWith { preferences.all[it] as? Boolean }
+        val networkEnabled = NetworkFeatures.isAllowed()
+        val railfanEnabled = RailfanPreferences.enabled(context)
+        val appPreferences = context.getSharedPreferences("android", 0)
+        val noticeKey = cc.samlab.ticket.ui.notice.IMPORTANT_NOTICE_SUPPRESSED
+        val savedNotice = appPreferences.all[noticeKey] as? Boolean
+        appPreferences.edit().putBoolean(noticeKey, true).commit()
+        WelcomeTestState(context).use {
+            var fixture: TabletPageFixture? = null
+            try {
+                instrumentation.runOnMainSync {
+                    NetworkFeatures.setEnabled(context, false)
+                    RailfanPreferences.setEnabled(context, true)
+                }
+                val page = TabletPageFixture(compose)
+                fixture = page
+                page.navigate("/home")
+                compose.onNode(hasText(page.activity.getString(R.string.railfan_lines)) and hasClickAction())
+                    .performScrollTo().assertIsEnabled().performClick()
+                compose.onNodeWithTag("line-search").performTextReplacement("淮蚌")
+                val candidate = compose.onNode(hasText("淮蚌高铁") and hasClickAction())
+                compose.waitUntil(10_000) { candidate.isDisplayed() }
+                candidate.performClick()
+                compose.waitUntil(15_000) { compose.onAllNodesWithText("淮北北").fetchSemanticsNodes().isNotEmpty() }
+
+                page.navigate("/search")
+                val field = compose.onNodeWithTag("global-search-field")
+                compose.waitUntil(10_000) { field.isDisplayed() }
+                field.performTextReplacement("巢马")
+                field.performImeAction()
+                val result = compose.onNodeWithTag("search-line:巢马高铁")
+                compose.waitUntil(15_000) { result.isDisplayed() }
+                result.performClick()
+                compose.waitUntil(15_000) {
+                    compose.onAllNodesWithText("巢湖东", substring = false).fetchSemanticsNodes().isNotEmpty()
+                }
+                assertFalse(NetworkFeatures.isAllowed())
+            } finally {
+                instrumentation.runOnMainSync {
+                    NetworkFeatures.setEnabled(context, networkEnabled)
+                    RailfanPreferences.setEnabled(context, railfanEnabled)
+                    preferences.edit().apply {
+                        saved.forEach { (key, value) ->
+                            if (value == null) remove(key) else putBoolean(key, value)
+                        }
+                    }.commit()
+                    appPreferences.edit().apply {
+                        if (savedNotice == null) remove(noticeKey) else putBoolean(noticeKey, savedNotice)
+                    }.commit()
+                }
+                fixture?.close()
+            }
         }
     }
 

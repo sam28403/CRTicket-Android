@@ -50,7 +50,7 @@ internal object NetworkFeatures {
     }
 
     fun blocksRoute(route: String): Boolean = route.substringBefore('?') in setOf(
-        "/monitor", "/monitor/settings", "/railfan/vehicle", "/railfan/lines", "/railfan/historical-train",
+        "/monitor", "/monitor/settings", "/railfan/vehicle", "/railfan/historical-train",
         "/railfan/quiz", "/railfan/quiz/report", "/settings/map",
         "/travel", "/travel/article",
     )

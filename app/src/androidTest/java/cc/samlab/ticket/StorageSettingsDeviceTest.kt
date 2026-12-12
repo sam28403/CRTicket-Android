@@ -21,13 +21,12 @@ class StorageSettingsDeviceTest {
         val preferences = context.getSharedPreferences("android", android.content.Context.MODE_PRIVATE)
         val suppressed = preferences.getBoolean(IMPORTANT_NOTICE_SUPPRESSED, false)
         preferences.edit().putBoolean(IMPORTANT_NOTICE_SUPPRESSED, true).commit()
-        val line = File(context.cacheDir, "railway-lines/storage-device-test.tmp")
         val share = File(context.cacheDir, "quiz-share/storage-device-test.png")
         val export = File(context.cacheDir, "export-storage-device-test.tmp")
         val photo = File(context.cacheDir, "vehicle-photos/storage-device-test.jpg")
         val saved = File(context.filesDir, "storage-device-test.keep")
         val unrelated = File(context.cacheDir, "storage-device-test.keep")
-        listOf(line, share, export, photo, saved, unrelated).forEach {
+        listOf(share, export, photo, saved, unrelated).forEach {
             it.parentFile!!.mkdirs()
             it.writeBytes(ByteArray(8192) { 42 })
         }
@@ -44,29 +43,14 @@ class StorageSettingsDeviceTest {
                 }
             }
             fixture.capture("storage-overview")
-            compose.onNode(hasText(context.getString(R.string.storage_lines)) and hasClickAction())
-                .performScrollTo().performClick()
-            compose.onNodeWithTag("storage-confirm").assertIsDisplayed()
-            fixture.capture("storage-confirmation")
-            compose.onNodeWithText(context.getString(android.R.string.cancel)).performClick()
-            compose.waitUntil(5_000) {
-                compose.onAllNodesWithTag("storage-confirm").fetchSemanticsNodes().isEmpty()
-            }
-            assertTrue(line.exists())
-            compose.onNode(hasText(context.getString(R.string.storage_lines)) and hasClickAction())
-                .performScrollTo().performClick()
-            compose.onNodeWithTag("storage-confirm").performClick()
-            compose.waitUntil(10_000) { !line.exists() }
-            compose.waitUntil(10_000) {
-                compose.onAllNodes(hasText(context.getString(R.string.storage_lines)) and hasClickAction())
-                    .fetchSemanticsNodes().isEmpty()
-            }
-            compose.onNodeWithTag("storage-result").assertDoesNotExist()
+            compose.onNodeWithTag("storage-category:LINES").assertDoesNotExist()
             assertTrue(share.exists())
             assertTrue(export.exists())
             assertTrue(photo.exists())
             compose.onNode(hasText(context.getString(R.string.storage_vehicle_photos)) and hasClickAction())
                 .performScrollTo().performClick()
+            compose.onNodeWithTag("storage-confirm").assertIsDisplayed()
+            fixture.capture("storage-confirmation")
             compose.onNodeWithText(context.getString(android.R.string.cancel)).performClick()
             compose.waitUntil(5_000) {
                 compose.onAllNodesWithTag("storage-confirm").fetchSemanticsNodes().isEmpty()
@@ -103,7 +87,7 @@ class StorageSettingsDeviceTest {
         } finally {
             fixture.evaluate("localStorage.removeItem('storage-device-test')")
             fixture.close()
-            listOf(line, share, export, photo, saved, unrelated).forEach { it.delete() }
+            listOf(share, export, photo, saved, unrelated).forEach { it.delete() }
             preferences.edit().putBoolean(IMPORTANT_NOTICE_SUPPRESSED, suppressed).commit()
             welcome.close()
         }

@@ -18,23 +18,13 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.railfan.LineQueryRepository
 import cc.samlab.ticket.ui.railfan.matchingRailwayLines
-import kotlinx.coroutines.CancellationException
 
 @Composable
 internal fun rememberLineSearchResults(query: String, enabled: Boolean): List<String> {
     val context = LocalContext.current.applicationContext
     val repository = remember(context) { LineQueryRepository(context) }
     val catalog by produceState(emptyList<String>(), repository, enabled) {
-        value = emptyList()
-        if (!enabled) return@produceState
-        value = repository.catalog()
-        try {
-            value = repository.refreshCatalog()
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            // Local search remains available without the upstream website.
-        }
+        value = if (enabled) repository.catalog() else emptyList()
     }
     return remember(catalog, query, enabled) {
         if (enabled) matchingRailwayLines(catalog, query) else emptyList()

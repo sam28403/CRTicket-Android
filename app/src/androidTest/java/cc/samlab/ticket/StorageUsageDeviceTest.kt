@@ -24,7 +24,7 @@ class StorageUsageDeviceTest {
         val activity = fixture.activity
         val snapshot = mutableStateOf<StorageSnapshot?>(null)
         val mixed = StorageSnapshot(
-            sizes = mapOf(StorageKind.LINES to 8192L, StorageKind.TEST_ARTIFACTS to 0L),
+            sizes = mapOf(StorageKind.SHARES to 8192L, StorageKind.TEST_ARTIFACTS to 0L),
             savedBytes = 4096L,
         )
         try {
@@ -46,12 +46,12 @@ class StorageUsageDeviceTest {
             compose.onNodeWithText(activity.getString(R.string.status_loading)).assertIsDisplayed()
             compose.onNodeWithTag("storage-empty").assertDoesNotExist()
             compose.runOnIdle { snapshot.value = mixed }
-            compose.onNodeWithTag("storage-category:LINES").assertIsDisplayed()
+            compose.onNodeWithTag("storage-category:SHARES").assertIsDisplayed()
             compose.onNodeWithTag("storage-category:TEST_ARTIFACTS").assertDoesNotExist()
             compose.onNodeWithTag("storage-clear-all").assertIsEnabled()
             compose.runOnIdle { snapshot.value = mixed.copy(sizes = mixed.sizes.mapValues { 0L }) }
             compose.onNodeWithText(activity.getString(R.string.storage_empty)).assertIsDisplayed()
-            compose.onNodeWithTag("storage-category:LINES").assertDoesNotExist()
+            compose.onNodeWithTag("storage-category:SHARES").assertDoesNotExist()
             compose.onNodeWithTag("storage-clear-all").assertDoesNotExist()
         } finally {
             fixture.close()
