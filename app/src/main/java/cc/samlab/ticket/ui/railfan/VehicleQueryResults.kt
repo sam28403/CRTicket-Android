@@ -37,23 +37,27 @@ internal fun VehicleQueryResults(
     active: Boolean = true,
     onLoadMore: (() -> Unit)? = null,
     loadingMore: Boolean = false,
+    photoState: VehicleQueryPhotoState = remember(query) { VehicleQueryPhotoState() },
 ) {
     val context = LocalContext.current.applicationContext
     QueryFailureToast(
         if (error && !loading && rows.isNotEmpty()) stringResource(R.string.vehicle_query_error) else "",
         active,
     )
-    var photo by remember(query) { mutableStateOf<VehiclePhoto?>(null) }
+    val photo = photoState.photo
     val exactPhoto = VehiclePhotoParser.searchKeyword(query.keyword) != null
-    LaunchedEffect(query, if (exactPhoto) null else rows, if (exactPhoto) false else loading, active) {
+    LaunchedEffect(photoState, query, if (exactPhoto) null else rows, if (exactPhoto) false else loading, active) {
         if ((!exactPhoto && loading) || !active) return@LaunchedEffect
-        photo = try {
-            VehiclePhotoRepository.load(context, query, if (exactPhoto) emptyList() else rows)
+        val records = if (exactPhoto) emptyList() else rows
+        if (photoState.loadedRows == records) return@LaunchedEffect
+        photoState.photo = try {
+            VehiclePhotoRepository.load(context, query, records)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             null
         }
+        photoState.loadedRows = records
     }
     val visiblePhoto = photo?.takeIf {
         VehiclePhotoParser.select(query.keyword, rows.map { row -> row.vehicle }, listOf(it.info)) != null

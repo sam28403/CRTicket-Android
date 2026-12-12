@@ -8,7 +8,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import cc.samlab.ticket.ui.trainlist.TrainListRow
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewModelScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -33,7 +34,8 @@ internal fun VehicleQueryScreen(
     initialTrain: String = "",
     initialVehicle: String = "",
     initialSource: VehicleQuerySource = VehicleQuerySource.LiHugang,
-) {
+    state: VehicleQueryState = viewModel(),
+) = with(state) {
     val context = LocalContext.current.applicationContext
     val historyStore = remember(context) { VehicleSearchHistory(context) }
     var history by remember { mutableStateOf(historyStore.read()) }
@@ -41,21 +43,7 @@ internal fun VehicleQueryScreen(
     var submitted by rememberSaveable { mutableStateOf("") }
     var submittedByTrain by rememberSaveable { mutableStateOf(false) }
     var source by rememberSaveable { mutableStateOf(initialSource) }
-    var revision by remember { mutableIntStateOf(0) }
-    val pages = remember { mutableStateListOf<VehicleQueryPage>() }
     val pageState = rememberSaveableStateHolder()
-    var restoredTrainRows by remember { mutableStateOf<Map<String, TrainListRow>?>(null) }
-    var generation by remember { mutableIntStateOf(0) }
-    var query by remember { mutableStateOf<VehicleSearch?>(null) }
-    var rows by remember { mutableStateOf<List<VehicleHistory>>(emptyList()) }
-    var continuation by remember { mutableStateOf<LiHugangVehicleHistory.Continuation?>(null) }
-    var loading by remember { mutableStateOf(false) }
-    var loadingMore by remember { mutableStateOf(false) }
-    var refreshing by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf(false) }
-    var invalid by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    var job by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
 
     fun search(
         value: String,
@@ -79,24 +67,25 @@ internal fun VehicleQueryScreen(
             ))
         }
         job?.cancel()
-        if (!refresh) restoredTrainRows = null
         input = parsed.keyword
         submitted = parsed.keyword
         submittedByTrain = parsed.byTrain
         source = searchSource
         query = parsed
-        if (!refresh) history = historyStore.add(parsed.keyword)
         loading = true
         loadingMore = false
         refreshing = refresh
         error = false
         if (!refresh) {
+            history = historyStore.add(parsed.keyword)
+            photoState = VehicleQueryPhotoState()
+            restoredTrainRows = null
             rows = emptyList()
             continuation = null
             revision++
         }
         val token = ++generation
-        job = scope.launch {
+        job = viewModelScope.launch {
             try {
                 val result = VehicleQueryRepository.firstPage(parsed, searchSource)
                 if (token == generation) {
@@ -124,7 +113,7 @@ internal fun VehicleQueryScreen(
         val token = ++generation
         loadingMore = true
         error = false
-        job = scope.launch {
+        job = viewModelScope.launch {
             try {
                 val next = VehicleQueryRepository.loadMore(page)
                 if (token == generation) {
@@ -154,6 +143,7 @@ internal fun VehicleQueryScreen(
         }
         generation++
         job?.cancel()
+        photoState = VehicleQueryPhotoState()
         pageState.removeState(revision)
         val previous = pages.removeAt(pages.lastIndex)
         revision = previous.id
@@ -183,6 +173,7 @@ internal fun VehicleQueryScreen(
         revision++
         generation++
         job?.cancel()
+        photoState = VehicleQueryPhotoState()
         input = ""
         submitted = ""
         submittedByTrain = false
@@ -197,6 +188,8 @@ internal fun VehicleQueryScreen(
     }
 
     LaunchedEffect(initialTrain, initialVehicle, initialSource) {
+        if (initialized) return@LaunchedEffect
+        initialized = true
         val initial = VehicleSearch.forTrainRoute(initialTrain)
         if (submitted.isNotEmpty() && query == null) {
             search(submitted, submittedByTrain, rememberPrevious = false)
@@ -274,6 +267,7 @@ internal fun VehicleQueryScreen(
                             active = active,
                             onLoadMore = if (continuation == null) null else ::loadMore,
                             loadingMore = loadingMore,
+                            photoState = photoState,
                         )
                     }
                 }
