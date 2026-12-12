@@ -77,7 +77,8 @@ internal class HistoricalTrainRepository(context: Context) {
         val client = OkHttpClient.Builder()
             .addInterceptor(NetworkFeatures.interceptor)
             .eventListenerFactory(NetworkFeatures.events)
-            .callTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(20, TimeUnit.SECONDS)
+            .callTimeout(20, TimeUnit.SECONDS)
             .build()
     }
 }
