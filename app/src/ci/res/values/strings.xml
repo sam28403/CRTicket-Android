@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Debug</string>
+    <string name="debug_rerun_setup_wizard">Run setup wizard again</string>
     <string name="failure_test_main">Simulate main thread crash</string>
     <string name="failure_test_worker">Simulate background thread crash</string>
     <string name="failure_test_anr">Simulate unresponsive app</string>

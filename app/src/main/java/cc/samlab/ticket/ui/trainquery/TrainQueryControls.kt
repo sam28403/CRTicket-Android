@@ -55,7 +55,16 @@ internal fun TrainQueryControls(
                 value = train,
                 onValueChange = { controller.edit(code = it) },
                 label = { Text(textResources(R.string.ticket_train)) },
-                placeholder = { Text(textResources(R.string.train_query_train_hint)) },
+                placeholder = {
+                    if (online && !state.optBoolean("offline")) {
+                        Text(
+                            textResources(R.string.train_query_online_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    } else {
+                        Text(textResources(R.string.train_query_train_hint))
+                    }
+                },
                 singleLine = true,
                 enabled = !loading,
                 shape = RoundedCornerShape(28.dp),

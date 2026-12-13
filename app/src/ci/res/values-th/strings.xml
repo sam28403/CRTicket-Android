@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">ดีบัก</string>
+    <string name="debug_rerun_setup_wizard">เรียกใช้วิซาร์ดการตั้งค่าอีกครั้ง</string>
     <string name="failure_test_main">จำลองความล้มเหลวของเธรดหลัก</string>
     <string name="failure_test_worker">จำลองความล้มเหลวของเธรดพื้นหลัง</string>
     <string name="failure_test_anr">จำลองแอปที่ไม่ตอบสนอง</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Debuggen</string>
+    <string name="debug_rerun_setup_wizard">Einrichtungsassistent erneut starten</string>
     <string name="failure_test_main">Simulieren Sie den Absturz des Hauptthreads</string>
     <string name="failure_test_worker">Simulieren Sie einen Thread-Absturz im Hintergrund</string>
     <string name="failure_test_anr">Simulieren Sie eine nicht reagierende App</string>

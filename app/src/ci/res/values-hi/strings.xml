@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">डिबग</string>
+    <string name="debug_rerun_setup_wizard">सेटअप विज़ार्ड फिर से चलाएँ</string>
     <string name="failure_test_main">मुख्य थ्रेड क्रैश का अनुकरण करें</string>
     <string name="failure_test_worker">पृष्ठभूमि थ्रेड क्रैश का अनुकरण करें</string>
     <string name="failure_test_anr">अनुत्तरदायी ऐप का अनुकरण करें</string>

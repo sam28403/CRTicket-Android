@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">اشکال زدایی</string>
+    <string name="debug_rerun_setup_wizard">اجرای دوباره راهنمای راه‌اندازی</string>
     <string name="failure_test_main">شبیه سازی خرابی رشته اصلی</string>
     <string name="failure_test_worker">شبیه سازی خرابی رشته پس زمینه</string>
     <string name="failure_test_anr">شبیه سازی برنامه بدون پاسخ</string>

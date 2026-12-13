@@ -15,10 +15,9 @@ test('老挝班次日历使用原规则的开行区间和星期', () => {
   assert.equal(c96.get('20261112'), '1')
   assert.equal(c96.get('20261117'), '1')
 
-  const k11 = new Map(lcrOperatingDays({ train: 'K11', dataset: 'lcr', stops: [] }))
-  assert.equal(k11.get('20261121'), '1')
-  assert.equal(k11.get('20261122'), '1')
-  assert.equal(k11.has('20261125'), false)
+  for (const train of ['K11', 'K12']) {
+    assert.deepEqual(lcrOperatingDays({ train, dataset: 'lcr' }), [])
+  }
 
   const v159 = new Map(lcrOperatingDays({ train: 'V159', dataset: 'lcr' }))
   assert.equal(v159.has('20261124'), false)

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Depurar</string>
+    <string name="debug_rerun_setup_wizard">Executar novamente o assistente de configuração</string>
     <string name="failure_test_main">Simular falha no thread principal</string>
     <string name="failure_test_worker">Simular falha no thread em segundo plano</string>
     <string name="failure_test_anr">Simular aplicativo que não responde</string>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Hata ayıklama</string>
+    <string name="debug_rerun_setup_wizard">Kurulum sihirbazını yeniden çalıştır</string>
     <string name="failure_test_main">Ana iş parçacığının çökmesini simüle edin</string>
     <string name="failure_test_worker">Arka planda iş parçacığı çökmesini simüle et</string>
     <string name="failure_test_anr">Yanıt vermeyen uygulamayı simüle edin</string>

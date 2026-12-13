@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">ডিবাগ</string>
+    <string name="debug_rerun_setup_wizard">সেটআপ উইজার্ড আবার চালান</string>
     <string name="failure_test_main">প্রধান থ্রেড ক্র্যাশ অনুকরণ</string>
     <string name="failure_test_worker">পটভূমি থ্রেড ক্র্যাশ অনুকরণ</string>
     <string name="failure_test_anr">প্রতিক্রিয়াশীল অ্যাপ্লিকেশন অনুকরণ</string>

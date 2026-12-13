@@ -283,6 +283,11 @@ class AndroidBridge(
     @JavascriptInterface
     fun configuration(): String = JSONObject()
         .put("backend", "phone")
+        .put(
+            "invalidOnlineTrain",
+            activity.getString(R.string.train_error_invalid) +
+                " (" + activity.getString(R.string.train_query_online_hint) + ")",
+        )
         .put("locale", activity.resources.configuration.locales[0].toLanguageTag())
         .put(
             "internationalText",

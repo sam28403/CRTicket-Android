@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Nyahpepijat</string>
+    <string name="debug_rerun_setup_wizard">Jalankan semula bestari persediaan</string>
     <string name="failure_test_main">Simulasikan ranap benang utama</string>
     <string name="failure_test_worker">Simulasikan ranap benang latar belakang</string>
     <string name="failure_test_anr">Simulasikan apl yang tidak bertindak balas</string>

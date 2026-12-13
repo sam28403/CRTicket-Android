@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Men-debug</string>
+    <string name="debug_rerun_setup_wizard">Jalankan ulang panduan penyiapan</string>
     <string name="failure_test_main">Simulasikan kerusakan thread utama</string>
     <string name="failure_test_worker">Simulasikan kerusakan thread latar belakang</string>
     <string name="failure_test_anr">Simulasikan aplikasi yang tidak responsif</string>

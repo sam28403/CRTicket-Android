@@ -2,12 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { getTrainQueryNumberError } from './trainQueryValidation.js'
 
+test('在线查询提示中的示例均为有效车次', () => {
+  for (const train of ['G3', 'T2352', 'V6061']) {
+    assert.equal(getTrainQueryNumberError(train), '')
+  }
+})
+
 test('在线查询复用已启用 N、V、X 号段的车次规则', () => {
   for (const train of ['G1', 'g97', '1461', '50001', 'N1', 'N1998', 'V1', 'V6501', 'V7998', 'X1', 'x9998']) {
     assert.equal(getTrainQueryNumberError(train), '')
   }
   for (const train of ['N1999', 'V6000', 'X9999', 'G12345', 'G1/G2', 'G1B', ' G1']) {
-    assert.equal(getTrainQueryNumberError(train), '请输入正确的车次')
+    assert.equal(getTrainQueryNumberError(train), '请输入完整车次，例如 G3、T2352 或 V6061')
   }
   assert.equal(getTrainQueryNumberError(''), '请输入车次')
 })

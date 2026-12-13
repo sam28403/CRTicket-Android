@@ -16,7 +16,7 @@ internal class LineQueryRepository(context: Context) {
         loadLines().getValue(railwayLineAliases[line] ?: line)
     }
 
-    private fun loadLines(): Map<String, List<RailwayLineStop>> = synchronized(cacheLock) {
+    fun loadLines(): Map<String, List<RailwayLineStop>> = synchronized(cacheLock) {
         cachedLines ?: assets.open("llt-railway-lines.json").bufferedReader().use { reader ->
             val lines = JSONObject(reader.readText())
             lines.keys().asSequence().associateWith { name ->

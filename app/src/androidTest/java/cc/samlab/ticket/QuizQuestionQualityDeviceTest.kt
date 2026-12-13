@@ -3,6 +3,7 @@ package cc.samlab.ticket
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cc.samlab.ticket.ui.quiz.*
+import cc.samlab.ticket.ui.railfan.LineQueryRepository
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -10,6 +11,20 @@ import kotlin.math.abs
 
 @RunWith(AndroidJUnit4::class)
 class QuizQuestionQualityDeviceTest {
+    @Test fun quizUsesTheCompleteLineQueryCatalog() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val catalog = LineQueryRepository(context).loadLines()
+        val lines = QuizSourceReader.load(context).lines
+        assertTrue(catalog.isNotEmpty())
+        assertEquals(catalog.keys.sorted(), lines.map { it.name })
+        for (line in lines) {
+            val expected = catalog.getValue(line.name).map { stop ->
+                stop.name to requireNotNull(stop.kilometres).toDouble()
+            }
+            assertEquals(line.name, expected, line.stops)
+        }
+    }
+
     @Test fun bundledSnapshotProducesPlausibleDurationsDistancesTravelAndCities() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val sources = QuizSourceReader.load(context)

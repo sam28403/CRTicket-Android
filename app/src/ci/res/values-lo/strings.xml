@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">ດີບັກ</string>
+    <string name="debug_rerun_setup_wizard">ເປີດຕົວຊ່ວຍຕັ້ງຄ່າອີກຄັ້ງ</string>
     <string name="failure_test_main">ຈຳລອງການຂັດຂ້ອງຂອງກະທູ້ຫຼັກ</string>
     <string name="failure_test_worker">ຈຳລອງການຂັດຂ້ອງກະທູ້ພື້ນຫຼັງ</string>
     <string name="failure_test_anr">ຈຳລອງແອັບທີ່ບໍ່ຕອບສະໜອງ</string>

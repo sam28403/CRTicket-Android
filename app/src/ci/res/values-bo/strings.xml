@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">རྐྱེན་སེལ་བ།</string>
+    <string name="debug_rerun_setup_wizard">སྒྲིག་འགོད་སྣེ་ཁྲིད་ཡང་བསྐྱར་འགོ་འཛུགས།</string>
     <string name="failure_test_main">སྐུད་པ་གཙོ་བོ་བརྡབ་སྐྱོན་ཚོད་ལྟ་བྱེད་པ།</string>
     <string name="failure_test_worker">རྒྱབ་ལྗོངས་སྐུད་པ་བརྡབ་སྐྱོན་ཚོད་ལྟ་བྱེད་པ།</string>
     <string name="failure_test_anr">ལན་མ་བཏབ་པའི་མཉེན་ཆས་ཚོད་ལྟ་བྱས།</string>

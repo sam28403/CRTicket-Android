@@ -1,6 +1,7 @@
 package cc.samlab.ticket.ui.quiz
 
 import android.content.Context
+import cc.samlab.ticket.ui.railfan.LineQueryRepository
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.InputStream
@@ -12,15 +13,22 @@ internal object QuizSourceReader {
     @Volatile private var cached: QuizSources? = null
 
     fun load(context: Context): QuizSources = cached ?: synchronized(this) {
-        cached ?: context.assets.open("quiz-sources.bin").use(::read).also { cached = it }
+        cached ?: loadBundled(context).also { cached = it }
     }
 
-    fun read(input: InputStream): QuizSources {
+    private fun loadBundled(context: Context): QuizSources {
+        val lines = LineQueryRepository(context).loadLines().map { (name, stops) ->
+            QuizLine(name, stops.map { it.name to it.kilometres?.toDouble() })
+        }.sortedBy { it.name }
+        return context.assets.open("quiz-sources.bin").use { read(it, lines) }
+    }
+
+    private fun read(input: InputStream, lines: List<QuizLine>): QuizSources {
         val json = GZIPInputStream(input).bufferedReader().use { JSONObject(it.readText()) }
-        return readJson(json)
+        return readJson(json, lines)
     }
 
-    fun readJson(json: JSONObject): QuizSources {
+    fun readJson(json: JSONObject, lines: List<QuizLine> = emptyList()): QuizSources {
         require(json.getInt("schema") == 1)
         return QuizSources(
             version = json.getString("version"),
@@ -43,11 +51,7 @@ internal object QuizSourceReader {
                     ),
                 )
             }.sortedBy { it.code },
-            lines = json.getJSONArray("lines").objects { row ->
-                QuizLine(row.getString("name"), row.getJSONArray("stops").rows { stop ->
-                    stop.getString(0) to if (stop.isNull(1)) null else stop.getDouble(1)
-                })
-            }.sortedBy { it.name },
+            lines = lines,
             routes = json.getJSONArray("routes").objects { row ->
                 val trains = row.getJSONArray("trains")
                 QuizRoute(

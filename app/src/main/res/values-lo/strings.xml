@@ -449,6 +449,7 @@
     <string name="train_query_empty">ບໍ່ພົບລົດໄຟນີ້ໃນວັນທີທີ່ເລືອກ</string>
     <string name="train_query_hint">ໃສ່ໝາຍເລກລົດໄຟ ແລະວັນທີທີ່ມັນອອກຈາກສະຖານີທຳອິດເພື່ອຊອກຫາຕາຕະລາງເວລາ.</string>
     <string name="train_query_train_hint">ຕົວຢ່າງ: G1</string>
+    <string name="train_query_online_hint">ຕົວຢ່າງ: G3, T2352, V6061</string>
     <string name="train_query_start_date">ວັນອອກ</string>
     <string name="train_query_switch_online">ອອນລາຍ</string>
     <string name="train_query_switch_offline">LLT ອອບລາຍ</string>

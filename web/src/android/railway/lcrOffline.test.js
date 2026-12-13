@@ -33,14 +33,18 @@ test('同号路路通方案与中老铁路时刻同时出现在可选结果中',
   assert.deepEqual(result.alternatives.map(item => item.record || item.dataset), ['C85C', 'lcr'])
 })
 
-test('11 月 25 日起更换车次号并沿用原停站与时刻', () => {
-  for (const [previous, next] of [['K11', 'V159'], ['K12', 'V160']]) {
-    const oldStops = lcrTrainDetail(previous, '2026-11-24').stops
-    const newStops = lcrTrainDetail(next, '2026-11-25').stops
-    assert.ok(oldStops.length)
-    assert.deepEqual(newStops, oldStops.map(stop => ({ ...stop, train: next })))
-    assert.equal(lcrTrainDetail(previous, '2026-11-25').stops.length, 0)
-    assert.equal(lcrTrainDetail(next, '2026-11-24').stops.length, 0)
+test('老挝段快照仅保留新车次，按各自方向和生效日期查询', () => {
+  assert.equal(listLcrStation('万象', '2026-11-12').length, 6)
+  assert.equal(listLcrStation('万象', '2026-11-25').length, 8)
+  for (const train of ['K11', 'K12']) {
+    assert.deepEqual(lcrTrainDetail(train, '2026-11-24').stops, [])
+  }
+  for (const [train, from, to] of [['V159', '磨丁', '万象'], ['V160', '万象', '磨丁']]) {
+    assert.deepEqual(lcrTrainDetail(train, '2026-11-24').stops, [])
+    const stops = lcrTrainDetail(train, '2026-11-25').stops
+    assert.equal(stops[0].station, from)
+    assert.equal(stops.at(-1).station, to)
+    assert.ok(stops.every(stop => stop.train === train))
   }
 })
 

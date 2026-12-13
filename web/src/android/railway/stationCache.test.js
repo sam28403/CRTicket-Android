@@ -17,6 +17,13 @@ function database(names = ['北京南']) {
   }
 }
 
+test('车站大屏按请求时的时钟校验万象当地日期', async t => {
+  const request = createStationQuery({ loadDatabase: async () => database([]) })
+  t.mock.method(Date, 'now', () => Date.parse('2026-11-12T07:00:00Z'))
+  const result = await request({ station: '万象', date: '2026-11-12' })
+  assert.equal(result.total, 6)
+})
+
 test('列表外的香港及老挝站点可查询，各自保留独立缓存', async () => {
   const called = []
   const request = createStationQuery({

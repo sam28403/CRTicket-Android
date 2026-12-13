@@ -449,6 +449,7 @@
     <string name="train_query_empty">بۇ پويىز تاللانغان كۈنى تېپىلمىدى</string>
     <string name="train_query_hint">ۋاقىت جەدۋىلىنى تېپىش ئۈچۈن پويىز نومۇرى ۋە بىرىنچى بېكەتتىن يولغا چىققان ۋاقىتنى كىرگۈزۈڭ</string>
     <string name="train_query_train_hint">مەسىلەن: G1</string>
+    <string name="train_query_online_hint">مەسىلەن: G3، T2352، V6061</string>
     <string name="train_query_start_date">چېسلا</string>
     <string name="train_query_switch_online">توردا</string>
     <string name="train_query_switch_offline">تورسىز LLT</string>

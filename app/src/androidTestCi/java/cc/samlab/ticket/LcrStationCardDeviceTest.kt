@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
 class LcrStationCardDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
 
-    @Test fun vientianeCardAndBoardShowTwelveTrains() {
+    @Test fun vientianeCardAndBoardShowTenTrains() {
         val fixture = TabletPageFixture(compose)
         val preferences = fixture.activity.getSharedPreferences("developer-options", 0)
         val autoUpdate = preferences.getBoolean("lltAutoUpdate", true)
@@ -46,16 +46,16 @@ class LcrStationCardDeviceTest {
             val card = hasTestTag("station-random-card:万象")
             compose.waitUntil(30_000) { compose.onAllNodes(card).fetchSemanticsNodes().isNotEmpty() }
             assertEquals("true", fixture.evaluate("window.vientianeFixtureLoaded"))
-            val total = fixture.activity.getString(R.string.train_list_total, 12)
+            val total = fixture.activity.getString(R.string.train_list_total, 10)
             compose.onNode(card).assertTextContains(total)
-            fixture.capture("vientiane-station-card-12")
+            fixture.capture("vientiane-station-card-10")
             compose.onNode(card).performClick()
             val boardTotal = hasText(total) and hasAnyAncestor(hasTestTag("station-controls"))
             compose.waitUntil(30_000) {
                 compose.onAllNodes(boardTotal, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNode(boardTotal, useUnmergedTree = true).assertIsDisplayed()
-            fixture.capture("vientiane-station-board-12")
+            fixture.capture("vientiane-station-board-10")
         } finally {
             fixture.evaluate("indexedDB.deleteDatabase('lcr-station-card-test'); null")
             preferences.edit().putBoolean("lltAutoUpdate", autoUpdate).apply()

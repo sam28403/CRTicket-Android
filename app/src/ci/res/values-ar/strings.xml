@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">تصحيح</string>
+    <string name="debug_rerun_setup_wizard">إعادة تشغيل معالج الإعداد</string>
     <string name="failure_test_main">محاكاة تحطم الموضوع الرئيسي</string>
     <string name="failure_test_worker">محاكاة تحطم موضوع الخلفية</string>
     <string name="failure_test_anr">محاكاة التطبيق غير المستجيب</string>

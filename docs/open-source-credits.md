@@ -6,13 +6,23 @@
 
 链接清单维护在 `ProjectCredits.kt`，依据 Gradle、网页依赖、实际数据接口及素材许可整理。
 网站与数据来源不代表开源软件，也不代表项目获得其官方背书。
-此页面提供来源入口，已有许可文件继续保存在 `web/public/licenses`。
-按钮和页面标题的语言资源维护在各语言的 `strings.xml`。
+按钮和页面标题的译文维护在各语言的 `strings.xml` 中。`web/public/licenses` 保存 moerail 和 Konfetti 的许可文本，车速表资源目录下的 `speedometer-lib/LICENSE` 随 Leaflet 一起打包。
 
+## 其他依赖与资料来源
+
+以下项目在代码或数据中使用，尚未在应用内单列卡片。
+
+- 更新说明使用 Markwon 渲染 Markdown，到站检测使用 Google Play services Location。依赖版本见 [Gradle 版本目录](../gradle/libs.versions.toml)。
+- [地图源](map-sources.md)包含 OpenTopoMap，地形图的图层署名还包括 SRTM。
+- [国际联运](international-timetable.md)的参考时刻来自中文维基百科各车次条目。
+- [普速票价](ordinary-fare.md)使用黄河铁路网的分项表核对算法。线路查询和小测验的线路数据均来自路路通。
+- 网页打包资源包含 Roboto 等字体。[字体处理脚本](../tools/optimize-fonts.py)列出源文件及输出文件。
+
+## 应用内已列出的部分来源
+
+车辆查询使用 [Open CRH Tracker（Li Hugang）](https://crh.lihugang.top/) 和 [rail.re](https://rail.re/)。两者也为[小测验的当日配车题](quiz.md#当日配车)提供数据。
 中老铁路老挝段的在线时刻表来源 [Laos Bus Tickets](https://laosbustickets.com/train-tickets-laos/#timetable) 已列入致谢。
 历史车次查询使用 [RailLog](https://raillog.top/) 提供的历史时刻表 API。
 
-小测验的全对礼花使用`nl.dionsegijn:konfetti-compose:2.2.0`，与Android Easter Eggs
-项目采用同一动画库。项目来源同时加入致谢，Konfetti的ISC许可保存于
-`web/public/licenses/konfetti.txt`并随网页资产打包。本项目使用独立的粒子配置，
-未复制Android Easter Eggs的动画控制器或主题混色实现。
+小测验的全对礼花使用 `nl.dionsegijn:konfetti-compose:2.2.0`，与 Android Easter Eggs
+项目采用同一动画库。应用使用独立的粒子配置。Konfetti 的 ISC 许可随网页资产打包。

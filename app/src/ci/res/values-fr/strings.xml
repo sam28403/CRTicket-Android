@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Déboguer</string>
+    <string name="debug_rerun_setup_wizard">Relancer l’assistant de configuration</string>
     <string name="failure_test_main">Simuler un crash du thread principal</string>
     <string name="failure_test_worker">Simuler un crash de thread en arrière-plan</string>
     <string name="failure_test_anr">Simuler une application qui ne répond pas</string>

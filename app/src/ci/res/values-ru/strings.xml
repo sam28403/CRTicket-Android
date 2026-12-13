@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Отлаживать</string>
+    <string name="debug_rerun_setup_wizard">Повторно запустить мастер настройки</string>
     <string name="failure_test_main">Имитировать сбой основного потока</string>
     <string name="failure_test_worker">Имитировать сбой фонового потока</string>
     <string name="failure_test_anr">Имитировать не отвечающее приложение</string>

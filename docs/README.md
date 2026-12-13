@@ -27,8 +27,10 @@
 - [中老铁路老挝段时刻表](lcr-timetable.md)
 - [国际联运参考时刻表](international-timetable.md)
 - [铁路线路查询](railway-line-query.md)
+- [历史车次查询](help.md#历史车次查询)
 - [车辆查询与实拍照片](vehicle-query.md)
 - [起售时间查询与提醒](sale-time-query.md)
+- [余票监控的车次筛选](train-list-order.md#余票监控的车次筛选)
 - [余票卡片票价](background-monitor-verification.md#余票卡片票价)
 
 ## 追踪、地图与车迷工具
@@ -54,7 +56,6 @@
 - [自动构建与正式发布](releases.md)
 - [Android 文案与翻译维护](i18n.md)
 - [本地日志管理](logs.md)
-- [Android API 37.2 适配](android-api-37-2.md)
 - [Android 18 Beta 1 适配](android-18-beta.md)
 - [原生开屏动画](native-splash-screen.md)
 - [地图服务接入调研](map-provider-options.md)
@@ -67,6 +68,7 @@
 
 这些记录对应各自的测试日期、构建和设备。
 
+- [Android API 37.2 适配](android-api-37-2.md)
 - [到站检测模拟位置](arrival-mock-verification.md)
 - [Google Play 服务不可用时的到站检测](arrival-gms-verification.md)
 - [小米设备到站提醒](xiaomi-arrival-verification.md)

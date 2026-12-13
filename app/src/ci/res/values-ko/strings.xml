@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">디버그</string>
+    <string name="debug_rerun_setup_wizard">설정 마법사 다시 실행</string>
     <string name="failure_test_main">메인 스레드 충돌 시뮬레이션</string>
     <string name="failure_test_worker">백그라운드 스레드 충돌 시뮬레이션</string>
     <string name="failure_test_anr">응답하지 않는 앱 시뮬레이션</string>

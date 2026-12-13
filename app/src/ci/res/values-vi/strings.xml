@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Gỡ lỗi</string>
+    <string name="debug_rerun_setup_wizard">Chạy lại trình hướng dẫn thiết lập</string>
     <string name="failure_test_main">Mô phỏng sự cố của luồng chính</string>
     <string name="failure_test_worker">Mô phỏng sự cố luồng nền</string>
     <string name="failure_test_anr">Mô phỏng ứng dụng không phản hồi</string>

@@ -1,10 +1,17 @@
+import { configuration } from '../android/platform.js'
 import { getTrainNumberError } from './ticketShared.js'
 import { displayTrainCode } from './trainDisplay.js'
 import { internationalQueryCode } from '../android/railway/internationalTrain.js'
 
+export const invalidOnlineTrain = configuration.invalidOnlineTrain
+  ?? '请输入完整车次，例如 G3、T2352 或 V6061'
+
 export function getTrainQueryNumberError(value, offline = false, record = '', imported = false) {
   const codeForQuery = typeof value === 'string' ? internationalQueryCode(value.toUpperCase()) : value
-  if (!offline) return getTrainNumberError(codeForQuery)
+  if (!offline) {
+    const error = getTrainNumberError(codeForQuery)
+    return error && codeForQuery ? invalidOnlineTrain : error
+  }
   if (imported && typeof value === 'string' &&
     /^[A-Z]?\d{1,5}[A-Z]?(?:\/[A-Z]?\d{1,5}[A-Z]?)*$/i.test(value) && value.length <= 40) {
     return ''

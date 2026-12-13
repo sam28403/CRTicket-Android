@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Debug</string>
+    <string name="debug_rerun_setup_wizard">Riavvia la configurazione guidata</string>
     <string name="failure_test_main">Simula l\'arresto anomalo del thread principale</string>
     <string name="failure_test_worker">Simula l\'arresto anomalo del thread in background</string>
     <string name="failure_test_anr">Simula l\'app che non risponde</string>

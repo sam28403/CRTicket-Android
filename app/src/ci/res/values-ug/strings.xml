@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">سازلاش</string>
+    <string name="debug_rerun_setup_wizard">تەڭشەك يېتەكچىسىنى قايتا ئىجرا قىلىش</string>
     <string name="failure_test_main">ئاساسلىق تېما سوقۇلۇشىنى تەقلىد قىلىڭ</string>
     <string name="failure_test_worker">تەگلىك يىمىرىلىشىنى تەقلىد قىلىڭ</string>
     <string name="failure_test_anr">جاۋابسىز ئەپنى تەقلىد قىلىڭ</string>

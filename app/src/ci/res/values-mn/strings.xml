@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">Дибаг хийх</string>
+    <string name="debug_rerun_setup_wizard">Тохиргооны туслахыг дахин ажиллуулах</string>
     <string name="failure_test_main">Үндсэн хэлхээний эвдрэлийг дуурайх</string>
     <string name="failure_test_worker">Арын хэлхээний эвдрэлийг дуурайлган хийх</string>
     <string name="failure_test_anr">Хариу өгөхгүй програмыг дуурайх</string>

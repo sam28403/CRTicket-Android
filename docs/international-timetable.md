@@ -20,8 +20,10 @@ V3889 对应 V3888 方向，V3887 对应 V3890 方向。参考时刻表用于查
 
 ## 数据维护
 
+五组国际联运时刻表的参考链接见 [internationalTrain.js](../web/src/android/railway/internationalTrain.js)，分别指向中文维基百科的对应车次条目。
+
 - 国际线路源数据同步自 CRTicket Web 的 `6fbbc8e`，维护在 [international-trains.json](../web/src/android/railway/international-trains.json)。
-- V4 和 V24 的二连至北京境内时刻同步自 CRTicket Web 的 `f08d396`，维护在 [llt-offline.json](../web/src/android/railway/llt-offline.json)。补录随普通路路通数据库使用至 2027-06-15，已有官方同名记录优先，手动导入的数据包仍按其中的记录查询。
+- V4 和 V24 的二连至北京境内时刻同步自 CRTicket Web 的 `f08d396`，维护在 [llt-offline.json](../web/src/android/railway/llt-offline.json)。补录有效期至 2027-06-15，路路通已有同名记录时优先使用原记录。
 
 ## 验证
 

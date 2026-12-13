@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">调试</string>
+    <string name="debug_rerun_setup_wizard">重新執行設定精靈</string>
     <string name="failure_test_main">模拟主线程崩溃</string>
     <string name="failure_test_worker">模拟后台线程崩溃</string>
     <string name="failure_test_anr">模拟无响应</string>

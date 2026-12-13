@@ -47,7 +47,6 @@ export async function queryStation(station, date, {
 }
 
 export function createStationQuery(options = {}) {
-  const now = options.now || Date.now
   const cache = new Map()
   const pending = new Map()
 
@@ -55,6 +54,7 @@ export function createStationQuery(options = {}) {
     if (signal?.aborted) {
       throw cancelledRequest()
     }
+    const now = options.now || Date.now
     const name = stationQueryName(query.station)
     const station = name ? stations.get(name) || { name, telecode: '' } : null
     const date = stationClock(now(), name).date

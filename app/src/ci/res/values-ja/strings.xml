@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="failure_debug">デバッグ</string>
+    <string name="debug_rerun_setup_wizard">セットアップ ウィザードを再実行</string>
     <string name="failure_test_main">メインスレッドのクラッシュをシミュレートする</string>
     <string name="failure_test_worker">バックグラウンドスレッドのクラッシュをシミュレートする</string>
     <string name="failure_test_anr">応答しないアプリをシミュレートする</string>
