@@ -449,6 +449,7 @@
     <string name="train_query_empty">Dieser Zug wurde am ausgewählten Datum nicht gefunden</string>
     <string name="train_query_hint">Geben Sie eine Zugnummer und das Datum ein, an dem er von seinem ersten Bahnhof abfährt, um den Fahrplan zu finden</string>
     <string name="train_query_train_hint">z. B. G1</string>
+    <string name="train_query_online_placeholder">z. B. G3</string>
     <string name="train_query_online_hint">z. B. G3, T2352, V6061</string>
     <string name="train_query_start_date">Datum</string>
     <string name="train_query_switch_online">Online</string>

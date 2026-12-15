@@ -449,6 +449,7 @@
     <string name="train_query_empty">선택한 날짜에 이 열차를 찾을 수 없습니다</string>
     <string name="train_query_hint">열차 번호와 첫 번째 역에서 출발하는 날짜를 입력하여 시간표를 확인하세요.</string>
     <string name="train_query_train_hint">예: G1</string>
+    <string name="train_query_online_placeholder">예: G3</string>
     <string name="train_query_online_hint">예: G3, T2352, V6061</string>
     <string name="train_query_start_date">출발일</string>
     <string name="train_query_switch_online">온라인</string>

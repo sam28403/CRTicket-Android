@@ -449,6 +449,7 @@
     <string name="train_query_empty">Этот поезд не был найден в выбранную дату</string>
     <string name="train_query_hint">Введите номер поезда и дату его отправления с первой станции, чтобы найти расписание.</string>
     <string name="train_query_train_hint">Напр. G1</string>
+    <string name="train_query_online_placeholder">Напр. G3</string>
     <string name="train_query_online_hint">Напр. G3, T2352, V6061</string>
     <string name="train_query_start_date">Дата</string>
     <string name="train_query_switch_online">Онлайн</string>

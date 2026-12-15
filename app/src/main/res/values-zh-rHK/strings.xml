@@ -452,6 +452,7 @@
     <string name="train_query_empty">該日期未查詢到此車次</string>
     <string name="train_query_hint">輸入車次及始發日期以查詢時間表</string>
     <string name="train_query_train_hint">例如 G1</string>
+    <string name="train_query_online_placeholder">例如G3</string>
     <string name="train_query_online_hint">例如 G3、T2352、V6061</string>
     <string name="train_query_start_date">始發日期</string>
     <string name="train_query_switch_online">切換為網上查詢</string>

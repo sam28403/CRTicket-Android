@@ -449,6 +449,7 @@
     <string name="train_query_empty">এই ট্রেনটি নির্বাচিত তারিখে পাওয়া যায়নি</string>
     <string name="train_query_hint">সময়সূচী খুঁজে পেতে একটি ট্রেনের নম্বর এবং এটি তার প্রথম স্টেশন থেকে ছেড়ে যাওয়ার তারিখ লিখুন</string>
     <string name="train_query_train_hint">যেমন G1</string>
+    <string name="train_query_online_placeholder">যেমন G3</string>
     <string name="train_query_online_hint">যেমন G3, T2352, V6061</string>
     <string name="train_query_start_date">তারিখ</string>
     <string name="train_query_switch_online">অনলাইন</string>

@@ -58,7 +58,7 @@ internal fun TrainQueryControls(
                 placeholder = {
                     if (online && !state.optBoolean("offline")) {
                         Text(
-                            textResources(R.string.train_query_online_hint),
+                            textResources(R.string.train_query_online_placeholder),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     } else {

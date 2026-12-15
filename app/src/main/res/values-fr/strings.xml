@@ -449,6 +449,7 @@
     <string name="train_query_empty">Ce train n\'a pas été trouvé à la date sélectionnée</string>
     <string name="train_query_hint">Saisissez un numéro de train et la date de départ de sa première gare pour connaître les horaires.</string>
     <string name="train_query_train_hint">p. ex. G1</string>
+    <string name="train_query_online_placeholder">p. ex. G3</string>
     <string name="train_query_online_hint">p. ex. G3, T2352, V6061</string>
     <string name="train_query_start_date">Date</string>
     <string name="train_query_switch_online">En ligne</string>
