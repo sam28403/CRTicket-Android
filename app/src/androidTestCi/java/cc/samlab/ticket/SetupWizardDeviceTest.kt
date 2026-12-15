@@ -21,6 +21,42 @@ class SetupWizardDeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
 
+    @Test fun missingActivityBundleRestoresOnlyTheMatchingPermissionTask() {
+        WelcomeTestState(context).use {
+            context.getSharedPreferences("welcome", Context.MODE_PRIVATE).edit().remove("terms").commit()
+            val monitor = instrumentation.addMonitor(WelcomeActivity::class.java.name, null, false)
+            var first: WelcomeActivity? = null
+            var restored: WelcomeActivity? = null
+            try {
+                context.startActivity(Intent(context, WelcomeActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                first = monitor.waitForActivityWithTimeout(10_000) as WelcomeActivity
+                val task = first.taskId
+                WelcomeState.savePermissionPage(context, task, 120)
+                assertNull(WelcomeState.permissionScroll(context, task + 1))
+                assertTrue(WelcomeState.needsTerms(context))
+                instrumentation.runOnMainSync {
+                    first.startActivity(Intent(first, WelcomeActivity::class.java))
+                }
+                restored = monitor.waitForActivityWithTimeout(10_000) as WelcomeActivity
+                assertEquals(task, restored.taskId)
+                compose.waitUntil(10_000) {
+                    compose.onAllNodesWithTag("welcome-permissions-next").fetchSemanticsNodes().isNotEmpty()
+                }
+                pressBack()
+                compose.onNodeWithText(context.getString(R.string.welcome_terms_title)).assertIsDisplayed()
+                assertNull(WelcomeState.permissionScroll(context, task))
+                assertTrue(WelcomeState.needsTerms(context))
+            } finally {
+                instrumentation.removeMonitor(monitor)
+                instrumentation.runOnMainSync {
+                    restored?.finish()
+                    first?.finish()
+                }
+            }
+        }
+    }
+
     @Test fun declineExitsAndNextLaunchRequiresSetupUntilBackupIsSkipped() {
         val developer = context.getSharedPreferences("developer-options", Context.MODE_PRIVATE)
         val android = context.getSharedPreferences("android", Context.MODE_PRIVATE)
@@ -64,6 +100,7 @@ class SetupWizardDeviceTest {
                 compose.onNodeWithText(context.getString(R.string.welcome_terms_end)).performScrollTo()
                 compose.onNode(hasScrollAction()).performTouchInput { swipeUp() }
                 compose.onNodeWithText(context.getString(R.string.welcome_agree)).performClick()
+                compose.onNodeWithTag("welcome-permissions-next").assertIsDisplayed().performClick()
                 compose.onNodeWithTag("welcome-import-backup").assertIsDisplayed()
                 val home = instrumentation.addMonitor(MainActivity::class.java.name, null, false)
                 try {

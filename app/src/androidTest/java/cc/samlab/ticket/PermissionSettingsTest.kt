@@ -66,7 +66,11 @@ class PermissionSettingsTest {
                 assertEquals(direct?.action ?: Settings.ACTION_APPLICATION_DETAILS_SETTINGS, last.get().action)
                 if (Build.VERSION.SDK_INT >= 36) {
                     compose.onNodeWithText("实时动态").performScrollTo().performClick()
-                    assertEquals(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS, last.get().action)
+                    val enabled = activity.getSystemService(android.app.NotificationManager::class.java)
+                        .areNotificationsEnabled()
+                    val expected = if (enabled) Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS
+                        else Settings.ACTION_APP_NOTIFICATION_SETTINGS
+                    assertEquals(expected, last.get().action)
                 }
                 compose.onNodeWithText("电池优化").performScrollTo().performClick()
                 assertEquals(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS, last.get().action)

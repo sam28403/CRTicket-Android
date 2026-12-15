@@ -117,7 +117,12 @@ class NativeSettingsController(
         refresh()
     }
 
-    private fun importBackup(uri: android.net.Uri) {
+    private var fromWelcome = false
+
+    internal fun importingWelcomeBackup() = fromWelcome && pendingAction == "import" && busy
+
+    private fun importBackup(uri: android.net.Uri, welcome: Boolean = false) {
+        fromWelcome = welcome
         readFile {
             val text = activity.contentResolver.openInputStream(uri).use { input ->
                 requireNotNull(input) { activity.getString(R.string.settings_file_unreadable) }
@@ -241,7 +246,7 @@ class NativeSettingsController(
         }
         welcomeBackup?.let { uri ->
             welcomeBackup = null
-            importBackup(uri)
+            importBackup(uri, welcome = true)
         }
     }
 

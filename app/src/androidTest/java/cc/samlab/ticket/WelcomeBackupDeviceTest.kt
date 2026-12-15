@@ -1,9 +1,15 @@
 package cc.samlab.ticket
 
+import android.app.Activity
+import android.app.Instrumentation.ActivityMonitor
+import android.app.Instrumentation.ActivityResult
 import android.content.Intent
+import android.provider.Settings
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Build
+import cc.samlab.ticket.backup.BackupPermissionAccess
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -63,7 +69,38 @@ class WelcomeBackupDeviceTest {
         initialImport(vector.getJSONObject("encrypted").toString(), vector.getString("password"))
     }
 
-    private fun initialImport(text: String, password: String? = null) {
+    @Test fun welcomeImportKeepsDeniedAlarmSettingAndRestoresSearchPreference() {
+        org.junit.Assume.assumeFalse(BackupPermissionAccess.read(context).saleAlarm)
+        val sale = context.getSharedPreferences("sale-reminder-settings", Context.MODE_PRIVATE)
+        val query = context.getSharedPreferences("sale-time-query", Context.MODE_PRIVATE)
+        val alarm = sale.all["alarm"] as? Boolean
+        val sameCity = query.all["sameCity"] as? Boolean
+        try {
+            sale.edit().remove("alarm").commit()
+            query.edit().putBoolean("sameCity", true).commit()
+            initialImport(
+                """{"app":"CRTicket","schemaVersion":2,"contents":["settings"],"tickets":[],
+                    "settings":{"native":{"saleAlarmEnabled":true,"saleSameCity":false}}}""",
+            ) {
+                compose.onNodeWithText(context.getString(R.string.settings_start_import)).performClick()
+                compose.waitUntil(15_000) { !query.getBoolean("sameCity", true) }
+                val review = BackupPermissionReview.preferences(context)
+                // Wait for WebView confirmation and the native completion callback before teardown.
+                compose.waitUntil(15_000) { review.contains("features") }
+                assertTrue(!sale.contains("alarm"))
+                assertTrue(review.getStringSet("features", emptySet()).orEmpty().isEmpty())
+            }
+        } finally {
+            sale.edit().apply {
+                if (alarm == null) remove("alarm") else putBoolean("alarm", alarm)
+            }.commit()
+            query.edit().apply {
+                if (sameCity == null) remove("sameCity") else putBoolean("sameCity", sameCity)
+            }.commit()
+        }
+    }
+
+    private fun initialImport(text: String, password: String? = null, confirm: (() -> Unit)? = null) {
         WelcomeTestState(context).use {
             val backup = File(context.cacheDir, "welcome-backup-test.json").apply {
                 writeText(text)
@@ -79,6 +116,14 @@ class WelcomeBackupDeviceTest {
                 instrumentation.runOnMainSync {
                     activity.setShowWhenLocked(true)
                     activity.setTurnScreenOn(true)
+                }
+                val fixture = BackupDeviceFixture(compose, activity)
+                try {
+                    compose.waitUntil(10_000) { fixture.evaluate("location.hash === '#/settings'") == "true" }
+                } catch (error: androidx.compose.ui.test.ComposeTimeoutException) {
+                    val route = fixture.evaluate("JSON.stringify([location.hash, document.readyState])")
+                    val passwordVisible = compose.onAllNodesWithTag("backup-password").fetchSemanticsNodes().size
+                    throw AssertionError("Restore route $route, password fields $passwordVisible", error)
                 }
                 if (password != null) {
                     compose.waitUntil(20_000) {
@@ -98,6 +143,10 @@ class WelcomeBackupDeviceTest {
                             .fetchSemanticsNodes().isNotEmpty()
                     }.getOrDefault(false)
                 }
+                if (confirm != null) {
+                    confirm()
+                    return
+                }
                 val category = if (password == null) R.string.backup_content_tickets
                     else R.string.backup_content_profile
                 compose.onNode(hasText(context.getString(category)) and isToggleable())
@@ -107,12 +156,13 @@ class WelcomeBackupDeviceTest {
             } finally {
                 instrumentation.removeMonitor(monitor)
                 instrumentation.runOnMainSync { activity?.finish() }
+                activity?.let { closing -> compose.waitUntil(10_000) { closing.isDestroyed } }
                 backup.delete()
             }
         }
     }
 
-    @Test fun termsLeadToBackupAndOnlySkipCompletesWelcome() {
+    @Test fun termsLeadToPermissionsThenBackupAndOnlySkipCompletesWelcome() {
         val monitor = instrumentation.addMonitor(WelcomeActivity::class.java.name, null, false)
         context.startActivity(WelcomeActivity.releaseNotesIntent(context)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -162,6 +212,36 @@ class WelcomeBackupDeviceTest {
             }
             capture("welcome-terms.png")
             compose.onNodeWithText(context.getString(R.string.welcome_agree)).performClick()
+            compose.onNodeWithText(context.getString(R.string.welcome_permissions_title)).assertIsDisplayed()
+            compose.onNodeWithTag("welcome-import-backup").assertDoesNotExist()
+            if (Build.VERSION.SDK_INT >= 36) {
+                val manager = context.getSystemService(android.app.NotificationManager::class.java)
+                val allowed = manager.areNotificationsEnabled() && manager.canPostPromotedNotifications()
+                val status = if (allowed) R.string.permissions_allowed else R.string.permissions_not_allowed
+                compose.onNode(
+                    hasText(context.getString(R.string.permissions_live_updates)) and
+                        hasText(context.getString(status)),
+                ).assertExists()
+            }
+            capture("welcome-permissions.png")
+            buildList {
+                add(R.string.permissions_notifications)
+                if (Build.VERSION.SDK_INT >= 36) add(R.string.permissions_live_updates)
+                add(R.string.permissions_location)
+                if (Build.VERSION.SDK_INT >= 29) add(R.string.permissions_background_location)
+                if (Build.VERSION.SDK_INT >= 31) add(R.string.permissions_exact_alarms)
+                if (Build.VERSION.SDK_INT >= 34) add(R.string.sale_mode_alarm)
+                add(R.string.permissions_dnd)
+                add(R.string.permissions_battery)
+                add(R.string.welcome_install_updates)
+            }.forEach { label ->
+                compose.onNodeWithText(context.getString(label)).performScrollTo()
+                    .assertIsDisplayed().assertHasClickAction()
+            }
+            verifySystemSettings()
+            compose.onNodeWithTag("welcome-permissions-next").performClick()
+            androidx.test.espresso.Espresso.pressBack()
+            compose.onNodeWithTag("welcome-permissions-next").assertIsDisplayed().performClick()
             compose.onNodeWithText(context.getString(R.string.welcome_backup_message)).assertIsDisplayed()
             capture("welcome-backup.png")
             compose.onNodeWithTag("welcome-import-backup").performClick()
@@ -173,6 +253,43 @@ class WelcomeBackupDeviceTest {
             compose.runOnIdle { assertEquals(1, completed) }
         } finally {
             instrumentation.runOnMainSync { activity.finish() }
+        }
+    }
+
+    private fun verifySystemSettings() {
+        val opened = java.util.concurrent.atomic.AtomicReference<Intent>()
+        val monitor = object : ActivityMonitor() {
+            override fun onStartActivity(intent: Intent): ActivityResult {
+                opened.set(intent)
+                return ActivityResult(Activity.RESULT_CANCELED, null)
+            }
+        }
+        instrumentation.addMonitor(monitor)
+        try {
+            val entries = buildMap {
+                put(R.string.welcome_install_updates, Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES)
+                put(R.string.permissions_dnd, Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+                put(R.string.permissions_battery, Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                if (Build.VERSION.SDK_INT >= 31) {
+                    put(R.string.permissions_exact_alarms, Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+                }
+                if (Build.VERSION.SDK_INT >= 34) {
+                    put(R.string.sale_mode_alarm, Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
+                }
+                if (Build.VERSION.SDK_INT >= 36) {
+                    val enabled = context.getSystemService(android.app.NotificationManager::class.java)
+                        .areNotificationsEnabled()
+                    put(R.string.permissions_live_updates, if (enabled) {
+                        Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS
+                    } else Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                }
+            }
+            entries.forEach { (label, action) ->
+                compose.onNodeWithText(context.getString(label)).performScrollTo().performClick()
+                compose.waitUntil(5_000) { opened.get()?.action == action }
+            }
+        } finally {
+            instrumentation.removeMonitor(monitor)
         }
     }
 

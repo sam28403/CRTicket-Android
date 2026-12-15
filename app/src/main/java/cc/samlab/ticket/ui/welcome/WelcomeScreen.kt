@@ -19,19 +19,34 @@ internal fun WelcomeScreen(
     releaseNotesOnly: Boolean = false,
     onDownload: (() -> Unit)? = null,
     onImportBackup: () -> Unit = {},
+    permissionScroll: Int? = null,
+    savePermissionPage: (Int) -> Unit = {},
+    leavePermissionPage: () -> Unit = {},
     onComplete: () -> Unit,
 ) {
-    var page by rememberSaveable { mutableIntStateOf(if (releaseNotesOnly) 1 else 0) }
+    var page by rememberSaveable {
+        mutableIntStateOf(when {
+            releaseNotesOnly -> 1
+            firstUse && permissionScroll != null -> 2
+            else -> 0
+        })
+    }
     val scroll = rememberScrollState()
-    BackHandler { if (page > 0 && !releaseNotesOnly) page-- else onExit() }
+    val permissions = rememberScrollState(permissionScroll ?: 0)
+    fun move(delta: Int) {
+        if (firstUse && page == 2) leavePermissionPage()
+        page += delta
+    }
+    BackHandler { if (page > 0 && !releaseNotesOnly) move(-1) else onExit() }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
             val wide = maxWidth >= 840.dp
             StepPageTransition(page, Modifier.fillMaxSize(), label = "welcome-page") { shown ->
                 WelcomePage(
                     shown, firstUse, wide, changes, scroll,
-                    onNext = { if (page == shown) page = 1 },
-                    onAccept = { if (page == shown) page = 2 },
+                    permissionScroll = permissions,
+                    beforePermissionRequest = { savePermissionPage(permissions.value) },
+                    onNext = { if (page == shown) move(1) },
                     onExit = { if (page == shown) onExit() },
                     onDownload = onDownload?.let { action -> { if (page == shown) action() } },
                     onImportBackup = { if (page == shown) onImportBackup() },

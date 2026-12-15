@@ -110,10 +110,14 @@ class MainActivity : AppCompatActivity() {
             ::onNativeRoute,
         )
         WindowLayoutObserver(this) { home.updateFolds(it) }
-        val route = initialNotificationRoute()
+        // Start both routers on the screen that owns the backup dialogs.
+        val route = if (intent.hasExtra(EXTRA_WELCOME_BACKUP)) "#/settings" else initialNotificationRoute()
         pendingRoute = if (route == "#/home") savedInstanceState?.getString("pendingRoute") else null
         pendingNotification = savedInstanceState?.getBoolean("pendingNotification") ?: false
-        if (route == "#/settings/storage") {
+        if (route == "#/settings") {
+            // Seed the tablet detail pane before its default home redirect can run.
+            home.setPage("/settings")
+        } else if (route == "#/settings/storage") {
             pendingRoute = "/settings/storage"
             home.setPage("/settings/storage")
         } else if (route == "#/home") {
@@ -167,6 +171,7 @@ class MainActivity : AppCompatActivity() {
                 ::receiveWebPage,
                 { result -> settings.receive(result) },
                 { id, offset -> settings.readBackupInput(id, offset) },
+                settings::importingWelcomeBackup,
                 trainList::receive,
                 history::receive,
                 history::receiveOperation,

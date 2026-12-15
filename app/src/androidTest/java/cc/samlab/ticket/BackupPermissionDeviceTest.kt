@@ -19,6 +19,44 @@ class BackupPermissionDeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
 
+    @Test fun wizardSkipsOnlyUnavailableSettingsAndDoesNotRequestThemAgain() {
+        val requested = JSONObject()
+            .put("arrivalEnabled", true)
+            .put("saleAlarmEnabled", true)
+            .put("monitorConfig", JSONObject()
+                .put("from", "BJP").put("to", "SHH").put("date", "2026-12-15").put("interval", 60))
+            .put("saleSameCity", false)
+        val partial = BackupPermissionAccess(true, false, true).filter(requested, welcome = true)
+        assertTrue(partial.getBoolean("arrivalEnabled"))
+        assertFalse(partial.has("saleAlarmEnabled"))
+        assertTrue(partial.has("monitorConfig"))
+        val denied = BackupPermissionAccess(false, false, false)
+        val review = BackupPermissionReview.preferences(context)
+        val query = context.getSharedPreferences("sale-time-query", Context.MODE_PRIVATE)
+        val original = query.all["sameCity"] as? Boolean
+        val features = review.getStringSet("features", null)?.toSet()
+        val backup = BackupPreferences(context) { denied }
+        val before = backup.snapshot()
+        try {
+            review.edit().clear().commit()
+            query.edit().putBoolean("sameCity", true).commit()
+            backup.restore(requested, welcome = true)
+            instrumentation.runOnMainSync { backup.complete() }
+            val after = backup.snapshot()
+            for (key in listOf("arrivalEnabled", "saleAlarmEnabled", "monitorConfig")) {
+                assertEquals(before.get(key).toString(), after.get(key).toString())
+            }
+            assertFalse(after.getBoolean("saleSameCity"))
+            assertTrue(review.getStringSet("features", emptySet()).orEmpty().isEmpty())
+            assertEquals(4, requested.length())
+        } finally {
+            query.edit().apply {
+                if (original == null) remove("sameCity") else putBoolean("sameCity", original)
+            }.commit()
+            review.edit().putStringSet("features", features).commit()
+        }
+    }
+
     @Test fun deniedPermissionsKeepSwitchesOffWhileRestoringOtherPreferences() {
         val arrival = context.getSharedPreferences("station-arrival", Context.MODE_PRIVATE)
         val sale = context.getSharedPreferences("sale-reminder-settings", Context.MODE_PRIVATE)

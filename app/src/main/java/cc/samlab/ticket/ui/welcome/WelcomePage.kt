@@ -23,8 +23,9 @@ internal fun WelcomePage(
     wide: Boolean,
     changes: String,
     scroll: ScrollState,
+    permissionScroll: ScrollState,
+    beforePermissionRequest: () -> Unit,
     onNext: () -> Unit,
-    onAccept: () -> Unit,
     onExit: () -> Unit,
     onDownload: (() -> Unit)?,
     onImportBackup: () -> Unit,
@@ -45,11 +46,23 @@ internal fun WelcomePage(
         ) {
             Spacer(Modifier.height(8.dp))
             LinearWavyProgressIndicator(
-                progress = { if (firstUse) (page + 1) / 3f else if (page == 0) 0.5f else 1f },
+                progress = { if (firstUse) (page + 1) / 4f else if (page == 0) 0.5f else 1f },
                 modifier = Modifier.fillMaxWidth(),
             )
             when {
                 page == 2 && firstUse -> {
+                    WelcomePermissions(
+                        wide, Modifier.weight(1f).fillMaxWidth(),
+                        permissionScroll, beforePermissionRequest,
+                    )
+                    Button(
+                        onClick = onNext,
+                        shapes = ButtonDefaults.shapes(),
+                        modifier = Modifier.fillMaxWidth(if (wide) 0.5f else 1f)
+                            .align(Alignment.End).testTag("welcome-permissions-next"),
+                    ) { Text(stringResource(R.string.welcome_next)) }
+                }
+                page == 3 && firstUse -> {
                     WelcomeBackupPrompt(wide, Modifier.weight(1f).fillMaxWidth())
                     Button(
                         onClick = onImportBackup,
@@ -96,7 +109,7 @@ internal fun WelcomePage(
                     val canAccept = !scroll.canScrollForward && scroll.viewportSize > 0
                     when {
                         onDownload != null -> WelcomeUpdateActions(wide, onDownload, onComplete)
-                        firstUse -> WelcomeTermsActions(wide, canAccept, onAccept, onExit)
+                        firstUse -> WelcomeTermsActions(wide, canAccept, onNext, onExit)
                         else -> Button(
                             onClick = onComplete,
                             shapes = ButtonDefaults.shapes(),

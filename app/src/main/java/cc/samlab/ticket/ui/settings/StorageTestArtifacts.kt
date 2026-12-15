@@ -57,6 +57,7 @@ internal object StorageTestArtifacts {
         "update-notes.png",
         "update-settings.png",
         "welcome-backup.png",
+        "welcome-permissions.png",
         "welcome-terms.png",
     )
     private val ciExternalFolders = setOf("llt-performance", "train-pdf")

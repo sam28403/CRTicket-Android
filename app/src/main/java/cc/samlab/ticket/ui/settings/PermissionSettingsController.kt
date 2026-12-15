@@ -25,6 +25,7 @@ internal data class PermissionSettingsState(
     val fullScreen: Boolean = true,
     val exactAlarms: Boolean = true,
     val doNotDisturb: Boolean = false,
+    val installUpdates: Boolean = false,
 )
 
 /** The system owns permission grants and revocations; these entries open its management UI. */
@@ -41,21 +42,23 @@ internal class PermissionSettingsController(private val activity: ComponentActiv
 
     private fun readState(): PermissionSettingsState {
         val notifications = activity.getSystemService(NotificationManager::class.java)
+        val enabled = notifications.areNotificationsEnabled()
         val fine = granted(Manifest.permission.ACCESS_FINE_LOCATION)
         val coarse = granted(Manifest.permission.ACCESS_COARSE_LOCATION)
         return PermissionSettingsState(
-            notifications = notifications.areNotificationsEnabled(),
+            notifications = enabled,
             fineLocation = fine,
             coarseLocation = coarse,
             backgroundLocation = (fine || coarse) && (Build.VERSION.SDK_INT < 29 ||
                 granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)),
             promotedNotifications = if (Build.VERSION.SDK_INT >= 36) {
-                notifications.canPostPromotedNotifications()
+                enabled && notifications.canPostPromotedNotifications()
             } else null,
             unrestrictedBattery = activity.getSystemService(PowerManager::class.java)
                 .isIgnoringBatteryOptimizations(activity.packageName),
             fullScreen = Build.VERSION.SDK_INT < 34 || notifications.canUseFullScreenIntent(),
             exactAlarms = cc.samlab.ticket.sale.SaleReminderAlarms.allowed(activity),
+            installUpdates = activity.packageManager.canRequestPackageInstalls(),
             doNotDisturb = notifications.isNotificationPolicyAccessGranted,
         )
     }
@@ -80,13 +83,17 @@ internal class PermissionSettingsController(private val activity: ComponentActiv
     )
 
     fun openPromotedNotifications() {
-        if (Build.VERSION.SDK_INT >= 36) launch(
+        if (Build.VERSION.SDK_INT >= 36 && state.notifications) launch(
             Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName),
         ) else openNotifications()
     }
 
     fun openBatteryOptimization() = launch(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+
+    fun openInstallUpdates() = launch(
+        Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${activity.packageName}")),
+    )
 
     fun openFullScreen() {
         if (Build.VERSION.SDK_INT >= 34) launch(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,

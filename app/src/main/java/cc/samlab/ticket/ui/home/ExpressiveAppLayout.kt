@@ -34,7 +34,9 @@ internal fun ExpressiveAppLayout(
     val graph = remember(navigator) {
         movableContentOf<Boolean> { embedded ->
             LaunchedEffect(embedded, latestLocation) {
-                if (embedded && latestLocation == "/home") navigator.navigate("/")
+                if (embedded && latestLocation == "/home" && navigator.currentLocation == "/home") {
+                    navigator.navigate("/")
+                }
             }
             ExpressiveNavHost(navigator, embedded, { destination, back, mirror ->
                 latestDestination(destination, back, mirror)

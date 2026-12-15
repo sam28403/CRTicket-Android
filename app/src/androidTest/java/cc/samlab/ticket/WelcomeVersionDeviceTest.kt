@@ -2,9 +2,8 @@ package cc.samlab.ticket
 
 import android.content.Context
 import android.content.Intent
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -88,20 +87,15 @@ class WelcomeVersionDeviceTest {
                     assertNotNull(main)
                     assertFalse(WelcomeState.required(context))
                     val activity = checkNotNull(main)
+                    val fixture = BackupDeviceFixture(compose, activity)
                     compose.waitUntil(20_000) {
-                        var ready = false
-                        val latch = CountDownLatch(1)
-                        instrumentation.runOnMainSync {
-                            activity.webView.evaluateJavascript("Boolean(window.crticketNavigate)") {
-                                ready = it == "true"
-                                latch.countDown()
-                            }
-                        }
-                        latch.await(5, TimeUnit.SECONDS) && ready
+                        fixture.evaluate("Boolean(window.crticketNavigate)") == "true"
                     }
-                    instrumentation.runOnMainSync {
-                        activity.webView.evaluateJavascript("window.crticketNavigate('/about')", null)
+                    // The wide layout selects the generator once the home graph is attached.
+                    if (compose.onAllNodesWithTag("navigation-shell").fetchSemanticsNodes().isNotEmpty()) {
+                        compose.waitUntil(15_000) { fixture.evaluate("location.hash === '#/'") == "true" }
                     }
+                    fixture.evaluate("window.crticketNavigate('/about')")
                     val aboutVersion = context.getString(R.string.about_version, appVersionLabel)
                     compose.waitUntil(15_000) {
                         runCatching {

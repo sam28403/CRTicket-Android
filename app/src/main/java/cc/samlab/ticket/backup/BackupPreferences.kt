@@ -64,9 +64,9 @@ internal class BackupPreferences(
         }
     }
 
-    fun restore(requested: JSONObject) = synchronized(ArrivalHistory.lock) {
+    fun restore(requested: JSONObject, welcome: Boolean = false) = synchronized(ArrivalHistory.lock) {
         validate(requested)
-        val value = permissionAccess().filter(requested)
+        val value = permissionAccess().filter(requested, welcome)
         val changes = mutableMapOf<SharedPreferences, Map<String, Any?>>()
         val androidChanges = buildMap<String, Any?> {
             if (value.has("importantNoticeSuppressed")) {
@@ -109,7 +109,7 @@ internal class BackupPreferences(
             throw error
         }
         pending = JSONObject(value.toString())
-        pendingReview = JSONObject(requested.toString())
+        pendingReview = if (welcome) null else JSONObject(requested.toString())
     }
 
     /** Called after the WebView has reported a successful import, before any locale recreation. */

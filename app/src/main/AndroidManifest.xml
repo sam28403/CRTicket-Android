@@ -95,6 +95,7 @@
             android:exported="false" android:excludeFromRecents="true"
             android:showWhenLocked="true" android:turnScreenOn="true" />
         <activity android:name=".ui.welcome.WelcomeActivity"
+            android:stateNotNeeded="true"
             android:exported="false" />
         <activity android:name=".update.UpdateInstallActivity" android:exported="false" />
         <activity android:name=".diagnostics.ErrorReportActivity"

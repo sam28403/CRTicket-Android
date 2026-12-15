@@ -15,8 +15,34 @@ internal object WelcomeState {
         context.getSharedPreferences("welcome", Context.MODE_PRIVATE)
             .getInt("versionCode", -1) != BuildConfig.VERSION_CODE
 
+    // Revocation can kill the process before Android has saved the activity bundle.
+    // Scope the fallback to this task and terms revision. It never records consent.
+    private fun permissionKey(taskId: Int) = "$taskId:$TERMS_VERSION"
+
+    fun savePermissionPage(context: Context, taskId: Int, scroll: Int) {
+        context.getSharedPreferences("welcome", Context.MODE_PRIVATE).edit()
+            .putString("permissionTask", permissionKey(taskId))
+            .putInt("permissionScroll", scroll)
+            .commit()
+    }
+
+    fun permissionScroll(context: Context, taskId: Int): Int? {
+        val prefs = context.getSharedPreferences("welcome", Context.MODE_PRIVATE)
+        if (prefs.getString("permissionTask", null) != permissionKey(taskId)) return null
+        return prefs.getInt("permissionScroll", 0)
+    }
+
+    fun leavePermissionPage(context: Context) {
+        context.getSharedPreferences("welcome", Context.MODE_PRIVATE).edit()
+            .remove("permissionTask")
+            .remove("permissionScroll")
+            .apply()
+    }
+
     fun complete(context: Context) {
         context.getSharedPreferences("welcome", Context.MODE_PRIVATE).edit()
+            .remove("permissionTask")
+            .remove("permissionScroll")
             .putInt("terms", TERMS_VERSION)
             .putString("version", version)
             .putInt("versionCode", BuildConfig.VERSION_CODE)

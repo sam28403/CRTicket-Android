@@ -34,6 +34,7 @@ class WelcomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val releaseNotesOnly = intent.getBooleanExtra(EXTRA_RELEASE_NOTES_ONLY, false)
         val firstUse = !releaseNotesOnly && WelcomeState.needsTerms(this)
+        val permissionScroll = if (firstUse) WelcomeState.permissionScroll(this, taskId) else null
         val changes = runCatching {
             assets.open("changelogs/${WelcomeState.version}.md")
                 .bufferedReader().use { it.readText() }
@@ -44,6 +45,9 @@ class WelcomeActivity : AppCompatActivity() {
                 WelcomeScreen(
                     firstUse = firstUse,
                     changes = changes,
+                    permissionScroll = permissionScroll,
+                    savePermissionPage = { WelcomeState.savePermissionPage(this, taskId, it) },
+                    leavePermissionPage = { WelcomeState.leavePermissionPage(this) },
                     releaseNotesOnly = releaseNotesOnly,
                     onExit = { if (releaseNotesOnly) finish() else finishAndRemoveTask() },
                     onImportBackup = {

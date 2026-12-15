@@ -31,6 +31,7 @@ class AndroidBridge(
     private val showNativePage: (String, Boolean) -> Unit,
     private val receiveSettings: (JSONObject) -> Unit,
     private val readBackupInput: (String, Int) -> String,
+    private val importingWelcomeBackup: () -> Boolean,
     private val receiveTrainList: (String) -> Unit,
     private val receiveHistory: (String) -> Unit,
     private val receiveHistoryOperation: (String) -> Unit,
@@ -83,7 +84,7 @@ class AndroidBridge(
     @JavascriptInterface
     fun restoreBackupSettings(id: String, payload: String) = onUi {
         val result = runCatching {
-            backupPreferences.restore(JSONObject(payload))
+            backupPreferences.restore(JSONObject(payload), welcome = importingWelcomeBackup())
             JSONObject().put("success", true)
         }.getOrElse {
             JSONObject().put("success", false).put("message", it.message ?: "Invalid backup settings")
