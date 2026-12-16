@@ -12,7 +12,7 @@ const fallback = {
   file_save_failed: '文件保存失败', unknown_action: '未知操作',
   file_saved: '文件已保存', file_cancelled: '已取消文件选择', operation_failed: '操作失败',
   backup_no_tickets: '备份文件中没有找到车票数据', backup_limit: '一次最多导入10000条车票',
-  import_failed: '导入失败', import_complete: '导入完成：新增 %1$d 条，略过 %2$d 条，未处理 %3$d 条',
+  import_failed: '导入失败',
 }
 
 export function settingsText(key, ...args) {

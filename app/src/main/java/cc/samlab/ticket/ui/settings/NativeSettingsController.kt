@@ -54,6 +54,9 @@ class NativeSettingsController(
     internal val extras = SettingsExtras(activity, webView)
     internal val ui = SettingsUiState()
     internal val backupSecurity = BackupSecurityState()
+    internal val importResults by lazy {
+        androidx.lifecycle.ViewModelProvider(activity)[BackupResultModel::class.java]
+    }
     internal val permissions = PermissionSettingsController(activity)
     var state by mutableStateOf(SettingsState(
         username = preferences.getString("profile_username", null)
@@ -233,6 +236,22 @@ class NativeSettingsController(
         busy = false
         failed = !result.optBoolean("success")
         message = result.optString("message")
+        if (pendingAction == "import") {
+            val report = result.optJSONObject("importReport")?.takeUnless { failed }
+                ?.let(::backupResult)
+            if (report == null || report.allFailed) {
+                val failure = activity.getString(R.string.backup_all_failed)
+                val detail = if (failed && message == activity.getString(R.string.backup_update_required)) {
+                    "\n$message"
+                } else ""
+                failed = true
+                message = failure + detail
+                Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
+            } else {
+                importResults.result = report
+            }
+            return
+        }
         if (pendingAction == "unlockBackup") {
             if (failed) backupSecurity.error = message
             else readFile { previewBackup(result.getString("backupText")) }

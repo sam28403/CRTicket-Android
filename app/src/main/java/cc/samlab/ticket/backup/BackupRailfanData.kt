@@ -50,7 +50,7 @@ internal class BackupRailfanData(private val context: Context) {
         }
     }
 
-    fun changes(value: JSONObject): Map<SharedPreferences, Map<String, Any?>> = buildMap {
+    fun changes(value: JSONObject, report: JSONObject): Map<SharedPreferences, Map<String, Any?>> = buildMap {
         if (value.has("railfanToolsEnabled")) {
             put(context.getSharedPreferences("android", Context.MODE_PRIVATE),
                 mapOf("railfanToolsEnabled" to value.getBoolean("railfanToolsEnabled")))
@@ -61,7 +61,12 @@ internal class BackupRailfanData(private val context: Context) {
                 val row = rows.getJSONObject(index)
                 StationVisit(row.getString("station"), row.getLong("time"), row.optBoolean("historical"))
             }
-            val merged = mergeStationVisits(ArrivalHistory(context).visits(), imported)
+            val current = ArrivalHistory(context).visits()
+            val merged = mergeStationVisits(current, imported)
+            val existing = current.toHashSet()
+            val applied = merged.count { it !in existing }
+            report.put("visits", JSONObject().put("imported", applied)
+                .put("skipped", imported.size - applied))
             put(context.getSharedPreferences("station-arrival", Context.MODE_PRIVATE),
                 mapOf("firstVisits" to encodeVisits(merged).toString()))
         }

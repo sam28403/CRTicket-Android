@@ -75,7 +75,11 @@ class BackupSelectionDeviceTest {
                     source.getJSONObject("native").put("vehicleSearchHistory", JSONArray().put("G7"))
                     val before = fixture.storage()
                     val beforeNative = BackupPreferences(context).snapshot().apply { remove("vehicleSearchHistory") }
-                    val result = fixture.import(full.toString(), settings = true, excluded = excluded)
+                    val result = fixture.import(full.toString(), settings = true, excluded = excluded, onReport = {
+                        compose.onNodeWithText("搜索记录").assertExists()
+                        compose.onNodeWithText("车票历史记录").assertDoesNotExist()
+                        compose.onNodeWithText("成功").assertExists()
+                    })
                     assertTrue(result.toString(), result.getBoolean("success"))
                     val after = fixture.storage()
                     assertEquals("[\"G7\"]", after.getString("crticket-train-query-history"))
@@ -91,6 +95,7 @@ class BackupSelectionDeviceTest {
 
                     // A partial file only offers its actual contents; defaults reset on each opening.
                     assertTrue(fixture.import(partial.toString(), settings = true).getBoolean("success"))
+                    checkMixedResults(fixture)
                 } finally {
                     fixture.restoreStorage(storage)
                 }
@@ -101,5 +106,35 @@ class BackupSelectionDeviceTest {
             }.commit()
             android.edit().putBoolean(IMPORTANT_NOTICE_SUPPRESSED, notice).commit()
         }
+    }
+
+    private fun checkMixedResults(fixture: BackupDeviceFixture) {
+        val ticket = JSONObject()
+            .put("ticket_number", "RESULT-" + System.currentTimeMillis())
+            .put("train_no", "G3").put("departure_station", "北京南")
+            .put("arrival_station", "上海虹桥").put("travel_date", "2026年10月10日")
+            .put("departure_time", "09:00").put("price", 100).put("distance", 1318)
+            .put("seat_type", "二等座").put("seat_no", "01车01A号")
+        val backup = JSONObject().put("app", "CRTicket").put("schemaVersion", 2)
+            .put("tickets", JSONArray().put(ticket).put(ticket).put(JSONObject.NULL))
+            .put("settings", JSONObject().put("storage", JSONObject()
+                .put("crticket-train-query-history", "[\"G7\"]")))
+        val result = fixture.import(backup.toString(), settings = false, onReport = {
+            for (label in listOf("成功", "失败", "跳过", "搜索记录")) {
+                compose.onNodeWithText(label).assertExists()
+            }
+            compose.onAllNodesWithText("车票历史记录").assertCountEquals(3)
+        })
+        val counts = result.getJSONObject("importReport").getJSONObject("tickets")
+        for (key in listOf("imported", "skipped", "invalid")) assertEquals(1, counts.getInt(key))
+        backup.put("tickets", JSONArray().put(ticket)).put("settings", JSONObject())
+        fixture.import(backup.toString(), settings = false, onReport = {
+            compose.onNodeWithText("跳过").assertExists()
+            compose.onNodeWithText("成功").assertDoesNotExist()
+            compose.onNodeWithText("失败").assertDoesNotExist()
+        })
+        val invalid = fixture.import("[null]", settings = false)
+        assertEquals(1, invalid.getJSONObject("importReport").getJSONObject("tickets").getInt("invalid"))
+        compose.onNodeWithTag("backup-result-confirm").assertDoesNotExist()
     }
 }

@@ -31,6 +31,9 @@ internal class BackupDeviceFixture(
 
     fun ready() {
         compose.waitUntil(20_000) { evaluate("typeof window.crticketSettings === 'function'") == "true" }
+        compose.waitUntil(20_000) {
+            runCatching { compose.onNodeWithText("设置").assertExists() }.isSuccess
+        }
         compose.onNodeWithText("设置", substring = false).performScrollTo().performClick()
         compose.waitUntil(20_000) {
             compose.onAllNodesWithText("正在读取…").fetchSemanticsNodes().isEmpty() &&
@@ -122,6 +125,7 @@ internal class BackupDeviceFixture(
         settings: Boolean,
         excluded: Set<String> = emptySet(),
         password: String? = null,
+        onReport: () -> Unit = {},
         onLocked: () -> Unit = {},
     ): JSONObject {
         val file = File(activity.cacheDir, "full-backup-device-test.json").apply { writeText(value) }
@@ -153,7 +157,20 @@ internal class BackupDeviceFixture(
                 compose.onNode(hasText(label) and isToggleable()).assertIsOn().performScrollTo().performClick()
             }
             compose.onNodeWithText("开始导入").performClick()
-            return result()
+            val result = result()
+            if (result.optBoolean("success")) {
+                val report = cc.samlab.ticket.ui.settings.backupResult(result.getJSONObject("importReport"))
+                val confirm = compose.onNodeWithTag("backup-result-confirm")
+                if (report.allFailed) {
+                    compose.waitForIdle()
+                    confirm.assertDoesNotExist()
+                } else {
+                    compose.waitUntil(10_000) { confirm.isDisplayed() }
+                    onReport()
+                    confirm.performClick()
+                }
+            }
+            return result
         } finally {
             instrumentation.removeMonitor(monitor)
             file.delete()

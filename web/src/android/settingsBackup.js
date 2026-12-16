@@ -36,13 +36,26 @@ export async function importSettingsBackup(text, records, user, api, messages, c
     }, settingsText('backup_update_required'),
   )
   const backup = selectBackupContents(parsed, contents)
-  const complete = message => newer
-    ? `${message}\n${settingsText('backup_update_recommended')}` : message
+  const report = { contents: backup.contents, newer }
+  const complete = () => ({
+    message: newer ? settingsText('backup_update_recommended') : '',
+    importReport: report,
+  })
   const restoredEvent = () => new CustomEvent('crticket-backup-restored', { detail: {
     generatorDraftRestored: Object.hasOwn(backup.settings?.native || {}, 'generatorDraft')
       || Object.hasOwn(backup.settings?.storage || {}, 'crticket-generator-draft'),
   } })
-  if (!backup.settings) return complete(await importTicketBackup(backup.tickets, records, user, api, messages))
+  if (!backup.settings || !native) {
+    await importTicketBackup(backup.tickets, records, user, api, {
+      ...messages,
+      complete(imported, skipped, invalid) {
+        report.tickets = { imported, skipped, invalid }
+      },
+    })
+    if (!backup.settings) return complete()
+  }
+  report.webSettings = backup.settings.theme !== undefined ||
+    ['mapSource', 'crticket-important-notice-hidden'].some(key => Object.hasOwn(backup.settings.storage || {}, key))
   if (native) {
     const draft = backup.settings.storage?.['crticket-generator-draft']
     if (Object.hasOwn(backup.settings.storage || {}, 'crticket-generator-draft')
@@ -62,6 +75,7 @@ export async function importSettingsBackup(text, records, user, api, messages, c
         // This local commit runs on the UI thread; do not time out a committed operation.
         mapResult(result) {
           if (!result.success) throw new Error(result.message || messages.failed)
+          report.native = result.report
         },
       }),
       applyTheme: value => { useTheme().preference.value = value },
@@ -71,10 +85,10 @@ export async function importSettingsBackup(text, records, user, api, messages, c
       },
     })
     window.dispatchEvent(restoredEvent())
-    return complete(messages.complete(counts.imported, counts.skipped, counts.invalid))
+    report.tickets = counts
+    return complete()
   }
   // Keep the existing browser/server import route; device-owned records never enter a server account.
-  const message = await importTicketBackup(backup.tickets, records, user, api, messages)
   const { profile, theme } = backup.settings
   const storage = { ...backup.settings.storage }
   if (Object.hasOwn(backup.settings.native || {}, 'generatorDraft')) {
@@ -98,5 +112,5 @@ export async function importSettingsBackup(text, records, user, api, messages, c
   if (Object.hasOwn(storage, 'crticket-generator-draft')) localStorage.removeItem('crticket-generator-receipt')
   if (theme !== undefined) useTheme().preference.value = theme
   window.dispatchEvent(restoredEvent())
-  return complete(message)
+  return complete()
 }

@@ -84,8 +84,8 @@ class AndroidBridge(
     @JavascriptInterface
     fun restoreBackupSettings(id: String, payload: String) = onUi {
         val result = runCatching {
-            backupPreferences.restore(JSONObject(payload), welcome = importingWelcomeBackup())
-            JSONObject().put("success", true)
+            val report = backupPreferences.restore(JSONObject(payload), welcome = importingWelcomeBackup())
+            JSONObject().put("success", true).put("report", report)
         }.getOrElse {
             JSONObject().put("success", false).put("message", it.message ?: "Invalid backup settings")
         }

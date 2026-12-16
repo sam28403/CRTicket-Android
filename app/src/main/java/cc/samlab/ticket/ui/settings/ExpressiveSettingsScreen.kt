@@ -98,7 +98,12 @@ internal fun ExpressiveSettingsScreen(
         if (visible && page == SettingsPage.MAIN) {
             SettingsDialogs(controller.ui.dialog, controller.ui::dismiss, controller)
         }
-        if (visible) BackupPermissionDialog(controller)
+        if (visible) {
+            val results = controller.importResults
+            val report = results.result
+            if (report != null) BackupResultDialog(report) { results.result = null }
+            else BackupPermissionDialog(controller)
+        }
     }
 }
 

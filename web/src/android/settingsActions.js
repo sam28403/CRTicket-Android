@@ -68,7 +68,6 @@ export async function performSettingsAction(action, payload = {}) {
       noTickets: settingsText('backup_no_tickets'),
       limit: settingsText('backup_limit'),
       failed: settingsText('import_failed'),
-      complete: (...counts) => settingsText('import_complete', ...counts),
     }, payload.contents)
   }
   const stamp = getExportFileStamp()
@@ -132,12 +131,17 @@ export function initializeNativeSettings() {
     let message = ''
     let success = true
     let backupText
+    let importReport
     try {
       if ((action === 'import' || action === 'unlockBackup') && payload.text === undefined) {
         payload = { ...payload, text: readBackupChunks(offset => native.backupInputChunk(id, offset)) }
       }
       if (action === 'unlockBackup') backupText = await decryptBackup(payload.text, payload.password)
-      else message = await performSettingsAction(action, payload)
+      else if (action === 'import') {
+        const result = await performSettingsAction(action, payload)
+        message = result.message
+        importReport = result.importReport
+      } else message = await performSettingsAction(action, payload)
     } catch (error) {
       message = error instanceof BackupEncryptionError ? settingsText(error.code)
         : error.response?.data?.message || error.message || settingsText('operation_failed')
@@ -151,13 +155,13 @@ export function initializeNativeSettings() {
     }
     try {
       const state = await settingsSnapshot()
-      const result = { id, success, message, state, backupText,
+      const result = { id, success, message, state, backupText, importReport,
         backupRestored: success && action === 'import' }
       native.settingsResult(JSON.stringify(result))
       return result
     } catch (error) {
       if (success && action === 'import') {
-        const result = { id, success: true, message, backupRestored: true }
+        const result = { id, success: true, message, importReport, backupRestored: true }
         native.settingsResult(JSON.stringify(result))
         return result
       }

@@ -67,6 +67,13 @@ internal class BackupPreferences(
     fun restore(requested: JSONObject, welcome: Boolean = false) = synchronized(ArrivalHistory.lock) {
         validate(requested)
         val value = permissionAccess().filter(requested, welcome)
+        val report = JSONObject()
+        val skipped = listOf("arrivalEnabled", "saleAlarmEnabled", "monitorConfig").filter {
+            requested.has(it) && (!value.has(it) ||
+                (it != "monitorConfig" && requested.getBoolean(it) != value.getBoolean(it)))
+        }
+        report.put("skipped", org.json.JSONArray(skipped))
+        report.put("applied", org.json.JSONArray(value.keys().asSequence().toList() - skipped.toSet()))
         val changes = mutableMapOf<SharedPreferences, Map<String, Any?>>()
         val androidChanges = buildMap<String, Any?> {
             if (value.has("importantNoticeSuppressed")) {
@@ -86,7 +93,7 @@ internal class BackupPreferences(
                 .put("active", false)
                 .put("config", value.optJSONObject("monitorConfig") ?: JSONObject.NULL).toString())
         }
-        railfan.changes(value).forEach { (preferences, values) ->
+        railfan.changes(value, report).forEach { (preferences, values) ->
             changes[preferences] = changes[preferences].orEmpty() + values
         }
         sale.changes(value).forEach { (preferences, values) -> changes[preferences] = values }
@@ -100,7 +107,10 @@ internal class BackupPreferences(
         try {
             changes.forEach { (preferences, values) -> write(preferences, values) }
             if (value.has("speedRecordings")) {
-                SpeedometerStore.importHistory(context, value.getJSONArray("speedRecordings"))
+                val rows = value.getJSONArray("speedRecordings")
+                val applied = SpeedometerStore.importHistory(context, rows)
+                report.put("speed", JSONObject().put("imported", applied)
+                    .put("skipped", rows.length() - applied))
             }
         } catch (error: Exception) {
             original.forEach { (preferences, values) ->
@@ -110,6 +120,7 @@ internal class BackupPreferences(
         }
         pending = JSONObject(value.toString())
         pendingReview = if (welcome) null else JSONObject(requested.toString())
+        report
     }
 
     /** Called after the WebView has reported a successful import, before any locale recreation. */

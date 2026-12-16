@@ -29,7 +29,6 @@ internal fun settingsTextResources(context: Context): String {
         "import_failed" to R.string.settings_import_failed,
         "backup_update_required" to R.string.backup_update_required,
         "backup_update_recommended" to R.string.backup_update_recommended,
-        "import_complete" to R.string.settings_import_complete,
         "backup_crypto_unavailable" to R.string.backup_crypto_unavailable,
         "backup_crypto_invalid" to R.string.backup_crypto_invalid,
         "backup_crypto_version" to R.string.backup_crypto_version,

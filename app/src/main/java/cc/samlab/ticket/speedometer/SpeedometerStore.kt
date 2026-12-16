@@ -41,13 +41,15 @@ internal object SpeedometerStore {
         return JSONArray(records.distinctBy { it.id }.map(::encode))
     }
 
-    fun importHistory(context: Context, rows: JSONArray) {
+    fun importHistory(context: Context, rows: JSONArray): Int {
         initialize(context)
         val imported = List(rows.length()) { decode(rows.getJSONObject(it)) }.filter { it.canSave }
         val next = (history + imported).filter { it.id != current?.id }
             .distinctBy { it.id }.sortedByDescending { it.started }
         persist(listOfNotNull(current?.takeIf { it.points.isNotEmpty() }) + next, wait = true)
+        val existing = history.mapTo(hashSetOf()) { it.id }
         history = next
+        return next.count { it.id !in existing }
     }
 
     private fun persist(records: List<SpeedRecording>, wait: Boolean) {

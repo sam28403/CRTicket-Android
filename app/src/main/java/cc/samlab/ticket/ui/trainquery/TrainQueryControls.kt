@@ -56,14 +56,12 @@ internal fun TrainQueryControls(
                 onValueChange = { controller.edit(code = it) },
                 label = { Text(textResources(R.string.ticket_train)) },
                 placeholder = {
-                    if (online && !state.optBoolean("offline")) {
-                        Text(
-                            textResources(R.string.train_query_online_placeholder),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
+                    val hint = if (online && !state.optBoolean("offline")) {
+                        R.string.train_query_online_placeholder
                     } else {
-                        Text(textResources(R.string.train_query_train_hint))
+                        R.string.train_query_train_hint
                     }
+                    Text(textResources(hint))
                 },
                 singleLine = true,
                 enabled = !loading,
