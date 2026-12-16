@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">ཉེ་ཆར་གྱི་འཚོལ་བཤེར་འདིར་མངོན་རྒྱུ་ཡིན།</string>
     <string name="vehicle_query_error">འཚོལ་བཤེར་མ་འགྲུབ། སྦྲེལ་མཐུད་ཞིབ་བཤེར་བྱས་ནས་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་རོགས།</string>
     <string name="vehicle_query_empty">མཐུན་པའི་ལོ་རྒྱུས་ཟིན་ཐོ་མེད།</string>
-    <string name="vehicle_query_retry">ཡང་བསྐྱར་ཚོད་ལྟ།</string>
     <string name="vehicle_query_vehicle_count">ཟིན་ཐོ་ %1$d རྙེད།</string>
     <string name="vehicle_query_train_count">ཟིན་ཐོ་ %1$d རྙེད།</string>
     <string name="vehicle_query_image_unavailable">པར་རིས་མེད།</string>

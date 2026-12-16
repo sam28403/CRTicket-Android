@@ -40,17 +40,9 @@ defineProps({ discovery: { type: Object, required: true } })
   </section>
 </template>
 
+<style scoped src="./discovery.css"></style>
+
 <style scoped>
-.discovery { margin-top: 16px; }
-.history { display: flex; flex-wrap: wrap; gap: 8px; }
-.history .el-button { margin: 0; }
-.history-wrapper { display: grid; grid-template-rows: 1fr; }
-.history-wrapper > .history { overflow: hidden; min-height: 0; }
-.history-collapse-leave-active {
-  transition: grid-template-rows 300ms ease, opacity 180ms ease;
-}
-.history-collapse-leave-to { grid-template-rows: 0fr; opacity: 0; }
-h2 { margin: 24px 0 16px; font-size: 20px; }
 .recommendations { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .train-card {
   padding: 20px; border: 1px solid var(--el-border-color-light);

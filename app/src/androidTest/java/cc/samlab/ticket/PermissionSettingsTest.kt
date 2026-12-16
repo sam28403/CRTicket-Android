@@ -148,15 +148,8 @@ class PermissionSettingsTest {
         assertEquals(FontWeight.Normal, layouts.single().layoutInput.style.fontWeight)
     }
 
-    private fun evaluate(script: String): String {
-        val done = CountDownLatch(1)
-        var value = "null"
-        instrumentation.runOnMainSync {
-            activity.webView.evaluateJavascript(script) { value = it; done.countDown() }
-        }
-        assertTrue(done.await(10, TimeUnit.SECONDS))
-        return value
-    }
+    private fun evaluate(script: String): String =
+        evaluateWebScript(instrumentation, activity, script)
 
     private fun capture(name: String) {
         val bitmap = Bitmap.createBitmap(

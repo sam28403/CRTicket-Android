@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Son aramalarınız burada görünecek</string>
     <string name="vehicle_query_error">Arama başarısız. Bağlantıyı kontrol edip tekrar deneyin.</string>
     <string name="vehicle_query_empty">Eşleşen geçmiş kaydı yok</string>
-    <string name="vehicle_query_retry">Tekrar dene</string>
     <string name="vehicle_query_vehicle_count">%1$d kayıt bulundu</string>
     <string name="vehicle_query_train_count">%1$d kayıt bulundu</string>
     <string name="vehicle_query_image_unavailable">Görsel kullanılamıyor</string>

@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">最近搜尋過的車號和車次會出現在這裡</string>
     <string name="vehicle_query_error">查詢失敗，請檢查網絡後重試</string>
     <string name="vehicle_query_empty">暫未收錄相關歷史記錄</string>
-    <string name="vehicle_query_retry">重試</string>
     <string name="vehicle_query_vehicle_count">查詢到%1$d個記錄</string>
     <string name="vehicle_query_train_count">查詢到%1$d個記錄</string>
     <string name="vehicle_query_image_unavailable">暫無車頭圖片</string>

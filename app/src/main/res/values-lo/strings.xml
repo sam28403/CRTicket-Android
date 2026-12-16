@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">ການຄົ້ນຫາຫຼ້າສຸດຈະປາກົດຢູ່ທີ່ນີ້</string>
     <string name="vehicle_query_error">ຄົ້ນຫາບໍ່ສຳເລັດ. ກວດສອບການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່.</string>
     <string name="vehicle_query_empty">ບໍ່ມີປະຫວັດທີ່ກົງກັນ</string>
-    <string name="vehicle_query_retry">ລອງໃໝ່</string>
     <string name="vehicle_query_vehicle_count">ພົບ %1$d ລາຍການ</string>
     <string name="vehicle_query_train_count">ພົບ %1$d ລາຍການ</string>
     <string name="vehicle_query_image_unavailable">ບໍ່ມີຮູບພາບ</string>

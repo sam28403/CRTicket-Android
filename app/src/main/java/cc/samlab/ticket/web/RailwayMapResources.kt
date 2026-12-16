@@ -1,17 +1,15 @@
 package cc.samlab.ticket.web
 
 import android.webkit.WebResourceResponse
+import cc.samlab.ticket.network.newHttpClientBuilder
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.TimeUnit
-import okhttp3.OkHttpClient
 import okhttp3.Request
 
 /** Official public map data only; no cookies, credentials or native bridge. */
 internal object RailwayMapResources {
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .followRedirects(false)
         .followSslRedirects(false)
         .callTimeout(20, TimeUnit.SECONDS)

@@ -18,8 +18,6 @@ import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
 import java.io.File
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class StatisticsDeviceTest {
@@ -212,15 +210,8 @@ class StatisticsDeviceTest {
     private fun headerState() = compose.onNodeWithTag("statistics-header")
         .fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.StateDescription]
 
-    private fun evaluate(script: String): String {
-        val done = CountDownLatch(1)
-        var result = "null"
-        instrumentation.runOnMainSync {
-            activity.webView.evaluateJavascript(script) { result = it; done.countDown() }
-        }
-        assertTrue(done.await(10, TimeUnit.SECONDS))
-        return result
-    }
+    private fun evaluate(script: String): String =
+        evaluateWebScript(instrumentation, activity, script)
 
     private fun capture(name: String) {
         compose.waitForIdle()

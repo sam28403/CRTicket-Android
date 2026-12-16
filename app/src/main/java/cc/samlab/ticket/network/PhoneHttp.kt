@@ -9,7 +9,6 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.TimeUnit
 import okhttp3.Call
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 
@@ -17,9 +16,7 @@ class PhoneHttp(
     private val worker: ExecutorService,
     private val callback: (String, String, JSONObject) -> Unit
 ) {
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(40, TimeUnit.SECONDS)
         .callTimeout(45, TimeUnit.SECONDS)
@@ -74,7 +71,7 @@ class PhoneHttp(
                     }
                     val maxBytes = if (binary) 16 * 1024 * 1024 else 4 * 1024 * 1024
                     val output = ByteArrayOutputStream()
-                    response.body?.byteStream()?.use { input ->
+                    response.body.byteStream().use { input ->
                         val buffer = ByteArray(8192)
                         while (true) {
                             val count = input.read(buffer)

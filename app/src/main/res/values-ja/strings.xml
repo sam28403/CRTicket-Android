@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">最近の検索がここに表示されます</string>
     <string name="vehicle_query_error">検索に失敗しました。接続を確認して再試行してください。</string>
     <string name="vehicle_query_empty">該当する履歴はありません</string>
-    <string name="vehicle_query_retry">再試行</string>
     <string name="vehicle_query_vehicle_count">%1$d 件の記録が見つかりました</string>
     <string name="vehicle_query_train_count">%1$d 件の記録が見つかりました</string>
     <string name="vehicle_query_image_unavailable">画像を表示できません</string>

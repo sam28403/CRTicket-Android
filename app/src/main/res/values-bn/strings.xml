@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">আপনার সাম্প্রতিক অনুসন্ধান এখানে দেখা যাবে</string>
     <string name="vehicle_query_error">অনুসন্ধান ব্যর্থ হয়েছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="vehicle_query_empty">কোনো মিলে যাওয়া ইতিহাস নেই</string>
-    <string name="vehicle_query_retry">আবার চেষ্টা করুন</string>
     <string name="vehicle_query_vehicle_count">%1$dটি রেকর্ড পাওয়া গেছে</string>
     <string name="vehicle_query_train_count">%1$dটি রেকর্ড পাওয়া গেছে</string>
     <string name="vehicle_query_image_unavailable">ছবি পাওয়া যাচ্ছে না</string>

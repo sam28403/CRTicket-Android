@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">آپ کی حالیہ تلاشیں یہاں دکھائی جائیں گی</string>
     <string name="vehicle_query_error">تلاش ناکام رہی۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
     <string name="vehicle_query_empty">کوئی مماثل سابقہ ریکارڈ نہیں ہے</string>
-    <string name="vehicle_query_retry">دوبارہ کوشش کریں</string>
     <string name="vehicle_query_vehicle_count">%1$d ریکارڈ ملے</string>
     <string name="vehicle_query_train_count">%1$d ریکارڈ ملے</string>
     <string name="vehicle_query_image_unavailable">تصویر دستیاب نہیں</string>

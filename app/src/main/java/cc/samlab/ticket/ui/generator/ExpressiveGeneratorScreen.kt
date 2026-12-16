@@ -85,7 +85,7 @@ private fun GeneratorForm(controller: NativeGeneratorController, draft: HistoryD
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         Column(Modifier.weight(1f).testTag("generator-other")) {
-                            GeneratorOtherFields(controller, draft, enabled)
+                            OtherTicketFields(draft, controller.themes, enabled)
                         }
                         Box(Modifier.weight(1f).testTag("generator-preview-column")) {
                             GeneratorPreview(controller, wide = true)
@@ -97,7 +97,7 @@ private fun GeneratorForm(controller: NativeGeneratorController, draft: HistoryD
                     }
                     TicketFields(draft, controller.seats, controller.airDisabledSeats, enabled)
                     Column(Modifier.fillMaxWidth().testTag("generator-other")) {
-                        GeneratorOtherFields(controller, draft, enabled)
+                        OtherTicketFields(draft, controller.themes, enabled)
                     }
                     GeneratorPreview(controller, wide = false)
                 }

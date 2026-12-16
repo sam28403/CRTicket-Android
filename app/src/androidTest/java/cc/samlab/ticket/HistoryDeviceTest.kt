@@ -8,8 +8,6 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -328,15 +326,8 @@ class HistoryDeviceTest {
             .assert(hasAnyDescendant(hasText(train)) or hasText(train))
     }
 
-    private fun evaluate(script: String): String {
-        val done = CountDownLatch(1)
-        var result = "null"
-        instrumentation.runOnMainSync {
-            activity.webView.evaluateJavascript(script) { result = it; done.countDown() }
-        }
-        assertTrue(done.await(10, TimeUnit.SECONDS))
-        return result
-    }
+    private fun evaluate(script: String): String =
+        evaluateWebScript(instrumentation, activity, script)
 
     private fun capture(name: String) {
         compose.waitForIdle()

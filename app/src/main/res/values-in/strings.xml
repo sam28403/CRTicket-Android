@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Pencarian terbaru akan muncul di sini</string>
     <string name="vehicle_query_error">Pencarian gagal. Periksa koneksi dan coba lagi.</string>
     <string name="vehicle_query_empty">Tidak ada riwayat yang cocok</string>
-    <string name="vehicle_query_retry">Coba lagi</string>
     <string name="vehicle_query_vehicle_count">Ditemukan %1$d catatan</string>
     <string name="vehicle_query_train_count">Ditemukan %1$d catatan</string>
     <string name="vehicle_query_image_unavailable">Gambar tidak tersedia</string>

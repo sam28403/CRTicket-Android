@@ -888,7 +888,6 @@
     <string name="vehicle_query_history_empty">最近搜索过的车号和车次会出现在这里</string>
     <string name="vehicle_query_error">查询失败，请检查网络后重试</string>
     <string name="vehicle_query_empty">暂未收录相关历史记录</string>
-    <string name="vehicle_query_retry">重试</string>
     <string name="vehicle_query_vehicle_count">查询到%1$d个记录</string>
     <string name="vehicle_query_train_count">查询到%1$d个记录</string>
     <string name="vehicle_query_image_unavailable">暂无车头图片</string>

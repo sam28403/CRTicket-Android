@@ -4,16 +4,14 @@ import android.webkit.CookieManager
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.appString
 import cc.samlab.ticket.network.UpstreamPolicy
+import cc.samlab.ticket.network.newHttpClientBuilder
 import java.util.concurrent.TimeUnit
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
 
 class TicketMonitorClient {
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(12, TimeUnit.SECONDS)
         .callTimeout(15, TimeUnit.SECONDS)

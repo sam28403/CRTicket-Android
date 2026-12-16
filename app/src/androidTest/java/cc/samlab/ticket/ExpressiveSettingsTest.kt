@@ -25,14 +25,11 @@ import org.json.JSONObject
 import org.json.JSONTokener
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class ExpressiveSettingsTest {
@@ -211,15 +208,8 @@ class ExpressiveSettingsTest {
         instrumentation.waitForIdleSync()
     }
 
-    private fun evaluate(script: String): String {
-        val done = CountDownLatch(1)
-        var result = "null"
-        instrumentation.runOnMainSync {
-            activity.webView.evaluateJavascript(script) { result = it; done.countDown() }
-        }
-        assertTrue(done.await(10, TimeUnit.SECONDS))
-        return result
-    }
+    private fun evaluate(script: String): String =
+        evaluateWebScript(instrumentation, activity, script)
 
     private fun capture(name: String) {
         val folder = File(activity.getExternalFilesDir(null), "expressive-settings-scenes").apply { mkdirs() }

@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Letzte Suchen werden hier angezeigt</string>
     <string name="vehicle_query_error">Suche fehlgeschlagen. Verbindung prüfen und erneut versuchen.</string>
     <string name="vehicle_query_empty">Kein passender Verlauf vorhanden</string>
-    <string name="vehicle_query_retry">Erneut versuchen</string>
     <string name="vehicle_query_vehicle_count">%1$d Einträge gefunden</string>
     <string name="vehicle_query_train_count">%1$d Einträge gefunden</string>
     <string name="vehicle_query_image_unavailable">Bild nicht verfügbar</string>

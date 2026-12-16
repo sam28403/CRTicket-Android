@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Le ricerche recenti appariranno qui</string>
     <string name="vehicle_query_error">Ricerca non riuscita. Controlla la connessione e riprova.</string>
     <string name="vehicle_query_empty">Nessuna cronologia corrispondente</string>
-    <string name="vehicle_query_retry">Riprova</string>
     <string name="vehicle_query_vehicle_count">Trovate %1$d voci</string>
     <string name="vehicle_query_train_count">Trovate %1$d voci</string>
     <string name="vehicle_query_image_unavailable">Immagine non disponibile</string>

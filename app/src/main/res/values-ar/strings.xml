@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">ستظهر عمليات البحث الأخيرة هنا</string>
     <string name="vehicle_query_error">فشل البحث. تحقق من الاتصال وأعد المحاولة.</string>
     <string name="vehicle_query_empty">لا يوجد سجل مطابق</string>
-    <string name="vehicle_query_retry">إعادة المحاولة</string>
     <string name="vehicle_query_vehicle_count">تم العثور على %1$d سجلات</string>
     <string name="vehicle_query_train_count">تم العثور على %1$d سجلات</string>
     <string name="vehicle_query_image_unavailable">الصورة غير متاحة</string>

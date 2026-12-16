@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">การค้นหาล่าสุดของคุณจะแสดงที่นี่</string>
     <string name="vehicle_query_error">ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="vehicle_query_empty">ไม่มีประวัติที่ตรงกัน</string>
-    <string name="vehicle_query_retry">ลองอีกครั้ง</string>
     <string name="vehicle_query_vehicle_count">พบ %1$d รายการ</string>
     <string name="vehicle_query_train_count">พบ %1$d รายการ</string>
     <string name="vehicle_query_image_unavailable">ไม่มีรูปภาพ</string>

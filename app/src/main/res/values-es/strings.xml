@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Tus búsquedas recientes aparecerán aquí</string>
     <string name="vehicle_query_error">La búsqueda falló. Comprueba la conexión e inténtalo de nuevo.</string>
     <string name="vehicle_query_empty">No hay historial coincidente</string>
-    <string name="vehicle_query_retry">Reintentar</string>
     <string name="vehicle_query_vehicle_count">Se encontraron %1$d registros</string>
     <string name="vehicle_query_train_count">Se encontraron %1$d registros</string>
     <string name="vehicle_query_image_unavailable">Imagen no disponible</string>

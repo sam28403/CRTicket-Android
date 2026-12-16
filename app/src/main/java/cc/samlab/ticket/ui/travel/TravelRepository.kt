@@ -2,7 +2,7 @@ package cc.samlab.ticket.ui.travel
 
 import android.content.Context
 import android.util.Base64
-import cc.samlab.ticket.network.NetworkFeatures
+import cc.samlab.ticket.network.newHttpClientBuilder
 import java.io.IOException
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -16,7 +16,6 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
@@ -39,9 +38,7 @@ internal object TravelRepository {
     private val indexUrl = contentsUrl.newBuilder().addQueryParameter("ref", BRANCH).build()
     private val commitsUrl = "https://api.github.com/repos/$REPOSITORY/commits".toHttpUrl()
     private val rawRoot = "https://raw.githubusercontent.com/$REPOSITORY/$BRANCH/travel/".toHttpUrl()
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(NetworkFeatures.interceptor)
-        .eventListenerFactory(NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .followSslRedirects(false)
         .callTimeout(15, TimeUnit.SECONDS)
         .build()

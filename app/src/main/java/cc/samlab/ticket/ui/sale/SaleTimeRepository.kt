@@ -1,6 +1,7 @@
 package cc.samlab.ticket.ui.sale
 
 import android.content.Context
+import cc.samlab.ticket.network.newHttpClientBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -17,9 +18,7 @@ import kotlin.coroutines.resumeWithException
 
 internal class SaleTimeRepository(context: Context) {
     private val preferences = context.getSharedPreferences("sale-time-query", Context.MODE_PRIVATE)
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .callTimeout(20, TimeUnit.SECONDS).build()
     private val cache = mutableMapOf<String, List<SaleTime>>()
     private var cacheDate = LocalDate.now(saleZone)

@@ -1,6 +1,6 @@
 package cc.samlab.ticket.update
 
-import okhttp3.OkHttpClient
+import cc.samlab.ticket.network.newHttpClientBuilder
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
@@ -17,9 +17,7 @@ internal data class AppRelease(
 )
 
 internal class ReleaseRepository {
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS)
         .callTimeout(45, TimeUnit.SECONDS)

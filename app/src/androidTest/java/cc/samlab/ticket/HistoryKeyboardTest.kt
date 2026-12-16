@@ -12,8 +12,6 @@ import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -26,6 +24,12 @@ class HistoryKeyboardTest {
     private lateinit var activity: MainActivity
 
     @Test fun createAndEditUseAllSpaceAboveKeyboardAndKeepFieldsReachable() {
+        WelcomeTestState(instrumentation.targetContext).use {
+            verifyEditorWithKeyboard()
+        }
+    }
+
+    private fun verifyEditorWithKeyboard() {
         instrumentation.uiAutomation.executeShellCommand("input keyevent KEYCODE_WAKEUP").use {
             ParcelFileDescriptor.AutoCloseInputStream(it).bufferedReader().use { reader -> reader.readText() }
         }
@@ -114,15 +118,8 @@ class HistoryKeyboardTest {
         return visible
     }
 
-    private fun evaluate(script: String): String {
-        val done = CountDownLatch(1)
-        var result = "null"
-        instrumentation.runOnMainSync {
-            activity.webView.evaluateJavascript(script) { result = it; done.countDown() }
-        }
-        assertTrue(done.await(10, TimeUnit.SECONDS))
-        return result
-    }
+    private fun evaluate(script: String): String =
+        evaluateWebScript(instrumentation, activity, script)
 
     private fun capture(name: String) {
         compose.waitForIdle()

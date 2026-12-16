@@ -1,10 +1,10 @@
 package cc.samlab.ticket.ui.sale
 
 import android.content.Context
+import cc.samlab.ticket.network.newHttpClientBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.time.LocalDate
@@ -13,9 +13,7 @@ import java.util.concurrent.TimeUnit
 
 internal class SaleScheduleSource(private val context: Context) {
     private val preferences = context.getSharedPreferences("sale-schedule", Context.MODE_PRIVATE)
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .callTimeout(12, TimeUnit.SECONDS).build()
     private var loaded: Map<String, LocalTime> = emptyMap()
     private var checkedDate = ""

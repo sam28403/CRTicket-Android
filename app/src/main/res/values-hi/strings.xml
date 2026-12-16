@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">आपकी हाल की खोजें यहाँ दिखेंगी</string>
     <string name="vehicle_query_error">खोज विफल रही। कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <string name="vehicle_query_empty">कोई मेल खाता इतिहास दर्ज नहीं है</string>
-    <string name="vehicle_query_retry">फिर कोशिश करें</string>
     <string name="vehicle_query_vehicle_count">%1$d रिकॉर्ड मिले</string>
     <string name="vehicle_query_train_count">%1$d रिकॉर्ड मिले</string>
     <string name="vehicle_query_image_unavailable">तस्वीर उपलब्ध नहीं है</string>

@@ -1,7 +1,6 @@
 package cc.samlab.ticket.backup
 
 import org.json.JSONArray
-import org.json.JSONObject
 
 internal fun validateSpeedometerBackup(rows: JSONArray) {
     require(rows.length() <= 10_000) { "Too many speed recordings" }

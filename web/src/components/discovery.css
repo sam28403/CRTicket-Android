@@ -1,0 +1,10 @@
+.discovery { margin-top: 16px; }
+.history { display: flex; flex-wrap: wrap; gap: 8px; }
+.history .el-button { margin: 0; }
+.history-wrapper { display: grid; grid-template-rows: 1fr; }
+.history-wrapper > .history { overflow: hidden; min-height: 0; }
+.history-collapse-leave-active {
+  transition: grid-template-rows 300ms ease, opacity 180ms ease;
+}
+.history-collapse-leave-to { grid-template-rows: 0fr; opacity: 0; }
+h2 { margin: 24px 0 16px; font-size: 20px; }

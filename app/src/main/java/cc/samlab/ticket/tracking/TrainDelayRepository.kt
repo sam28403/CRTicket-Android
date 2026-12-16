@@ -1,8 +1,8 @@
 package cc.samlab.ticket.tracking
 
 import android.webkit.CookieManager
+import cc.samlab.ticket.network.newHttpClientBuilder
 import okhttp3.FormBody
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.time.LocalDate
@@ -14,9 +14,7 @@ import java.util.concurrent.TimeUnit
 
 /** Both public query methods are read-only, including their form POSTs. */
 internal object TrainDelayRepository {
-    private val client = OkHttpClient.Builder()
-        .addInterceptor(cc.samlab.ticket.network.NetworkFeatures.interceptor)
-        .eventListenerFactory(cc.samlab.ticket.network.NetworkFeatures.events)
+    private val client = newHttpClientBuilder()
         .connectTimeout(5, TimeUnit.SECONDS)
         .readTimeout(6, TimeUnit.SECONDS)
         .callTimeout(8, TimeUnit.SECONDS)

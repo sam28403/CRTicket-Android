@@ -8,9 +8,9 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import cc.samlab.ticket.network.NetworkFeatures
+import cc.samlab.ticket.network.newHttpClientBuilder
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
 import cc.samlab.ticket.monitor.TicketMonitorStore
-import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
@@ -302,9 +302,7 @@ class NetworkFeaturesDeviceTest {
         val autoUpdate = preferences.getBoolean("lltAutoUpdate", true)
         val hadAutoUpdate = preferences.contains("lltAutoUpdate")
         val requests = AtomicInteger()
-        val client = OkHttpClient.Builder()
-            .addInterceptor(NetworkFeatures.interceptor)
-            .eventListenerFactory(NetworkFeatures.events)
+        val client = newHttpClientBuilder()
             .addInterceptor { chain ->
                 requests.incrementAndGet()
                 Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)

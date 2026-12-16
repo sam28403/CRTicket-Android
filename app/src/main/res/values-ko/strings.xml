@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">최근 검색이 여기에 표시됩니다</string>
     <string name="vehicle_query_error">검색에 실패했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <string name="vehicle_query_empty">일치하는 이력이 없습니다</string>
-    <string name="vehicle_query_retry">다시 시도</string>
     <string name="vehicle_query_vehicle_count">기록 %1$d개를 찾았습니다</string>
     <string name="vehicle_query_train_count">기록 %1$d개를 찾았습니다</string>
     <string name="vehicle_query_image_unavailable">이미지를 사용할 수 없습니다</string>

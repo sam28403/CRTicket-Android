@@ -11,7 +11,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Train
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
@@ -76,18 +75,4 @@ internal fun VehicleSearchField(
             }
         },
     )
-}
-
-@Composable
-internal fun VehicleQueryMessage(@StringRes message: Int, onRetry: (() -> Unit)? = null) {
-    Column(
-        Modifier.fillMaxWidth().padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(stringResource(message), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (onRetry != null) FilledTonalButton(onClick = onRetry) {
-            Text(stringResource(R.string.vehicle_query_retry))
-        }
-    }
 }

@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Các tìm kiếm gần đây sẽ xuất hiện tại đây</string>
     <string name="vehicle_query_error">Tìm kiếm thất bại. Kiểm tra kết nối và thử lại.</string>
     <string name="vehicle_query_empty">Không có lịch sử phù hợp</string>
-    <string name="vehicle_query_retry">Thử lại</string>
     <string name="vehicle_query_vehicle_count">Tìm thấy %1$d bản ghi</string>
     <string name="vehicle_query_train_count">Tìm thấy %1$d bản ghi</string>
     <string name="vehicle_query_image_unavailable">Không có hình ảnh</string>

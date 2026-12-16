@@ -879,7 +879,6 @@
     <string name="vehicle_query_history_empty">Здесь появятся ваши последние поисковые запросы</string>
     <string name="vehicle_query_error">Поиск не удался. Проверьте подключение и повторите попытку.</string>
     <string name="vehicle_query_empty">Подходящих записей истории нет</string>
-    <string name="vehicle_query_retry">Повторить</string>
     <string name="vehicle_query_vehicle_count">Найдено записей: %1$d</string>
     <string name="vehicle_query_train_count">Найдено записей: %1$d</string>
     <string name="vehicle_query_image_unavailable">Изображение недоступно</string>
