@@ -53,9 +53,13 @@ class WelcomeVersionDeviceTest {
             assertTrue(WelcomeState.required(context))
             WelcomeState.complete(context)
             assertFalse(WelcomeState.required(context))
-            preferences.edit().putInt("terms", 0).commit()
-            assertTrue(WelcomeState.needsTerms(context))
-            assertTrue(WelcomeState.required(context))
+            for (revision in listOf(0, 1)) {
+                preferences.edit().putInt("terms", revision).commit()
+                assertTrue(WelcomeState.needsTerms(context))
+                assertTrue(WelcomeState.required(context))
+            }
+            WelcomeState.complete(context)
+            assertFalse(WelcomeState.required(context))
         }
     }
 

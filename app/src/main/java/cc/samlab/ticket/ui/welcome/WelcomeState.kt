@@ -4,7 +4,7 @@ import android.content.Context
 import cc.samlab.ticket.BuildConfig
 
 internal object WelcomeState {
-    private const val TERMS_VERSION = 1
+    private const val TERMS_VERSION = 2
     val version: String get() = BuildConfig.VERSION_NAME.substringBefore('-')
 
     fun needsTerms(context: Context): Boolean =
