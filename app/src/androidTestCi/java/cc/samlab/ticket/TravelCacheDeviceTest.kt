@@ -27,6 +27,8 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -39,6 +41,65 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TravelCacheDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    @Test fun retryLoadsOnlyFailedPhotoAndCanRecoverAfterAnotherFailure() = withIsolatedCache { context ->
+        val fixture = TabletPageFixture(compose)
+        val article = TravelArticle("retry-${UUID.randomUUID()}.md")
+        val textRequests = AtomicInteger()
+        val requests = AtomicInteger()
+        val otherRequests = AtomicInteger()
+        val release = CountDownLatch(1)
+        val lookup = TravelCardLookup(fixture.activity.webView)
+        val view = fixture.activity.findViewById<ComposeView>(R.id.expressive_navigation_view)
+        val page = TravelPageState(
+            readArticle = { _, _, _ ->
+                textRequests.incrementAndGet()
+                "![Test](retry.png)\n\n![Other](other.png)"
+            },
+            articleState = TravelArticleState { url, _ ->
+                if (url.pathSegments.last() == "other.png") {
+                    otherRequests.incrementAndGet()
+                    png(1)
+                } else when (requests.incrementAndGet()) {
+                    1 -> byteArrayOf()
+                    2 -> {
+                        release.await(15, TimeUnit.SECONDS)
+                        byteArrayOf()
+                    }
+                    else -> png(2)
+                }
+            },
+        )
+        try {
+            fixture.instrumentation.runOnMainSync {
+                view.setContent {
+                    TravelScreen("/travel/article?file=${article.file}", false, false, false, lookup, {}, {}, page)
+                }
+            }
+            val retry = compose.onNodeWithTag("travel-image-retry")
+            compose.waitUntil(15_000) { retry.isDisplayed() && otherRequests.get() == 1 }
+            retry.performClick()
+            compose.waitUntil(10_000) {
+                requests.get() == 2 && compose.onNodeWithTag("travel-image-loading").isDisplayed()
+            }
+            retry.assertDoesNotExist()
+            release.countDown()
+            compose.waitUntil(10_000) { retry.isDisplayed() }
+            retry.performClick()
+            val key = "image:${travelImageUrl(article, "retry.png")}"
+            compose.waitUntil(10_000) {
+                TravelCache.read(context, key) != null &&
+                    compose.onAllNodesWithTag("travel-image").fetchSemanticsNodes().size == 2
+            }
+            retry.assertDoesNotExist()
+            assertEquals(3, requests.get())
+            assertEquals(1, otherRequests.get())
+            assertEquals(1, textRequests.get())
+        } finally {
+            release.countDown()
+            fixture.close()
+        }
+    }
 
     @Test fun scrollingAndReopeningUseDiskWhileRefreshUpdatesSavedContent() = withIsolatedCache { context ->
         val fixture = TabletPageFixture(compose)
