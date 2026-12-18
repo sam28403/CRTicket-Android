@@ -186,7 +186,7 @@
         </el-form-item>
 
       </el-form>
-      <h3 style="font-family: Consolas, 'Courier New', monospace">Version 261205</h3>
+      <h3 style="font-family: Consolas, 'Courier New', monospace">Version {{ appVersion }}</h3>
       <h3 style="font-family: Consolas, 'Courier New', monospace">Station Version 10121</h3>
 
       <div class="home-tools">
@@ -275,6 +275,7 @@
 </template>
 
 <script setup>
+import { version as appVersion } from '../../package.json'
 import {computed, h, onMounted, onUnmounted, reactive, ref, watch} from 'vue'
 import {ElButton, ElIcon, ElMessage, ElMessageBox, ElNotification} from 'element-plus'
 import QRCode from 'qrcode'

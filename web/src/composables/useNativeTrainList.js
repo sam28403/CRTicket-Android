@@ -11,7 +11,7 @@ export function useNativeTrainList(date, loading, error, result, query, errorKey
   function request(event) {
     const selected = event.detail?.date
     if (selected && selected !== date.value) date.value = selected
-    else if (!loading.value) query()
+    else if (!loading.value) query(true)
   }
   window.addEventListener('crticket-train-list-request', request)
   const stop = watch([date, loading, error, result], () => {

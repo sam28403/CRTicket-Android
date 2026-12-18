@@ -5,7 +5,8 @@ export async function nativeFetch(url, options = {}) {
     requireNetwork()
     let result
     try {
-        result = await nativeRequest(options.method ?? 'GET', String(url), options.body ?? '', {
+        const payload = options.headers?.['If-None-Match'] ?? options.body ?? ''
+        result = await nativeRequest(options.method ?? 'GET', String(url), payload, {
             timeout: options.timeout ?? 45000,
             signal: options.signal,
         })
@@ -21,8 +22,10 @@ export async function nativeFetch(url, options = {}) {
     if (result.binary) {
         body = Uint8Array.from(atob(body), character => character.charCodeAt(0))
     }
-    return new Response(body, {
+    const headers = { 'Content-Type': result.contentType || 'application/octet-stream' }
+    if (result.etag) headers.ETag = result.etag
+    return new Response(result.status === 304 ? null : body, {
         status: result.status,
-        headers: { 'Content-Type': result.contentType || 'application/octet-stream' },
+        headers,
     })
 }

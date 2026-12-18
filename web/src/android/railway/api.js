@@ -73,7 +73,9 @@ export async function requestRailway(path, signal) {
     const lcrList = url.pathname === '/llt-trains' ? listLcrTrains(query.date) : null
     let database
     try {
-        database = await loadLltDatabase()
+        database = url.pathname === '/llt-trains' && query.refresh === '1'
+            ? await loadLltDatabase.refresh()
+            : await loadLltDatabase()
     } catch (error) {
         if (isDetail) {
             const lcr = lcrTrainDetail(query.train, query.date)

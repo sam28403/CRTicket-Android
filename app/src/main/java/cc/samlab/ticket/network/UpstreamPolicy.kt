@@ -7,6 +7,9 @@ import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 object UpstreamPolicy {
+    private val timetablePath =
+        Regex("""/sam28403/CRTicket-Android/master/data/[0-9]{8}\.db""")
+
     fun validate(value: String): HttpUrl {
         val url = value.toHttpUrlOrNull()
             ?: throw IllegalArgumentException(appString(R.string.network_error_invalid_url))
@@ -30,6 +33,11 @@ object UpstreamPolicy {
                     "/otn/leftTicket/init"
                 ) || Regex("^/otn/leftTicket/query[A-Za-z]*$").matches(url.encodedPath)
             )
+            "api.github.com" -> url.isHttps && url.port == 443 &&
+                url.encodedPath == "/repos/sam28403/CRTicket-Android/contents/data" &&
+                url.encodedQuery == "ref=master"
+            "raw.githubusercontent.com" -> url.isHttps && url.port == 443 &&
+                url.query == null && timetablePath.matches(url.encodedPath)
             "down.lltskb.com" -> url.scheme == "http" && url.port == 80 &&
                 url.encodedPath in setOf("/android.ver", "/an.db")
             "223.107.87.50" -> url.scheme == "http" && url.port == 8011 &&

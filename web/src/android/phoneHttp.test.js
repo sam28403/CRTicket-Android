@@ -98,3 +98,20 @@ test('download deadline abort is reported as a timeout rather than user cancella
     }), error => error.code === 'ECONNABORTED')
     assert.equal(cancellations.at(-1), requestId)
 })
+
+test('Android 透传时刻表标识并接受没有响应体的 304', async () => {
+    const tag = '"0a5df5a358edd1:0"'
+    const url = 'http://down.lltskb.com/an.db'
+    requestHandler = (id, method, path, payload) => {
+        assert.equal(method, 'GET')
+        assert.equal(path, url)
+        assert.equal(payload, tag)
+        queueMicrotask(() => window.crticketApiResult(id, {
+            status: 304, binary: true, etag: tag, body: '',
+        }))
+    }
+    const response = await nativeFetch(url, { headers: { 'If-None-Match': tag } })
+    assert.equal(response.status, 304)
+    assert.equal(response.headers.get('etag'), tag)
+    assert.equal(response.body, null)
+})

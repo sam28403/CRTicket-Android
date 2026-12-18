@@ -6,7 +6,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class UpstreamPolicyTest : StringResourceTest() {
-    @Test fun acceptsOnlyOfficialRailwayEndpoints() {
+    @Test fun acceptsRailwayEndpoints() {
         val urls = listOf(
             "https://search.12306.cn/search/v1/train/search?keyword=G1",
             "https://kyfw.12306.cn/otn/leftTicket/queryG?purpose_codes=ADULT",
@@ -14,6 +14,8 @@ class UpstreamPolicyTest : StringResourceTest() {
             "https://kyfw.12306.cn/otn/czxx/init",
             "https://kyfw.12306.cn/otn/czxx/query?train_station_code=VNP",
             "https://laosbustickets.com/data/laos-train-timetable.json",
+            "https://api.github.com/repos/sam28403/CRTicket-Android/contents/data?ref=master",
+            "https://raw.githubusercontent.com/sam28403/CRTicket-Android/master/data/20261225.db",
             "http://down.lltskb.com/an.db",
             "http://223.107.87.50:8011/an.db"
         )
@@ -23,6 +25,9 @@ class UpstreamPolicyTest : StringResourceTest() {
     @Test fun rejectsArbitraryServersAndRedirectTargets() {
         val urls = listOf(
             "http://127.0.0.1:3000/api/user/session",
+            "https://api.github.com/repos/sam28403/CRTicket-Android/contents/data?ref=other",
+            "https://raw.githubusercontent.com/sam28403/CRTicket-Android/master/data/latest.db",
+            "https://raw.githubusercontent.com/sam28403/CRTicket-Android/master/data/20261225.db?x=1",
             "https://evil.example/an.db",
             "https://kyfw.12306.cn.evil.example/otn/leftTicket/queryG",
             "https://kyfw.12306.cn:8443/otn/leftTicket/queryG",

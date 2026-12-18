@@ -16,6 +16,7 @@ class PhoneHttp(
     private val worker: ExecutorService,
     private val callback: (String, String, JSONObject) -> Unit
 ) {
+    private val timetableETag = Regex("\"[!#-~]{1,256}\"")
     private val client = newHttpClientBuilder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(40, TimeUnit.SECONDS)
@@ -60,7 +61,11 @@ class PhoneHttp(
                 CookieManager.getInstance().getCookie(url.toString())?.let {
                     builder.header("Cookie", it)
                 }
-                val binary = url.encodedPath == "/an.db"
+                val binary = url.encodedPath.endsWith(".db")
+                // The bridge carries a single validator in its payload. GET has no HTTP body.
+                if (url.encodedPath == "/an.db" && timetableETag.matches(body)) {
+                    builder.header("If-None-Match", body)
+                }
                 val requestClient = if (binary) archiveClient else client
                 val call = requestClient.newCall(builder.build())
                 calls[id] = call
@@ -83,6 +88,11 @@ class PhoneHttp(
                     val bytes = output.toByteArray()
                     result.put("status", response.code)
                     result.put("binary", binary)
+                    if (url.encodedPath == "/an.db") {
+                        response.header("ETag")?.takeIf(timetableETag::matches)?.let {
+                            result.put("etag", it)
+                        }
+                    }
                     result.put("contentType", response.header("Content-Type"))
                     if (binary) {
                         // Keep each WebView callback well below Android IPC message limits.

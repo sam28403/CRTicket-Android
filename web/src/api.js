@@ -2,7 +2,7 @@ import axios, { AxiosError } from 'axios';
 import { native } from './android/platform.js';
 import { createLocalApi } from './android/localApi.js';
 
-// 时刻表首次下载最多 90 秒，另预留在线查询和数据处理时间。
+// 时刻表官方源最多 90 秒，GitHub 备用源另有 40 秒，另预留在线查询和数据处理时间。
 export const timetableTimeout = 150000;
 
 const api = axios.create({

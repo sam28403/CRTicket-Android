@@ -150,6 +150,7 @@ test('manual mode never downloads, including fresh and restart after cache clean
     const offline = () => assert.fail('Manual mode must not use the network')
     const load = createLltLoader(offline, store, undefined, options)
     assert.equal((await load.fresh()).version, '20111102')
+    assert.equal((await load.refresh()).version, '20111102')
     await load.clear()
     assert.equal((await load()).version, '20111102')
     const restarted = createLltLoader(offline, store, undefined, options)
@@ -224,14 +225,14 @@ test('failed phone downloads retry immediately and merge concurrent retry reques
     }, emptyStore)
     const failures = await Promise.allSettled([load(), load()])
     assert.ok(failures.every(result => result.status === 'rejected'))
-    assert.equal(urls.length, 2)
+    assert.equal(urls.length, 4)
 
     failing = false
     const [first, second] = await Promise.all([load(), load()])
     assert.equal(first.version, '20261004')
     assert.equal(first, second)
     assert.equal(await load(), first)
-    assert.equal(urls.length, 4)
+    assert.equal(urls.length, 6)
 })
 
 function delayedArchive(signal) {
@@ -275,6 +276,7 @@ test('whole phone load deadline aborts fallback body and allows the next query t
         }
         if (!slow) return new Response(archive())
         if (url.startsWith('http://down.lltskb.com')) throw new TypeError('fetch failed')
+        if (url.startsWith('https:')) throw new Error('GitHub offline')
         fallbackCalls++
         return delayedArchive(options.signal)
     }, emptyStore)

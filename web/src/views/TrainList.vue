@@ -180,7 +180,7 @@ function sortColumns({ key, order }) {
   table.value?.scrollToTop(0)
 }
 
-async function query() {
+async function query(refresh = false) {
   controller?.abort()
   const id = ++requestId
   controller = new AbortController()
@@ -193,7 +193,7 @@ async function query() {
   table.value?.scrollToTop(0)
   try {
     const { data } = await api.get('/llt-trains', {
-      params: { date: selectedDate },
+      params: refresh ? { date: selectedDate, refresh: 1 } : { date: selectedDate },
       timeout: timetableTimeout,
       signal: controller.signal,
     })
@@ -258,7 +258,7 @@ onBeforeUnmount(() => {
             <template v-if="result.lcrVersion">{{ lcrText.offlineSource }}。</template>
           </el-text>
         </div>
-        <el-button :loading="loading" @click="query">刷新</el-button>
+        <el-button :loading="loading" @click="query(true)">刷新</el-button>
       </div>
       <el-card shadow="never" class="results">
         <el-alert

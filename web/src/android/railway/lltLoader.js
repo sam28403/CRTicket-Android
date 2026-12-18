@@ -3,10 +3,9 @@ import { nativeFetch } from './nativeFetch.js'
 import { parseLltArchive } from './lltParser.js'
 import { readEffectiveArchive, writeArchive, clearArchive } from './archiveStore.js'
 import supplement from './llt-offline.json' with { type: 'json' }
+import { downloadLltDatabase } from './lltDownload.js'
 
-const base = 'http://down.lltskb.com'
-const fallback = 'http://223.107.87.50:8011/an.db'
-const maxBytes = 16 * 1024 * 1024
+const forceDownloadInterval = 7 * 24 * 60 * 60 * 1000
 
 function addSupplement(database) {
     for (const item of supplement.trains) {
@@ -50,6 +49,8 @@ export function createLltLoader(
     let cached
     let imported = false
     let checkedAt = 0
+    let downloadedAt = 0
+    let validator
     let initialization
     let pending
     let clearing
@@ -60,62 +61,37 @@ export function createLltLoader(
     Object.defineProperty(load, 'revision', { get: () => revision })
     Object.defineProperty(load, 'usingImported', { get: () => imported })
 
-    async function download(url, loadSignal, timeout) {
-        const signal = AbortSignal.any([loadSignal, AbortSignal.timeout(timeout)])
-        signal.throwIfAborted()
-        const response = await fetchImpl(url, { signal, timeout })
-        if (!response.ok) throw new Error('路路通数据下载失败')
-        const bytes = new Uint8Array(await response.arrayBuffer())
-        if (bytes.length > maxBytes) throw new Error('路路通数据包过大')
-        return bytes
-    }
-
-    async function refresh() {
+    async function refresh(forceDownload, manual) {
         if (!autoUpdate()) return cached
-
         refreshController = new AbortController()
-        const loadSignal = AbortSignal.any([refreshController.signal, AbortSignal.timeout(90000)])
-        let manifest
-        try {
-            manifest = new TextDecoder().decode(await download(`${base}/android.ver`, loadSignal, 15000))
-                .replace(/^\uFEFF/, '').replace('"name": 应用宝"', '"name": "应用宝"')
-        } catch {
-            manifest = null
-        }
-        const version = manifest ? JSON.parse(manifest).version?.data : null
-        if (manifest && (typeof version !== 'string' || !/^\d{8}$/.test(version))) {
-            throw new Error('路路通版本响应异常')
-        }
-        if (!cached || imported || !version || cached.version !== version) {
-            let bytes
-            if (manifest) {
-                try {
-                    bytes = await download(`${base}/an.db`, loadSignal, 60000)
-                } catch {
-                    bytes = await download(fallback, loadSignal, 60000)
-                }
-            } else {
-                bytes = await download(fallback, loadSignal, 60000)
-            }
-            const next = await decodeArchive(bytes)
-            if (version && next.version !== version) {
-                throw new Error('路路通正在更新数据，请稍后重试')
-            }
-            loadSignal.throwIfAborted()
-            if (!autoUpdate()) return cached
-            cached = addSupplement(next)
-            imported = false
-            revision++
-            publish(cached)
-            checkedAt = Date.now()
-            await store.writeArchive({ bytes, checkedAt, version: next.version }).catch(() => {})
-        } else {
-            checkedAt = Date.now()
-        }
+        const { signal } = refreshController
+        const next = await downloadLltDatabase(
+            fetchImpl, decodeArchive, imported ? undefined : cached?.version,
+            {
+                forceDownload, manual, cancel: signal,
+                validator: manual && cached && !imported ? validator : undefined,
+            },
+        )
+        signal.throwIfAborted()
+        if (!autoUpdate()) return cached
+        checkedAt = Date.now()
+        if (!next) return null
+        if (next.unchanged) return cached
+        validator = next.validator
+        cached = addSupplement(next.database)
+        imported = false
+        downloadedAt = checkedAt
+        revision++
+        publish(cached)
+        await store.writeArchive({
+            bytes: next.bytes, checkedAt, downloadedAt, validator, version: cached.version,
+        }).catch(() => {})
         return cached
     }
 
-    async function load(fresh = false, localOnly = false) {
+    async function load(mode = 'cached') {
+        const manual = mode === 'download'
+        const fresh = manual || mode === 'check'
         await clearing
         if (importing) await Promise.allSettled([importing])
         const currentGeneration = generation
@@ -127,7 +103,10 @@ export function createLltLoader(
                         cached = await decodeArchive(new Uint8Array(saved.bytes))
                         imported = saved.imported === true
                         if (!imported) addSupplement(cached)
-                        checkedAt = saved.checkedAt
+                        checkedAt = saved.checkedAt || 0
+                        // Older archives only persisted checkedAt on successful downloads.
+                        downloadedAt = saved.downloadedAt ?? checkedAt
+                        validator = imported ? undefined : saved.validator
                     } catch {
                         cached = null
                     }
@@ -145,24 +124,39 @@ export function createLltLoader(
         await initialization
         if (currentGeneration !== generation) throw new DOMException('Cache cleared', 'AbortError')
         if (cached) publish(cached)
-        if (localOnly) return cached
+        if (mode === 'local') return cached
         if (!autoUpdate()) {
             if (!cached) throw new Error('本机暂无路路通数据库')
             return cached
         }
-        if (!fresh && cached && Date.now() - checkedAt < 3600000) return cached
+        const expired = !imported && downloadedAt > 0 &&
+            Date.now() - downloadedAt >= forceDownloadInterval
+        const forceDownload = manual || expired
+        if (!fresh && cached && !imported && !forceDownload &&
+            (downloadedAt || Date.now() - checkedAt < 3600000)) return cached
+        if (pending && manual) {
+            // Join an active download, but a manifest-only check cannot satisfy a pull refresh.
+            const downloaded = await pending
+            if (currentGeneration !== generation) throw new DOMException('Cache cleared', 'AbortError')
+            if (downloaded) return downloaded
+        }
         if (!pending) {
-            // Failed refreshes do not advance checkedAt; the next query retries immediately.
-            pending = refresh().finally(() => { pending = null })
+            // Failed downloads leave the seven-day deadline unchanged.
+            pending = refresh(forceDownload, manual).finally(() => { pending = null })
             if (cached) pending.catch(() => {})
         }
         // An already downloaded database is immediately available while checking updates.
-        return fresh ? pending : cached || pending
+        if (!fresh && cached) return cached
+        return (await pending) ?? cached
     }
 
     // Quiz counts require a successful online version check, never stale fallback.
-    load.fresh = () => load(true)
-    load.local = () => load(false, true)
+    load.fresh = () => load('check')
+    load.refresh = () => load('download').catch(error => {
+        if (!cached || error.name === 'AbortError') throw error
+        return cached
+    })
+    load.local = () => load('local')
 
     load.pauseUpdates = async function pauseUpdates() {
         refreshController?.abort(new DOMException('Updates disabled', 'AbortError'))
@@ -181,6 +175,8 @@ export function createLltLoader(
                 imported = false
                 initialization = undefined
                 checkedAt = 0
+                downloadedAt = 0
+                validator = undefined
                 publishVersion({ version: '' })
             }
         }
@@ -202,6 +198,8 @@ export function createLltLoader(
                 imported = true
                 revision++
                 checkedAt = 0
+                downloadedAt = 0
+                validator = undefined
                 initialization = Promise.resolve()
                 publish(next)
                 return next
@@ -229,6 +227,8 @@ export function createLltLoader(
             imported = false
             published = undefined
             checkedAt = 0
+            downloadedAt = 0
+            validator = undefined
             initialization = undefined
             pending = undefined
             await store.clearArchive()
