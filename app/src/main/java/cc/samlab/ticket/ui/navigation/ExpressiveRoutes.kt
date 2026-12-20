@@ -14,7 +14,7 @@ internal object ExpressiveRoutes {
         "/settings/language", "/settings/sale-reminders", "/search", "/sale-time/reminders",
         "/error-reports", "/error-reports/detail",
         "/history", "/history/editor", "/list", "/station", "/sale-time", "/train", "/user",
-        "/help", "/help/tickets", "/help/query",
+        "/help", "/help/guide", "/help/tickets", "/help/query",
         "/help/backup", "/help/arrival", "/help/monitor",
         "/help/sale", "/help/speed", "/help/vehicle",
         "/help/general", "/help/lines", "/help/quiz",
@@ -52,7 +52,7 @@ internal object ExpressiveRoutes {
         "/error-reports", "/error-reports/detail" -> "/search"
         "/railfan/quiz", "/railfan/quiz/report" -> "/home"
         "/price", "/price/list" -> "/home"
-        "/help/tickets", "/help/query",
+        "/help/guide", "/help/tickets", "/help/query",
         "/help/backup", "/help/arrival", "/help/monitor",
         "/help/sale", "/help/speed", "/help/vehicle",
         "/help/general", "/help/lines", "/help/quiz",

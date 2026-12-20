@@ -28,6 +28,7 @@ class WideNavigationPolicyTest {
 
     @Test fun largeScreenStopsBeforeHomeButPhoneStillReturnsHome() {
         assertFalse(WideNavigationPolicy.canPop(true, "/home"))
+        assertTrue(WideNavigationPolicy.canPop(true, "/home", "/help/guide"))
         assertTrue(WideNavigationPolicy.canPop(false, "/home"))
         for (large in listOf(true, false)) {
             assertFalse(WideNavigationPolicy.canPop(large, null))

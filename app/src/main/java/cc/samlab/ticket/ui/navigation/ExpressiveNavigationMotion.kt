@@ -120,7 +120,10 @@ internal class ExpressiveNavigationMotion(
 
     private fun previousBackEntry(largeScreen: Boolean): NavBackStackEntry? =
         nav.previousBackStackEntry?.takeIf {
-            WideNavigationPolicy.canPop(largeScreen, ExpressiveRoutes.location(it))
+            WideNavigationPolicy.canPop(
+                largeScreen, ExpressiveRoutes.location(it),
+                nav.currentBackStackEntry?.let(ExpressiveRoutes::location),
+            )
         }
 
     fun startBack(largeScreen: Boolean) {

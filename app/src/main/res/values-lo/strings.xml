@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">ແຫຼ່ງຂໍ້ມູນ</string>
     <string name="vehicle_load_more">ໂຫຼດເພີ່ມ</string>
     <string name="vehicle_query_source_rules">Li Hugang ແມ່ນແຫຼ່ງຂໍ້ມູນເລີ່ມຕົ້ນ. ຄົ້ນຫາດ້ວຍເລກຂະບວນລົດໄຟ (G1) ຫຼືເລກຊຸດລົດໄຟເຕັມ (CR400AF-C-2214). ຜົນການຄົ້ນຫາສະແດງບັນທຶກການໃຊ້ງານຫຼ້າສຸດ. ຊຸດລົດໄຟທີ່ພ່ວງກັນສະແດງຢູ່ໃຕ້ວັນທີດຽວກັນ.\n\nຖ້າຈະຄົ້ນຫາດ້ວຍຕົວເລກທ້າຍ (2214) ຫຼືບາງສ່ວນຂອງຊື່ຮຸ່ນ (BF5), ໃຫ້ເລືອກ rail.re.\n\nຖ້າມີປຸ່ມໂຫຼດເພີ່ມຢູ່ລຸ່ມຜົນການຄົ້ນຫາ ໃຫ້ແຕະເພື່ອເບິ່ງບັນທຶກເກົ່າກວ່າ.</string>
+    <string name="guide_title">ຄູ່ມືເລີ່ມຕົ້ນ</string>
+    <string name="guide_search">ຄົ້ນຫາເລກລົດໄຟ ເຊັ່ນ G1 ຫຼື ຊື່ສະຖານີຢູ່ໜ້າຫຼັກ</string>
+    <string name="guide_sale">ຕັ້ງເຕືອນເວລາເປີດຂາຍ. ແຕະຊັ້ນທີ່ມີລາຄາເພື່ອສະຫຼັບລາຄາ ແລະ ບ່ອນຫວ່າງ</string>
+    <string name="guide_ticket">ສ້າງ ແລະ ບັນທຶກປີ້ ແລ້ວເບິ່ງປະຫວັດ ແລະ ສະຖິຕິການເດີນທາງ</string>
+    <string name="guide_more">ອ່ານບັນທຶກເດີນທາງ ສຳຮອງຂໍ້ມູນໃນການຕັ້ງຄ່າ ຫຼື ເບິ່ງຄູ່ມືອີກໃນພາກຊ່ວຍເຫຼືອ</string>
+    <string name="guide_fan">ຖ້າມັກລົດໄຟ ໃຫ້ເປີດສະວິດລຸ່ມນີ້ເພື່ອໃຊ້ຟັງຊັນຂັ້ນສູງ</string>
+    <string name="guide_more_settings">ການຕັ້ງຄ່າເພີ່ມເຕີມ</string>
 </resources>

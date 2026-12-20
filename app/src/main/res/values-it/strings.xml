@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Fonte</string>
     <string name="vehicle_load_more">Carica altro</string>
     <string name="vehicle_query_source_rules">Li Hugang è la fonte predefinita. Cerca per numero del treno (G1) o numero completo del convoglio (CR400AF-C-2214). I risultati mostrano le assegnazioni recenti. I convogli accoppiati sono mostrati sotto la stessa data.\n\nPer cercare con le cifre finali del numero del convoglio (2214) o con parte del modello (BF5), scegli rail.re.\n\nSe in fondo ai risultati compare Carica altro, tocca il pulsante per vedere i record precedenti.</string>
+    <string name="guide_title">Guida rapida</string>
+    <string name="guide_search">Cerca un treno (ad esempio G1) o una stazione nella schermata iniziale.</string>
+    <string name="guide_sale">Imposta un promemoria di inizio vendita. Tocca una classe con tariffa per alternare prezzo e posti liberi.</string>
+    <string name="guide_ticket">Crea e salva un biglietto, poi consulta la cronologia e le statistiche di viaggio.</string>
+    <string name="guide_more">Leggi i diari di viaggio, fai un backup nelle impostazioni o riapri la guida dalla sezione di aiuto.</string>
+    <string name="guide_fan">Ami i treni? Attiva gli strumenti qui sotto per scoprire le funzioni avanzate.</string>
+    <string name="guide_more_settings">Altre impostazioni</string>
 </resources>

@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">منبع</string>
     <string name="vehicle_load_more">بارگیری بیشتر</string>
     <string name="vehicle_query_source_rules">Li Hugang منبع پیش‌فرض است. با شماره قطار (G1) یا شماره کامل قطارِ چندواحدی (CR400AF-C-2214) جست‌وجو کنید. نتایج تخصیص‌های اخیر را نشان می‌دهند. واحدهای متصل زیر یک تاریخ نمایش داده می‌شوند.\n\nبرای جست‌وجو با ارقام پایانی شماره واحد (2214) یا بخشی از مدل (BF5)، rail.re را انتخاب کنید.\n\nاگر گزینهٔ بارگیری بیشتر در پایین نتایج نمایش داده شد، برای دیدن سوابق قدیمی‌تر روی آن بزنید.</string>
+    <string name="guide_title">راهنمای سریع</string>
+    <string name="guide_search">در صفحه اصلی شماره قطار مانند G1 یا نام ایستگاه را جستجو کنید.</string>
+    <string name="guide_sale">برای آغاز فروش یادآور بگذارید. برای تغییر بین قیمت و ظرفیت روی رده دارای قیمت بزنید.</string>
+    <string name="guide_ticket">بلیتی بسازید و ذخیره کنید، سپس سابقه و آمار سفر را ببینید.</string>
+    <string name="guide_more">سفرنامه بخوانید، در تنظیمات نسخه پشتیبان بگیرید یا از راهنما دوباره این آموزش را ببینید.</string>
+    <string name="guide_fan">به قطار علاقه دارید؟ برای کشف امکانات پیشرفته، گزینه زیر را روشن کنید.</string>
+    <string name="guide_more_settings">تنظیمات بیشتر</string>
 </resources>

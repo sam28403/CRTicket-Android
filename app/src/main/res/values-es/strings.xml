@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Fuente</string>
     <string name="vehicle_load_more">Cargar más</string>
     <string name="vehicle_query_source_rules">Li Hugang es la fuente predeterminada. Busca por número de tren (G1) o número completo de la unidad (CR400AF-C-2214). Se muestran las asignaciones recientes. Las unidades acopladas aparecen en la misma fecha.\n\nPara buscar por las últimas cifras de la unidad (2214) o por parte del modelo (BF5), elige rail.re.\n\nSi aparece Cargar más al final de los resultados, toca el botón para ver registros anteriores.</string>
+    <string name="guide_title">Guía rápida</string>
+    <string name="guide_search">Busca un tren (por ejemplo G1) o una estación en la pantalla de inicio.</string>
+    <string name="guide_sale">Programa un aviso de inicio de venta. Toca una clase con tarifa para alternar entre precio y plazas disponibles.</string>
+    <string name="guide_ticket">Crea y guarda un billete. Consulta el historial y tus estadísticas de viaje.</string>
+    <string name="guide_more">Lee relatos de viaje, haz copias en los ajustes o repite la guía desde la ayuda.</string>
+    <string name="guide_fan">¿Te apasionan los trenes? Activa las herramientas de abajo para explorar funciones avanzadas.</string>
+    <string name="guide_more_settings">Más ajustes</string>
 </resources>

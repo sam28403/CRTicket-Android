@@ -39,6 +39,7 @@ internal object WideNavigationPolicy {
         }
     }
 
-    fun canPop(largeScreen: Boolean, previous: String?): Boolean =
-        previous != null && (!largeScreen || previous != "/home")
+    // The home invitation opens a child directly, even in the persistent menu.
+    fun canPop(largeScreen: Boolean, previous: String?, current: String? = null): Boolean =
+        previous != null && (!largeScreen || previous != "/home" || current == "/help/guide")
 }

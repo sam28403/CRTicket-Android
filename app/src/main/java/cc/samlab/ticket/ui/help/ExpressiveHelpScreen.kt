@@ -57,9 +57,13 @@ internal fun ExpressiveHelpScreen(
                     SettingsPanel(rememberScrollState(), "help-content", embedded) {
                         if (topic == null) {
                             SettingsGroup(stringResource(R.string.home_help_description), first = true) {
+                                SettingsRow(
+                                    stringResource(R.string.guide_title), "", 0, helpTopics.size + 1, true,
+                                    onClick = { onNavigate("/help/guide") },
+                                )
                                 helpTopics.forEachIndexed { index, item ->
                                     SettingsRow(
-                                        stringResource(item.title), "", index, helpTopics.size, true,
+                                        stringResource(item.title), "", index + 1, helpTopics.size + 1, true,
                                         onClick = { onNavigate(item.route) },
                                     )
                                 }

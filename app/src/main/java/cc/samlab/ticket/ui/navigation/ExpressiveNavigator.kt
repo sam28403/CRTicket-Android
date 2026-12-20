@@ -109,6 +109,7 @@ internal class ExpressiveNavigator {
         WideNavigationPolicy.canPop(
             largeScreen,
             nav.previousBackStackEntry?.let(ExpressiveRoutes::location),
+            currentLocation,
         ) && nav.popBackStack()
     } ?: false
 

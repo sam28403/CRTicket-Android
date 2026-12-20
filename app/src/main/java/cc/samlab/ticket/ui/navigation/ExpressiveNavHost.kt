@@ -95,6 +95,7 @@ internal fun ExpressiveNavHost(
     val canPop = WideNavigationPolicy.canPop(
         largeScreen,
         stack.getOrNull(stack.lastIndex - 1)?.let(ExpressiveRoutes::location),
+        current?.let(ExpressiveRoutes::location),
     )
     val dispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
     val isLargeScreen by rememberUpdatedState(largeScreen)

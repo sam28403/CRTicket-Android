@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">データソース</string>
     <string name="vehicle_load_more">さらに読み込む</string>
     <string name="vehicle_query_source_rules">初期設定は Li Hugang です。列車番号（G1）または完全な編成番号（CR400AF-C-2214）で検索できます。最近の運用記録が表示され、併結された編成は同じ日付の下に並びます。\n\n編成番号の末尾（2214）や形式名の一部（BF5）で検索する場合は rail.re を選んでください。\n\n検索結果の末尾に「さらに読み込む」が表示されたら、タップして過去の記録を表示できます。</string>
+    <string name="guide_title">はじめての方へ</string>
+    <string name="guide_search">ホームの検索欄に列車番号（例 G1）や駅名を入力します。</string>
+    <string name="guide_sale">発売時刻を確認して通知を設定できます。運賃のある座席種別をタップすると、空席数と運賃が切り替わります。</string>
+    <string name="guide_ticket">きっぷを作成して保存し、履歴や旅行統計を確認しましょう。</string>
+    <string name="guide_more">旅行記を読めます。設定でバックアップし、ヘルプでガイドを再表示できます。</string>
+    <string name="guide_fan">鉄道ファンの方は、下のスイッチをオンにして専門機能をお試しください。</string>
+    <string name="guide_more_settings">その他の設定</string>
 </resources>

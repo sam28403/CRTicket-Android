@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Kaynak</string>
     <string name="vehicle_load_more">Daha fazla yükle</string>
     <string name="vehicle_query_source_rules">Varsayılan kaynak Li Hugang. Tren numarasını (G1) veya tren setinin tam numarasını (CR400AF-C-2214) kullanarak arayın. Sonuçlarda yakın tarihli görevlendirmeler gösterilir. Birbirine bağlanan setler aynı tarih altında görünür.\n\nSet numarasının son rakamlarıyla (2214) veya model adının bir bölümüyle (BF5) aramak için rail.re seçeneğini kullanın.\n\nSonuçların altında Daha fazla yükle düğmesi görünüyorsa önceki kayıtları görmek için düğmeye dokunun.</string>
+    <string name="guide_title">Hızlı tur</string>
+    <string name="guide_search">Ana ekranda tren numarası (ör. G1) veya istasyon adı arayın.</string>
+    <string name="guide_sale">Satış başlangıcı için hatırlatıcı ayarlayın. Fiyat ve boş yer arasında geçiş için ücretli sınıfa dokunun.</string>
+    <string name="guide_ticket">Bilet oluşturup kaydedin, ardından geçmişi ve seyahat istatistiklerini inceleyin.</string>
+    <string name="guide_more">Gezi yazılarını okuyun. Ayarlarda yedek alın veya yardım bölümünde turu tekrarlayın.</string>
+    <string name="guide_fan">Tren tutkunu musunuz? Gelişmiş özellikleri keşfetmek için aşağıdaki anahtarı açın.</string>
+    <string name="guide_more_settings">Diğer ayarlar</string>
 </resources>

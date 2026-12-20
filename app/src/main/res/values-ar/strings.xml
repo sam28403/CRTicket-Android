@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">المصدر</string>
     <string name="vehicle_load_more">تحميل المزيد</string>
     <string name="vehicle_query_source_rules">Li Hugang هو المصدر الافتراضي. ابحث برقم القطار (G1) أو برقم مجموعة القطار الكامل (CR400AF-C-2214). تعرض النتائج أحدث التعيينات، وتظهر مجموعات القطارات المقترنة تحت التاريخ نفسه.\n\nللبحث بالجزء الرقمي من رقم المجموعة (2214) أو بجزء من الطراز (BF5)، اختر rail.re.\n\nإذا ظهر خيار تحميل المزيد أسفل النتائج، فاضغط عليه لعرض السجلات الأقدم.</string>
+    <string name="guide_title">جولة سريعة</string>
+    <string name="guide_search">ابحث في الصفحة الرئيسية برقم القطار مثل G1 أو باسم المحطة.</string>
+    <string name="guide_sale">اضبط تنبيهاً لبدء البيع. اضغط على فئة لها سعر للتبديل بين السعر والمقاعد المتاحة.</string>
+    <string name="guide_ticket">أنشئ تذكرة واحفظها ثم راجع السجل وإحصاءات الرحلات.</string>
+    <string name="guide_more">اقرأ قصص السفر وانسخ بياناتك احتياطياً في الإعدادات أو أعد الجولة من المساعدة.</string>
+    <string name="guide_fan">هل تحب القطارات؟ فعّل الأدوات أدناه لاستكشاف الميزات المتقدمة.</string>
+    <string name="guide_more_settings">المزيد من الإعدادات</string>
 </resources>

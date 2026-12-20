@@ -31,7 +31,7 @@ class ExpressiveHomeHost(private val activity: ComponentActivity) {
     val route: String
         get() = when (val path = ExpressiveRoutes.path(location)) {
             "/railfan/quiz/report" -> "/railfan/quiz"
-            "/help/tickets", "/help/query",
+            "/help/guide", "/help/tickets", "/help/query",
             "/help/backup", "/help/arrival", "/help/monitor",
             "/help/sale", "/help/speed", "/help/vehicle",
             "/help/general", "/help/lines", "/help/quiz" -> "/help"

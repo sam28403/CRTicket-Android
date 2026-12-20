@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Datenquelle</string>
     <string name="vehicle_load_more">Mehr laden</string>
     <string name="vehicle_query_source_rules">Li Hugang ist voreingestellt. Suchen Sie nach Zugnummer (G1) oder vollständiger Triebzugnummer (CR400AF-C-2214). Die Ergebnisse zeigen aktuelle Einsätze. Gekuppelte Triebzüge erscheinen unter demselben Datum.\n\nFür die Endziffern der Triebzugnummer (2214) oder einen Teil der Modellbezeichnung (BF5) wählen Sie rail.re.\n\nWenn unten in der Ergebnisliste „Mehr laden“ angezeigt wird, tippen Sie darauf, um ältere Einträge zu sehen.</string>
+    <string name="guide_title">Kurzanleitung</string>
+    <string name="guide_search">Gib auf der Startseite eine Zugnummer wie G1 oder einen Bahnhof ein.</string>
+    <string name="guide_sale">Stelle eine Erinnerung zum Verkaufsstart ein. Tippe auf eine Klasse mit Preis, um zwischen Preis und freien Plätzen zu wechseln.</string>
+    <string name="guide_ticket">Erstelle und speichere ein Ticket. Sieh dir Verlauf und Reisestatistik an.</string>
+    <string name="guide_more">Lies Reiseberichte, sichere Daten in den Einstellungen oder starte die Tour in der Hilfe erneut.</string>
+    <string name="guide_fan">Bahnfan? Schalte unten die Werkzeuge für Eisenbahnfans ein, um weitere Funktionen zu entdecken.</string>
+    <string name="guide_more_settings">Weitere Einstellungen</string>
 </resources>

@@ -1,5 +1,13 @@
 # CRTicket Android
 
+[![Web / PC Release](https://img.shields.io/github/v/release/sam28403/CRTicket?style=flat-square&label=Web%20%2F%20PC)](https://github.com/sam28403/CRTicket/releases/latest)
+[![Android Release](https://img.shields.io/github/v/release/sam28403/CRTicket-Android?style=flat-square&label=Android)](https://github.com/sam28403/CRTicket-Android/releases/latest)
+
+[![Web Deploy](https://img.shields.io/github/actions/workflow/status/sam28403/CRTicket/deploy-to-pages-repo.yml?branch=main&style=flat-square&label=Web%20Deploy)](https://github.com/sam28403/CRTicket/actions/workflows/deploy-to-pages-repo.yml)
+[![PC CI](https://img.shields.io/github/actions/workflow/status/sam28403/CRTicket/desktop.yml?branch=main&style=flat-square&label=PC%20CI)](https://github.com/sam28403/CRTicket/actions/workflows/desktop.yml)
+[![Android CI](https://img.shields.io/github/actions/workflow/status/sam28403/CRTicket-Android/ci.yml?branch=master&style=flat-square&label=Android%20CI)](https://github.com/sam28403/CRTicket-Android/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/sam28403/CRTicket-Android/release.yml?style=flat-square&label=Release)](https://github.com/sam28403/CRTicket-Android/actions/workflows/release.yml)
+
 CRTicket 是独立运行的 Android 车票工具，提供车票制作、历史记录、铁路查询、
 余票监控、列车追踪和到站检测。网络请求、数据解析与本机数据管理均在设备内完成，
 无需部署电脑后端或配置端口映射。
@@ -27,6 +35,10 @@ CRTicket 是独立运行的 Android 车票工具，提供车票制作、历史�
 首页的“帮助”位于“设置”和“关于”之间，按功能展示常见问题、解决方法和使用规则。
 页面结构和内容维护方式见 [帮助中心](docs/help.md)。
 功能专题、开发说明和设备验证记录见 [项目文档](docs/README.md)。
+
+## 新手引导
+
+首次使用时，跳过备份导入后，点击首页“新手引导”卡片即可开始，点击卡片右上角的“×”可关闭邀请。引导中的功能入口可以直接打开对应页面。中途返回后，点击首页卡片或“帮助 → 新手引导”可从上次的步骤继续。跳过、完成或关闭卡片会清除进度。最后一步可以直接开关“车迷工具”，也可点击“更多设置”进入设置页。
 
 ## 备份与恢复
 

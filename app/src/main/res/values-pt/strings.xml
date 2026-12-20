@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Fonte</string>
     <string name="vehicle_load_more">Carregar mais</string>
     <string name="vehicle_query_source_rules">Li Hugang é a fonte predefinida. Pesquise pelo número do trem (G1) ou pelo número completo da composição (CR400AF-C-2214). Os resultados mostram as atribuições recentes. As composições acopladas aparecem na mesma data.\n\nPara pesquisar pelos algarismos finais do número da composição (2214) ou por parte do modelo (BF5), escolha rail.re.\n\nSe o botão Carregar mais aparecer no fim dos resultados, toque nele para ver registros anteriores.</string>
+    <string name="guide_title">Guia rápido</string>
+    <string name="guide_search">Pesquise um trem (como G1) ou uma estação na tela inicial.</string>
+    <string name="guide_sale">Defina um lembrete de início das vendas. Toque em uma classe com tarifa para alternar entre preço e vagas.</string>
+    <string name="guide_ticket">Crie e salve uma passagem, depois confira o histórico e as estatísticas de viagem.</string>
+    <string name="guide_more">Leia relatos de viagem, faça backup nas configurações ou reveja o guia na ajuda.</string>
+    <string name="guide_fan">Gosta de trens? Ative as ferramentas abaixo para explorar recursos avançados.</string>
+    <string name="guide_more_settings">Mais configurações</string>
 </resources>

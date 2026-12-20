@@ -71,7 +71,10 @@ class WelcomeActivity : AppCompatActivity() {
     }
 
     private fun completeWelcome(backup: Uri? = null) {
-        WelcomeState.complete(this)
+        WelcomeState.complete(
+            this,
+            offerGuide = backup == null && !cc.samlab.ticket.ui.railfan.RailfanPreferences.enabled(this),
+        )
         startActivity(Intent(this, MainActivity::class.java).apply {
             intent.extras?.let { putExtras(it) }
             backup?.let {

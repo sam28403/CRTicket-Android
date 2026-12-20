@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Sumber</string>
     <string name="vehicle_load_more">Muat lagi</string>
     <string name="vehicle_query_source_rules">Li Hugang adalah sumber bawaan. Cari dengan nomor kereta (G1) atau nomor rangkaian lengkap (CR400AF-C-2214). Hasil menampilkan penugasan terbaru. Rangkaian yang digandeng ditampilkan pada tanggal yang sama.\n\nUntuk mencari dengan angka akhir nomor rangkaian (2214) atau bagian dari model (BF5), pilih rail.re.\n\nJika tombol Muat lagi muncul di bagian bawah hasil, ketuk untuk melihat catatan sebelumnya.</string>
+    <string name="guide_title">Panduan singkat</string>
+    <string name="guide_search">Cari nomor kereta (misalnya G1) atau nama stasiun di beranda.</string>
+    <string name="guide_sale">Atur pengingat awal penjualan. Ketuk kelas bertarif untuk beralih antara harga dan kursi tersedia.</string>
+    <string name="guide_ticket">Buat dan simpan tiket, lalu lihat riwayat dan statistik perjalanan.</string>
+    <string name="guide_more">Baca catatan perjalanan, cadangkan data di pengaturan atau ulangi panduan di bantuan.</string>
+    <string name="guide_fan">Penggemar kereta? Aktifkan alat di bawah untuk menjelajahi fitur lanjutan.</string>
+    <string name="guide_more_settings">Setelan lainnya</string>
 </resources>

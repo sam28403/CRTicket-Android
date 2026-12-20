@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">查詢來源</string>
     <string name="vehicle_load_more">載入更多</string>
     <string name="vehicle_query_source_rules">預設使用 Li Hugang，可按車次（G1）或完整車組編號（CR400AF-C-2214）查詢。結果顯示近期運用記錄，重聯車組在同一日期下顯示。\n\n如要按車組編號末尾數字（2214）或車型名稱的部分字元（BF5）搜尋，請選擇 rail.re。\n\n結果底部如有「載入更多」，可點按查看較早的記錄。</string>
+    <string name="guide_title">新手導覽</string>
+    <string name="guide_search">在主頁搜尋欄輸入車次（如 G1）或站名，查看停站時間或車站到發資訊。</string>
+    <string name="guide_sale">查到開售時間後，按鐘形圖示設定提醒。在餘票監控中，輕按有票價的席別即可切換餘票和票價。</string>
+    <string name="guide_ticket">產生並儲存車票後，可在歷史記錄中查看，並從統計資料回顧旅程。</string>
+    <string name="guide_more">在這裏閱讀鐵路遊記。你也可以在設定中備份資料，或在說明中重看導覽。</string>
+    <string name="guide_fan">如果你是鐵路愛好者，可以開啟下方的車迷工具，探索更多專業功能。</string>
+    <string name="guide_more_settings">更多設定</string>
 </resources>

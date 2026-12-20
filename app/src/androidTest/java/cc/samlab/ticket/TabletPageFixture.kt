@@ -16,12 +16,13 @@ import java.util.concurrent.TimeUnit
 internal class TabletPageFixture(
     private val compose: ComposeTestRule,
     dismissWebViewWarning: Boolean = false,
+    private val offerGuide: Boolean = false,
 ) {
     val instrumentation = InstrumentationRegistry.getInstrumentation()
     val activity = launch()
 
     private fun launch(): MainActivity {
-        cc.samlab.ticket.ui.welcome.WelcomeState.complete(instrumentation.targetContext)
+        cc.samlab.ticket.ui.welcome.WelcomeState.complete(instrumentation.targetContext, offerGuide)
         shell("input keyevent KEYCODE_WAKEUP")
         shell("wm dismiss-keyguard")
         return instrumentation.startActivitySync(

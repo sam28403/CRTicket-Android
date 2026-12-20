@@ -145,6 +145,7 @@ internal class ExpressivePageContent(
                 ExpressiveGeneratorScreen(generator, dark, pureBlack, onBack, true, active)
             }
                 else ExpressiveHomeScreen(dark, active, onNavigate, pureBlack, navigation)
+            "/help/guide" -> cc.samlab.ticket.ui.help.GettingStartedScreen(onBack, onNavigate)
             "/help", "/help/tickets", "/help/query",
             "/help/backup", "/help/arrival", "/help/monitor",
             "/help/sale", "/help/speed", "/help/vehicle",

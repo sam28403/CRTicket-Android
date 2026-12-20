@@ -929,4 +929,11 @@
     <string name="vehicle_query_source">Source</string>
     <string name="vehicle_load_more">Load more</string>
     <string name="vehicle_query_source_rules">Li Hugang is the default. Search by train number (G1) or full trainset number (CR400AF-C-2214). Results show recent assignments. Coupled trainsets appear under the same date.\n\nFor a numeric trainset suffix (2214) or a model fragment (BF5), choose rail.re.\n\nWhen available, tap Load more at the bottom of the results to see earlier records.</string>
+    <string name="guide_title">Quick tour</string>
+    <string name="guide_search">Enter a train number such as G1 or a station name in the home search bar.</string>
+    <string name="guide_sale">Check when tickets go on sale and set a reminder. Tap a seat type with a fare to switch between price and availability.</string>
+    <string name="guide_ticket">Create and save a ticket, then find it in your history and explore your travel stats.</string>
+    <string name="guide_more">Read travel stories. Open Settings to back up your data or Help to replay this tour.</string>
+    <string name="guide_fan">If you love trains, turn on railfan tools below to explore advanced features.</string>
+    <string name="guide_more_settings">More settings</string>
 </resources>

@@ -39,8 +39,14 @@ internal object WelcomeState {
             .apply()
     }
 
-    fun complete(context: Context) {
-        context.getSharedPreferences("welcome", Context.MODE_PRIVATE).edit()
+    const val GUIDE_PENDING = "guidePending"
+
+    fun complete(context: Context, offerGuide: Boolean = false) {
+        val prefs = context.getSharedPreferences("welcome", Context.MODE_PRIVATE)
+        prefs.edit()
+            .apply {
+                if (!prefs.contains("terms") && offerGuide) putBoolean(GUIDE_PENDING, true)
+            }
             .remove("permissionTask")
             .remove("permissionScroll")
             .putInt("terms", TERMS_VERSION)

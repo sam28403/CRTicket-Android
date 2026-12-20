@@ -922,4 +922,11 @@
     <string name="vehicle_query_source">Nguồn dữ liệu</string>
     <string name="vehicle_load_more">Tải thêm</string>
     <string name="vehicle_query_source_rules">Li Hugang là nguồn mặc định. Tìm theo số hiệu tàu (G1) hoặc số hiệu đầy đủ của đoàn tàu (CR400AF-C-2214). Kết quả hiển thị các lượt vận hành gần đây. Các đoàn tàu ghép nối được hiển thị dưới cùng một ngày.\n\nĐể tìm theo các chữ số cuối của số hiệu đoàn tàu (2214) hoặc một phần tên mẫu (BF5), hãy chọn rail.re.\n\nNếu có nút Tải thêm ở cuối danh sách kết quả, hãy chạm để xem các bản ghi cũ hơn.</string>
+    <string name="guide_title">Hướng dẫn nhanh</string>
+    <string name="guide_search">Tìm số hiệu tàu (ví dụ G1) hoặc tên ga trên trang chủ.</string>
+    <string name="guide_sale">Đặt lời nhắc mở bán. Chạm vào hạng ghế có giá để chuyển giữa giá vé và số chỗ còn lại.</string>
+    <string name="guide_ticket">Tạo và lưu vé rồi xem lịch sử và thống kê chuyến đi.</string>
+    <string name="guide_more">Đọc ký sự, sao lưu dữ liệu trong cài đặt hoặc xem lại hướng dẫn trong trợ giúp.</string>
+    <string name="guide_fan">Bạn yêu đường sắt? Bật công cụ bên dưới để khám phá các tính năng nâng cao.</string>
+    <string name="guide_more_settings">Cài đặt khác</string>
 </resources>
