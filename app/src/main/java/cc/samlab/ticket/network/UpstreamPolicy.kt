@@ -39,7 +39,7 @@ object UpstreamPolicy {
             "raw.githubusercontent.com" -> url.isHttps && url.port == 443 &&
                 url.query == null && timetablePath.matches(url.encodedPath)
             "down.lltskb.com" -> url.scheme == "http" && url.port == 80 &&
-                url.encodedPath in setOf("/android.ver", "/an.db")
+                url.encodedPath == "/an.db"
             "223.107.87.50" -> url.scheme == "http" && url.port == 8011 &&
                 url.encodedPath == "/an.db"
             else -> false

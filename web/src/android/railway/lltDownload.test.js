@@ -7,34 +7,26 @@ import { stationArchive } from './fixtures/stationArchive.js'
 const emptyStore = { readArchive: async () => null, writeArchive: async () => {} }
 const archive = (version = '20261004') => stationArchive({ version })
 
-test('联网校验遇到旧清单不降级，满七天后跳过清单并持久化下载时间', async context => {
-    const day = 86400000
+test('后台校验和七天后的查询直接核对文件，304 不重写缓存或反复请求', async context => {
     let now = Date.now()
     context.mock.method(Date, 'now', () => now)
-    let saved = { bytes: archive(), checkedAt: now }
-    const store = {
-        readArchive: async () => saved,
-        writeArchive: async value => { saved = value },
-    }
-    const urls = []
-    const fetchImpl = async url => {
-        urls.push(url)
-        return new Response(url.endsWith('android.ver')
-            ? '{"version":{"data":"20261003"}}' : archive('20261011'))
-    }
-    const load = createLltLoader(fetchImpl, store)
-    now += 6 * day
-    assert.equal((await load()).version, '20261004')
-    assert.equal(urls.length, 0)
-    assert.equal((await load.fresh()).version, '20261004')
-    now += day
-    await load()
-    assert.equal((await load.fresh()).version, '20261011')
-    assert.deepEqual(urls, ['http://down.lltskb.com/android.ver', 'http://down.lltskb.com/an.db'])
-    assert.equal(saved.downloadedAt, now)
-    const restart = createLltLoader(fetchImpl, store)
-    assert.equal((await restart()).version, '20261011')
-    assert.equal(urls.length, 2)
+    const url = 'http://down.lltskb.com/an.db'
+    const validator = { url, etag: '"cached"' }
+    const saved = { bytes: archive(), checkedAt: now, validator }
+    const calls = []
+    const load = createLltLoader(async (address, options) => {
+        calls.push([address, options.headers?.['If-None-Match']])
+        return new Response(null, { status: 304 })
+    }, { readArchive: async () => saved })
+    const current = await load()
+    assert.equal(calls.length, 0)
+    assert.equal(await load.fresh(), current)
+    now += 7 * 86400000
+    assert.equal(await load(), current)
+    await delay(0)
+    assert.equal(await load(), current)
+    assert.deepEqual(calls, [[url, validator.etag], [url, validator.etag]])
+    assert.equal(load.revision, 0)
 })
 
 test('官方包滞后或损坏时只下载仓库最新日期的数据库，校验包内版本后才替换缓存', async () => {
@@ -43,7 +35,6 @@ test('官方包滞后或损坏时只下载仓库最新日期的数据库，校�
     const urls = []
     const load = createLltLoader(async url => {
         urls.push(url)
-        if (url.endsWith('android.ver')) return Response.json({ version: { data: '20261006' } })
         if (url.startsWith('http://down.')) return new Response(archive('20261003'))
         if (url.startsWith('http:')) return new Response('broken')
         if (url.startsWith('https://api.')) return Response.json([
@@ -66,16 +57,15 @@ test('官方包滞后或损坏时只下载仓库最新日期的数据库，校�
     assert.equal(load.revision, 1)
 })
 
-test('损坏清单先尝试备用地址，再用官方主包', async () => {
+test('缺少文件标识时先尝试官方主包，再用备用地址', async () => {
     const urls = []
     const load = createLltLoader(async url => {
         urls.push(url)
-        if (url.endsWith('android.ver')) return new Response('invalid')
-        if (url.includes('8011')) throw new Error('offline')
+        if (url.startsWith('http://down.')) throw new Error('offline')
         return new Response(archive())
     }, emptyStore)
     assert.equal((await load()).version, '20261004')
-    assert.deepEqual(urls.slice(1), ['http://223.107.87.50:8011/an.db', 'http://down.lltskb.com/an.db'])
+    assert.deepEqual(urls, ['http://down.lltskb.com/an.db', 'http://223.107.87.50:8011/an.db'])
 })
 
 test('手动刷新跳过清单直接下载，七天后更新失败保留缓存并立即允许重试', async context => {
@@ -87,7 +77,6 @@ test('手动刷新跳过清单直接下载，七天后更新失败保留缓存�
     const load = createLltLoader(async url => {
         urls.push(url)
         if (!online) throw new Error('offline')
-        if (url.endsWith('android.ver')) return Response.json({ version: { data: '20261005' } })
         return new Response(archive('20261006'))
     }, {
         readArchive: async () => saved,
@@ -106,18 +95,15 @@ test('手动刷新跳过清单直接下载，七天后更新失败保留缓存�
     assert.equal(saved.downloadedAt, now)
 })
 
-test('下拉刷新遇到进行中的版本检查仍会下载，同版本并发刷新只写入一次', async () => {
-    const manifest = Promise.withResolvers()
+test('下拉刷新与后台检查共用一次下载和写入', async () => {
+    const response = Promise.withResolvers()
     const started = Promise.withResolvers()
     const urls = []
     let writes = 0
     const load = createLltLoader(async url => {
         urls.push(url)
-        if (url.endsWith('android.ver')) {
-            started.resolve()
-            return manifest.promise
-        }
-        return new Response(archive())
+        started.resolve()
+        return response.promise
     }, {
         readArchive: async () => ({ bytes: archive(), checkedAt: Date.now() }),
         writeArchive: async () => { writes++ },
@@ -127,11 +113,11 @@ test('下拉刷新遇到进行中的版本检查仍会下载，同版本并发�
     const first = load.refresh()
     const second = load.refresh()
     await delay(0)
-    manifest.resolve(Response.json({ version: { data: '20261004' } }))
+    response.resolve(new Response(archive()))
     await checking
     assert.equal(await first, await second)
     assert.equal(writes, 1)
-    assert.deepEqual(urls, ['http://down.lltskb.com/android.ver', 'http://down.lltskb.com/an.db'])
+    assert.deepEqual(urls, ['http://down.lltskb.com/an.db'])
 })
 
 test('手动刷新为备用源保留完整下载时间', async () => {

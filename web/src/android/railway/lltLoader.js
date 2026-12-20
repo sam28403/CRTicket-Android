@@ -5,7 +5,7 @@ import { readEffectiveArchive, writeArchive, clearArchive } from './archiveStore
 import supplement from './llt-offline.json' with { type: 'json' }
 import { downloadLltDatabase } from './lltDownload.js'
 
-const forceDownloadInterval = 7 * 24 * 60 * 60 * 1000
+const checkInterval = 7 * 24 * 60 * 60 * 1000
 
 function addSupplement(database) {
     for (const item of supplement.trains) {
@@ -49,7 +49,6 @@ export function createLltLoader(
     let cached
     let imported = false
     let checkedAt = 0
-    let downloadedAt = 0
     let validator
     let initialization
     let pending
@@ -61,37 +60,34 @@ export function createLltLoader(
     Object.defineProperty(load, 'revision', { get: () => revision })
     Object.defineProperty(load, 'usingImported', { get: () => imported })
 
-    async function refresh(forceDownload, manual) {
+    async function refresh() {
         if (!autoUpdate()) return cached
         refreshController = new AbortController()
         const { signal } = refreshController
         const next = await downloadLltDatabase(
             fetchImpl, decodeArchive, imported ? undefined : cached?.version,
             {
-                forceDownload, manual, cancel: signal,
-                validator: manual && cached && !imported ? validator : undefined,
+                cancel: signal,
+                validator: cached && !imported ? validator : undefined,
             },
         )
         signal.throwIfAborted()
         if (!autoUpdate()) return cached
         checkedAt = Date.now()
-        if (!next) return null
         if (next.unchanged) return cached
         validator = next.validator
         cached = addSupplement(next.database)
         imported = false
-        downloadedAt = checkedAt
         revision++
         publish(cached)
         await store.writeArchive({
-            bytes: next.bytes, checkedAt, downloadedAt, validator, version: cached.version,
+            bytes: next.bytes, checkedAt, downloadedAt: checkedAt, validator, version: cached.version,
         }).catch(() => {})
         return cached
     }
 
     async function load(mode = 'cached') {
-        const manual = mode === 'download'
-        const fresh = manual || mode === 'check'
+        const fresh = mode === 'check'
         await clearing
         if (importing) await Promise.allSettled([importing])
         const currentGeneration = generation
@@ -103,9 +99,7 @@ export function createLltLoader(
                         cached = await decodeArchive(new Uint8Array(saved.bytes))
                         imported = saved.imported === true
                         if (!imported) addSupplement(cached)
-                        checkedAt = saved.checkedAt || 0
-                        // Older archives only persisted checkedAt on successful downloads.
-                        downloadedAt = saved.downloadedAt ?? checkedAt
+                        checkedAt = saved.checkedAt || saved.downloadedAt || 0
                         validator = imported ? undefined : saved.validator
                     } catch {
                         cached = null
@@ -129,30 +123,20 @@ export function createLltLoader(
             if (!cached) throw new Error('本机暂无路路通数据库')
             return cached
         }
-        const expired = !imported && downloadedAt > 0 &&
-            Date.now() - downloadedAt >= forceDownloadInterval
-        const forceDownload = manual || expired
-        if (!fresh && cached && !imported && !forceDownload &&
-            (downloadedAt || Date.now() - checkedAt < 3600000)) return cached
-        if (pending && manual) {
-            // Join an active download, but a manifest-only check cannot satisfy a pull refresh.
-            const downloaded = await pending
-            if (currentGeneration !== generation) throw new DOMException('Cache cleared', 'AbortError')
-            if (downloaded) return downloaded
-        }
+        if (!fresh && cached && !imported && Date.now() - checkedAt < checkInterval) return cached
         if (!pending) {
-            // Failed downloads leave the seven-day deadline unchanged.
-            pending = refresh(forceDownload, manual).finally(() => { pending = null })
+            // A failed check leaves the deadline unchanged so the next query can retry.
+            pending = refresh().finally(() => { pending = null })
             if (cached) pending.catch(() => {})
         }
         // An already downloaded database is immediately available while checking updates.
         if (!fresh && cached) return cached
-        return (await pending) ?? cached
+        return pending
     }
 
     // Quiz counts require a successful online version check, never stale fallback.
     load.fresh = () => load('check')
-    load.refresh = () => load('download').catch(error => {
+    load.refresh = () => load.fresh().catch(error => {
         if (!cached || error.name === 'AbortError') throw error
         return cached
     })
@@ -175,7 +159,6 @@ export function createLltLoader(
                 imported = false
                 initialization = undefined
                 checkedAt = 0
-                downloadedAt = 0
                 validator = undefined
                 publishVersion({ version: '' })
             }
@@ -198,7 +181,6 @@ export function createLltLoader(
                 imported = true
                 revision++
                 checkedAt = 0
-                downloadedAt = 0
                 validator = undefined
                 initialization = Promise.resolve()
                 publish(next)
@@ -227,7 +209,6 @@ export function createLltLoader(
             imported = false
             published = undefined
             checkedAt = 0
-            downloadedAt = 0
             validator = undefined
             initialization = undefined
             pending = undefined

@@ -49,13 +49,8 @@ test('station API downloads only the LLT archive through the phone bridge', asyn
     requestHandler = (id, method, path) => {
         urls.push(new URL(path))
         queueMicrotask(() => {
-            if (path.endsWith('/android.ver')) window.crticketApiResult(id, {
-                status: 200, body: '{"version":{"data":"20261016"}}',
-            })
-            else {
-                window.crticketBinaryChunk(id, { chunk: Buffer.from(stationArchive()).toString('base64') })
-                window.crticketApiResult(id, { status: 200, binary: true, body: '' })
-            }
+            window.crticketBinaryChunk(id, { chunk: Buffer.from(stationArchive()).toString('base64') })
+            window.crticketApiResult(id, { status: 200, binary: true, body: '' })
         })
     }
     const { default: api } = await import('../api.js')
@@ -63,7 +58,7 @@ test('station API downloads only the LLT archive through the phone bridge', asyn
     assert.equal(data.success, true)
     assert.equal(data.source, '路路通')
     assert.equal(data.trains[0].departure, '08:00')
-    assert.deepEqual(urls.map(url => url.pathname), ['/android.ver', '/an.db'])
+    assert.deepEqual(urls.map(url => url.pathname), ['/an.db'])
     assert.ok(urls.every(url => url.host === 'down.lltskb.com'))
 })
 

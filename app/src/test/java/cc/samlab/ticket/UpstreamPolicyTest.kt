@@ -35,6 +35,7 @@ class UpstreamPolicyTest : StringResourceTest() {
             "https://kyfw.12306.cn/otn/czxx/unrelated",
             "https://kyfw.12306.cn/otn/leftTicket/../../other",
             "https://a:b@kyfw.12306.cn/otn/leftTicket/queryG",
+            "http://down.lltskb.com/android.ver",
             "http://down.lltskb.com/unrelated",
             "http://laosbustickets.com/data/laos-train-timetable.json",
             "https://laosbustickets.com/data/other.json",

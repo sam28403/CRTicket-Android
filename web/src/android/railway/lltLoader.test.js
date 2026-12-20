@@ -41,27 +41,26 @@ test('phone loader merges downloads and persists a reusable archive', async () =
     }
     const fetchImpl = async url => {
         requests++
-        return new Response(url.endsWith('android.ver')
-            ? '{"version":{"data":"20261004"}}' : archive())
+        return new Response(archive())
     }
     const load = createLltLoader(fetchImpl, store)
     const [first, second] = await Promise.all([load(), load()])
     assert.equal(first, second)
-    assert.equal(requests, 2)
+    assert.equal(requests, 1)
     assert.equal(saved.bytes instanceof Uint8Array, true)
     const offline = createLltLoader(() => assert.fail('Fresh phone cache must work without network'), store)
     assert.equal((await offline()).trains.get('G1').stops[1].mileage, 1318)
 })
 
-test('official archive fallback works when the version service cannot be reached', async () => {
+test('official archive fallback works when the primary archive cannot be reached', async () => {
     const urls = []
     const load = createLltLoader(async url => {
         urls.push(url)
-        if (url.endsWith('android.ver')) throw new Error('Offline')
+        if (url.startsWith('http://down.')) throw new Error('Offline')
         return new Response(archive())
     }, { readArchive: async () => null, writeArchive: async () => {} })
     assert.equal((await load()).version, '20261004')
-    assert.deepEqual(urls, ['http://down.lltskb.com/android.ver', 'http://223.107.87.50:8011/an.db'])
+    assert.deepEqual(urls, ['http://down.lltskb.com/an.db', 'http://223.107.87.50:8011/an.db'])
 })
 
 const emptyStore = { readArchive: async () => null, writeArchive: async () => {} }
@@ -196,7 +195,6 @@ test('an in-flight download cannot overwrite a manual import after updates are d
     const gate = new Promise(resolve => { release = resolve })
     let saved = { bytes: archive('20261003'), checkedAt: 0 }
     const load = createLltLoader(async url => {
-        if (url.endsWith('android.ver')) return new Response('{"version":{"data":"20261004"}}')
         downloading()
         await gate
         return new Response(archive())
@@ -220,19 +218,18 @@ test('failed phone downloads retry immediately and merge concurrent retry reques
     const load = createLltLoader(async url => {
         urls.push(url)
         if (failing) throw new DOMException('下载超时', 'TimeoutError')
-        return new Response(url.endsWith('android.ver')
-            ? '{"version":{"data":"20261004"}}' : archive())
+        return new Response(archive())
     }, emptyStore)
     const failures = await Promise.allSettled([load(), load()])
     assert.ok(failures.every(result => result.status === 'rejected'))
-    assert.equal(urls.length, 4)
+    assert.equal(urls.length, 3)
 
     failing = false
     const [first, second] = await Promise.all([load(), load()])
     assert.equal(first.version, '20261004')
     assert.equal(first, second)
     assert.equal(await load(), first)
-    assert.equal(urls.length, 6)
+    assert.equal(urls.length, 4)
 })
 
 function delayedArchive(signal) {
@@ -249,16 +246,9 @@ function delayedArchive(signal) {
     }))
 }
 
-test('slow phone archive body uses its own download deadline after manifest completes', async context => {
-    const timeout = AbortSignal.timeout
-    context.mock.method(AbortSignal, 'timeout', milliseconds =>
-        timeout(milliseconds === 15000 ? 20 : 2000))
+test('slow phone archive body uses the first host deadline', async () => {
     const load = createLltLoader(async (url, options) => {
-        if (url.endsWith('android.ver')) {
-            assert.equal(options.timeout, 15000)
-            return new Response('{"version":{"data":"20261004"}}')
-        }
-        assert.equal(options.timeout, 60000)
+        assert.equal(options.timeout, 30000)
         return delayedArchive(options.signal)
     }, emptyStore)
     assert.equal((await load()).version, '20261004')
@@ -271,9 +261,6 @@ test('whole phone load deadline aborts fallback body and allows the next query t
     let slow = true
     let fallbackCalls = 0
     const load = createLltLoader(async (url, options) => {
-        if (url.endsWith('android.ver')) {
-            return new Response('{"version":{"data":"20261004"}}')
-        }
         if (!slow) return new Response(archive())
         if (url.startsWith('http://down.lltskb.com')) throw new TypeError('fetch failed')
         if (url.startsWith('https:')) throw new Error('GitHub offline')
@@ -291,8 +278,7 @@ test('cleanup removes the persisted archive and forces the next query to downloa
     let requests = 0
     const load = createLltLoader(async url => {
         requests++
-        return new Response(url.endsWith('android.ver')
-            ? '{"version":{"data":"20261004"}}' : archive())
+        return new Response(archive())
     }, {
         readArchive: async () => saved,
         writeArchive: async value => { saved = value },
@@ -304,7 +290,7 @@ test('cleanup removes the persisted archive and forces the next query to downloa
     assert.equal(saved, undefined)
     const next = await load()
     assert.notEqual(next, first)
-    assert.equal(requests, 2)
+    assert.equal(requests, 1)
     assert.ok(saved.bytes.byteLength > 0)
 })
 
@@ -330,9 +316,6 @@ test('cleanup aborts a download and does not let it repopulate the archive', asy
     const downloading = new Promise(resolve => { started = resolve })
     let saved
     const load = createLltLoader(async (url, options) => {
-        if (url.endsWith('android.ver')) {
-            return new Response('{"version":{"data":"20261004"}}')
-        }
         started()
         return new Promise((resolve, reject) => {
             if (options.signal.aborted) reject(options.signal.reason)
@@ -354,8 +337,7 @@ test('quiz fresh load rejects failed online checks even with a usable cached arc
     let online = false
     const load = createLltLoader(async url => {
         if (!online) throw new Error('offline')
-        return new Response(url.endsWith('android.ver')
-            ? '{"version":{"data":"20261004"}}' : archive())
+        return new Response(archive())
     }, { readArchive: async () => ({ bytes: archive(), checkedAt: Date.now() }),
         writeArchive: async () => {} })
     assert.equal((await load()).version, '20261004')
@@ -370,8 +352,7 @@ test('resuming automatic updates replaces a manual archive even with the same ve
     const requests = []
     const load = createLltLoader(async url => {
         requests.push(url)
-        return new Response(url.endsWith('android.ver')
-            ? '{"version":{"data":"20261004"}}' : archive())
+        return new Response(archive())
     }, {
         readArchive: async () => saved,
         writeArchive: async archive => { saved = archive },
@@ -381,7 +362,7 @@ test('resuming automatic updates replaces a manual archive even with the same ve
     enabled = true
     assert.notEqual(await load.fresh(), manual)
     assert.equal(saved.imported, undefined)
-    assert.deepEqual(requests, ['http://down.lltskb.com/android.ver', 'http://down.lltskb.com/an.db'])
+    assert.deepEqual(requests, ['http://down.lltskb.com/an.db'])
 })
 
 
@@ -415,8 +396,7 @@ test('corrupt saved cache falls back to the bundle and clearing restores it', as
 })
 
 test('invalid bundle falls back to a successful online download', async () => {
-    const load = createLltLoader(async url => new Response(url.endsWith('android.ver')
-        ? '{"version":{"data":"20261004"}}' : archive()), emptyStore,
+    const load = createLltLoader(async url => new Response(archive()), emptyStore,
     async () => new Uint8Array([1]))
     assert.equal((await load()).version, '20261004')
 })
@@ -424,8 +404,7 @@ test('invalid bundle falls back to a successful online download', async () => {
 
 test('bundled snapshot is immediately available while a newer archive is persisted', async () => {
     let saved
-    const load = createLltLoader(async url => new Response(url.endsWith('android.ver')
-        ? '{"version":{"data":"20261004"}}' : archive()), {
+    const load = createLltLoader(async url => new Response(archive()), {
         readArchive: async () => null,
         writeArchive: async value => { saved = value },
     }, async () => archive('20261003'))
