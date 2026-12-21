@@ -8,6 +8,8 @@
     <string name="home_settings_description">โปรไฟล์ การเข้าชมสถานี และการสำรองข้อมูล</string>
     <string name="home_data">สถิติการเดินทาง</string>
     <string name="home_data_description">สถิติสถานี ปฏิทินการเดินทางและเส้นทาง</string>
+    <string name="about_share">แชร์</string>
+    <string name="about_share_text">ลองใช้ CRTicket เพื่อออกแบบตั๋วและวางแผนเดินทางด้วยรถไฟ!\n\nรุ่นสาธิต: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">เกี่ยวกับ</string>
     <string name="home_about_description">ข้อมูลแอพและหน้าโครงการ</string>
     <string name="home_history">ประวัติการเดินทาง</string>

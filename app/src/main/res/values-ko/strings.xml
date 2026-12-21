@@ -8,6 +8,8 @@
     <string name="home_settings_description">프로필, 스테이션 방문 및 백업</string>
     <string name="home_data">여행 통계</string>
     <string name="home_data_description">역 통계, 여행 일정 및 경로</string>
+    <string name="about_share">공유</string>
+    <string name="about_share_text">CRTicket으로 기차표를 만들고 철도 여행을 계획해 보세요!\n\n체험판: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">소개</string>
     <string name="home_about_description">앱 정보 및 프로젝트 페이지</string>
     <string name="home_history">여행 기록</string>

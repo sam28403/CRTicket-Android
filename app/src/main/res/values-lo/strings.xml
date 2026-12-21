@@ -8,6 +8,8 @@
     <string name="home_settings_description">ໂປຣໄຟລ໌, ການຢ້ຽມຢາມສະຖານີ ແລະຂໍ້ມູນສຳຮອງ</string>
     <string name="home_data">ສະຖິຕິການເດີນທາງ</string>
     <string name="home_data_description">ສະຖິຕິສະຖານີ, ປະຕິທິນການເດີນທາງ ແລະເສັ້ນທາງ</string>
+    <string name="about_share">ແບ່ງປັນ</string>
+    <string name="about_share_text">ລອງໃຊ້ CRTicket ເພື່ອສ້າງປີ້ລົດໄຟ ແລະ ວາງແຜນການເດີນທາງດ້ວຍລົດໄຟ!\n\nລຸ້ນທົດລອງ: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">ກ່ຽວກັບ</string>
     <string name="home_about_description">ຂໍ້ມູນແອັບ ແລະໜ້າໂຄງການ</string>
     <string name="home_history">ປະຫວັດການເດີນທາງ</string>

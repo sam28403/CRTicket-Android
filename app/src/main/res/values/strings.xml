@@ -8,6 +8,8 @@
     <string name="home_settings_description">Profile, station visits and backups</string>
     <string name="home_data">Journey statistics</string>
     <string name="home_data_description">Station statistics, travel calendar and routes</string>
+    <string name="about_share">Share</string>
+    <string name="about_share_text">Try CRTicket for making train tickets and planning rail trips!\n\nDemo: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">About</string>
     <string name="home_about_description">App information and project page</string>
     <string name="home_history">History</string>

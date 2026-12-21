@@ -8,6 +8,8 @@
     <string name="home_settings_description">ئارخىپ ، بېكەت زىيارىتى ۋە زاپاسلاش</string>
     <string name="home_data">ساياھەت ستاتىستىكىسى</string>
     <string name="home_data_description">بېكەت ستاتىستىكىسى ، ساياھەت كالېندارى ۋە لىنىيىسى</string>
+    <string name="about_share">ھەمبەھرىلەش</string>
+    <string name="about_share_text">پويىز بېلىتى ياساش ۋە سەپەر پىلانلاش ئۈچۈن CRTicket نى سىناپ بېقىڭ!\n\nسىناق نۇسخىسى: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">ھەققىدە</string>
     <string name="home_about_description">ئەپ ئۇچۇرى ۋە تۈر بېتى</string>
     <string name="home_history">سەپەر تارىخى</string>

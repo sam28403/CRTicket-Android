@@ -8,6 +8,8 @@
     <string name="home_settings_description">نمایه، بازدید از ایستگاه و پشتیبان گیری</string>
     <string name="home_data">آمار سفر</string>
     <string name="home_data_description">آمار ایستگاه، تقویم سفر و مسیرها</string>
+    <string name="about_share">اشتراک‌گذاری</string>
+    <string name="about_share_text">برای طراحی بلیت قطار و برنامه‌ریزی سفر، CRTicket را امتحان کنید!\n\nنسخه نمایشی: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">درباره</string>
     <string name="home_about_description">اطلاعات برنامه و صفحه پروژه</string>
     <string name="home_history">تاریخچهٔ سفر</string>

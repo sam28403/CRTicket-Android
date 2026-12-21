@@ -13,6 +13,7 @@ val generateCiBranding = tasks.register("generateCiBranding") {
         ciBrandingCatalogs.forEach { catalog ->
             val entries = stringEntry.findAll(catalog.readText()).map { it.value }
                 .filter { "CRTicket" in it && "https://" !in it && "http://" !in it }
+                .filterNot { """name="about_share_text"""" in it }
                 .map { it.replace(Regex("CRTicket(?! CI)"), "CRTicket CI") }.toList()
             if (entries.isNotEmpty()) {
                 val target = output.resolve("res/${catalog.parentFile.name}/strings.xml")

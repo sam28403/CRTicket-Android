@@ -8,6 +8,8 @@
     <string name="home_settings_description">Profil, lawatan stesen dan sandaran</string>
     <string name="home_data">Perangkaan perjalanan</string>
     <string name="home_data_description">Statistik stesen, kalendar perjalanan dan laluan</string>
+    <string name="about_share">Kongsi</string>
+    <string name="about_share_text">Cuba CRTicket untuk mereka bentuk tiket dan merancang perjalanan kereta api!\n\nDemo: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">Mengenai</string>
     <string name="home_about_description">Maklumat apl dan halaman projek</string>
     <string name="home_history">Sejarah perjalanan</string>

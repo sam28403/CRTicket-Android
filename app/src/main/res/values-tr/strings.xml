@@ -8,6 +8,8 @@
     <string name="home_settings_description">Profil, istasyon ziyaretleri ve yedeklemeler</string>
     <string name="home_data">Yolculuk istatistikleri</string>
     <string name="home_data_description">İstasyon istatistikleri, seyahat takvimi ve rotalar</string>
+    <string name="about_share">Paylaş</string>
+    <string name="about_share_text">Tren bileti tasarlamak ve tren yolculuklarını planlamak için CRTicket uygulamasını dene!\n\nDemo: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">Hakkında</string>
     <string name="home_about_description">Uygulama bilgileri ve proje sayfası</string>
     <string name="home_history">Geçmiş</string>

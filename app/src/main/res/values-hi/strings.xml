@@ -8,6 +8,8 @@
     <string name="home_settings_description">प्रोफ़ाइल, स्टेशन का दौरा और बैकअप</string>
     <string name="home_data">यात्रा आँकड़े</string>
     <string name="home_data_description">स्टेशन आँकड़े, यात्रा कैलेंडर और मार्ग</string>
+    <string name="about_share">साझा करें</string>
+    <string name="about_share_text">ट्रेन टिकट बनाने और रेल यात्रा की योजना के लिए CRTicket आज़माएँ!\n\nडेमो: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">के बारे में</string>
     <string name="home_about_description">ऐप जानकारी और प्रोजेक्ट पेज</string>
     <string name="home_history">यात्रा इतिहास</string>

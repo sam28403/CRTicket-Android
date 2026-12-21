@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,10 +65,18 @@ internal fun ExpressiveAboutScreen(
                     }
                     Text(
                         stringResource(R.string.home_about),
+                        modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.titleLarge,
                         fontFamily = projectTitleFont,
                         fontWeight = FontWeight.Normal,
                     )
+                    val context = LocalContext.current
+                    IconButton(onClick = { shareApp(context) }) {
+                        Icon(
+                            Icons.Outlined.Share,
+                            contentDescription = stringResource(R.string.about_share),
+                        )
+                    }
                 }
                 AdaptivePanes(
                     modifier = Modifier.weight(1f).fillMaxWidth(),

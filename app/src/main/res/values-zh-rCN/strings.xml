@@ -8,6 +8,8 @@
     <string name="home_settings_description">个人资料、到站检测与数据备份</string>
     <string name="home_data">运转数据</string>
     <string name="home_data_description">站点统计、运转日历与出行轨迹</string>
+    <string name="about_share">分享</string>
+    <string name="about_share_text">用 CRTicket 制作专属车票，规划你的铁路之旅！\n\n演示版：%1$s\nPC版：%2$s\nAndroid版：%3$s</string>
     <string name="home_about">关于</string>
     <string name="home_about_description">应用信息与项目主页</string>
     <string name="home_history">历史记录</string>

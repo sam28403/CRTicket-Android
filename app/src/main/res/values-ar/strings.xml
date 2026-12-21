@@ -8,6 +8,8 @@
     <string name="home_settings_description">الملف الشخصي وزيارات المحطة والنسخ الاحتياطية</string>
     <string name="home_data">إحصائيات الرحلة</string>
     <string name="home_data_description">إحصائيات المحطة وتقويم السفر والمسارات</string>
+    <string name="about_share">مشاركة</string>
+    <string name="about_share_text">جرّب CRTicket لتصميم تذاكر القطار والتخطيط لرحلاتك!\n\nعرض تجريبي: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">حول</string>
     <string name="home_about_description">معلومات التطبيق وصفحة المشروع</string>
     <string name="home_history">سجل الرحلات</string>

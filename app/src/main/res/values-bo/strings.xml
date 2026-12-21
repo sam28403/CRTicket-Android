@@ -8,6 +8,8 @@
     <string name="home_settings_description">ངོ་སྤྲོད་དང་། ས་ཚིགས་ལ་ལྟ་སྐོར་དང་རྒྱབ་སྐྱོར།</string>
     <string name="home_data">འགྲུལ་བཞུད་ཀྱི་གྲངས་གཞི།</string>
     <string name="home_data_description">ས་ཚིགས་ཀྱི་གྲངས་གཞི་དང་། འགྲིམ་འགྲུལ་ལོ་ཐོ་དང་ལམ་ཐིག</string>
+    <string name="about_share">བགོ་འགྲེམས།</string>
+    <string name="about_share_text">མེ་འཁོར་གྱི་པ་སེ་བཟོ་བ་དང་འགྲུལ་བཞུད་འཆར་གཞི་འགོད་པར་ CRTicket སྤྱོད་ཚོད་ལྟོས།\n\nཚོད་ལྟའི་པར་གཞི།: %1$s\nPC: %2$s\nAndroid: %3$s</string>
     <string name="home_about">སྐོར།</string>
     <string name="home_about_description">མཉེན་ཆས་ཆ་འཕྲིན་དང་ལས་གཞིའི་ཤོག་ངོས།</string>
     <string name="home_history">འགྲུལ་བཞུད་ལོ་རྒྱུས།</string>
