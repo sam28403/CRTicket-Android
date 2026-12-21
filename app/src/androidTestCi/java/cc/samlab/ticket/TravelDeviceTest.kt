@@ -43,7 +43,7 @@ class TravelDeviceTest {
                 val page = TravelPageState(
                     listArticles = { _, _ ->
                         if (!connected) throw IOException("Connection failed")
-                        listOf(TravelArticle("test.md"))
+                        listOf(TravelArticle("# 公告.md"), TravelArticle("test.md"))
                     },
                     readArticle = { _, _, _ ->
                         if (!connected) throw IOException("Connection failed")
@@ -56,6 +56,17 @@ class TravelDeviceTest {
                     }
                 }
                 displayed(contentTag)
+                if (contentTag == "travel-list") {
+                    val pinned = hasAnyAncestor(hasTestTag("travel-entry:# 公告.md"))
+                    val pin = hasContentDescription(activity.getString(R.string.travel_pinned))
+                    compose.onNodeWithText("公告", useUnmergedTree = true)
+                        .assertIsDisplayed()
+                        .assert(pinned)
+                    compose.onNode(pin, useUnmergedTree = true)
+                        .assertIsDisplayed()
+                        .assert(pinned)
+                    compose.onNodeWithText("test", useUnmergedTree = true).assertIsDisplayed()
+                }
                 fixture.instrumentation.runOnMainSync { connected = false }
                 compose.onNodeWithContentDescription(activity.getString(R.string.station_refresh)).performClick()
                 displayed("travel-empty")

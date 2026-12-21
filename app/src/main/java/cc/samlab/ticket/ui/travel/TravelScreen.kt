@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -145,6 +146,15 @@ private fun TravelArticleList(articles: List<TravelArticle>, onNavigate: (String
                 modifier = Modifier.fillMaxWidth().testTag("travel-entry:${article.file}"),
             ) {
                 ListItem(
+                    leadingContent = if (article.pinned) {
+                        {
+                            Icon(
+                                Icons.Filled.PushPin,
+                                contentDescription = stringResource(R.string.travel_pinned),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    } else null,
                     trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                 ) {
