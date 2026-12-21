@@ -932,4 +932,7 @@
     <string name="guide_more">यात्रा वृत्तांत पढ़ें, सेटिंग में बैकअप लें या सहायता में परिचय दोबारा देखें।</string>
     <string name="guide_fan">रेल के शौकीन हैं? उन्नत सुविधाएँ आज़माने के लिए नीचे दिया गया स्विच चालू करें।</string>
     <string name="guide_more_settings">और सेटिंग</string>
+    <string name="announcement_title">सूचनाएँ</string>
+    <string name="announcement_mute">दोबारा याद न दिलाएँ</string>
+    <string name="announcement_close">बंद करें</string>
 </resources>

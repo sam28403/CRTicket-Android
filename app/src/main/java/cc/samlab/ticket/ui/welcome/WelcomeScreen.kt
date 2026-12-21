@@ -22,6 +22,7 @@ internal fun WelcomeScreen(
     permissionScroll: Int? = null,
     savePermissionPage: (Int) -> Unit = {},
     leavePermissionPage: () -> Unit = {},
+    announcement: cc.samlab.ticket.announcement.Announcement? = null,
     onComplete: () -> Unit,
 ) {
     var page by rememberSaveable {
@@ -50,6 +51,7 @@ internal fun WelcomeScreen(
                     onExit = { if (page == shown) onExit() },
                     onDownload = onDownload?.let { action -> { if (page == shown) action() } },
                     onImportBackup = { if (page == shown) onImportBackup() },
+                    announcement = announcement,
                     onComplete = { if (page == shown) onComplete() },
                 )
             }

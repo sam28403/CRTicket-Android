@@ -932,4 +932,7 @@
     <string name="guide_more">Đọc ký sự, sao lưu dữ liệu trong cài đặt hoặc xem lại hướng dẫn trong trợ giúp.</string>
     <string name="guide_fan">Bạn yêu đường sắt? Bật công cụ bên dưới để khám phá các tính năng nâng cao.</string>
     <string name="guide_more_settings">Cài đặt khác</string>
+    <string name="announcement_title">Thông báo chung</string>
+    <string name="announcement_mute">Không nhắc lại</string>
+    <string name="announcement_close">Đóng</string>
 </resources>

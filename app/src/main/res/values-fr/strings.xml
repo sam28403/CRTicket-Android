@@ -932,4 +932,7 @@
     <string name="guide_more">Lisez les récits de voyage. Sauvegardez vos données dans les paramètres ou relancez la visite dans l’aide.</string>
     <string name="guide_fan">Vous aimez les trains ? Activez les outils ci-dessous pour découvrir les fonctions avancées.</string>
     <string name="guide_more_settings">Plus de paramètres</string>
+    <string name="announcement_title">Annonces</string>
+    <string name="announcement_mute">Ne plus me le rappeler</string>
+    <string name="announcement_close">Fermer</string>
 </resources>

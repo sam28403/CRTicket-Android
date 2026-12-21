@@ -62,8 +62,10 @@ internal fun ExpressiveHomeScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 HomeHeader()
-                GuideInvitation(onNavigate)
-                HomeSearchField { onNavigate("/search") }
+                Column {
+                    GuideInvitation(onNavigate)
+                    HomeSearchField { onNavigate("/search") }
+                }
                 HomeDestinations(ticketDestinations, 0, onNavigate, selectedRoute)
                 HomeRailfanTools(onNavigate, selectedRoute)
                 HomeUtilities(onNavigate, selectedRoute)

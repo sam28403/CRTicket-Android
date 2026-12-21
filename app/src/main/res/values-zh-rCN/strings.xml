@@ -932,4 +932,7 @@
     <string name="guide_more">想读铁路游记，可以从这里开始。你还可以在设置中备份数据，或在帮助中重看引导。</string>
     <string name="guide_fan">如果你是铁路爱好者，可以打开下方的「车迷工具」，探索更多专业功能。</string>
     <string name="guide_more_settings">更多设置</string>
+    <string name="announcement_title">全局通知</string>
+    <string name="announcement_mute">不再提醒</string>
+    <string name="announcement_close">收起通知</string>
 </resources>

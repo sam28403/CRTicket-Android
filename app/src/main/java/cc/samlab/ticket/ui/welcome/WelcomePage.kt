@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
-import cc.samlab.ticket.ui.components.MarkdownText
 
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -29,6 +28,7 @@ internal fun WelcomePage(
     onExit: () -> Unit,
     onDownload: (() -> Unit)?,
     onImportBackup: () -> Unit,
+    announcement: cc.samlab.ticket.announcement.Announcement? = null,
     onComplete: () -> Unit,
 ) {
     val wideTerms = wide && firstUse && page == 1
@@ -87,7 +87,11 @@ internal fun WelcomePage(
                 }
                 else -> {
                     Text(
-                        stringResource(if (firstUse) R.string.welcome_terms_title else R.string.welcome_changes_title),
+                        stringResource(when {
+                            announcement != null -> R.string.announcement_title
+                            firstUse -> R.string.welcome_terms_title
+                            else -> R.string.welcome_changes_title
+                        }),
                         style = MaterialTheme.typography.headlineLarge,
                         fontFamily = if (firstUse) null else cc.samlab.ticket.ui.home.projectTitleFont,
                     )
@@ -99,7 +103,7 @@ internal fun WelcomePage(
                     ) {
                         if (firstUse) Text(stringResource(R.string.welcome_terms),
                             style = MaterialTheme.typography.bodyLarge)
-                        else MarkdownText(changes)
+                        else WelcomeMarkdown(changes)
                         if (firstUse) Text(
                             stringResource(R.string.welcome_terms_end),
                             style = MaterialTheme.typography.labelLarge,
@@ -108,6 +112,7 @@ internal fun WelcomePage(
                     }
                     val canAccept = !scroll.canScrollForward && scroll.viewportSize > 0
                     when {
+                        announcement != null -> AnnouncementActions(announcement, onComplete)
                         onDownload != null -> WelcomeUpdateActions(wide, onDownload, onComplete)
                         firstUse -> WelcomeTermsActions(wide, canAccept, onNext, onExit)
                         else -> Button(

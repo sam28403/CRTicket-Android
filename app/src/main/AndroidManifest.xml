@@ -94,6 +94,9 @@
         <activity android:name=".sale.SaleAlarmActivity"
             android:exported="false" android:excludeFromRecents="true"
             android:showWhenLocked="true" android:turnScreenOn="true" />
+        <service android:name=".announcement.AnnouncementJob"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="true" />
         <activity android:name=".ui.welcome.WelcomeActivity"
             android:stateNotNeeded="true"
             android:exported="false" />

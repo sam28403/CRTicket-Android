@@ -932,4 +932,7 @@
     <string name="guide_more">ভ্রমণকাহিনি পড়ুন, সেটিংস থেকে ব্যাকআপ নিন বা সহায়তায় আবার পরিচিতি দেখুন।</string>
     <string name="guide_fan">রেলপ্রেমী? উন্নত সুবিধাগুলি দেখতে নিচের সুইচটি চালু করুন।</string>
     <string name="guide_more_settings">আরও সেটিংস</string>
+    <string name="announcement_title">ঘোষণা</string>
+    <string name="announcement_mute">আর মনে করাবেন না</string>
+    <string name="announcement_close">বন্ধ করুন</string>
 </resources>

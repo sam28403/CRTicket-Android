@@ -939,4 +939,7 @@
     <string name="guide_more">Read travel stories. Open Settings to back up your data or Help to replay this tour.</string>
     <string name="guide_fan">If you love trains, turn on railfan tools below to explore advanced features.</string>
     <string name="guide_more_settings">More settings</string>
+    <string name="announcement_title">Announcements</string>
+    <string name="announcement_mute">Don’t remind me again</string>
+    <string name="announcement_close">Close</string>
 </resources>

@@ -932,4 +932,7 @@
     <string name="guide_more">旅行記を読めます。設定でバックアップし、ヘルプでガイドを再表示できます。</string>
     <string name="guide_fan">鉄道ファンの方は、下のスイッチをオンにして専門機能をお試しください。</string>
     <string name="guide_more_settings">その他の設定</string>
+    <string name="announcement_title">お知らせ</string>
+    <string name="announcement_mute">今後表示しない</string>
+    <string name="announcement_close">閉じる</string>
 </resources>

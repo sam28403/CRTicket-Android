@@ -932,4 +932,7 @@
     <string name="guide_more">여행기를 읽고 설정에서 데이터를 백업하세요. 도움말에서 가이드를 다시 볼 수 있습니다.</string>
     <string name="guide_fan">철도 애호가라면 아래 스위치를 켜고 전문 기능을 이용해 보세요.</string>
     <string name="guide_more_settings">더 많은 설정</string>
+    <string name="announcement_title">공지사항</string>
+    <string name="announcement_mute">다시 알리지 않기</string>
+    <string name="announcement_close">닫기</string>
 </resources>

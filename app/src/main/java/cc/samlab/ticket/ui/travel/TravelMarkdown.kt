@@ -24,7 +24,7 @@ internal data class TrainMetrics(val stations: Int, val minutes: Int, val mileag
 private val trainCode = Regex("[A-Z]*[0-9]+[A-Z]*(?:/[A-Z]*[0-9]+[A-Z]*)*", RegexOption.IGNORE_CASE)
 private val decimalMileage = Regex("[0-9]+(?:\\.[0-9]+)?")
 
-internal fun travelBlocks(document: Node): List<TravelBlock> = buildList {
+internal fun travelBlocks(document: Node, allowCards: Boolean = true): List<TravelBlock> = buildList {
     var text = Document()
 
     fun flushText() {
@@ -37,7 +37,7 @@ internal fun travelBlocks(document: Node): List<TravelBlock> = buildList {
     while (true) {
         val node = document.firstChild ?: break
         node.unlink()
-        val card = if (node is Paragraph) {
+        val card = if (allowCards && node is Paragraph) {
             (node.firstChild as? Text)?.takeIf { it.next == null }?.literal?.let(::travelCard)
         } else null
         if (card != null) {

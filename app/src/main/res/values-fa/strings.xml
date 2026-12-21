@@ -932,4 +932,7 @@
     <string name="guide_more">سفرنامه بخوانید، در تنظیمات نسخه پشتیبان بگیرید یا از راهنما دوباره این آموزش را ببینید.</string>
     <string name="guide_fan">به قطار علاقه دارید؟ برای کشف امکانات پیشرفته، گزینه زیر را روشن کنید.</string>
     <string name="guide_more_settings">تنظیمات بیشتر</string>
+    <string name="announcement_title">اطلاعیه‌ها</string>
+    <string name="announcement_mute">دیگر یادآوری نکن</string>
+    <string name="announcement_close">بستن</string>
 </resources>

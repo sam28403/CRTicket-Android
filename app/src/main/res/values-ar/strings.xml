@@ -932,4 +932,7 @@
     <string name="guide_more">اقرأ قصص السفر وانسخ بياناتك احتياطياً في الإعدادات أو أعد الجولة من المساعدة.</string>
     <string name="guide_fan">هل تحب القطارات؟ فعّل الأدوات أدناه لاستكشاف الميزات المتقدمة.</string>
     <string name="guide_more_settings">المزيد من الإعدادات</string>
+    <string name="announcement_title">الإعلانات</string>
+    <string name="announcement_mute">لا تذكرني مجددًا</string>
+    <string name="announcement_close">إغلاق</string>
 </resources>

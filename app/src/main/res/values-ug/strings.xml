@@ -932,4 +932,7 @@
     <string name="guide_more">ساياھەت خاتىرىسىنى ئوقۇڭ، تەڭشەكتىن زاپاسلاڭ ياكى ياردەمدىن يېتەكچىنى قايتا كۆرۈڭ.</string>
     <string name="guide_fan">تۆمۈريول ھەۋەسكارى بولسىڭىز، تۆۋەندىكى تاللاشنى ئېچىپ تېخىمۇ كۆپ ئىقتىدارنى سىناڭ.</string>
     <string name="guide_more_settings">تېخىمۇ كۆپ تەڭشەك</string>
+    <string name="announcement_title">ئۇقتۇرۇشلار</string>
+    <string name="announcement_mute">قايتا ئەسكەرتمە</string>
+    <string name="announcement_close">تاقاش</string>
 </resources>

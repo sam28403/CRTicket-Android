@@ -932,4 +932,7 @@
     <string name="guide_more">อ่านบันทึกการเดินทาง สำรองข้อมูลในการตั้งค่า หรือดูคำแนะนำอีกครั้งในส่วนช่วยเหลือ</string>
     <string name="guide_fan">ชอบรถไฟใช่ไหม เปิดสวิตช์ด้านล่างเพื่อสำรวจฟังก์ชันขั้นสูง</string>
     <string name="guide_more_settings">การตั้งค่าเพิ่มเติม</string>
+    <string name="announcement_title">ประกาศ</string>
+    <string name="announcement_mute">ไม่ต้องเตือนอีก</string>
+    <string name="announcement_close">ปิด</string>
 </resources>

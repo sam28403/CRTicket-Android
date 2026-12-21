@@ -932,4 +932,7 @@
     <string name="guide_more">ལམ་ཡིག་ཀློག སྒྲིག་འགོད་ནང་གྲབས་ཉར་བྱོས། རོགས་རམ་ནང་ལམ་སྟོན་བསྐྱར་དུ་ལྟོས།</string>
     <string name="guide_fan">ལྕགས་ལམ་ལ་དགའ་ན་གཤམ་གྱི་སྒོ་ཕྱེ་ནས་ཆེད་ལས་ནུས་པ་གཞན་ཚོད་ལྟ་བྱོས།</string>
     <string name="guide_more_settings">སྒྲིག་འགོད་གཞན།</string>
+    <string name="announcement_title">བརྡ་ཐོ།</string>
+    <string name="announcement_mute">ཡང་བསྐྱར་དྲན་སྐུལ་མ་བྱེད།</string>
+    <string name="announcement_close">སྒོ་རྒྱག</string>
 </resources>

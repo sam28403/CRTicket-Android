@@ -932,4 +932,7 @@
     <string name="guide_more">Аян замын тэмдэглэл уншиж, тохиргоонд нөөцлөх эсвэл тусламжаас зааврыг дахин үзнэ үү.</string>
     <string name="guide_fan">Төмөр зам сонирхдог бол доорх тохиргоог идэвхжүүлж нэмэлт боломжуудыг нээгээрэй.</string>
     <string name="guide_more_settings">Бусад тохиргоо</string>
+    <string name="announcement_title">Зарлал</string>
+    <string name="announcement_mute">Дахин сануулахгүй</string>
+    <string name="announcement_close">Хаах</string>
 </resources>

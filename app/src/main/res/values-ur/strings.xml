@@ -932,4 +932,7 @@
     <string name="guide_more">سفرنامے پڑھیں، ترتیبات میں بیک اپ بنائیں یا مدد میں رہنمائی دوبارہ دیکھیں۔</string>
     <string name="guide_fan">ریل کے شوقین ہیں؟ جدید خصوصیات کے لیے نیچے دیا گیا سوئچ آن کریں۔</string>
     <string name="guide_more_settings">مزید ترتیبات</string>
+    <string name="announcement_title">اعلانات</string>
+    <string name="announcement_mute">دوبارہ یاد نہ دلائیں</string>
+    <string name="announcement_close">بند کریں</string>
 </resources>

@@ -932,4 +932,7 @@
     <string name="guide_more">Baca catatan perjalanan, cadangkan data di pengaturan atau ulangi panduan di bantuan.</string>
     <string name="guide_fan">Penggemar kereta? Aktifkan alat di bawah untuk menjelajahi fitur lanjutan.</string>
     <string name="guide_more_settings">Setelan lainnya</string>
+    <string name="announcement_title">Pengumuman</string>
+    <string name="announcement_mute">Jangan ingatkan lagi</string>
+    <string name="announcement_close">Tutup</string>
 </resources>

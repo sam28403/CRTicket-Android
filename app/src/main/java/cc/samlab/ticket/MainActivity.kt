@@ -145,6 +145,13 @@ class MainActivity : AppCompatActivity() {
             webView.loadUrl("$ORIGIN/index.html#$webRoute")
         }
         clearNotificationRoute()
+        if (savedInstanceState == null) {
+            val notice = cc.samlab.ticket.announcement.Announcements.load(this)
+            if (route == "#/home" && notice.automatic) {
+                startActivity(cc.samlab.ticket.ui.welcome.WelcomeActivity.announcementIntent(this))
+            }
+            cc.samlab.ticket.announcement.checkAnnouncements(this)
+        }
     }
 
     private fun configureWebView() {

@@ -932,4 +932,7 @@
     <string name="guide_more">Lies Reiseberichte, sichere Daten in den Einstellungen oder starte die Tour in der Hilfe erneut.</string>
     <string name="guide_fan">Bahnfan? Schalte unten die Werkzeuge für Eisenbahnfans ein, um weitere Funktionen zu entdecken.</string>
     <string name="guide_more_settings">Weitere Einstellungen</string>
+    <string name="announcement_title">Mitteilungen</string>
+    <string name="announcement_mute">Nicht mehr erinnern</string>
+    <string name="announcement_close">Schließen</string>
 </resources>

@@ -932,4 +932,7 @@
     <string name="guide_more">Читайте путевые заметки. В настройках можно создать резервную копию, а в справке повторить обзор.</string>
     <string name="guide_fan">Любите поезда? Включите инструменты ниже, чтобы открыть дополнительные функции.</string>
     <string name="guide_more_settings">Другие настройки</string>
+    <string name="announcement_title">Объявления</string>
+    <string name="announcement_mute">Больше не напоминать</string>
+    <string name="announcement_close">Закрыть</string>
 </resources>

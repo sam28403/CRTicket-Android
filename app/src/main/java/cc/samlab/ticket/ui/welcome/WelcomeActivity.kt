@@ -23,6 +23,11 @@ class WelcomeActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_RELEASE_NOTES_ONLY = "release_notes_only"
 
+        private const val EXTRA_ANNOUNCEMENT = "announcement"
+
+        fun announcementIntent(context: Context): Intent =
+            releaseNotesIntent(context).putExtra(EXTRA_ANNOUNCEMENT, true)
+
         fun releaseNotesIntent(context: Context): Intent =
             Intent(context, WelcomeActivity::class.java)
                 .putExtra(EXTRA_RELEASE_NOTES_ONLY, true)
@@ -35,13 +40,19 @@ class WelcomeActivity : AppCompatActivity() {
         val releaseNotesOnly = intent.getBooleanExtra(EXTRA_RELEASE_NOTES_ONLY, false)
         val firstUse = !releaseNotesOnly && WelcomeState.needsTerms(this)
         val permissionScroll = if (firstUse) WelcomeState.permissionScroll(this, taskId) else null
-        val changes = runCatching {
+        val announcement = intent.getBooleanExtra(EXTRA_ANNOUNCEMENT, false)
+        if (announcement) cc.samlab.ticket.announcement.Announcements.load(this)
+        val changes = if (announcement) "" else runCatching {
             assets.open("changelogs/${WelcomeState.version}.md")
                 .bufferedReader().use { it.readText() }
         }.getOrElse { getString(R.string.welcome_changes_fallback) }
         setContent {
             MaterialExpressiveTheme(colorScheme = homeColorScheme(this, cc.samlab.ticket.ui.ThemePreference.isDark(this),
                 cc.samlab.ticket.ui.ThemePreference.isPureBlack(this))) {
+                if (announcement) {
+                    AnnouncementScreen { finish() }
+                    return@MaterialExpressiveTheme
+                }
                 WelcomeScreen(
                     firstUse = firstUse,
                     changes = changes,

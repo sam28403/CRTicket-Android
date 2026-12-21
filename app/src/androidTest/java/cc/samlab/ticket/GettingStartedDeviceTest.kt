@@ -44,8 +44,24 @@ class GettingStartedDeviceTest {
                     fun next() = compose.onNodeWithTag("guide-next").performClick()
                     compose.onNodeWithTag("guide-invitation").assertIsDisplayed()
                     if (closeOnly) {
-                        compose.onNodeWithTag("guide-dismiss").performTouchInput { click() }
+                        val search = compose.onNodeWithContentDescription(
+                            fixture.activity.getString(R.string.home_search),
+                        )
+                        fun searchTop() = search.fetchSemanticsNode().boundsInRoot.top
+                        val start = searchTop()
+                        val middle: Float
+                        compose.mainClock.autoAdvance = false
+                        try {
+                            compose.onNodeWithTag("guide-dismiss").performTouchInput { click() }
+                            compose.mainClock.advanceTimeBy(144)
+                            middle = searchTop()
+                            compose.onNodeWithTag("guide-invitation").assertIsNotEnabled()
+                        } finally {
+                            compose.mainClock.autoAdvance = true
+                        }
                         compose.waitForIdle()
+                        val end = searchTop()
+                        assertTrue("Search position: $start, $middle, $end", start > middle && middle > end)
                         compose.onNodeWithTag("guide-invitation").assertDoesNotExist()
                         compose.onNodeWithTag("guide-next").assertDoesNotExist()
                         assertFalse(welcome.getBoolean(WelcomeState.GUIDE_PENDING, false))

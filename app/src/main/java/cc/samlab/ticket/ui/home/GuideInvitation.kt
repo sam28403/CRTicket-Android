@@ -1,5 +1,12 @@
 package cc.samlab.ticket.ui.home
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -16,13 +23,28 @@ import cc.samlab.ticket.ui.help.rememberGuideProgress
 @Composable
 internal fun GuideInvitation(onNavigate: (String) -> Unit) {
     val progress = rememberGuideProgress()
-    if (!progress.pending()) return
+    val pending = progress.pending()
+    AnimatedVisibility(
+        visible = pending,
+        enter = fadeIn(tween(220)) + expandVertically(tween(320, easing = FastOutSlowInEasing)),
+        exit = fadeOut(tween(180)) + shrinkVertically(tween(320, easing = FastOutSlowInEasing)),
+    ) {
+        InvitationCard(
+            enabled = pending,
+            onStart = { onNavigate("/help/guide") },
+            onDismiss = progress::clear,
+        )
+    }
+}
 
+@Composable
+private fun InvitationCard(enabled: Boolean, onStart: () -> Unit, onDismiss: () -> Unit) {
     Surface(
-        onClick = { onNavigate("/help/guide") },
+        onClick = onStart,
+        enabled = enabled,
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.primaryContainer,
-        modifier = Modifier.fillMaxWidth().testTag("guide-invitation"),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).testTag("guide-invitation"),
     ) {
         Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -31,7 +53,8 @@ internal fun GuideInvitation(onNavigate: (String) -> Unit) {
                 style = MaterialTheme.typography.titleLarge,
             )
             IconButton(
-                onClick = progress::clear,
+                onClick = onDismiss,
+                enabled = enabled,
                 modifier = Modifier.align(Alignment.Top).testTag("guide-dismiss"),
             ) {
                 Icon(

@@ -1,5 +1,12 @@
 package cc.samlab.ticket.ui.home
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.IconButton
+import cc.samlab.ticket.announcement.Announcements
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,6 +60,15 @@ internal fun HomeHeader() {
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.semantics { heading() },
             )
+        }
+        Spacer(Modifier.weight(1f))
+        val notice = Announcements.current
+        if (notice.body.isNotBlank()) {
+            IconButton(onClick = { context.startActivity(WelcomeActivity.announcementIntent(context)) }) {
+                BadgedBox(badge = { if (!notice.muted) Badge() }) {
+                    Icon(Icons.Outlined.Notifications, stringResource(R.string.announcement_title))
+                }
+            }
         }
     }
 }

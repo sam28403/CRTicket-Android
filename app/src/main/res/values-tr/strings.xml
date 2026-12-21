@@ -932,4 +932,7 @@
     <string name="guide_more">Gezi yazılarını okuyun. Ayarlarda yedek alın veya yardım bölümünde turu tekrarlayın.</string>
     <string name="guide_fan">Tren tutkunu musunuz? Gelişmiş özellikleri keşfetmek için aşağıdaki anahtarı açın.</string>
     <string name="guide_more_settings">Diğer ayarlar</string>
+    <string name="announcement_title">Duyurular</string>
+    <string name="announcement_mute">Tekrar hatırlatma</string>
+    <string name="announcement_close">Kapat</string>
 </resources>

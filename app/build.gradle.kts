@@ -164,6 +164,7 @@ dependencies {
 }
 
 val packageChangelogs = tasks.register<Sync>("packageChangelogs") {
+    from(rootProject.file("Announcement.md"))
     from(rootProject.file("changelogs")) {
         include("*.md")
         exclude("README.md")

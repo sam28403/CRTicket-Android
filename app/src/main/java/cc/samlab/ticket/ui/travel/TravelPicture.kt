@@ -29,6 +29,7 @@ internal fun TravelPicture(
     block: TravelBlock.Picture,
     imageRefresh: TravelImageRefresh?,
     articleState: TravelArticleState,
+    modifier: Modifier = Modifier.fillMaxWidth(),
 ) {
     val context = LocalContext.current
     var attempt by remember(url) { mutableIntStateOf(0) }
@@ -47,7 +48,7 @@ internal fun TravelPicture(
         targetState = photo,
         contentKey = { it?.isSuccess },
         contentAlignment = Alignment.Center,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)),
+        modifier = modifier.clip(RoundedCornerShape(20.dp)),
         transitionSpec = {
             (fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()))
                 .using(SizeTransform { _, _ -> motion.defaultSpatialSpec() })
@@ -59,7 +60,7 @@ internal fun TravelPicture(
             Image(
                 bitmap = bitmap,
                 contentDescription = block.description.ifBlank { null },
-                modifier = Modifier.fillMaxWidth().aspectRatio(bitmap.width.toFloat() / bitmap.height)
+                modifier = Modifier.aspectRatio(bitmap.width.toFloat() / bitmap.height)
                     .testTag("travel-image"),
             )
         } else {

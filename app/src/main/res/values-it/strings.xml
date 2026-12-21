@@ -932,4 +932,7 @@
     <string name="guide_more">Leggi i diari di viaggio, fai un backup nelle impostazioni o riapri la guida dalla sezione di aiuto.</string>
     <string name="guide_fan">Ami i treni? Attiva gli strumenti qui sotto per scoprire le funzioni avanzate.</string>
     <string name="guide_more_settings">Altre impostazioni</string>
+    <string name="announcement_title">Avvisi</string>
+    <string name="announcement_mute">Non ricordarmelo più</string>
+    <string name="announcement_close">Chiudi</string>
 </resources>

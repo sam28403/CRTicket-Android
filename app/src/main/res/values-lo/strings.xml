@@ -932,4 +932,7 @@
     <string name="guide_more">ອ່ານບັນທຶກເດີນທາງ ສຳຮອງຂໍ້ມູນໃນການຕັ້ງຄ່າ ຫຼື ເບິ່ງຄູ່ມືອີກໃນພາກຊ່ວຍເຫຼືອ</string>
     <string name="guide_fan">ຖ້າມັກລົດໄຟ ໃຫ້ເປີດສະວິດລຸ່ມນີ້ເພື່ອໃຊ້ຟັງຊັນຂັ້ນສູງ</string>
     <string name="guide_more_settings">ການຕັ້ງຄ່າເພີ່ມເຕີມ</string>
+    <string name="announcement_title">ປະກາດ</string>
+    <string name="announcement_mute">ບໍ່ຕ້ອງເຕືອນອີກ</string>
+    <string name="announcement_close">ປິດ</string>
 </resources>
