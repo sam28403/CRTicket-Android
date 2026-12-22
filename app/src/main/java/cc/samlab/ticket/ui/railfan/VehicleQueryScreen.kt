@@ -194,7 +194,10 @@ internal fun VehicleQueryScreen(
         if (submitted.isNotEmpty() && query == null) {
             search(submitted, submittedByTrain, rememberPrevious = false)
         } else if (initial != null) {
-            search(initial.keyword, forceTrain = true, searchSource = initialSource)
+            search(
+                initial.keyword, forceTrain = true,
+                rememberPrevious = false, searchSource = initialSource,
+            )
         } else if (VehicleSearch.parse(initialVehicle) != null) {
             search(initialVehicle, searchSource = initialSource)
         }

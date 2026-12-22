@@ -33,6 +33,19 @@ class WideNavigationStackTest {
         assertFalse(nav.pop())
     }
 
+    @Test fun assignmentLinksKeepTheOriginEvenWhenTheTargetWasPrevious() = withGraph(true) { nav ->
+        val origin = "/train?train=G1"
+        val next = "/train?train=G3"
+        nav.navigate(next)
+        nav.navigate(origin)
+        nav.navigate(next)
+        assertTrue(nav.pop())
+        assertEquals(origin, nav.currentLocation)
+        nav.navigate("/railfan/vehicle?train=G1&source=LiHugang")
+        assertTrue(nav.pop())
+        assertEquals(origin, nav.currentLocation)
+    }
+
     @Test fun historyReplacesTheGeneratorJourneyOnLargeScreens() = withGraph(true) { nav ->
         nav.navigate("/")
         nav.navigate("/?generated=true", replace = true)

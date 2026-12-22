@@ -89,6 +89,10 @@ internal class ExpressiveNavigator {
                 nav.navigate(ExpressiveRoutes.graphRoute(target)) {
                     popUpTo(nav.currentDestination!!.id) { inclusive = true }
                 }
+            } else if (!fromWeb && currentLocation?.let(ExpressiveRoutes::path) == "/train" &&
+                ExpressiveRoutes.path(target) in setOf("/train", "/railfan/vehicle")) {
+                // A linked assignment can point back to the preceding train.
+                nav.navigate(ExpressiveRoutes.graphRoute(target))
             } else if (previous == target ||
                 (fromWeb && previous?.let(ExpressiveRoutes::webLocation) == target)) nav.popBackStack()
             else if ((target == "/settings" && currentLocation?.startsWith("/settings/") == true) ||

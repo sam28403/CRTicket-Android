@@ -9,7 +9,7 @@ import { useNextRouting } from './useNextRouting.js'
 export function useNativeTrainQuery(state) {
   if (typeof native?.trainQueryResult !== 'function') return false
   const { train, date, loading, error, result, offlineMode, trackingButton } = state
-  const nextRouting = useNextRouting(result)
+  const nextRouting = useNextRouting(state.schedule)
   function request(event) {
     const { action, train: code, date: day, value } = event.detail || {}
     if (action === 'clearHistory') return state.discovery.clearHistory()

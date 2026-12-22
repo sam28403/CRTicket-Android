@@ -60,6 +60,10 @@ function setRoutes(data, code, record, presentation) {
   const { alternatives, ...primary } = data
   routes.value = [primary, ...(alternatives || [])].map(item =>
     trainInfoForDisplay(record && item.dataset !== 'international' ? { ...item, train: code } : item))
+  restoreSelection(presentation)
+}
+
+function restoreSelection(presentation) {
   const index = presentation?.route ?? 0
   selectRoute(routes.value[index] ? index : 0)
   if (presentation?.timeZone) timeZone.select(presentation.timeZone)
@@ -94,7 +98,7 @@ const queryCache = createTrainQueryCache()
 const nativeQuery = useNativeTrainQuery({
   train, date, loading, error, result, offlineMode, trackingButton, exporting,
   query, refresh, refreshing, switchSource, exportData, discovery, delay, delayAvailable,
-  routes, selectedRoute, selectRoute, timeZone, timing: delay.result,
+  routes, schedule, selectedRoute, selectRoute, timeZone, timing: delay.result,
   importedTimetable,
   location: () => route.fullPath,
 })
@@ -240,7 +244,7 @@ async function query() {
       setRoutes(data, code, record, retainResult ? activeSnapshot?.presentation : undefined)
       resultQueryCode.value = requestCode
       activeSnapshot = {
-        data,
+        routes: routes.value,
         queryCode: resultQueryCode.value,
         offlineRecord: offlineRecord.value,
       }
@@ -323,7 +327,8 @@ watch(
       trainRecordCacheKey(cacheCode, selectedRecord), date.value, source, dataset, showNonRunningTrains(),
     )
     if (saved) {
-      setRoutes(saved.data, cacheCode, selectedRecord, saved.presentation)
+      routes.value = saved.routes
+      restoreSelection(saved.presentation)
       activeSnapshot = saved
       resultQueryCode.value = saved.queryCode
       offlineRecord.value = saved.offlineRecord

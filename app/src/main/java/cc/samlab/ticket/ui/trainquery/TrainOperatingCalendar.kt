@@ -8,6 +8,8 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
@@ -24,16 +26,22 @@ internal data class OperatingCalendarState(
     val loading: Boolean = true,
 )
 
+internal class CalendarViewModel : ViewModel() {
+    var calendar: OperatingCalendarState? = null
+}
+
 @Composable
 internal fun rememberOperatingCalendar(
     train: String,
     date: String,
 ): State<OperatingCalendarState> = key(train, date, cc.samlab.ticket.network.NetworkFeatures.enabled) {
-    produceState(OperatingCalendarState(), train, date) {
+    val state = viewModel<CalendarViewModel>(key = "calendar:$train:$date")
+    produceState(state.calendar ?: OperatingCalendarState(), train, date) {
         if (train.isEmpty() || !cc.samlab.ticket.network.NetworkFeatures.isAllowed()) {
             value = OperatingCalendarState(loading = false)
             return@produceState
         }
+        if (!value.loading) return@produceState
         value = try {
             OperatingCalendarState(
                 days = TrainOperatingDaysRepository.query(train.substringBefore('/'), LocalDate.parse(date)),
@@ -44,6 +52,7 @@ internal fun rememberOperatingCalendar(
         } catch (_: Exception) {
             OperatingCalendarState(loading = false)
         }
+        state.calendar = value
     }
 }
 

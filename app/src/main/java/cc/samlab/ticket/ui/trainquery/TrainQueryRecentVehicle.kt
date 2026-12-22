@@ -8,6 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -42,14 +44,21 @@ internal suspend fun loadRecentTrainVehicle(
     return null
 }
 
+internal class RecentVehicleViewModel : ViewModel() {
+    var assignment: RecentTrainVehicle? = null
+}
+
 @Composable
 internal fun rememberRecentTrainVehicle(
     query: VehicleSearch,
     date: String,
     active: Boolean,
 ): RecentTrainVehicle? = key(query, date) {
-    produceState<RecentTrainVehicle?>(null, active) {
-        if (active && value == null) value = loadRecentTrainVehicle(query)
+    val state = viewModel<RecentVehicleViewModel>(key = "vehicle:${query.path}:$date")
+    produceState(state.assignment, active) {
+        if (active && value == null) {
+            value = loadRecentTrainVehicle(query).also { state.assignment = it }
+        }
     }.value
 }
 

@@ -28,7 +28,7 @@ internal object WideNavigationPolicy {
         val path = location.substringBefore('?')
         if (path in children || path.startsWith("/help/")) return false
         val argument = when (path) {
-            "/train" -> "train"
+            "/train", "/railfan/vehicle" -> "train"
             "/station" -> "station"
             "/railfan/lines" -> "line"
             else -> return true

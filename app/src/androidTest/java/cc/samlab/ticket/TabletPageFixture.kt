@@ -7,6 +7,9 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
+import cc.samlab.ticket.ui.welcome.WelcomeActivity
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
 import java.io.File
@@ -46,6 +49,10 @@ internal class TabletPageFixture(
         compose.waitUntil(60_000) {
             var ready = false
             instrumentation.runOnMainSync {
+                ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
+                    .filterIsInstance<WelcomeActivity>()
+                    .filter { it.intent.getBooleanExtra("announcement", false) }
+                    .forEach { it.finish() }
                 ready = activity.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
                     activity.window.decorView.hasWindowFocus()
             }
