@@ -31,16 +31,16 @@ internal fun WelcomePage(
     announcement: cc.samlab.ticket.announcement.Announcement? = null,
     onComplete: () -> Unit,
 ) {
-    val wideTerms = wide && firstUse && page == 1
+    val fullHeight = wide && (page == 1 || (firstUse && page == 2))
     val horizontalPadding = if (wide) 28.dp else 16.dp
     Box(Modifier.fillMaxSize().testTag("welcome-page-$page"), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = if (wide) 1040.dp else 600.dp)
-                .heightIn(max = if (wide && !wideTerms) 760.dp else Dp.Infinity)
+                .heightIn(max = if (wide && !fullHeight) 760.dp else Dp.Infinity)
                 .fillMaxSize().padding(
                     start = horizontalPadding, end = horizontalPadding,
                     top = if (wide) 24.dp else 0.dp,
-                    bottom = if (wide && !wideTerms) 64.dp else 8.dp,
+                    bottom = if (wide && !fullHeight) 64.dp else 8.dp,
                 ).testTag("welcome-content"),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
@@ -123,7 +123,7 @@ internal fun WelcomePage(
                     }
                 }
             }
-            if (!wideTerms) Spacer(Modifier.height(8.dp))
+            if (!fullHeight) Spacer(Modifier.height(8.dp))
         }
     }
 }
