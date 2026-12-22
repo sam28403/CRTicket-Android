@@ -89,7 +89,7 @@ jobs:
         with:
           cmdline-tools-version: '15859902'
           packages: platform-tools
-      - run: sdkmanager 'build-tools;37.0.0'
+      - run: sdkmanager --channel=3 'build-tools;38.0.0-rc2'
       - uses: actions/download-artifact@v7
         with:
           name: unsigned-release

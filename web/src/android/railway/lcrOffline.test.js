@@ -8,9 +8,9 @@ import { resolveOfflineTrainDetail } from './api.js'
 
 test('离线车次按有效期筛选并保留同号线路', () => {
   for (const train of ['C85', 'C86', 'C91', 'C92', 'C95', 'C96', 'V159', 'V160']) {
-    assert.equal(lcrTrainDetail(train, '2026-12-27').dataset, 'lcr', train)
-    assert.ok(lcrTrainDetail(train, '2026-12-27').stops.length, train)
-    assert.equal(lcrTrainDetail(train, '2026-12-28').stops.length, 0, train)
+    assert.equal(lcrTrainDetail(train, '2027-06-14').dataset, 'lcr', train)
+    assert.ok(lcrTrainDetail(train, '2027-06-14').stops.length, train)
+    assert.equal(lcrTrainDetail(train, '2027-06-15').stops.length, 0, train)
   }
   assert.ok(lcrTrainDetail('C95', '2026-11-11').stops.length)
   assert.ok(lcrTrainDetail('C96', '2026-11-17').stops.length)

@@ -1,6 +1,6 @@
 # Android API 37.2 适配
 
-本文记录 2026-10-30 的历史配置。当前编译环境见 [Android 18 Beta 1 适配](android-18-beta.md)。
+本文记录 2026-10-30 的历史配置。当前编译环境见 [Android 18 Beta 2 适配](android-18-beta.md)。
 
 ## 构建配置
 

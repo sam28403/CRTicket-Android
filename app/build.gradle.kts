@@ -18,10 +18,10 @@ android {
     compileSdk {
         version = beta(38) {
             minorApiLevel = 0
-            betaVersion = 1
+            betaVersion = 2
         }
     }
-    buildToolsVersion = "37.0.0"
+    buildToolsVersion = "38.0.0-rc2"
     defaultConfig {
         applicationId = "cc.samlab.ticket"
         minSdk = 26

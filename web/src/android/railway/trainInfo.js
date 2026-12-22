@@ -1,4 +1,5 @@
 import { invalidOnlineTrain } from '../../utils/trainQueryValidation.js'
+import { matchingTrainRecord } from '../../utils/trainQueryRecord.js'
 import stationData from '../../station_name.js'
 import { isTrainQueryDateInRange, trainQueryRange } from '../../utils/trainQueryDate.js'
 import { normalizeStationName } from '../../utils/stationName.js'
@@ -189,27 +190,20 @@ async function resolveDomesticTrain(train, date, online, onlineError, loadDataba
     if (onlineError) throw onlineError
     return { ...online, warnings: [online.stops.length ? '路路通数据暂不可用，里程暂缺。' : '12306 未查到车次，路路通数据暂不可用，请稍后重试。'] }
   }
-  // B/C 等后缀是离线库中的其他方案，不能仅凭车次前缀选中。
   const scheduled = findInternationalDomesticRecord(database, train, date)
+  if (online?.stops.length) {
+    // 同一车次调图前后可能分别使用带后缀和无后缀的记录号。
+    const stations = online.stops.map(stop => normalizeStationName(stop.station))
+    const records = scheduled ? [scheduled] : [...database.trains.values()]
+    const matched = records.filter(item =>
+      item.stops.length === stations.length &&
+      (scheduled || matchingTrainRecord(train, item.train)) &&
+      item.stops.every((stop, index) => normalizeStationName(stop.station) === stations[index]))
+    return supplementOnlineStops(online, matched, date, database.version)
+  }
   const candidates = scheduled ? [scheduled] : [...database.trains.values()].filter(item =>
     /^[A-Z]?\d+(?:\/[A-Z]?\d+)*$/.test(item.train) && matchesTrain(item.train, train)
-    && (!international || online?.stops.length || runsOnDate(item.schedule, date)))
-  if (online?.stops.length) {
-    const matched = candidates.filter(item => item.stops.length === online.stops.length &&
-      item.stops.every((stop, index) =>
-        normalizeStationName(stop.station) === normalizeStationName(online.stops[index].station)))
-    if (matched.length === 1) {
-      online = { ...online, stops: online.stops.map((stop, index) => ({
-        ...stop, ...(matched[0].stops[index].isTurn === true ? { isTurn: true } : {}),
-      })) }
-    }
-    if (matched.length !== 1 || matched[0].mileageReliable === false
-      || matched[0].stops.some(stop => stop.mileage == null)) {
-      return { ...online, warnings: ['路路通未找到站序一致且里程完整的车次记录，里程暂缺。'] }
-    }
-    return { ...online, mileageVersion: database.version,
-      stops: online.stops.map((stop, index) => ({ ...stop, mileage: matched[0].stops[index].mileage })) }
-  }
+    && (!international || runsOnDate(item.schedule, date)))
   if (candidates.length === 1) {
     const offline = candidates[0]
     return { ...offline, date, from: offline.stops[0].station, to: offline.stops.at(-1).station,
@@ -220,3 +214,27 @@ async function resolveDomesticTrain(train, date, online, onlineError, loadDataba
   return { ...online, warnings: candidates.length > 1 ? ['路路通存在多个同名车次，无法确定对应时刻表。'] : [] }
 }
 
+function supplementOnlineStops(online, matched, date, version) {
+  const running = matched.filter(item => runsOnDate(item.schedule, date))
+  const preferred = running.length ? running : matched
+  const turns = preferred.length === 1 ? preferred[0].stops : []
+
+  // 当天方案缺少里程时，仍可使用其他日期同站序的可靠里程。
+  const complete = item => item.mileageReliable !== false &&
+    item.stops.every(stop => stop.mileage != null)
+  const current = running.filter(complete)
+  const candidates = current.length ? current : matched.filter(complete)
+  const reference = candidates[0]?.stops
+  const consistent = reference && candidates.every(item =>
+    item.stops.every((stop, index) => stop.mileage === reference[index].mileage))
+
+  const stops = online.stops.map((stop, index) => ({
+    ...stop,
+    ...(turns[index]?.isTurn === true ? { isTurn: true } : {}),
+    ...(consistent ? { mileage: reference[index].mileage } : {}),
+  }))
+  if (!consistent) {
+    return { ...online, stops, warnings: ['路路通未找到站序一致且里程完整的车次记录，里程暂缺。'] }
+  }
+  return { ...online, stops, mileageVersion: version }
+}

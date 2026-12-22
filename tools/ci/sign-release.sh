@@ -40,7 +40,7 @@ done
 test -n "$normal_input"
 test -n "$offline_input"
 apks_archive="dist/CRTicket-$RELEASE_TAG.apks"
-build_tools="$ANDROID_HOME/build-tools/37.0.0"
+build_tools="$ANDROID_HOME/build-tools/38.0.0-rc2"
 
 "$build_tools/apksigner" sign \
   --ks "$signing_dir/release.jks" \

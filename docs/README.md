@@ -56,7 +56,7 @@
 - [自动构建与正式发布](releases.md)
 - [Android 文案与翻译维护](i18n.md)
 - [本地日志管理](logs.md)
-- [Android 18 Beta 1 适配](android-18-beta.md)
+- [Android 18 Beta 2 适配](android-18-beta.md)
 - [原生开屏动画](native-splash-screen.md)
 - [地图服务接入调研](map-provider-options.md)
 - [上游普速票价计算器同步记录](upstream-price-calculator.md)
