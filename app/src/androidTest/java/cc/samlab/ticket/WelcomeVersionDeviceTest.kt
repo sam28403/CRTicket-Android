@@ -91,6 +91,13 @@ class WelcomeVersionDeviceTest {
                     assertNotNull(main)
                     assertFalse(WelcomeState.required(context))
                     val activity = checkNotNull(main)
+                    if (cc.samlab.ticket.announcement.Announcements.load(context).automatic) {
+                        val close = activity.getString(R.string.announcement_close)
+                        compose.waitUntil(15_000) {
+                            compose.onAllNodesWithText(close).fetchSemanticsNodes().isNotEmpty()
+                        }
+                        compose.onNodeWithText(close).performClick()
+                    }
                     val fixture = BackupDeviceFixture(compose, activity)
                     compose.waitUntil(20_000) {
                         fixture.evaluate("Boolean(window.crticketNavigate)") == "true"

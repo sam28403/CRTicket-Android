@@ -849,6 +849,7 @@
     <string name="failure_history_title">سجل تقارير الأخطاء</string>
     <string name="failure_history_empty">لا توجد تقارير أخطاء بعد</string>
     <string name="help_failure_reports">ابحث عن G9999 في الشاشة الرئيسية لعرض تقارير الأخطاء المحفوظة.</string>
+    <string name="failure_download_latest">تنزيل أحدث إصدار</string>
     <string name="failure_restart">إعادة تشغيل</string>
     <string name="storage_error_logs">سجلات الأخطاء</string>
     <string name="vehicle_photo_unknown">مجهول</string>

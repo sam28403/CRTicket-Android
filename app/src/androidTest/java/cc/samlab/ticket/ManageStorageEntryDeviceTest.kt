@@ -21,13 +21,23 @@ class ManageStorageEntryDeviceTest {
     @Test fun coldLaunchShowsStorageWithoutShowingSettings() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
-        WelcomeState.complete(context)
+        WelcomeTestState(context).use {
+            context.getSharedPreferences("welcome", android.content.Context.MODE_PRIVATE)
+                .edit().putInt("versionCode", BuildConfig.VERSION_CODE - 1).commit()
+            assertTrue(WelcomeState.required(context))
+            checkColdLaunch(instrumentation)
+            assertTrue(WelcomeState.required(context))
+        }
+    }
+
+    private fun checkColdLaunch(instrumentation: android.app.Instrumentation) {
+        val context = instrumentation.targetContext
         instrumentation.uiAutomation.executeShellCommand("input keyevent KEYCODE_WAKEUP").close()
         instrumentation.uiAutomation.executeShellCommand("wm dismiss-keyguard").close()
         val intent = Intent(context, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             .putExtra(ManageStorageActivity.OPEN_STORAGE, true)
-        ActivityScenario.launch<MainActivity>(intent).use {
+        ActivityScenario.launch<MainActivity>(intent).use { scenario ->
             compose.waitUntil(20_000) {
                 compose.onNodeWithTag("settings-content").assertDoesNotExist()
                 compose.onAllNodes(hasTestTag("storage-clear-all") and isEnabled())
@@ -37,6 +47,10 @@ class ManageStorageEntryDeviceTest {
             compose.onNodeWithTag("settings-storage").assertIsDisplayed()
             compose.onNodeWithTag("settings-content").assertDoesNotExist()
             compose.onNodeWithText(context.getString(R.string.settings_operation_failed)).assertDoesNotExist()
+            scenario.recreate()
+            compose.onNodeWithTag("settings-storage").assertIsDisplayed()
+            compose.onNodeWithTag("welcome-page-0").assertDoesNotExist()
+            compose.onNodeWithTag("welcome-page-1").assertDoesNotExist()
         }
     }
 

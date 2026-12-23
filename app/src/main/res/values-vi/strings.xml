@@ -849,6 +849,7 @@
     <string name="failure_history_title">Lịch sử báo cáo lỗi</string>
     <string name="failure_history_empty">Chưa có báo cáo lỗi</string>
     <string name="help_failure_reports">Tìm G9999 trên màn hình chính để xem các báo cáo lỗi đã lưu.</string>
+    <string name="failure_download_latest">Tải phiên bản mới nhất</string>
     <string name="failure_restart">Khởi động lại</string>
     <string name="storage_error_logs">Nhật ký lỗi</string>
     <string name="vehicle_photo_unknown">Không xác định</string>

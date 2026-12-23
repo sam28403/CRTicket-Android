@@ -849,6 +849,7 @@
     <string name="failure_history_title">Histórico de relatórios de erro</string>
     <string name="failure_history_empty">Ainda não há relatórios de erro</string>
     <string name="help_failure_reports">Pesquise G9999 na tela inicial para ver os relatórios de erro salvos.</string>
+    <string name="failure_download_latest">Baixar a versão mais recente</string>
     <string name="failure_restart">Reiniciar</string>
     <string name="storage_error_logs">Registros de erros</string>
     <string name="vehicle_photo_unknown">Desconhecido</string>

@@ -849,6 +849,7 @@
     <string name="failure_history_title">Fehlerberichte</string>
     <string name="failure_history_empty">Noch keine Fehlerberichte</string>
     <string name="help_failure_reports">Suche auf der Startseite nach G9999, um gespeicherte Fehlerberichte anzuzeigen.</string>
+    <string name="failure_download_latest">Neueste Version herunterladen</string>
     <string name="failure_restart">Neustart</string>
     <string name="storage_error_logs">Fehlerprotokolle</string>
     <string name="vehicle_photo_unknown">Unbekannt</string>

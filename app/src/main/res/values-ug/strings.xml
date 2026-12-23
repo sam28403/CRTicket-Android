@@ -849,6 +849,7 @@
     <string name="failure_history_title">خاتالىق دوكلاتلىرى تارىخى</string>
     <string name="failure_history_empty">تېخى خاتالىق دوكلاتى يوق</string>
     <string name="help_failure_reports">ساقلانغان خاتالىق دوكلاتلىرىنى كۆرۈش ئۈچۈن باش ئېكراندا G9999 نى ئىزدەڭ.</string>
+    <string name="failure_download_latest">ئەڭ يېڭى نەشرىنى چۈشۈرۈش</string>
     <string name="failure_restart">قايتا قوزغىتىڭ</string>
     <string name="storage_error_logs">خاتالىق خاتىرىسى</string>
     <string name="vehicle_photo_unknown">نامەلۇم</string>

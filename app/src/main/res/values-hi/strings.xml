@@ -849,6 +849,7 @@
     <string name="failure_history_title">त्रुटि रिपोर्ट का इतिहास</string>
     <string name="failure_history_empty">अभी कोई त्रुटि रिपोर्ट नहीं है</string>
     <string name="help_failure_reports">सहेजी गई त्रुटि रिपोर्ट देखने के लिए होम स्क्रीन पर G9999 खोजें।</string>
+    <string name="failure_download_latest">नवीनतम संस्करण डाउनलोड करें</string>
     <string name="failure_restart">पुनः आरंभ करें</string>
     <string name="storage_error_logs">त्रुटि लॉग</string>
     <string name="vehicle_photo_unknown">अज्ञात</string>

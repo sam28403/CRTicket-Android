@@ -73,6 +73,7 @@ class ExpressiveHomeHost(private val activity: ComponentActivity) {
         generator: cc.samlab.ticket.ui.generator.NativeGeneratorController,
         webView: WebView,
         onNativeRoute: (String, Boolean, Boolean) -> Unit,
+        storageOnly: Boolean = false,
     ) {
         this.container = container
         this.settings = settings
@@ -104,6 +105,13 @@ class ExpressiveHomeHost(private val activity: ComponentActivity) {
             id = R.id.expressive_navigation_view
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
+                if (storageOnly) {
+                    cc.samlab.ticket.ui.settings.ExpressiveSettingsScreen(
+                        dark, settings, activity::finish, pureBlack,
+                        page = SettingsPage.STORAGE,
+                    )
+                    return@setContent
+                }
                 ExpressiveAppLayout(
                     location, dark, pureBlack, folds, navigation, navigator,
                     onNavigate = onNavigate,

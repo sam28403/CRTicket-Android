@@ -849,6 +849,7 @@
     <string name="failure_history_title">Cronologia delle segnalazioni di errore</string>
     <string name="failure_history_empty">Non ci sono ancora segnalazioni di errore</string>
     <string name="help_failure_reports">Cerca G9999 nella schermata iniziale per visualizzare le segnalazioni di errore salvate.</string>
+    <string name="failure_download_latest">Scarica la versione più recente</string>
     <string name="failure_restart">Ricomincia</string>
     <string name="storage_error_logs">Registri degli errori</string>
     <string name="vehicle_photo_unknown">Sconosciuto</string>

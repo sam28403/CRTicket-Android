@@ -74,6 +74,7 @@ class MainActivity : AppCompatActivity() {
         cc.samlab.ticket.ui.generator.NativeGeneratorController(this, webView)
     }
     private lateinit var appearance: AppearanceController
+    private var storageOnly = false
     private var navigationReady = false
     private var pendingRoute: String? = null
     private var pendingNotification = false
@@ -85,7 +86,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_CRTicket)
         super.onCreate(savedInstanceState)
-        if (cc.samlab.ticket.ui.welcome.WelcomeState.required(this)) {
+        storageOnly = intent.getBooleanExtra(ManageStorageActivity.OPEN_STORAGE, false) ||
+            savedInstanceState?.getBoolean(ManageStorageActivity.OPEN_STORAGE) == true
+        if (!storageOnly && cc.samlab.ticket.ui.welcome.WelcomeState.required(this)) {
             startActivity(Intent(this, cc.samlab.ticket.ui.welcome.WelcomeActivity::class.java).apply {
                 intent.extras?.let { putExtras(it) }
             })
@@ -107,11 +110,15 @@ class MainActivity : AppCompatActivity() {
         home.attach(
             container, ::navigateTo, ::navigateBack, { openExternal(Uri.parse(it)) },
             settings, trainList, history, stationBoard, trainQuery, monitorPage, generator, webView,
-            ::onNativeRoute,
+            ::onNativeRoute, storageOnly = storageOnly,
         )
         WindowLayoutObserver(this) { home.updateFolds(it) }
         // Start both routers on the screen that owns the backup dialogs.
-        val route = if (intent.hasExtra(EXTRA_WELCOME_BACKUP)) "#/settings" else initialNotificationRoute()
+        val route = when {
+            storageOnly -> "#/settings/storage"
+            intent.hasExtra(EXTRA_WELCOME_BACKUP) -> "#/settings"
+            else -> initialNotificationRoute()
+        }
         pendingRoute = if (route == "#/home") savedInstanceState?.getString("pendingRoute") else null
         pendingNotification = savedInstanceState?.getBoolean("pendingNotification") ?: false
         if (route == "#/settings") {
@@ -145,7 +152,7 @@ class MainActivity : AppCompatActivity() {
             webView.loadUrl("$ORIGIN/index.html#$webRoute")
         }
         clearNotificationRoute()
-        if (savedInstanceState == null) {
+        if (!storageOnly && savedInstanceState == null) {
             val notice = cc.samlab.ticket.announcement.Announcements.load(this)
             if (route == "#/home" && notice.automatic) {
                 startActivity(cc.samlab.ticket.ui.welcome.WelcomeActivity.announcementIntent(this))
@@ -239,7 +246,6 @@ class MainActivity : AppCompatActivity() {
         val tracking = intent.getStringExtra(TrainTrackingNotifications.OPEN_TRACKING)
         val speed = activeSpeedNotificationRoute(intent)
         return when {
-            intent.getBooleanExtra(ManageStorageActivity.OPEN_STORAGE, false) -> "#/settings/storage"
             intent.getBooleanExtra(cc.samlab.ticket.sale.SaleReminderReceiver.OPEN_REMINDERS, false) ->
                 "#/sale-time/reminders"
             speed != null -> "#$speed"
@@ -269,6 +275,7 @@ class MainActivity : AppCompatActivity() {
         pendingNativeRoute = null
         navigationReady = true
         settings.storage.onWebReady()
+        if (storageOnly) return
         intent.getStringExtra(EXTRA_WELCOME_BACKUP)?.let { backup ->
             intent.removeExtra(EXTRA_WELCOME_BACKUP)
             home.setPage("/settings")
@@ -427,6 +434,7 @@ class MainActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         if (!::webView.isInitialized) return
         webView.saveState(outState)
+        outState.putBoolean(ManageStorageActivity.OPEN_STORAGE, storageOnly)
         outState.putString("nativePage", home.location)
         outState.putString("pendingRoute", pendingRoute)
         outState.putBoolean("pendingNotification", pendingNotification)
@@ -449,6 +457,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         if (!::webView.isInitialized) return
         webView.onResume()
+        if (storageOnly) return
         appearance.updateSystem(resources.configuration)
         stationArrival.onResume()
         refreshSettingsIfReady()

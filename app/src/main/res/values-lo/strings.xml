@@ -849,6 +849,7 @@
     <string name="failure_history_title">ປະຫວັດລາຍງານຂໍ້ຜິດພາດ</string>
     <string name="failure_history_empty">ຍັງບໍ່ມີລາຍງານຂໍ້ຜິດພາດ</string>
     <string name="help_failure_reports">ຄົ້ນຫາ G9999 ຢູ່ໜ້າຫຼັກເພື່ອເບິ່ງລາຍງານຂໍ້ຜິດພາດທີ່ບັນທຶກໄວ້.</string>
+    <string name="failure_download_latest">ດາວໂຫຼດເວີຊັນຫຼ້າສຸດ</string>
     <string name="failure_restart">ຣີສະຕາດ</string>
     <string name="storage_error_logs">ບັນທຶກຄວາມຜິດພາດ</string>
     <string name="vehicle_photo_unknown">ບໍ່ຮູ້ຈັກ</string>

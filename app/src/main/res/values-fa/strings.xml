@@ -849,6 +849,7 @@
     <string name="failure_history_title">تاریخچه گزارش‌های خطا</string>
     <string name="failure_history_empty">هنوز گزارش خطایی وجود ندارد</string>
     <string name="help_failure_reports">برای دیدن گزارش‌های خطای ذخیره‌شده، در صفحه اصلی G9999 را جستجو کنید.</string>
+    <string name="failure_download_latest">دانلود جدیدترین نسخه</string>
     <string name="failure_restart">راه اندازی مجدد</string>
     <string name="storage_error_logs">گزارش های خطا</string>
     <string name="vehicle_photo_unknown">ناشناس</string>

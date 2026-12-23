@@ -23,7 +23,10 @@ class ErrorReportCopyDeviceTest {
         val context = instrumentation.targetContext
         val automation = instrumentation.uiAutomation
         val clipboard = context.getSystemService(ClipboardManager::class.java)
-        val reportId = ErrorReports.save(context, "CI copy test", Thread.currentThread(), IllegalStateException("test"))
+        val reportId = ErrorReports.save(
+            context, "CI copy test", Thread.currentThread(),
+            IllegalStateException("test line\n".repeat(100)),
+        )
         try {
             val report = checkNotNull(ErrorReports.read(context, reportId))
             val expected = "```\n$report```"
@@ -50,6 +53,12 @@ class ErrorReportCopyDeviceTest {
                 if (copyButton == null) SystemClock.sleep(100)
             }
             val button = checkNotNull(copyButton) { "Error report copy button did not appear in $observedWindow" }
+            val download = context.getString(R.string.failure_download_latest)
+            fun visible(label: String) = descendants(automation.rootInActiveWindow).any {
+                it.isVisibleToUser && it.text?.toString() == label
+            }
+            check(visible(context.getString(R.string.failure_title)))
+            check(!visible(download)) { "Download should be below the long report" }
             val previousClip = clipboard.primaryClip
             try {
                 check(button.performAction(AccessibilityNodeInfo.ACTION_CLICK))
@@ -63,6 +72,13 @@ class ErrorReportCopyDeviceTest {
             } finally {
                 if (previousClip == null) clipboard.clearPrimaryClip() else clipboard.setPrimaryClip(previousClip)
             }
+            val scrollDeadline = SystemClock.uptimeMillis() + 10_000
+            while (!visible(download) && SystemClock.uptimeMillis() < scrollDeadline) {
+                descendants(automation.rootInActiveWindow).firstOrNull { it.isScrollable }
+                    ?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                SystemClock.sleep(350)
+            }
+            check(visible(download)) { "Missing download at the end of the report" }
         } finally {
             File(ErrorReports.directory(context), "$reportId.txt").delete()
         }

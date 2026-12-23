@@ -849,6 +849,7 @@
     <string name="failure_history_title">エラーレポート履歴</string>
     <string name="failure_history_empty">エラーレポートはまだありません</string>
     <string name="help_failure_reports">保存済みのエラーレポートを表示するには、ホーム画面で G9999 を検索してください。</string>
+    <string name="failure_download_latest">最新版をダウンロード</string>
     <string name="failure_restart">再起動</string>
     <string name="storage_error_logs">エラーログ</string>
     <string name="vehicle_photo_unknown">未知</string>

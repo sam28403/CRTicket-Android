@@ -849,6 +849,7 @@
     <string name="failure_history_title">歷史錯誤報告</string>
     <string name="failure_history_empty">目前沒有錯誤報告</string>
     <string name="help_failure_reports">在首頁搜尋 G9999，即可查看已儲存的錯誤報告。</string>
+    <string name="failure_download_latest">下載最新版本</string>
     <string name="failure_restart">重新启动</string>
     <string name="storage_error_logs">错误日志</string>
     <string name="vehicle_photo_unknown">未知</string>

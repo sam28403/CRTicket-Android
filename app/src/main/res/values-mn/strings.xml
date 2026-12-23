@@ -849,6 +849,7 @@
     <string name="failure_history_title">Алдааны тайлангийн түүх</string>
     <string name="failure_history_empty">Одоогоор алдааны тайлан байхгүй</string>
     <string name="help_failure_reports">Хадгалсан алдааны тайланг харахын тулд нүүр дэлгэцээс G9999 гэж хайна уу.</string>
+    <string name="failure_download_latest">Хамгийн сүүлийн хувилбарыг татах</string>
     <string name="failure_restart">Дахин эхлүүлэх</string>
     <string name="storage_error_logs">Алдааны бүртгэлүүд</string>
     <string name="vehicle_photo_unknown">Тодорхойгүй</string>

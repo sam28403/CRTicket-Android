@@ -849,6 +849,7 @@
     <string name="failure_history_title">История отчётов об ошибках</string>
     <string name="failure_history_empty">Отчётов об ошибках пока нет</string>
     <string name="help_failure_reports">Чтобы просмотреть сохранённые отчёты об ошибках, найдите G9999 на главном экране.</string>
+    <string name="failure_download_latest">Скачать последнюю версию</string>
     <string name="failure_restart">Перезапуск</string>
     <string name="storage_error_logs">Журналы ошибок</string>
     <string name="vehicle_photo_unknown">Неизвестный</string>

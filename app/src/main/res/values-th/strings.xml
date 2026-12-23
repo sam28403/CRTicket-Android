@@ -849,6 +849,7 @@
     <string name="failure_history_title">ประวัติรายงานข้อผิดพลาด</string>
     <string name="failure_history_empty">ยังไม่มีรายงานข้อผิดพลาด</string>
     <string name="help_failure_reports">ค้นหา G9999 ในหน้าหลักเพื่อดูรายงานข้อผิดพลาดที่บันทึกไว้</string>
+    <string name="failure_download_latest">ดาวน์โหลดเวอร์ชันล่าสุด</string>
     <string name="failure_restart">รีสตาร์ท</string>
     <string name="storage_error_logs">บันทึกข้อผิดพลาด</string>
     <string name="vehicle_photo_unknown">ไม่ทราบ</string>

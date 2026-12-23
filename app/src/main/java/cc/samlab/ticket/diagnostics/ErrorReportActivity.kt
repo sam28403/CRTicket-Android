@@ -1,6 +1,9 @@
 package cc.samlab.ticket.diagnostics
 
 import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import cc.samlab.ticket.ui.home.ANDROID_LATEST_RELEASE
 import android.content.Context
 import cc.samlab.ticket.ui.ThemePreference
 import android.os.Bundle
@@ -30,6 +33,14 @@ class ErrorReportActivity : AppCompatActivity() {
             ).putExtra(EXTRA_REPORT_ID, reportId)
     }
 
+    private fun openLatestRelease() {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ANDROID_LATEST_RELEASE)))
+        } catch (_: android.content.ActivityNotFoundException) {
+            Toast.makeText(this, R.string.browser_unavailable, Toast.LENGTH_LONG).show()
+        }
+    }
+
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +57,10 @@ class ErrorReportActivity : AppCompatActivity() {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)
                         .padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(stringResource(R.string.failure_title), style = MaterialTheme.typography.headlineMedium)
+                        Text(
+                            stringResource(R.string.failure_title),
+                            style = MaterialTheme.typography.headlineMedium,
+                        )
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Button(onClick = { copyErrorReport(this@ErrorReportActivity, report) }) {
                                 Text(stringResource(R.string.failure_copy))
@@ -58,7 +72,18 @@ class ErrorReportActivity : AppCompatActivity() {
                                 finish()
                             }) { Text(stringResource(R.string.failure_restart)) }
                         }
-                        ErrorReportText(report, Modifier.weight(1f).verticalScroll(rememberScrollState()))
+                        Column(
+                            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            ErrorReportText(report)
+                            OutlinedButton(
+                                onClick = ::openLatestRelease,
+                                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                            ) {
+                                Text(stringResource(R.string.failure_download_latest))
+                            }
+                        }
                     }
                 }
             }

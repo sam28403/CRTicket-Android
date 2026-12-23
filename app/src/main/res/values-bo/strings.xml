@@ -849,6 +849,7 @@
     <string name="failure_history_title">ནོར་འཁྲུལ་སྙན་ཞུའི་ཟིན་ཐོ།</string>
     <string name="failure_history_empty">ད་དུང་ནོར་འཁྲུལ་སྙན་ཞུ་མེད།</string>
     <string name="help_failure_reports">ཉར་ཚགས་བྱས་པའི་ནོར་འཁྲུལ་སྙན་ཞུ་ལྟ་བར་གཙོ་ངོས་སུ་ G9999 འཚོལ།</string>
+    <string name="failure_download_latest">པར་གཞི་གསར་ཤོས་ཕབ་ལེན་བྱེད།</string>
     <string name="failure_restart">བསྐྱར་དུ་འགོ་འཛུགས།</string>
     <string name="storage_error_logs">ནོར་འཁྲུལ་གྱི་དྲན་ཐོ།</string>
     <string name="vehicle_photo_unknown">མི་ཤེས</string>

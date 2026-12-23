@@ -849,6 +849,7 @@
     <string name="failure_history_title">خرابی کی رپورٹوں کی تاریخ</string>
     <string name="failure_history_empty">ابھی خرابی کی کوئی رپورٹ نہیں ہے</string>
     <string name="help_failure_reports">محفوظ کردہ خرابی کی رپورٹیں دیکھنے کے لیے ہوم اسکرین پر G9999 تلاش کریں۔</string>
+    <string name="failure_download_latest">تازہ ترین ورژن ڈاؤن لوڈ کریں</string>
     <string name="failure_restart">دوبارہ شروع کریں۔</string>
     <string name="storage_error_logs">خرابی کے نوشتہ جات</string>
     <string name="vehicle_photo_unknown">نامعلوم</string>

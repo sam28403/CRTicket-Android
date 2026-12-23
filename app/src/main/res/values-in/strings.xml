@@ -849,6 +849,7 @@
     <string name="failure_history_title">Riwayat laporan kesalahan</string>
     <string name="failure_history_empty">Belum ada laporan kesalahan</string>
     <string name="help_failure_reports">Cari G9999 di layar utama untuk melihat laporan kesalahan yang tersimpan.</string>
+    <string name="failure_download_latest">Unduh versi terbaru</string>
     <string name="failure_restart">Mulai ulang</string>
     <string name="storage_error_logs">Log kesalahan</string>
     <string name="vehicle_photo_unknown">Tidak dikenal</string>
