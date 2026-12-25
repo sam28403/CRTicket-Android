@@ -1,6 +1,10 @@
 package cc.samlab.ticket
 
 import android.content.Context
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -8,8 +12,12 @@ import androidx.test.platform.app.InstrumentationRegistry
 import cc.samlab.ticket.ui.notice.IMPORTANT_NOTICE_SUPPRESSED
 import cc.samlab.ticket.ui.railfan.VehicleHistory
 import cc.samlab.ticket.ui.railfan.VehicleQueryRepository
+import cc.samlab.ticket.ui.railfan.VehicleTrainHistoryCard
+import cc.samlab.ticket.speedometer.SpeedRecording
+import cc.samlab.ticket.ui.speedometer.SpeedometerHistoryItem
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,6 +25,46 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class VehicleLiveryDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    @Test
+    fun crh6BadgesAreRedOrangeInVehicleAndSpeedometerHistory() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        WelcomeTestState(context).use {
+            val fixture = TabletPageFixture(compose)
+            try {
+                val history = VehicleHistory("CRH6A4136", "C1", "2026-12-25")
+                val record = SpeedRecording(
+                    "badge", "C2", "北京南", "天津", 0, vehicle = "CRH6F-A-0673",
+                )
+                fixture.instrumentation.runOnMainSync {
+                    fixture.activity.findViewById<ComposeView>(R.id.expressive_navigation_view).setContent {
+                        Column {
+                            VehicleTrainHistoryCard(history, null, {}, {})
+                            SpeedometerHistoryItem(record, onClick = {}, onDelete = {})
+                        }
+                    }
+                }
+                for (number in listOf(history.displayVehicle, record.vehicle)) {
+                    val pixels = compose.onNodeWithTag("vehicle-number:$number")
+                        .assertIsDisplayed().captureToImage().toPixelMap()
+                    var orange = 0
+                    var darkText = false
+                    for (y in 0 until pixels.height) {
+                        for (x in 0 until pixels.width) {
+                            when (pixels[x, y].toArgb()) {
+                                0xFFED7039.toInt() -> orange++
+                                0xFF321800.toInt() -> darkText = true
+                            }
+                        }
+                    }
+                    assertTrue(number, orange > pixels.width * pixels.height / 2)
+                    assertTrue(number, darkText)
+                }
+            } finally {
+                fixture.close()
+            }
+        }
+    }
 
     @Test
     fun specialLiveriesAndCr200ImagesLoadAndBadgesOpenServiceHistory() {

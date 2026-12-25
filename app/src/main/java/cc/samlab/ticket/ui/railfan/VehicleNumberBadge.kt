@@ -17,6 +17,7 @@ internal fun VehicleNumberBadge(number: String, onClick: () -> Unit) {
     val background = when (tone) {
         VehicleSeriesTone.RED -> Color(0xFFC62828)
         VehicleSeriesTone.ORANGE -> Color(0xFFB84D00)
+        VehicleSeriesTone.RED_ORANGE -> Color(0xFFED7039)
         VehicleSeriesTone.OLIVE -> Color(0xFF6B732C)
         VehicleSeriesTone.GREEN -> Color(0xFF2E7D32)
         VehicleSeriesTone.BLACK -> Color(0xFF212121)
@@ -28,7 +29,11 @@ internal fun VehicleNumberBadge(number: String, onClick: () -> Unit) {
         onClick = onClick,
         shape = RoundedCornerShape(50),
         color = background,
-        contentColor = if (tone == VehicleSeriesTone.SKY_BLUE) Color(0xFF00344A) else Color.White,
+        contentColor = when (tone) {
+            VehicleSeriesTone.SKY_BLUE -> Color(0xFF00344A)
+            VehicleSeriesTone.RED_ORANGE -> Color(0xFF321800)
+            else -> Color.White
+        },
         modifier = Modifier.testTag("vehicle-number:$number"),
     ) {
         Text(
