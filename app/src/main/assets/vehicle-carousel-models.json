@@ -10,7 +10,7 @@
       "image": "/assets/imgs/Trains/Cute/CR455BF.png"
     },
     {
-      "name": "CR450AF(样车)",
+      "name": "CR450AF-J",
       "image": "/assets/imgs/Trains/Cute/CR450AF-J.png"
     },
     {
@@ -22,7 +22,7 @@
       "image": "/assets/imgs/Trains/Cute/CR450AF-0.png"
     },
     {
-      "name": "CR450BF(样车)",
+      "name": "CR450BF-J",
       "image": "/assets/imgs/Trains/Cute/CR450BF-J.png"
     },
     {
@@ -332,6 +332,14 @@
     {
       "name": "CR220J3(货运)",
       "image": "/assets/imgs/Trains/Cute/CR220Js.png"
+    },
+    {
+      "name": "CR220J1第二代",
+      "image": null
+    },
+    {
+      "name": "CR220J3第二代",
+      "image": null
     },
     {
       "name": "CR200J1(样车)",

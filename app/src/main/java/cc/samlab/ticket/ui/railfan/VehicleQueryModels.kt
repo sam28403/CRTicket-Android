@@ -50,7 +50,7 @@ internal data class VehicleHistory(val vehicle: String, val train: String, val d
     val time: String get() = date.drop(11).take(5)
     val displayVehicle: String get() = Regex("^(\\w+)(\\d{4})$")
         .replace(vehicle, "$1-$2")
-    val modelKey: String get() = vehicle.replace(Regex("[-+]"), "")
+    val modelKey: String get() = normalizedVehicleNumber(vehicle).replace("+", "")
         .replace(Regex("\\d{4}$"), "")
     val imageKey: String get() = specialVehicleImage(vehicle) ?: modelKey
 }

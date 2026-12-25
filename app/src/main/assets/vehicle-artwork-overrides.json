@@ -1,9 +1,74 @@
 {
   "rules": [
     {
+      "model": "CR450AF-J",
+      "prefixes": [
+        "CR450AF"
+      ],
+      "numbers": "0201",
+      "ranges": [
+        [
+          201,
+          201
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR450AF-J.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR450AF-J/",
+      "note": "检测车原车号。"
+    },
+    {
+      "model": "CR450BF-J",
+      "prefixes": [
+        "CR450BF"
+      ],
+      "numbers": "0501",
+      "ranges": [
+        [
+          501,
+          501
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR450BF-J.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR450BF-J/",
+      "note": "检测车原车号。"
+    },
+    {
+      "model": "CR400BF-J-0001",
+      "prefixes": [
+        "CR400BFJ"
+      ],
+      "numbers": "0001",
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR400BF-J-0001.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR400BF-J-0001/",
+      "note": ""
+    },
+    {
+      "model": "CR400BF-J-0003",
+      "prefixes": [
+        "CR400BFJ"
+      ],
+      "numbers": "0003",
+      "ranges": [
+        [
+          3,
+          3
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR400BF-J-0003.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR400BF-J-0003/",
+      "note": ""
+    },
+    {
       "model": "CR200J3-B(跨国版)",
       "prefixes": [
         "CR200J",
+        "CR200JB",
         "CR200J3B"
       ],
       "numbers": "4004-4005",
@@ -14,7 +79,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CR200JK.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-10057-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J3-B-O/",
       "note": ""
     },
     {
@@ -30,7 +95,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH380M.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-30003-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH380A-MTR/",
       "note": ""
     },
     {
@@ -46,7 +111,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH1E.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-21005-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH1B-E/",
       "note": ""
     },
     {
@@ -62,11 +127,11 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH1A-A.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-21007-102-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH1E-NG/",
       "note": ""
     },
     {
-      "model": "CRH2B(2A头型)",
+      "model": "CRH2B(统型)",
       "prefixes": [
         "CRH2B"
       ],
@@ -82,7 +147,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH2A.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-22005-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH2B-T/",
       "note": ""
     },
     {
@@ -98,7 +163,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH2G.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-22012-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH2A-2460/",
       "note": ""
     },
     {
@@ -114,7 +179,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH2G.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-22013-102-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH2E-2461/",
       "note": ""
     },
     {
@@ -130,7 +195,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH2G.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-22014-102-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH2E-2462/",
       "note": ""
     },
     {
@@ -146,7 +211,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH2E.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-22015-102-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH2E-Z/",
       "note": ""
     },
     {
@@ -162,7 +227,35 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH5G.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-25006-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH5G-NG/",
+      "note": ""
+    },
+    {
+      "model": "CRH6A(中期)",
+      "prefixes": [
+        "CRH6A"
+      ],
+      "numbers": "0414-0417,0420-0429,0436-0439,0611-0623",
+      "ranges": [
+        [
+          414,
+          417
+        ],
+        [
+          420,
+          429
+        ],
+        [
+          436,
+          439
+        ],
+        [
+          611,
+          623
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CRH6A-C.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6A-Gen2/",
       "note": ""
     },
     {
@@ -178,7 +271,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH6A-B.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-26003-201-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6A-Gen3/",
       "note": ""
     },
     {
@@ -198,7 +291,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH6A-D.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-26004-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6A-Comfort/",
       "note": ""
     },
     {
@@ -214,7 +307,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH6A-CD.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-26006-201-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6A-Z/",
       "note": ""
     },
     {
@@ -222,10 +315,10 @@
       "prefixes": [
         "CRH6AA"
       ],
-      "numbers": "0213-0215,0644-0648,0652-0666",
+      "numbers": "0212-0215,0644-0648,0652-0666",
       "ranges": [
         [
-          213,
+          212,
           215
         ],
         [
@@ -238,8 +331,8 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH6A-CD.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-26009-201-S.html",
-      "note": "0212 涉及由 0210 改号，0219 后续改造，均保留默认图。"
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6A-A-Z/",
+      "note": "详情明确 0210 现为 0212。0219 在不同版本中重复出现，保留默认图。"
     },
     {
       "model": "CRH6F-A(智能版)",
@@ -254,7 +347,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH6A-B.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-26013-201-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6F-A-Z/",
       "note": ""
     },
     {
@@ -262,7 +355,7 @@
       "prefixes": [
         "CRH6AA"
       ],
-      "numbers": "0220-0229,0233-0234",
+      "numbers": "0220-0229,0233-0234,0901-0912",
       "ranges": [
         [
           220,
@@ -271,11 +364,31 @@
         [
           233,
           234
+        ],
+        [
+          901,
+          912
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CR200AFs1.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-11101-201-S.html",
-      "note": "只使用明确的新造闭合号段；0219、0674~0685、0901~0912 涉及改造或改号，保留默认图。"
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6A-A-2.0/",
+      "note": "广东城际按交付号 0901～0912 匹配，不套用原计划号 0674～0685。"
+    },
+    {
+      "model": "CRH6F-A(2.0)",
+      "prefixes": [
+        "CRH6FA"
+      ],
+      "numbers": "0913-0919",
+      "ranges": [
+        [
+          913,
+          919
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CRH6A-AZ.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6F-A-2.0/",
+      "note": ""
     },
     {
       "model": "CRH6F(2.0)",
@@ -290,7 +403,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CRH6A-AZ.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-11102-201-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CRH6F-2.0/",
       "note": ""
     },
     {
@@ -307,7 +420,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CR200J2.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-10051-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J1-B/",
       "note": ""
     },
     {
@@ -328,7 +441,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CR200J2.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-10053-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J2-B/",
       "note": ""
     },
     {
@@ -349,7 +462,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CR200J2.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-10055-101-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J3-B/",
       "note": ""
     },
     {
@@ -365,7 +478,7 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CR400BF-E.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-13308-102-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CR400BF-E/",
       "note": ""
     },
     {
@@ -381,7 +494,331 @@
         ]
       ],
       "image": "/assets/imgs/Trains/Cute/CJ6s.png",
-      "source": "https://www.china-emu.cn/Trains/Model/Detail-40060-201-S.html",
+      "source": "https://www.china-emu.cn/Trains/Model/CJ6-0/",
+      "note": ""
+    },
+    {
+      "model": "CR200J1-B(长编组)",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "9901",
+      "ranges": [
+        [
+          9901,
+          9901
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J2.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J1-B-20/",
+      "note": "与 CR200J3-B 长编组使用同图。"
+    },
+    {
+      "model": "CR200J1-C",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "2085-2127",
+      "ranges": [
+        [
+          2085,
+          2127
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-G.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J1-C/",
+      "note": ""
+    },
+    {
+      "model": "CR200J1-C(18编组)",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "6022-6075",
+      "ranges": [
+        [
+          6022,
+          6075
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-G.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J1-C-18/",
+      "note": ""
+    },
+    {
+      "model": "CR200J1-D",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "2801-2838",
+      "ranges": [
+        [
+          2801,
+          2838
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-G.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J1-D/",
+      "note": ""
+    },
+    {
+      "model": "CR200J3-C",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "1087-1092,1111-1144",
+      "ranges": [
+        [
+          1087,
+          1092
+        ],
+        [
+          1111,
+          1144
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-G.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J3-C/",
+      "note": ""
+    },
+    {
+      "model": "CR200J3-C(18编组)",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "0501-0504,5019-5045,5054-5074",
+      "ranges": [
+        [
+          501,
+          504
+        ],
+        [
+          5019,
+          5045
+        ],
+        [
+          5054,
+          5074
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-G.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J3-C-18/",
+      "note": ""
+    },
+    {
+      "model": "CR200J3-C(19编组)",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "5046-5053,5075-5079",
+      "ranges": [
+        [
+          5046,
+          5053
+        ],
+        [
+          5075,
+          5079
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-G.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J3-C-19/",
+      "note": ""
+    },
+    {
+      "model": "CR200J1-J",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "9201",
+      "ranges": [
+        [
+          9201,
+          9201
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-J.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J1-J/",
+      "note": ""
+    },
+    {
+      "model": "CR200J3-J",
+      "prefixes": [
+        "CR200J"
+      ],
+      "numbers": "9101-9103",
+      "ranges": [
+        [
+          9101,
+          9103
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/CR200J-J.png",
+      "source": "https://www.china-emu.cn/Trains/Model/CR200J3-J/",
+      "note": ""
+    },
+    {
+      "model": "NZJ1-0001 庐山号",
+      "prefixes": [
+        "NZJ1"
+      ],
+      "numbers": "0001",
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NZJ1-0001.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/NZJ1-0001/",
+      "note": ""
+    },
+    {
+      "model": "NZJ1-0002 集通",
+      "prefixes": [
+        "NZJ1"
+      ],
+      "numbers": "0002",
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NZJ1-0002.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/NZJ1-0002/",
+      "note": ""
+    },
+    {
+      "model": "NZJ1-7001新曙光",
+      "prefixes": [
+        "NZJ1"
+      ],
+      "numbers": "7001",
+      "ranges": [
+        [
+          7001,
+          7001
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NZJ1.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/Detail-90005-202-S.html",
+      "note": ""
+    },
+    {
+      "model": "NZJ2金轮号(单层)",
+      "prefixes": [
+        "NZJ2"
+      ],
+      "numbers": "0006-0008",
+      "ranges": [
+        [
+          6,
+          8
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NZJ2B.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/Detail-90007-202-S.html",
+      "note": ""
+    },
+    {
+      "model": "NZJ2金轮号(双层)",
+      "prefixes": [
+        "NZJ2"
+      ],
+      "numbers": "0009",
+      "ranges": [
+        [
+          9,
+          9
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NZJ2B.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/Detail-90008-202-S.html",
+      "note": ""
+    },
+    {
+      "model": "NYJ1(SFD01) 九江号 (SFD01)",
+      "prefixes": [
+        "NYJ1"
+      ],
+      "numbers": "4001-4002",
+      "ranges": [
+        [
+          4001,
+          4002
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NYJ1A.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/SFD01/",
+      "note": ""
+    },
+    {
+      "model": "NYJ1(SFD03) 北亚号 (SFD03)",
+      "prefixes": [
+        "NYJ1"
+      ],
+      "numbers": "4003-4006",
+      "ranges": [
+        [
+          4003,
+          4006
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NYJ1B.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/SFD03/",
+      "note": ""
+    },
+    {
+      "model": "NYJ1(SFD07) 晋龙号 (SFD07)",
+      "prefixes": [
+        "NYJ1"
+      ],
+      "numbers": "4008-4009",
+      "ranges": [
+        [
+          4008,
+          4009
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NYJ1C.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/SFD07/",
+      "note": ""
+    },
+    {
+      "model": "NYJ1(SFD09) 北海号 (SFD09)",
+      "prefixes": [
+        "NYJ1"
+      ],
+      "numbers": "4011",
+      "ranges": [
+        [
+          4011,
+          4011
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NYJ1E.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/SFD09/",
+      "note": ""
+    },
+    {
+      "model": "NYJ1(SFD12) 包神号 (SFD12)",
+      "prefixes": [
+        "NYJ1"
+      ],
+      "numbers": "4012,4016",
+      "ranges": [
+        [
+          4012,
+          4012
+        ],
+        [
+          4016,
+          4016
+        ]
+      ],
+      "image": "/assets/imgs/Trains/Cute/Exploration/NYJ1F.png",
+      "source": "https://www.china-emu.cn/Trains/Exploration-Model/SFD12/",
       "note": ""
     }
   ]
