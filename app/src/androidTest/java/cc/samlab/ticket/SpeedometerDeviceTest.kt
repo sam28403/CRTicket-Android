@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.graphics.Bitmap
 import android.content.pm.PackageManager
+import cc.samlab.ticket.tracking.TrainTrackingNotifications
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -46,7 +47,10 @@ class SpeedometerDeviceTest {
             compose.onNodeWithTag("speed-station-${R.string.ticket_from}").performTextInput("北京南")
             compose.onNodeWithTag("speed-station-${R.string.ticket_to}").performTextInput("天津")
             val train = compose.onNodeWithTag("speed-train")
-            val invalidTrains = listOf("L1", "1234", "59999", "X0", "X0001", "X9999", "X10000", "Z1999")
+            val invalidTrains = listOf(
+                "L1", "1234", "59999", "X0", "X0001", "X9999", "X10000", "Z1999",
+                "G0001", "C2999", "D9999", "T01", "K0", "Y9999", "S3000",
+            )
             for (value in invalidTrains) {
                 train.performTextReplacement(value)
                 androidx.test.espresso.Espresso.closeSoftKeyboard()
@@ -79,7 +83,13 @@ class SpeedometerDeviceTest {
                 instrumentation.runOnMainSync { SpeedometerStore.speed = 310.0 }
                 compose.onNodeWithText("310").assertIsDisplayed()
                 capture("t1-310-kmh")
-                for ((code, speed) in listOf("K1" to 250, "X9998" to 400)) {
+                val examples = listOf(
+                    "K1" to 250, "X9998" to 400, "C2998" to 200,
+                    "D2000" to 160, "D2001" to 200, "D3000" to 200, "D3001" to 160,
+                    "Y300" to 160, "Y301" to 120, "Y9000" to 120, "Y9001" to 160,
+                    "S2998" to 160,
+                )
+                for ((code, speed) in examples) {
                     instrumentation.runOnMainSync {
                         SpeedometerStore.current = fixture().copy(train = code)
                         SpeedometerStore.speed = speed.toDouble()
@@ -386,8 +396,15 @@ class SpeedometerDeviceTest {
     }
 
     private fun launch(route: String): ActivityScenario<MainActivity> {
-        val scenario = ActivityScenario.launch<MainActivity>(Intent(context, MainActivity::class.java)
-            .putExtra(SpeedometerService.OPEN_RECORDING, route))
+        // Recording notifications only open a route while a recording is active.
+        val routeKey = if (SpeedometerStore.current == null) {
+            TrainTrackingNotifications.OPEN_TRACKING
+        } else {
+            SpeedometerService.OPEN_RECORDING
+        }
+        val scenario = ActivityScenario.launch<MainActivity>(
+            Intent(context, MainActivity::class.java).putExtra(routeKey, route)
+        )
         scenario.onActivity {
             it.setShowWhenLocked(true)
             it.setTurnScreenOn(true)

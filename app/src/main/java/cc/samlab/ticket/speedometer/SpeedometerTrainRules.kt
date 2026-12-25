@@ -1,29 +1,32 @@
 package cc.samlab.ticket.speedometer
 
-import cc.samlab.ticket.railway.TrainNumberRules
+private val trainNumber = Regex("[A-Z][1-9][0-9]{0,3}")
 
-private val limitedTrainNumber = Regex("[XZ][1-9][0-9]{0,3}", RegexOption.IGNORE_CASE)
-
-internal fun isSpeedometerTrainValid(train: String): Boolean = when (val prefix = train.firstOrNull()?.uppercaseChar()) {
-    'X', 'Z' -> {
-        val maximum = if (prefix == 'X') 9998 else 1998
-        limitedTrainNumber.matches(train) && train.drop(1).toInt() <= maximum
+internal fun isSpeedometerTrainValid(train: String): Boolean {
+    val code = train.uppercase()
+    if (!trainNumber.matches(code)) return false
+    val number = code.drop(1).toInt()
+    return when (code.first()) {
+        'G', 'D', 'T', 'K', 'Y', 'X' -> number <= 9998
+        'C', 'S' -> number <= 2998
+        'Z', 'N' -> number <= 1998
+        'V' -> number in 1..5998 || number in 6001..6998 || number in 7001..7998
+        else -> false
     }
-    'G', 'C', 'D', 'T', 'K', 'Y', 'S', 'N', 'V' -> TrainNumberRules.isValid(train)
-    else -> false
 }
 
 internal fun speedometerMaximum(train: String): Int = when (train.firstOrNull()?.uppercaseChar()) {
     'X' -> 400
     'G' -> 350
     'T' -> 300
-    'D', 'K' -> 250
-    'C' -> {
-        val number = train.drop(1).toIntOrNull() ?: 0
-        if (number in 1..1000 || number in 4001..4700) 160 else 350
+    'K' -> 250
+    'C' -> 200
+    'D' -> if (train.drop(1).toIntOrNull() in 2001..3000) 200 else 160
+    'S', 'Z' -> 160
+    'Y' -> when (train.drop(1).toIntOrNull()) {
+        in 1..300, in 9001..9998 -> 160
+        else -> 120
     }
-    'S' -> 200
-    'Z' -> 160
     'N' -> 140
     else -> 120
 }
