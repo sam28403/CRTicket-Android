@@ -25,7 +25,6 @@ internal fun SaleTimeCard(
     now: Instant,
     date: LocalDate = now.atZone(saleZone).toLocalDate(),
     subscribed: Boolean = false,
-    subscriptionEnabled: Boolean = true,
     onSubscribe: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     emphasizeStation: Boolean = false,
@@ -56,23 +55,24 @@ internal fun SaleTimeCard(
             }
             Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
-                    if (remaining > 0) Text(text(R.string.sale_remaining),
-                        style = MaterialTheme.typography.labelMedium, color = detailColor)
+                    if (remaining > 0) {
+                        val label = if (date.isAfter(now.atZone(saleZone).toLocalDate())) {
+                            R.string.sale_tomorrow_remaining
+                        } else R.string.sale_remaining
+                        Text(text(label), style = MaterialTheme.typography.labelMedium, color = detailColor)
+                    }
                     Text(if (remaining > 0) saleCountdown(remaining) else text(R.string.sale_opened),
                         style = MaterialTheme.typography.bodyMedium,
                         color = detailColor)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (onSubscribe != null) {
+                    if (remaining > 0 && onSubscribe != null) {
                         FilledTonalIconButton(
                             onClick = onSubscribe,
-                            enabled = subscriptionEnabled,
                             modifier = Modifier.size(40.dp).testTag("sale-subscribe:${row.name}"),
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
                                 containerColor = if (subscribed) colors.primary else colors.secondaryContainer,
                                 contentColor = if (subscribed) colors.onPrimary else colors.onSecondaryContainer,
-                                disabledContainerColor = colors.surfaceContainerHighest,
-                                disabledContentColor = colors.onSurface,
                             ),
                         ) {
                             Icon(

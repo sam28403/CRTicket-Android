@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Administración desconocida</string>
     <string name="sale_upcoming">Próximas ventas</string>
     <string name="sale_results">Resultados</string>
-    <string name="sale_reset">Volver a recomendaciones</string>
+    <string name="sale_tomorrow_remaining">Tiempo hasta la venta de mañana</string>
     <string name="sale_retry">Error de carga. Reintentar</string>
     <string name="sale_empty">No se encontró horario de venta</string>
     <string name="sale_no_upcoming">No hay más aperturas de venta hoy</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Eliminar recordatorio</string>
     <string name="sale_reminder_empty">No hay recordatorios programados</string>
     <string name="sale_reminder_unavailable">Permite notificaciones y alarmas exactas.</string>
+    <string name="sale_reminder_lead">Avisar %1$d min antes de la venta</string>
     <string name="sale_reminder_body">Inicio de venta a las %1$s: %2$s</string>
     <string name="settings_sale_reminders">Avisos de inicio de venta</string>
     <string name="sale_mode_notification">Notificación</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Horarios de venta y recordatorios.</string>
     <string name="help_sale_question">¿Por qué no llegó un recordatorio de venta?</string>
     <string name="help_sale_answer">Consulta las notificaciones, el acceso exacto a las alarmas, los canales y el reloj del dispositivo. Las alarmas en pantalla completa también requieren acceso a No molestar y acceso a notificaciones en pantalla completa cuando sea necesario. Mientras usa el teléfono, el sistema puede mostrar una notificación de aviso; tóquelo para abrir la alarma.</string>
-    <string name="help_sale_rules">Los horarios de venta utilizan la hora de Beijing y describen el horario de venta diario de una estación, no la fecha de venta de un tren específico. Los recordatorios cubren sólo las estaciones que aún esperan venta hoy y se activan dos minutos antes, o tan pronto como sea posible si quedan menos de dos minutos. Una notificación combina un intervalo de tiempo; Los espacios enviados no se pueden volver a reservar. Las reservas de hoy se liquidan a las 18:00 y no se repiten mañana. Las alarmas suenan durante como máximo un minuto. El acceso revocado se remite a notificaciones ordinarias siempre que sea posible; Deshabilitar todas las notificaciones impide la entrega.</string>
+    <string name="help_sale_rules">Los horarios de venta utilizan la hora de Beijing y describen el horario de venta diario de una estación, no la fecha de venta de un tren específico. Para las estaciones donde aún no ha empezado la venta de hoy, elige un aviso con 1–30 minutos de antelación (2 por defecto). Si ya pasó la hora del aviso, llegará cuanto antes. Una notificación combina un intervalo de tiempo; Los espacios enviados no se pueden volver a reservar. Las reservas de hoy se liquidan a las 18:00 y no se repiten mañana. Las alarmas suenan durante como máximo un minuto. El acceso revocado se remite a notificaciones ordinarias siempre que sea posible; Deshabilitar todas las notificaciones impide la entrega. A partir de las 20:00 puedes programar avisos para la venta de mañana.</string>
     <string name="help_speed_title">Velocímetro y pistas.</string>
     <string name="help_speed_question">¿Por qué falta el velocímetro, la velocidad o el historial?</string>
     <string name="help_speed_answer">La entrada requiere hardware del sistema GPS. Habilitar ubicación y otorgar acceso; Úselo donde la recepción sea buena. Las ventanas y túneles blindados pueden interrumpir la recepción. Para guardar una grabación hacen falta al menos 60 segundos sin contar las pausas y un punto GPS. Los mosaicos de mapas requieren conectividad; Las pistas locales permanecen disponibles si los mosaicos fallan.</string>

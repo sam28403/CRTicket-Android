@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Direzione sconosciuta</string>
     <string name="sale_upcoming">Prossime vendite</string>
     <string name="sale_results">Risultati</string>
-    <string name="sale_reset">Torna ai suggerimenti</string>
+    <string name="sale_tomorrow_remaining">Tempo alla vendita di domani</string>
     <string name="sale_retry">Caricamento non riuscito. Riprova</string>
     <string name="sale_empty">Nessun orario trovato</string>
     <string name="sale_no_upcoming">Nessuna altra apertura delle vendite oggi</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Elimina promemoria</string>
     <string name="sale_reminder_empty">Nessun promemoria programmato</string>
     <string name="sale_reminder_unavailable">Consenti notifiche e sveglie esatte.</string>
+    <string name="sale_reminder_lead">Avvisami %1$d min prima della vendita</string>
     <string name="sale_reminder_body">Inizio vendite alle %1$s: %2$s</string>
     <string name="settings_sale_reminders">Promemoria di vendita</string>
     <string name="sale_mode_notification">Notifica</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Tempi di vendita e promemoria</string>
     <string name="help_sale_question">Perché non è arrivato il promemoria della vendita?</string>
     <string name="help_sale_answer">Controlla le notifiche, l\'esatto accesso alla sveglia, i canali e l\'orologio del dispositivo. Gli allarmi a schermo intero richiedono anche l\'accesso Non disturbare e l\'accesso alle notifiche a schermo intero, ove richiesto. Durante l\'utilizzo del telefono, il sistema potrebbe mostrare un avviso; toccalo per aprire l\'allarme.</string>
-    <string name="help_sale_rules">Gli orari di vendita utilizzano l\'ora di Pechino e descrivono l\'orario di vendita giornaliero di una stazione, non la data di vendita di un treno specifico. I promemoria riguardano solo le stazioni ancora in attesa di vendita oggi e si attivano con due minuti di anticipo o il prima possibile se rimangono meno di due minuti. Una notifica combina una fascia oraria; gli slot inviati non potranno essere prenotati nuovamente. Le prenotazioni di oggi vengono cancellate alle 18:00 e non si ripeteranno domani. Gli allarmi suonano per al massimo un minuto. L\'accesso revocato rientra, ove possibile, nelle notifiche ordinarie; la disabilitazione di tutte le notifiche impedisce la consegna.</string>
+    <string name="help_sale_rules">Gli orari di vendita utilizzano l\'ora di Pechino e descrivono l\'orario di vendita giornaliero di una stazione, non la data di vendita di un treno specifico. Per le stazioni in cui la vendita di oggi non è iniziata, scegli un anticipo di 1–30 minuti (predefinito 2). Se l’orario è passato, riceverai il promemoria appena possibile. Una notifica combina una fascia oraria; gli slot inviati non potranno essere prenotati nuovamente. Le prenotazioni di oggi vengono cancellate alle 18:00 e non si ripeteranno domani. Gli allarmi suonano per al massimo un minuto. L\'accesso revocato rientra, ove possibile, nelle notifiche ordinarie; la disabilitazione di tutte le notifiche impedisce la consegna. Dalle 20:00 puoi impostare promemoria per le vendite di domani.</string>
     <string name="help_speed_title">Tachimetro e tracce</string>
     <string name="help_speed_question">Perché mancano il tachimetro, la velocità o la cronologia?</string>
     <string name="help_speed_answer">La voce richiede l\'hardware del sistema GPS. Abilita la posizione e concedi l\'accesso; usarlo dove la ricezione è buona. Finestre e tunnel schermati possono interrompere la ricezione. Per salvare una registrazione servono almeno 60 secondi, escluse le pause, e un punto GPS. I riquadri della mappa richiedono connettività; le tracce locali rimangono disponibili se le tessere falliscono.</string>

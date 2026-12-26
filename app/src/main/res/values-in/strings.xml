@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Biro tidak diketahui</string>
     <string name="sale_upcoming">Penjualan mendatang</string>
     <string name="sale_results">Hasil</string>
-    <string name="sale_reset">Kembali ke rekomendasi</string>
+    <string name="sale_tomorrow_remaining">Waktu hingga penjualan besok</string>
     <string name="sale_retry">Gagal memuat. Coba lagi</string>
     <string name="sale_empty">Waktu penjualan tidak ditemukan</string>
     <string name="sale_no_upcoming">Tidak ada stasiun lagi yang mulai menjual hari ini</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Hapus pengingat</string>
     <string name="sale_reminder_empty">Belum ada pengingat</string>
     <string name="sale_reminder_unavailable">Izinkan notifikasi dan alarm tepat waktu.</string>
+    <string name="sale_reminder_lead">Ingatkan %1$d menit sebelum penjualan</string>
     <string name="sale_reminder_body">Penjualan dimulai pukul %1$s: %2$s</string>
     <string name="settings_sale_reminders">Pengingat penjualan tiket</string>
     <string name="sale_mode_notification">Notifikasi</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Waktu penjualan dan pengingat</string>
     <string name="help_sale_question">Mengapa pengingat penjualan tidak sampai?</string>
     <string name="help_sale_answer">Periksa notifikasi, akses alarm yang tepat, saluran dan jam perangkat. Alarm layar penuh juga memerlukan akses Jangan Ganggu dan akses notifikasi layar penuh jika diperlukan. Saat menggunakan telepon, sistem mungkin menampilkan pemberitahuan awal; ketuk untuk membuka alarm.</string>
-    <string name="help_sale_rules">Waktu penjualan menggunakan waktu Beijing dan menggambarkan waktu penjualan harian suatu stasiun, bukan tanggal penjualan kereta tertentu. Pengingat hanya mencakup stasiun-stasiun yang masih menunggu penjualan hari ini dan menyala dua menit lebih awal, atau sesegera mungkin jika waktu tersisa kurang dari dua menit. Satu notifikasi menggabungkan slot waktu; slot yang dikirim tidak dapat dipesan lagi. Reservasi hari ini diselesaikan pada pukul 18.00 dan tidak terulang besok. Alarm berbunyi paling lama satu menit. Akses yang dicabut akan kembali ke notifikasi biasa jika memungkinkan; menonaktifkan semua notifikasi akan mencegah pengiriman.</string>
+    <string name="help_sale_rules">Waktu penjualan menggunakan waktu Beijing dan menggambarkan waktu penjualan harian suatu stasiun, bukan tanggal penjualan kereta tertentu. Untuk stasiun yang belum memulai penjualan hari ini, atur pengingat 1–30 menit sebelumnya (default 2). Jika waktunya sudah lewat, pengingat dikirim secepatnya. Satu notifikasi menggabungkan slot waktu; slot yang dikirim tidak dapat dipesan lagi. Reservasi hari ini diselesaikan pada pukul 18.00 dan tidak terulang besok. Alarm berbunyi paling lama satu menit. Akses yang dicabut akan kembali ke notifikasi biasa jika memungkinkan; menonaktifkan semua notifikasi akan mencegah pengiriman. Mulai pukul 20:00, Anda dapat mengatur pengingat untuk penjualan besok.</string>
     <string name="help_speed_title">Speedometer dan trek</string>
     <string name="help_speed_question">Mengapa speedometer, kecepatan, atau riwayat hilang?</string>
     <string name="help_speed_answer">Entrinya memerlukan perangkat keras sistem GPS. Aktifkan lokasi dan berikan akses; gunakan di tempat yang penerimaannya bagus. Jendela dan terowongan yang terlindung dapat mengganggu penerimaan. Penyimpanan rekaman memerlukan minimal 60 detik di luar jeda dan satu titik GPS. Ubin peta memerlukan konektivitas; trek lokal tetap tersedia jika ubin gagal.</string>

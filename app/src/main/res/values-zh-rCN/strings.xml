@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">路局未知</string>
     <string name="sale_upcoming">即将起售</string>
     <string name="sale_results">查询结果</string>
-    <string name="sale_reset">返回推荐</string>
+    <string name="sale_tomorrow_remaining">距离明日起售</string>
     <string name="sale_retry">加载失败，点击重试</string>
     <string name="sale_empty">未查询到起售时间</string>
     <string name="sale_no_upcoming">今日暂无即将起售的车站</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">删除提醒</string>
     <string name="sale_reminder_empty">暂无预约</string>
     <string name="sale_reminder_unavailable">暂时无法预约，请允许通知和准时提醒权限</string>
+    <string name="sale_reminder_lead">提前 %1$d 分钟提醒</string>
     <string name="sale_reminder_body">%1$s 起售车站：%2$s</string>
     <string name="settings_sale_reminders">起售提醒</string>
     <string name="sale_mode_notification">通知提醒</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">起售查询与预约提醒</string>
     <string name="help_sale_question">预约后没有提醒怎么办？</string>
     <string name="help_sale_answer">检查通知及精确闹钟权限、通知渠道和设备时间。全屏闹钟还需要勿扰访问及系统要求的全屏通知权限。前台使用手机时系统可能只显示悬浮通知；点击可打开闹钟页面。</string>
-    <string name="help_sale_rules">起售时间按北京时间计算，是车站每日时刻，不是特定车次的开售日期。预约只支持当天尚未起售的车站，在起售前两分钟提醒；不足两分钟时尽快提醒。同一时段合并通知且不重复提醒，已提醒时段不再接受新增预约。18:00 清理当天预约，不自动预约次日。闹钟最长响铃一分钟；授权撤回时尝试普通通知，所有通知关闭则无法提醒。</string>
+    <string name="help_sale_rules">起售时间按北京时间计算，是车站每日时刻，不是特定车次的开售日期。每天 20:00 起可预约次日的起售提醒。在预约列表顶部可设置提前 1～30 分钟提醒，默认提前 2 分钟。调整后立即应用于所有未提醒的预约。已到提醒时间的会尽快提醒。同一时段合并通知且不重复提醒，已提醒时段不再接受新增预约。18:00 清理当天预约，不自动预约次日。闹钟最长响铃一分钟；授权撤回时尝试普通通知，所有通知关闭则无法提醒。</string>
     <string name="help_speed_title">车速表与轨迹</string>
     <string name="help_speed_question">没有入口、速度或历史记录怎么办？</string>
     <string name="help_speed_answer">入口只在具备系统 GPS 硬件的设备上显示。开启定位并授予权限，在信号较好的位置使用；车窗屏蔽和隧道可能中断信号。扣除暂停时间后，至少记录 60 秒且已有一个定位点才会保存为历史。底图需要网络，加载失败仍可查看本地轨迹。</string>

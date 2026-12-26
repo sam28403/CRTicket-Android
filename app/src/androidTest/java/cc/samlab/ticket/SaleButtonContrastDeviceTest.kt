@@ -29,8 +29,8 @@ class SaleButtonContrastDeviceTest {
             fixture.navigate("/sale-time")
             for (dark in listOf(false, true)) {
                 val colors = homeColorScheme(fixture.activity, dark)
-                for (state in listOf("available", "subscribed", "disabled")) {
-                    val enabled = state != "disabled"
+                for (state in listOf("available", "subscribed", "opened")) {
+                    val opened = state == "opened"
                     val subscribed = state == "subscribed"
                     fixture.instrumentation.runOnMainSync {
                         fixture.activity.findViewById<ComposeView>(R.id.expressive_navigation_view)
@@ -39,10 +39,10 @@ class SaleButtonContrastDeviceTest {
                                     SaleTimeCard(
                                         row = SaleTime("北京南", LocalTime.of(12, 45)),
                                         bureau = "京局",
-                                        now = Instant.now(),
+                                        now = if (opened) Instant.parse("2026-12-26T04:45:00Z")
+                                            else Instant.parse("2026-12-26T04:44:00Z"),
                                         emphasizeStation = true,
                                         subscribed = subscribed,
-                                        subscriptionEnabled = enabled,
                                         onSubscribe = {},
                                     )
                                 }
@@ -50,17 +50,13 @@ class SaleButtonContrastDeviceTest {
                     }
                     compose.waitForIdle()
                     val button = compose.onNodeWithTag("sale-subscribe:北京南")
-                    if (enabled) button.assertIsEnabled() else button.assertIsNotEnabled()
-                    val background = when {
-                        !enabled -> colors.surfaceContainerHighest
-                        subscribed -> colors.primary
-                        else -> colors.secondaryContainer
+                    if (opened) {
+                        button.assertDoesNotExist()
+                        continue
                     }
-                    val foreground = when {
-                        !enabled -> colors.onSurface
-                        subscribed -> colors.onPrimary
-                        else -> colors.onSecondaryContainer
-                    }
+                    button.assertIsEnabled()
+                    val background = if (subscribed) colors.primary else colors.secondaryContainer
+                    val foreground = if (subscribed) colors.onPrimary else colors.onSecondaryContainer
                     val pixels = button.captureToImage().toPixelMap()
                     val rendered = mutableSetOf<Int>()
                     for (y in 0 until pixels.height) {

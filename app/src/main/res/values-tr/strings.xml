@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Bölge bilinmiyor</string>
     <string name="sale_upcoming">Yaklaşan satışlar</string>
     <string name="sale_results">Sonuçlar</string>
-    <string name="sale_reset">Önerilere dön</string>
+    <string name="sale_tomorrow_remaining">Yarınki satışa kalan süre</string>
     <string name="sale_retry">Yüklenemedi. Tekrar dene</string>
     <string name="sale_empty">Satış saati bulunamadı</string>
     <string name="sale_no_upcoming">Bugün satışa başlayacak başka istasyon yok</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Hatırlatıcıyı sil</string>
     <string name="sale_reminder_empty">Planlanan hatırlatıcı yok</string>
     <string name="sale_reminder_unavailable">Bildirimlere ve kesin alarmlara izin verin.</string>
+    <string name="sale_reminder_lead">Satıştan %1$d dk önce hatırlat</string>
     <string name="sale_reminder_body">Satış başlangıcı %1$s: %2$s</string>
     <string name="settings_sale_reminders">Satış başlangıcı hatırlatıcıları</string>
     <string name="sale_mode_notification">Bildirim</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">İndirim zamanları ve hatırlatmalar</string>
     <string name="help_sale_question">Neden indirim hatırlatması gelmedi?</string>
     <string name="help_sale_answer">Bildirimleri, tam alarm erişimini, kanalları ve cihaz saatini kontrol edin. Tam ekran alarmlar ayrıca Rahatsız Etmeyin erişimini ve gerektiğinde tam ekran bildirim erişimini gerektirir. Telefonu kullanırken sistem bir uyarı bildirimi gösterebilir; alarmı açmak için ona dokunun.</string>
-    <string name="help_sale_rules">İndirim süreleri Pekin saatini kullanır ve belirli bir trenin satış tarihini değil, istasyonun günlük satış saatini tanımlar. Hatırlatmalar yalnızca bugün hala satış bekleyen istasyonları kapsıyor ve iki dakika erken veya iki dakikadan az kaldıysa mümkün olan en kısa sürede tetikleniyor. Bir bildirim bir zaman aralığını birleştirir; gönderilen slotlara tekrar rezervasyon yapılamaz. Bugünün rezervasyonları saat 18:00\'de netleşir ve yarın tekrarlanmaz. Alarmlar en fazla bir dakika boyunca çalar. İptal edilen erişim, mümkün olduğu durumlarda normal bildirimlere geri döner; tüm bildirimlerin devre dışı bırakılması teslimatı engeller.</string>
+    <string name="help_sale_rules">İndirim süreleri Pekin saatini kullanır ve belirli bir trenin satış tarihini değil, istasyonun günlük satış saatini tanımlar. Bugün henüz satışa başlamayan istasyonlar için 1–30 dakika öncesine hatırlatma ayarlayabilirsiniz (varsayılan 2). Süre geçtiyse en kısa sürede bildirim gelir. Bir bildirim bir zaman aralığını birleştirir; gönderilen slotlara tekrar rezervasyon yapılamaz. Bugünün rezervasyonları saat 18:00\'de netleşir ve yarın tekrarlanmaz. Alarmlar en fazla bir dakika boyunca çalar. İptal edilen erişim, mümkün olduğu durumlarda normal bildirimlere geri döner; tüm bildirimlerin devre dışı bırakılması teslimatı engeller. Saat 20:00’den itibaren yarınki satışlar için hatırlatma ayarlayabilirsiniz.</string>
     <string name="help_speed_title">Hız göstergesi ve parçalar</string>
     <string name="help_speed_question">Hız göstergesi, hız veya geçmiş neden eksik?</string>
     <string name="help_speed_answer">Giriş, sistem GPS donanımını gerektirir. Konumu etkinleştirin ve erişim izni verin; alımın iyi olduğu yerde kullanın. Korumalı pencereler ve tüneller alımı kesintiye uğratabilir. Bir kaydı saklamak için duraklamalar dışında en az 60 saniye ve bir GPS noktası gerekir. Harita döşemeleri bağlantı gerektirir; Döşemeler başarısız olursa yerel parçalar kullanılabilir durumda kalır.</string>

@@ -13,7 +13,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
@@ -25,7 +27,9 @@ import cc.samlab.ticket.ui.QueryResultEmptyState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import cc.samlab.ticket.sale.SaleReminderPreferences
 import java.time.Instant
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -69,6 +73,7 @@ internal fun SaleRemindersScreen(dark: Boolean, pureBlack: Boolean, active: Bool
                             containerColor = MaterialTheme.colorScheme.surfaceContainer,
                         ),
                     )
+                    ReminderLeadSlider()
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         LazyColumn(
                             Modifier.fillMaxSize().testTag("sale-reminder-list"),
@@ -106,5 +111,33 @@ internal fun SaleRemindersScreen(dark: Boolean, pureBlack: Boolean, active: Bool
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ReminderLeadSlider() {
+    val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+    val range = SaleReminderPreferences.leadRange
+    var minutes by remember(context) {
+        mutableIntStateOf(SaleReminderPreferences.leadMinutes(context))
+    }
+    val label = rememberAppText()(R.string.sale_reminder_lead, minutes)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+        Text(label)
+        Slider(
+            value = minutes.toFloat(),
+            onValueChange = {
+                val next = it.roundToInt()
+                if (next != minutes) {
+                    haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    minutes = next
+                    SaleReminderPreferences.setLeadMinutes(context, next)
+                }
+            },
+            valueRange = range.first.toFloat()..range.last.toFloat(),
+            steps = range.last - range.first - 1,
+            modifier = Modifier.fillMaxWidth().testTag("sale-reminder-lead"),
+        )
     }
 }

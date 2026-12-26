@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Administração desconhecida</string>
     <string name="sale_upcoming">Próximas vendas</string>
     <string name="sale_results">Resultados</string>
-    <string name="sale_reset">Voltar às recomendações</string>
+    <string name="sale_tomorrow_remaining">Tempo até a venda de amanhã</string>
     <string name="sale_retry">Falha ao carregar. Tente novamente</string>
     <string name="sale_empty">Nenhum horário encontrado</string>
     <string name="sale_no_upcoming">Não há mais aberturas de vendas hoje</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Excluir lembrete</string>
     <string name="sale_reminder_empty">Nenhum lembrete agendado</string>
     <string name="sale_reminder_unavailable">Permita notificações e alarmes exatos.</string>
+    <string name="sale_reminder_lead">Avisar %1$d min antes da venda</string>
     <string name="sale_reminder_body">Início das vendas às %1$s: %2$s</string>
     <string name="settings_sale_reminders">Lembretes de início de vendas</string>
     <string name="sale_mode_notification">Notificação</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Horários de venda e lembretes</string>
     <string name="help_sale_question">Por que um lembrete de venda não chegou?</string>
     <string name="help_sale_answer">Verifique notificações, acesso exato ao alarme, canais e relógio do dispositivo. Os alarmes em tela inteira também exigem acesso Não perturbe e acesso a notificações em tela inteira, quando necessário. Ao usar o telefone, o sistema pode mostrar uma notificação de alerta; toque nele para abrir o alarme.</string>
-    <string name="help_sale_rules">Os horários de venda usam o horário de Pequim e descrevem o horário de venda diário de uma estação, não a data de venda de um trem específico. Os lembretes cobrem apenas as estações que ainda aguardam venda hoje e são acionados dois minutos antes, ou o mais rápido possível se restarem menos de dois minutos. Uma notificação combina um intervalo de tempo; os slots enviados não podem ser reservados novamente. As reservas de hoje são liberadas às 18h e não se repetem amanhã. Os alarmes tocam por no máximo um minuto. O acesso revogado recorre a notificações normais sempre que possível; desabilitar todas as notificações impede a entrega.</string>
+    <string name="help_sale_rules">Os horários de venda usam o horário de Pequim e descrevem o horário de venda diário de uma estação, não a data de venda de um trem específico. Para estações onde a venda de hoje ainda não começou, escolha um aviso com 1 a 30 minutos de antecedência (padrão 2). Se o horário já passou, o aviso será enviado assim que possível. Uma notificação combina um intervalo de tempo; os slots enviados não podem ser reservados novamente. As reservas de hoje são liberadas às 18h e não se repetem amanhã. Os alarmes tocam por no máximo um minuto. O acesso revogado recorre a notificações normais sempre que possível; desabilitar todas as notificações impede a entrega. A partir das 20:00, é possível agendar lembretes para as vendas do dia seguinte.</string>
     <string name="help_speed_title">Velocímetro e trilhas</string>
     <string name="help_speed_question">Por que falta o velocímetro, a velocidade ou o histórico?</string>
     <string name="help_speed_answer">A entrada requer hardware do sistema GPS. Habilite localização e conceda acesso; use-o onde a recepção for boa. Janelas e túneis blindados podem interromper a recepção. Para guardar um registo são necessários pelo menos 60 segundos sem contar as pausas e um ponto GPS. Os blocos de mapa exigem conectividade; as trilhas locais permanecem disponíveis se os blocos falharem.</string>

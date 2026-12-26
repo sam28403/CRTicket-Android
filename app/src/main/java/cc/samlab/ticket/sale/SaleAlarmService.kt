@@ -26,7 +26,7 @@ class SaleAlarmService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val next = intent?.getLongExtra("saleAt", 0) ?: 0
-        if (next <= System.currentTimeMillis() || next > System.currentTimeMillis() + 120_000) {
+        if (!reminderDue(next, SaleReminderPreferences.leadMinutes(this))) {
             stopSelf()
             return START_NOT_STICKY
         }

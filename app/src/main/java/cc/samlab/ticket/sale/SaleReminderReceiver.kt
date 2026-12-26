@@ -17,7 +17,7 @@ class SaleReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val store = SaleReminderStore(context)
         if (intent.getBooleanExtra("cleanup", false)) {
-            store.clearAll()
+            store.resetIfExpired(java.time.Instant.now())
             return
         }
         val saleAt = intent.getLongExtra("saleAt", 0)
@@ -26,7 +26,7 @@ class SaleReminderReceiver : BroadcastReceiver() {
             return
         }
         val now = System.currentTimeMillis()
-        if (now < saleAt - 120_000 || now >= saleAt || store.wasDelivered(saleAt)) return
+        if (!reminderDue(saleAt, SaleReminderPreferences.leadMinutes(context), now) || store.wasDelivered(saleAt)) return
         val rows = store.read(now).filter { it.saleAt == saleAt }
         if (rows.isEmpty()) return
         createChannel(context)

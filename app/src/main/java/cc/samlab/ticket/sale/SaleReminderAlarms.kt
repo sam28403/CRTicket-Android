@@ -24,12 +24,15 @@ internal object SaleReminderAlarms {
         if (!allowed(context)) return false
         return try {
             val now = System.currentTimeMillis()
+            val minutes = SaleReminderPreferences.leadMinutes(context)
             groups.keys.forEach { saleAt ->
                 alarm.setExactAndAllowWhileIdle(
-                    AlarmManager.RTC_WAKEUP, maxOf(now + 1000, saleAt - 120_000), pending(context, saleAt),
+                    AlarmManager.RTC_WAKEUP,
+                    maxOf(now + 1000, reminderStart(saleAt, minutes)),
+                    pending(context, saleAt),
                 )
             }
-            val end = Instant.ofEpochMilli(now).atZone(saleZone).toLocalDate()
+            val end = reservationDate(Instant.ofEpochMilli(now))
                 .atTime(18, 0).atZone(saleZone).toInstant().toEpochMilli()
             if (groups.isNotEmpty() && now < end) {
                 alarm.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, cleanup(context))

@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">路局未知</string>
     <string name="sale_upcoming">即將起售</string>
     <string name="sale_results">查詢結果</string>
-    <string name="sale_reset">返回推薦</string>
+    <string name="sale_tomorrow_remaining">距離明日開售</string>
     <string name="sale_retry">載入失敗，點擊重試</string>
     <string name="sale_empty">未查到起售時間</string>
     <string name="sale_no_upcoming">今日暫無即將起售的車站</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">刪除提醒</string>
     <string name="sale_reminder_empty">暫無預約</string>
     <string name="sale_reminder_unavailable">暫時無法預約，請允許通知和準時提醒權限</string>
+    <string name="sale_reminder_lead">提前 %1$d 分鐘提醒</string>
     <string name="sale_reminder_body">%1$s 起售車站：%2$s</string>
     <string name="settings_sale_reminders">開售提醒</string>
     <string name="sale_mode_notification">通知提醒</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">起售時間查詢與預約提醒</string>
     <string name="help_sale_question">預約後沒有收到提醒怎麼辦？</string>
     <string name="help_sale_answer">請檢查通知及精確鬧鐘權限、通知類別和裝置時間。全螢幕鬧鐘也需要勿擾模式存取權及系統要求的全螢幕通知權限。使用手機時，系統可能只顯示浮動通知。點按通知即可開啟鬧鐘畫面。</string>
-    <string name="help_sale_rules">起售時間按北京時間計算，表示車站每日的起售時刻。你可以為當天尚未起售的車站預約提醒。提醒會在起售前兩分鐘發出，若不足兩分鐘則儘快發出。同一時段的預約會合併成一則通知，已通知的時段無法再次預約。當天的預約會在 18:00 清除。鬧鐘最長響一分鐘。權限遭撤銷後，系統會盡可能改用一般通知。關閉全部通知後將無法收到提醒。</string>
+    <string name="help_sale_rules">起售時間按北京時間計算，表示車站每日的起售時刻。每天 20:00 起可預約翌日的開售提醒。在預約列表頂部可設定提前 1～30 分鐘提醒，預設提前 2 分鐘。調整後立即套用至所有尚未提醒的預約。若已到提醒時間，系統會儘快提醒。同一時段的預約會合併成一則通知，已通知的時段無法再次預約。當天的預約會在 18:00 清除。鬧鐘最長響一分鐘。權限遭撤銷後，系統會盡可能改用一般通知。關閉全部通知後將無法收到提醒。</string>
     <string name="help_speed_title">車速表與軌跡</string>
     <string name="help_speed_question">找不到入口、速度或歷史記錄怎麼辦？</string>
     <string name="help_speed_answer">入口只會在具備 GPS 硬體的裝置上顯示。請開啟定位並授予權限，在訊號較佳的位置使用。車窗屏蔽或隧道可能使訊號中斷。扣除暫停時間後，至少記錄 60 秒並取得一個定位點才會儲存為歷史記錄。底圖須連線載入，仍可離線查看本機軌跡。</string>

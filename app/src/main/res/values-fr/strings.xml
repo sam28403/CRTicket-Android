@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Direction inconnue</string>
     <string name="sale_upcoming">Ventes à venir</string>
     <string name="sale_results">Résultats</string>
-    <string name="sale_reset">Retour aux suggestions</string>
+    <string name="sale_tomorrow_remaining">Avant la vente de demain</string>
     <string name="sale_retry">Échec du chargement. Réessayer</string>
     <string name="sale_empty">Aucun horaire trouvé</string>
     <string name="sale_no_upcoming">Aucune autre ouverture des ventes aujourd’hui</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Supprimer le rappel</string>
     <string name="sale_reminder_empty">Aucun rappel programmé</string>
     <string name="sale_reminder_unavailable">Autorisez les notifications et les alarmes exactes.</string>
+    <string name="sale_reminder_lead">Rappel %1$d min avant la vente</string>
     <string name="sale_reminder_body">Début des ventes à %1$s : %2$s</string>
     <string name="settings_sale_reminders">Rappels de mise en vente</string>
     <string name="sale_mode_notification">Notification</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Horaires des ventes et rappels</string>
     <string name="help_sale_question">Pourquoi un rappel de vente n\'est-il pas arrivé ?</string>
     <string name="help_sale_answer">Vérifiez les notifications, l\'accès exact aux alarmes, les canaux et l\'horloge de l\'appareil. Les alarmes en plein écran nécessitent également un accès Ne pas déranger et un accès aux notifications en plein écran si nécessaire. Lors de l\'utilisation du téléphone, le système peut afficher une notification tête haute ; appuyez dessus pour ouvrir l\'alarme.</string>
-    <string name="help_sale_rules">Les horaires de vente utilisent l’heure de Pékin et décrivent l’heure de vente quotidienne d’une gare, et non la date de vente d’un train spécifique. Les rappels ne couvrent que les stations encore en attente de vente aujourd\'hui et se déclenchent deux minutes plus tôt, ou dès que possible s\'il reste moins de deux minutes. Une notification combine un créneau horaire ; les créneaux envoyés ne peuvent pas être réservés à nouveau. Les réservations d\'aujourd\'hui sont claires à 18h00 et ne se répètent pas demain. Les alarmes sonnent pendant une minute maximum. L\'accès révoqué revient aux notifications ordinaires lorsque cela est possible ; la désactivation de toutes les notifications empêche la livraison.</string>
+    <string name="help_sale_rules">Les horaires de vente utilisent l’heure de Pékin et décrivent l’heure de vente quotidienne d’une gare, et non la date de vente d’un train spécifique. Pour les gares où la vente du jour n’a pas commencé, choisissez un rappel 1 à 30 minutes avant la vente (2 par défaut). Si l’heure est passée, le rappel arrive dès que possible. Une notification combine un créneau horaire ; les créneaux envoyés ne peuvent pas être réservés à nouveau. Les réservations d\'aujourd\'hui sont claires à 18h00 et ne se répètent pas demain. Les alarmes sonnent pendant une minute maximum. L\'accès révoqué revient aux notifications ordinaires lorsque cela est possible ; la désactivation de toutes les notifications empêche la livraison. Dès 20:00, vous pouvez programmer des rappels pour les ventes du lendemain.</string>
     <string name="help_speed_title">Compteur de vitesse et pistes</string>
     <string name="help_speed_question">Pourquoi le compteur de vitesse, la vitesse ou l\'historique manque-t-il ?</string>
     <string name="help_speed_answer">L\'entrée nécessite le matériel système GPS. Activer la localisation et accorder l’accès ; utilisez-le là où la réception est bonne. Les fenêtres et tunnels blindés peuvent interrompre la réception. Pour enregistrer un trajet, il faut au moins 60 secondes hors pause et un point GPS. Les tuiles de carte nécessitent une connectivité ; les pistes locales restent disponibles si les tuiles échouent.</string>

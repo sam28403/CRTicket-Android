@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Bahndirektion unbekannt</string>
     <string name="sale_upcoming">Anstehender Verkauf</string>
     <string name="sale_results">Ergebnisse</string>
-    <string name="sale_reset">Zurück zu Empfehlungen</string>
+    <string name="sale_tomorrow_remaining">Bis zum Verkaufsstart morgen</string>
     <string name="sale_retry">Laden fehlgeschlagen. Erneut versuchen</string>
     <string name="sale_empty">Keine Verkaufszeit gefunden</string>
     <string name="sale_no_upcoming">Heute beginnt kein weiterer Verkauf</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Erinnerung löschen</string>
     <string name="sale_reminder_empty">Keine geplanten Erinnerungen</string>
     <string name="sale_reminder_unavailable">Bitte Benachrichtigungen und genaue Alarme erlauben.</string>
+    <string name="sale_reminder_lead">%1$d Min. vor Verkaufsstart erinnern</string>
     <string name="sale_reminder_body">Verkaufsbeginn um %1$s: %2$s</string>
     <string name="settings_sale_reminders">Verkaufsstart-Erinnerungen</string>
     <string name="sale_mode_notification">Benachrichtigung</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Verkaufszeiten und Erinnerungen</string>
     <string name="help_sale_question">Warum kam keine Verkaufserinnerung an?</string>
     <string name="help_sale_answer">Überprüfen Sie Benachrichtigungen, den genauen Alarmzugriff, Kanäle und die Geräteuhr. Vollbildalarme erfordern außerdem den Zugriff auf „Bitte nicht stören“ und bei Bedarf Zugriff auf Vollbildbenachrichtigungen. Während Sie das Telefon benutzen, zeigt das System möglicherweise eine Heads-up-Benachrichtigung an; Tippen Sie darauf, um den Alarm zu öffnen.</string>
-    <string name="help_sale_rules">Die Verkaufszeiten beziehen sich auf die Pekinger Zeit und beschreiben die tägliche Verkaufszeit eines Bahnhofs, nicht das Verkaufsdatum eines bestimmten Zuges. Die Erinnerungen beziehen sich nur auf Sender, die heute noch auf den Verkauf warten, und schalten zwei Minuten früher bzw. so schnell wie möglich, wenn weniger als zwei Minuten verbleiben. Eine Benachrichtigung kombiniert ein Zeitfenster; Versendete Slots können nicht erneut gebucht werden. Die heutigen Reservierungen werden um 18:00 Uhr gelöscht und wiederholen sich morgen nicht. Der Wecker klingelt höchstens eine Minute lang. Für den widerrufenen Zugriff wird nach Möglichkeit auf normale Benachrichtigungen zurückgegriffen. Das Deaktivieren aller Benachrichtigungen verhindert die Zustellung.</string>
+    <string name="help_sale_rules">Die Verkaufszeiten beziehen sich auf die Pekinger Zeit und beschreiben die tägliche Verkaufszeit eines Bahnhofs, nicht das Verkaufsdatum eines bestimmten Zuges. Für heute noch ausstehende Verkaufsstarts sind 1–30 Minuten Vorlauf einstellbar (Standard 2). Ist der Zeitpunkt verstrichen, erfolgt die Erinnerung schnellstmöglich. Eine Benachrichtigung kombiniert ein Zeitfenster; Versendete Slots können nicht erneut gebucht werden. Die heutigen Reservierungen werden um 18:00 Uhr gelöscht und wiederholen sich morgen nicht. Der Wecker klingelt höchstens eine Minute lang. Für den widerrufenen Zugriff wird nach Möglichkeit auf normale Benachrichtigungen zurückgegriffen. Das Deaktivieren aller Benachrichtigungen verhindert die Zustellung. Ab 20:00 Uhr können Sie Erinnerungen für den nächsten Tag einrichten.</string>
     <string name="help_speed_title">Tachometer und Gleise</string>
     <string name="help_speed_question">Warum fehlen Tacho, Geschwindigkeit oder Historie?</string>
     <string name="help_speed_answer">Der Eintrag erfordert System-GPS-Hardware. Standort aktivieren und Zugriff gewähren; Verwenden Sie es dort, wo der Empfang gut ist. Abgeschirmte Fenster und Tunnel können den Empfang unterbrechen. Zum Speichern sind mindestens 60 Sekunden ohne Pausen und ein GPS-Punkt erforderlich. Kartenkacheln erfordern Konnektivität; Lokale Spuren bleiben verfügbar, wenn Kacheln ausfallen.</string>

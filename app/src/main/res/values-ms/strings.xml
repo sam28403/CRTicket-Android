@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Biro tidak diketahui</string>
     <string name="sale_upcoming">Jualan akan datang</string>
     <string name="sale_results">Hasil carian</string>
-    <string name="sale_reset">Kembali ke cadangan</string>
+    <string name="sale_tomorrow_remaining">Masa sehingga jualan esok</string>
     <string name="sale_retry">Gagal memuatkan. Cuba lagi</string>
     <string name="sale_empty">Masa jualan tidak ditemui</string>
     <string name="sale_no_upcoming">Tiada lagi stesen mula menjual hari ini</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Padam peringatan</string>
     <string name="sale_reminder_empty">Tiada peringatan</string>
     <string name="sale_reminder_unavailable">Benarkan pemberitahuan dan penggera tepat.</string>
+    <string name="sale_reminder_lead">Ingatkan %1$d minit sebelum jualan</string>
     <string name="sale_reminder_body">Jualan bermula pada %1$s: %2$s</string>
     <string name="settings_sale_reminders">Peringatan jualan tiket</string>
     <string name="sale_mode_notification">Pemberitahuan</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Masa jualan dan peringatan</string>
     <string name="help_sale_question">Mengapa peringatan jualan tidak tiba?</string>
     <string name="help_sale_answer">Semak pemberitahuan, akses penggera tepat, saluran dan jam peranti. Penggera skrin penuh juga memerlukan akses Jangan Ganggu dan akses pemberitahuan skrin penuh jika perlu. Semasa menggunakan telefon, sistem mungkin menunjukkan pemberitahuan pendahuluan; ketik untuk membuka penggera.</string>
-    <string name="help_sale_rules">Masa jualan menggunakan masa Beijing dan menerangkan masa jualan harian stesen, bukan tarikh jualan kereta api tertentu. Peringatan hanya meliputi stesen yang masih menunggu jualan hari ini dan api dua minit lebih awal, atau secepat mungkin jika tinggal kurang daripada dua minit. Satu pemberitahuan menggabungkan slot masa; slot yang dihantar tidak boleh ditempah lagi. Tempahan hari ini kosong pada jam 18:00 dan jangan ulangi esok. Penggera berdering paling lama satu minit. Akses yang dibatalkan akan dikembalikan kepada pemberitahuan biasa jika boleh; melumpuhkan semua pemberitahuan menghalang penghantaran.</string>
+    <string name="help_sale_rules">Masa jualan menggunakan masa Beijing dan menerangkan masa jualan harian stesen, bukan tarikh jualan kereta api tertentu. Bagi stesen yang belum memulakan jualan hari ini, tetapkan peringatan 1–30 minit lebih awal (lalai 2). Jika waktunya sudah berlalu, peringatan dihantar secepat mungkin. Satu pemberitahuan menggabungkan slot masa; slot yang dihantar tidak boleh ditempah lagi. Tempahan hari ini kosong pada jam 18:00 dan jangan ulangi esok. Penggera berdering paling lama satu minit. Akses yang dibatalkan akan dikembalikan kepada pemberitahuan biasa jika boleh; melumpuhkan semua pemberitahuan menghalang penghantaran. Mulai 20:00, anda boleh menetapkan peringatan untuk jualan esok.</string>
     <string name="help_speed_title">Speedometer dan trek</string>
     <string name="help_speed_question">Mengapa meter kelajuan, kelajuan atau sejarah hilang?</string>
     <string name="help_speed_answer">Kemasukan memerlukan perkakasan sistem GPS. Dayakan lokasi dan berikan akses; gunakannya di tempat penerimaan yang baik. Tingkap dan terowong terlindung boleh mengganggu penerimaan tetamu. Rakaman memerlukan sekurang-kurangnya 60 saat tanpa mengira jeda dan satu titik GPS untuk disimpan. Jubin peta memerlukan ketersambungan; trek tempatan kekal tersedia jika jubin gagal.</string>

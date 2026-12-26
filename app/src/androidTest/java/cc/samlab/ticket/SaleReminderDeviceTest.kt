@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import cc.samlab.ticket.sale.*
+import java.time.Instant
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -20,18 +21,50 @@ class SaleReminderDeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context get() = instrumentation.targetContext
 
+    @Test fun leadSliderUpdatesAndPersists() {
+        val fixture = TabletPageFixture(compose)
+        val original = SaleReminderPreferences.leadMinutes(context)
+        try {
+            SaleReminderPreferences.setLeadMinutes(context, 2)
+            fixture.navigate("/sale-time/reminders")
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("sale-reminder-lead").fetchSemanticsNodes().isNotEmpty()
+            }
+            val slider = compose.onNodeWithTag("sale-reminder-lead").assertIsDisplayed()
+            slider.performTouchInput {
+                swipe(center, centerRight, durationMillis = 600)
+            }
+            compose.waitForIdle()
+            assertEquals(30, SaleReminderPreferences.leadMinutes(context))
+            slider.performTouchInput {
+                swipe(center, centerLeft, durationMillis = 600)
+            }
+            compose.waitForIdle()
+            assertEquals(1, SaleReminderPreferences.leadMinutes(context))
+            slider.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) {
+                it(13f)
+            }
+            compose.waitUntil(5_000) { SaleReminderPreferences.leadMinutes(context) == 13 }
+        } finally {
+            SaleReminderPreferences.setLeadMinutes(context, original)
+            fixture.close()
+        }
+    }
+
     @Test fun dailyCleanupClearsAppointmentsAndCancelsRemainingAlarms() {
         val store = SaleReminderStore(context)
         val saved = store.preferences.all.toMap()
-        val row = SaleReminder("北京南", System.currentTimeMillis() + 180_000, "京局")
+        val saleAt = Instant.parse("2027-01-01T00:00:00Z").toEpochMilli()
+        val row = SaleReminder("北京南", saleAt, "京局")
         try {
-            assertFalse(store.add(row.copy(saleAt = row.saleAt + 86_400_000)))
-            assertTrue(store.add(row))
-            instrumentation.runOnMainSync {
-                SaleReminderReceiver().onReceive(context,
-                    Intent(context, SaleReminderReceiver::class.java).putExtra("cleanup", true))
-            }
-            assertTrue(store.read().isEmpty())
+            store.preferences.edit().clear()
+                .putString("day", "2027-01-01")
+                .putString("items", """[{"station":"北京南","saleAt":$saleAt,"bureau":"京局"}]""")
+                .putStringSet("alarms", setOf(saleAt.toString())).commit()
+            fun readAt(time: String) = store.read(Instant.parse(time).toEpochMilli())
+            assertEquals(listOf(row), readAt("2026-12-31T12:00:00Z"))
+            assertEquals(listOf(row), readAt("2026-12-31T16:00:00Z"))
+            assertTrue(readAt("2027-01-01T10:00:00Z").isEmpty())
             assertFalse(store.preferences.contains("items"))
             assertTrue(store.preferences.getStringSet("alarms", emptySet()).orEmpty().isEmpty())
         } finally {
@@ -65,6 +98,10 @@ class SaleReminderDeviceTest {
             compose.onNodeWithTag("sale-same-city").performClick()
             compose.waitUntil(10_000) {
                 compose.onAllNodesWithTag("sale-subscribe:北京南").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText("返回推荐").assertDoesNotExist()
+            if (Instant.now().atZone(cc.samlab.ticket.ui.sale.saleZone).hour >= 20) {
+                compose.onNodeWithText("距离明日起售").assertIsDisplayed()
             }
             compose.onNodeWithTag("sale-subscribe:北京南").performClick()
             compose.waitUntil(5_000) { store.read().any { it.station == "北京南" && it.id !in original } }

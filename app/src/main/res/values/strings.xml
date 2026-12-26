@@ -589,7 +589,7 @@
     <string name="sale_bureau_unknown">Unknown bureau</string>
     <string name="sale_upcoming">Upcoming sales</string>
     <string name="sale_results">Results</string>
-    <string name="sale_reset">Back to recommendations</string>
+    <string name="sale_tomorrow_remaining">Time until tomorrow’s sale</string>
     <string name="sale_retry">Loading failed. Tap to retry</string>
     <string name="sale_empty">No sale time found</string>
     <string name="sale_no_upcoming">No more stations opening sales today</string>
@@ -599,6 +599,7 @@
     <string name="sale_reminder_delete">Delete reminder</string>
     <string name="sale_reminder_empty">No scheduled reminders</string>
     <string name="sale_reminder_unavailable">Unable to subscribe. Allow notifications and exact alarms.</string>
+    <string name="sale_reminder_lead">Remind me %1$d min before sales open</string>
     <string name="sale_reminder_body">Tickets go on sale at %1$s: %2$s</string>
     <string name="settings_sale_reminders">Ticket sale reminders</string>
     <string name="sale_mode_notification">Notification</string>
@@ -639,7 +640,7 @@
     <string name="help_sale_title">Sale times and reminders</string>
     <string name="help_sale_question">Why did a sale reminder not arrive?</string>
     <string name="help_sale_answer">Check notifications, exact alarm access, channels and the device clock. Full-screen alarms also require Do Not Disturb access and full-screen notification access where required. While using the phone, the system may show a heads-up notification; tap it to open the alarm.</string>
-    <string name="help_sale_rules">Sale times use Beijing time and describe a station’s daily sale time, not a specific train’s sale date. Reminders cover only stations still awaiting sale today and fire two minutes early, or as soon as possible if less than two minutes remain. One notification combines a time slot; sent slots cannot be booked again. Today’s reservations clear at 18:00 and do not repeat tomorrow. Alarms ring for at most one minute. Revoked access falls back to ordinary notifications where possible; disabling all notifications prevents delivery.</string>
+    <string name="help_sale_rules">Sale times use Beijing time and describe a station’s daily sale time, not a specific train’s sale date. For stations still awaiting sale today, set a reminder 1–30 minutes in advance (default 2). If the reminder time has passed, you’ll be notified as soon as possible. One notification combines a time slot; sent slots cannot be booked again. Today’s reservations clear at 18:00 and do not repeat tomorrow. Alarms ring for at most one minute. Revoked access falls back to ordinary notifications where possible; disabling all notifications prevents delivery. From 20:00, you can set reminders for tomorrow’s sales.</string>
     <string name="help_speed_title">Speedometer and tracks</string>
     <string name="help_speed_question">Why is the speedometer, speed or history missing?</string>
     <string name="help_speed_answer">The entry requires system GPS hardware. Enable location and grant access; use it where reception is good. Shielded windows and tunnels can interrupt reception. Saving a recording requires at least 60 seconds of unpaused time and one GPS point. Map tiles require connectivity; local tracks remain available if tiles fail.</string>

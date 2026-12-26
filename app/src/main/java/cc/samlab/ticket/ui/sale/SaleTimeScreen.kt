@@ -27,7 +27,8 @@ import org.json.JSONArray
 import java.time.Instant
 import java.time.LocalTime
 import cc.samlab.ticket.sale.SaleReminder
-import cc.samlab.ticket.sale.todayStationSale
+import cc.samlab.ticket.sale.reservableSaleAt
+import cc.samlab.ticket.sale.reservationDate
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -53,6 +54,7 @@ internal fun SaleTimeScreen(
     val date = now.atZone(saleZone).toLocalDate()
     val dayComplete = submitted.isEmpty() && saleDayComplete(now)
     val recommendationSlot = nextSaleSlot(now)
+    val resultDate = if (submitted.isEmpty()) recommendationSlot.toLocalDate() else reservationDate(now)
     val recommendationKey = if (submitted.isEmpty()) recommendationSlot else null
     val catalog = controller.saleCatalog
     val directory = remember(catalog) {
@@ -168,16 +170,14 @@ internal fun SaleTimeScreen(
                         }
                     }
                     if (!dayComplete) item(key = "heading", span = { GridItemSpan(maxLineSpan) }) {
-                        Row(Modifier.fillMaxWidth().animateItem(
-                            placementSpec = tween(360, easing = FastOutSlowInEasing),
-                        )) {
-                            Text(text(if (submitted.isEmpty()) R.string.sale_upcoming else R.string.sale_results),
-                                Modifier.weight(1f).padding(vertical = 8.dp),
-                                style = MaterialTheme.typography.titleLarge, fontFamily = projectTitleFont)
-                            if (submitted.isNotEmpty()) TextButton(onClick = { input = ""; submitted = "" }) {
-                                Text(text(R.string.sale_reset))
-                            }
-                        }
+                        Text(
+                            text(if (submitted.isEmpty()) R.string.sale_upcoming else R.string.sale_results),
+                            Modifier.fillMaxWidth().animateItem(
+                                placementSpec = tween(360, easing = FastOutSlowInEasing),
+                            ).padding(vertical = 8.dp),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontFamily = projectTitleFont,
+                        )
                     }
                     if (dayComplete) item(key = "day-complete", span = { GridItemSpan(maxLineSpan) }) {
                         SaleDayCompleteState(active, Modifier.fillMaxWidth().heightIn(min = 360.dp)
@@ -209,21 +209,16 @@ internal fun SaleTimeScreen(
                             artworkModifier = Modifier.testTag("sale-empty-artwork"),
                         )
                     }
-                    items(visible, key = {
-                        "${if (submitted.isEmpty()) recommendationSlot.toLocalDate() else date}:${it.time}:${it.name}"
-                    }) { row ->
-                        val saleAt = todayStationSale(row.time, now)
-                        val reminder = SaleReminder(row.name, saleAt ?: 0L,
-                            stationMap[row.name]?.bureau.orEmpty())
+                    items(visible, key = { "$resultDate:${it.time}:${it.name}" }) { row ->
+                        val bureau = stationMap[row.name]?.bureau.orEmpty()
+                        val reminder = if (submitted.isEmpty()) null else {
+                            reservableSaleAt(row.time, now)?.let { SaleReminder(row.name, it, bureau) }
+                        }
                         SaleTimeCard(
-                            row, stationMap[row.name]?.bureau.orEmpty(), now,
-                            if (submitted.isEmpty()) recommendationSlot.toLocalDate() else date,
-                            subscribed = reminders.rows.any { it.id == reminder.id },
-                            subscriptionEnabled = saleAt != null,
+                            row, bureau, now, resultDate,
+                            subscribed = reminder != null && reminders.rows.any { it.id == reminder.id },
                             emphasizeStation = row.name == submitted,
-                            onSubscribe = if (submitted.isNotEmpty()) {
-                                { reminders.toggle(reminder) }
-                            } else null,
+                            onSubscribe = reminder?.let { { reminders.toggle(it) } },
                             modifier = Modifier.animateItem(
                                 fadeInSpec = tween(260),
                                 placementSpec = tween(360, easing = FastOutSlowInEasing),

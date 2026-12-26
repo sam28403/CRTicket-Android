@@ -28,7 +28,7 @@ class SaleAlarmActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (saleAt <= System.currentTimeMillis() || saleAt > System.currentTimeMillis() + 120_000) {
+        if (!reminderDue(saleAt, SaleReminderPreferences.leadMinutes(this))) {
             finish()
             return
         }

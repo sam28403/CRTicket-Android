@@ -4,6 +4,8 @@ import cc.samlab.ticket.ui.sale.saleCountdown
 import cc.samlab.ticket.ui.sale.saleRemaining
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import cc.samlab.ticket.sale.reminderDue
+import cc.samlab.ticket.sale.reminderStart
 import java.time.Instant
 import java.time.LocalTime
 import cc.samlab.ticket.ui.sale.SaleTime
@@ -12,6 +14,18 @@ import cc.samlab.ticket.ui.sale.nextSaleSlot
 import cc.samlab.ticket.ui.sale.saleDayComplete
 
 class SaleTimeTest {
+    @Test fun reminderWindowTracksSelectedMinutesAndEndsAtSale() {
+        val sale = Instant.parse("2026-12-26T03:00:00Z").toEpochMilli()
+        for (minutes in 1..30) {
+            val start = sale - minutes * 60_000L
+            assertEquals(start, reminderStart(sale, minutes))
+            assertEquals(false, reminderDue(sale, minutes, start - 1))
+            assertEquals(true, reminderDue(sale, minutes, start))
+            assertEquals(true, reminderDue(sale, minutes, sale - 1))
+            assertEquals(false, reminderDue(sale, minutes, sale))
+        }
+    }
+
     @Test fun completedStatusStartsAtEighteenAndResetsAtBeijingMidnight() {
         org.junit.Assert.assertFalse(saleDayComplete(Instant.parse("2026-10-23T09:59:59.999Z")))
         org.junit.Assert.assertTrue(saleDayComplete(Instant.parse("2026-10-23T10:00:00Z")))

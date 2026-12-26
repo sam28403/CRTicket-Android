@@ -4,8 +4,8 @@ import cc.samlab.ticket.ui.sale.parseSaleAnnouncement
 import cc.samlab.ticket.ui.sale.SaleStation
 import cc.samlab.ticket.ui.sale.supplementSaleStations
 import cc.samlab.ticket.sale.SaleReminder
-import cc.samlab.ticket.sale.todayStationSale
-import cc.samlab.ticket.sale.isTodayReminder
+import cc.samlab.ticket.sale.reservableSaleAt
+import cc.samlab.ticket.sale.isPendingSale
 import cc.samlab.ticket.sale.reminderGroups
 import org.junit.Assert.*
 import org.junit.Test
@@ -61,15 +61,29 @@ class SaleAnnouncementTest {
         assertEquals(1, groups.getValue(3000).size)
     }
 
-    @Test fun subscriptionsOnlyAcceptPendingSalesTodayAndClearAtEighteen() {
+    @Test fun nextDayReservationsOpenAtBeijingTwentyAndSurviveMidnight() {
+        val opening = Instant.parse("2026-12-31T12:00:00Z")
+        val first = LocalTime.of(8, 0)
+        val sale = Instant.parse("2027-01-01T00:00:00Z")
+        val row = SaleReminder("北京南", sale.toEpochMilli(), "京局")
+        assertNull(reservableSaleAt(first, opening.minusMillis(1)))
+        assertEquals(row.saleAt, reservableSaleAt(first, opening))
+        assertTrue(isPendingSale(row, Instant.parse("2026-12-31T15:59:59Z")))
+        assertTrue(isPendingSale(row, Instant.parse("2026-12-31T16:00:00Z")))
+        assertFalse(isPendingSale(row, sale))
+        assertNull(reservableSaleAt(LocalTime.of(18, 1), opening))
+        assertNull(reservableSaleAt(LocalTime.of(7, 59), opening))
+    }
+
+    @Test fun daytimeSubscriptionsOnlyAcceptPendingSalesAndClearAtEighteen() {
         val now = Instant.parse("2026-10-23T02:00:00Z")
-        assertNull(todayStationSale(LocalTime.of(10, 0), now))
+        assertNull(reservableSaleAt(LocalTime.of(10, 0), now))
         assertEquals(Instant.parse("2026-10-23T02:15:00Z").toEpochMilli(),
-            todayStationSale(LocalTime.of(10, 15), now))
-        assertNull(todayStationSale(LocalTime.of(8, 0), Instant.parse("2026-10-23T10:00:00Z")))
+            reservableSaleAt(LocalTime.of(10, 15), now))
+        assertNull(reservableSaleAt(LocalTime.of(8, 0), Instant.parse("2026-10-23T10:00:00Z")))
         val today = SaleReminder("北京南", Instant.parse("2026-10-23T04:45:00Z").toEpochMilli(), "京局")
-        assertTrue(isTodayReminder(today, now))
-        assertFalse(isTodayReminder(today.copy(saleAt = today.saleAt + 86_400_000), now))
-        assertFalse(isTodayReminder(today, Instant.parse("2026-10-23T10:00:00Z")))
+        assertTrue(isPendingSale(today, now))
+        assertFalse(isPendingSale(today.copy(saleAt = today.saleAt + 86_400_000), now))
+        assertFalse(isPendingSale(today, Instant.parse("2026-10-23T10:00:00Z")))
     }
 }

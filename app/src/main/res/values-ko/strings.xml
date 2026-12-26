@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">철도국 정보 없음</string>
     <string name="sale_upcoming">곧 발매</string>
     <string name="sale_results">조회 결과</string>
-    <string name="sale_reset">추천으로 돌아가기</string>
+    <string name="sale_tomorrow_remaining">내일 판매 시작까지</string>
     <string name="sale_retry">불러오기 실패. 다시 시도</string>
     <string name="sale_empty">발매 시간을 찾을 수 없습니다</string>
     <string name="sale_no_upcoming">오늘 발매 예정인 역이 없습니다</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">알림 삭제</string>
     <string name="sale_reminder_empty">예약된 알림이 없습니다</string>
     <string name="sale_reminder_unavailable">알림 및 정확한 알람 권한을 허용해 주세요</string>
+    <string name="sale_reminder_lead">판매 시작 %1$d분 전에 알림</string>
     <string name="sale_reminder_body">%1$s 발매 시작: %2$s</string>
     <string name="settings_sale_reminders">발매 알림</string>
     <string name="sale_mode_notification">알림</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">판매 시간 및 알림</string>
     <string name="help_sale_question">판매 알림이 왜 도착하지 않았나요?</string>
     <string name="help_sale_answer">알림, 정확한 알람 액세스, 채널 및 장치 시계를 확인하세요. 전체 화면 알람에는 방해 금지 액세스 및 필요한 경우 전체 화면 알림 액세스도 필요합니다. 전화를 사용하는 동안 시스템에 사전 알림이 표시될 수 있습니다. 알람을 열려면 탭하세요.</string>
-    <string name="help_sale_rules">판매 시간은 베이징 시간을 사용하며 특정 열차의 판매 날짜가 아닌 역의 일일 판매 시간을 나타냅니다. 알림은 오늘 아직 판매 대기 중인 역에만 적용되며 2분 일찍 실행되거나 남은 시간이 2분 미만인 경우 최대한 빨리 실행됩니다. 하나의 알림은 시간 슬롯을 결합합니다. 전송된 슬롯은 다시 예약할 수 없습니다. 오늘 예약은 18시에 지워지고 내일은 반복되지 않습니다. 알람은 최대 1분 동안 울립니다. 취소된 액세스는 가능한 경우 일반 알림으로 대체됩니다. 모든 알림을 비활성화하면 전달이 차단됩니다.</string>
+    <string name="help_sale_rules">판매 시간은 베이징 시간을 사용하며 특정 열차의 판매 날짜가 아닌 역의 일일 판매 시간을 나타냅니다. 오늘 판매가 시작되지 않은 역은 판매 1~30분 전(기본 2분)에 알림을 받을 수 있습니다. 알림 시간이 지났다면 가능한 한 빨리 알립니다. 하나의 알림은 시간 슬롯을 결합합니다. 전송된 슬롯은 다시 예약할 수 없습니다. 오늘 예약은 18시에 지워지고 내일은 반복되지 않습니다. 알람은 최대 1분 동안 울립니다. 취소된 액세스는 가능한 경우 일반 알림으로 대체됩니다. 모든 알림을 비활성화하면 전달이 차단됩니다. 20:00부터 다음 날 판매 알림을 예약할 수 있습니다.</string>
     <string name="help_speed_title">속도계 및 트랙</string>
     <string name="help_speed_question">속도계, 속도 또는 기록이 누락된 이유는 무엇입니까?</string>
     <string name="help_speed_answer">항목에는 시스템 GPS 하드웨어가 필요합니다. 위치를 활성화하고 액세스 권한을 부여합니다. 수신이 좋은 곳에서 사용하세요. 차폐된 창문과 터널은 수신을 방해할 수 있습니다. 기록을 저장하려면 일시 정지 시간을 제외한 60초 이상과 GPS 지점 하나 이상이 필요합니다. 지도 타일에는 연결이 필요합니다. 타일이 실패하더라도 로컬 트랙을 계속 사용할 수 있습니다.</string>

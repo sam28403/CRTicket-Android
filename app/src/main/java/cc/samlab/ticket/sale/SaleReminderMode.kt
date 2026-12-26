@@ -7,6 +7,23 @@ import android.os.Build
 enum class SaleReminderMode { NOTIFICATION, ALARM }
 
 object SaleReminderPreferences {
+    internal val leadRange = 1..30
+    internal const val DEFAULT_LEAD = 2
+    internal const val LEAD_KEY = "leadMinutes"
+
+    internal fun leadMinutes(context: Context): Int =
+        context.getSharedPreferences("sale-reminder-settings", Context.MODE_PRIVATE)
+            .getInt(LEAD_KEY, DEFAULT_LEAD).coerceIn(leadRange)
+
+    internal fun setLeadMinutes(context: Context, minutes: Int) {
+        val value = minutes.coerceIn(leadRange)
+        if (value == leadMinutes(context)) return
+        context.getSharedPreferences("sale-reminder-settings", Context.MODE_PRIVATE)
+            .edit().putInt(LEAD_KEY, value).apply()
+        val rows = SaleReminderStore(context).read()
+        if (rows.isNotEmpty()) SaleReminderAlarms.reschedule(context, rows)
+    }
+
     fun channel(context: Context): String =
         if (mode(context) == SaleReminderMode.ALARM && alarmAccess(context))
             SaleAlarmNotification.CHANNEL else SaleReminderReceiver.CHANNEL

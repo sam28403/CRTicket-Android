@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">Chưa rõ cục đường sắt</string>
     <string name="sale_upcoming">Sắp mở bán</string>
     <string name="sale_results">Kết quả</string>
-    <string name="sale_reset">Về đề xuất</string>
+    <string name="sale_tomorrow_remaining">Còn lại đến giờ mở bán ngày mai</string>
     <string name="sale_retry">Tải thất bại. Thử lại</string>
     <string name="sale_empty">Không tìm thấy giờ mở bán</string>
     <string name="sale_no_upcoming">Hôm nay không còn ga sắp mở bán</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">Xóa nhắc nhở</string>
     <string name="sale_reminder_empty">Chưa có nhắc nhở</string>
     <string name="sale_reminder_unavailable">Vui lòng cho phép thông báo và báo thức chính xác.</string>
+    <string name="sale_reminder_lead">Nhắc trước giờ mở bán %1$d phút</string>
     <string name="sale_reminder_body">Mở bán lúc %1$s: %2$s</string>
     <string name="settings_sale_reminders">Nhắc giờ mở bán</string>
     <string name="sale_mode_notification">Thông báo</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">Thời gian bán hàng và lời nhắc</string>
     <string name="help_sale_question">Tại sao lời nhắc bán hàng không đến?</string>
     <string name="help_sale_answer">Kiểm tra thông báo, truy cập cảnh báo chính xác, các kênh và đồng hồ của thiết bị. Báo thức toàn màn hình cũng yêu cầu quyền truy cập Không làm phiền và quyền truy cập thông báo toàn màn hình nếu cần. Trong khi sử dụng điện thoại, hệ thống có thể hiển thị thông báo quan trọng; chạm vào nó để mở báo thức.</string>
-    <string name="help_sale_rules">Giờ bán hàng sử dụng giờ Bắc Kinh và mô tả thời gian bán hàng hàng ngày của một nhà ga chứ không phải ngày bán hàng cụ thể của một chuyến tàu. Lời nhắc chỉ bao gồm các đài vẫn đang chờ bán ngày hôm nay và sẽ kích hoạt sớm hai phút hoặc càng sớm càng tốt nếu còn ít hơn hai phút. Một thông báo kết hợp một khoảng thời gian; các vị trí đã gửi không thể được đăng ký lại. Việc đặt chỗ hôm nay sẽ hết lúc 18:00 và không lặp lại vào ngày mai. Báo thức đổ chuông tối đa một phút. Quyền truy cập bị thu hồi sẽ quay trở lại các thông báo thông thường nếu có thể; việc vô hiệu hóa tất cả các thông báo sẽ ngăn việc gửi.</string>
+    <string name="help_sale_rules">Giờ bán hàng sử dụng giờ Bắc Kinh và mô tả thời gian bán hàng hàng ngày của một nhà ga chứ không phải ngày bán hàng cụ thể của một chuyến tàu. Với các ga chưa mở bán hôm nay, bạn có thể đặt lời nhắc trước 1–30 phút (mặc định 2). Nếu đã qua giờ nhắc, bạn sẽ được thông báo sớm nhất có thể. Một thông báo kết hợp một khoảng thời gian; các vị trí đã gửi không thể được đăng ký lại. Việc đặt chỗ hôm nay sẽ hết lúc 18:00 và không lặp lại vào ngày mai. Báo thức đổ chuông tối đa một phút. Quyền truy cập bị thu hồi sẽ quay trở lại các thông báo thông thường nếu có thể; việc vô hiệu hóa tất cả các thông báo sẽ ngăn việc gửi. Từ 20:00, bạn có thể đặt lời nhắc cho ngày mai.</string>
     <string name="help_speed_title">Đồng hồ tốc độ và đường ray</string>
     <string name="help_speed_question">Tại sao lại thiếu đồng hồ tốc độ, tốc độ hay lịch sử?</string>
     <string name="help_speed_answer">Mục này yêu cầu phần cứng hệ thống GPS. Kích hoạt vị trí và cấp quyền truy cập; sử dụng nó ở nơi tiếp nhận tốt. Cửa sổ và đường hầm được che chắn có thể làm gián đoạn việc tiếp nhận. Để lưu bản ghi, cần ít nhất 60 giây không tính thời gian tạm dừng và một điểm GPS. Các ô bản đồ yêu cầu kết nối; các bản nhạc cục bộ vẫn có sẵn nếu các ô xếp không thành công.</string>

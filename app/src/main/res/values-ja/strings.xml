@@ -586,7 +586,7 @@
     <string name="sale_bureau_unknown">鉄道局不明</string>
     <string name="sale_upcoming">まもなく発売</string>
     <string name="sale_results">検索結果</string>
-    <string name="sale_reset">おすすめに戻る</string>
+    <string name="sale_tomorrow_remaining">明日の発売まで</string>
     <string name="sale_retry">読み込み失敗。再試行</string>
     <string name="sale_empty">発売時刻が見つかりません</string>
     <string name="sale_no_upcoming">本日発売開始予定の駅はありません</string>
@@ -596,6 +596,7 @@
     <string name="sale_reminder_delete">通知を削除</string>
     <string name="sale_reminder_empty">予約済みの通知はありません</string>
     <string name="sale_reminder_unavailable">通知と正確なアラームの権限を許可してください</string>
+    <string name="sale_reminder_lead">発売の %1$d 分前に通知</string>
     <string name="sale_reminder_body">%1$s 発売開始：%2$s</string>
     <string name="settings_sale_reminders">発売通知</string>
     <string name="sale_mode_notification">通知</string>
@@ -636,7 +637,7 @@
     <string name="help_sale_title">セール時間とリマインダー</string>
     <string name="help_sale_question">セール通知が届かないのはなぜですか?</string>
     <string name="help_sale_answer">通知、正確なアラームへのアクセス、チャンネル、デバイスの時計を確認します。全画面アラームには、必要に応じて「サイレント アクセス」と「全画面通知」アクセスも必要です。電話の使用中に、システムによりヘッドアップ通知が表示される場合があります。タップしてアラームを開きます。</string>
-    <string name="help_sale_rules">発売時間は北京時間を使用し、特定の列車の発売日ではなく、駅の毎日の発売時間を表します。リマインダーは、今日まだ販売を待っているステーションのみを対象とし、2 分前に、または残り 2 分未満の場合はできるだけ早く発火します。 1 つの通知はタイムスロットを組み合わせます。送信されたスロットを再度予約することはできません。本日の予約は18:00に終了し、明日は予約されません。アラームは最長 1 分間鳴ります。取り消されたアクセスは、可能であれば通常の通知に戻ります。すべての通知を無効にすると配信ができなくなります。</string>
+    <string name="help_sale_rules">発売時間は北京時間を使用し、特定の列車の発売日ではなく、駅の毎日の発売時間を表します。当日まだ発売前の駅について、発売の1～30分前（初期設定は2分前）に通知できます。通知時刻を過ぎている場合は速やかに通知します。 1 つの通知はタイムスロットを組み合わせます。送信されたスロットを再度予約することはできません。本日の予約は18:00に終了し、明日は予約されません。アラームは最長 1 分間鳴ります。取り消されたアクセスは、可能であれば通常の通知に戻ります。すべての通知を無効にすると配信ができなくなります。20:00から翌日の発売通知を予約できます。</string>
     <string name="help_speed_title">スピードメーターとトラック</string>
     <string name="help_speed_question">速度計、速度、履歴が表示されないのはなぜですか?</string>
     <string name="help_speed_answer">エントリにはシステム GPS ハードウェアが必要です。 位置情報を有効にしてアクセスを許可します。電波状態の良いところでご使用ください。 遮蔽された窓やトンネルは受信を妨げる可能性があります。 記録を保存するには、一時停止時間を除いて 60 秒以上経過し、GPS 測位点が 1 つ以上必要です。 マップ タイルには接続が必要です。タイルが失敗した場合でも、ローカル トラックは引き続き使用できます。</string>
