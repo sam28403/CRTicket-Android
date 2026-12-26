@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">确定删除选中的 %1$d 个数据库吗？</string>
     <string name="developer_unrestricted_date_selection">取消日期选择限制</string>
     <string name="developer_remove_restrictions">取消限制</string>
+    <string name="settings_unreleased_features">尚未发布的功能</string>
+    <string name="trip_planner_title">行程规划</string>
+    <string name="trip_exact_hint">输入完整站名可精确搜索。</string>
+    <string name="trip_type_filter">筛选车型</string>
+    <string name="trip_power_concentrated">动集列车</string>
+    <string name="trip_green_train">普速绿皮</string>
+    <string name="trip_high_speed_hint">速度快，车厢舒适，但票价较高，部分车站离市区较远。</string>
+    <string name="trip_power_concentrated_hint">车厢舒适，全列禁烟。速度比高速动车慢，票价通常比普速绿皮高。</string>
+    <string name="trip_green_train_hint">票价低，但车速慢，舒适度较低。部分列车的车厢连接处设有吸烟区，可能闻到烟味。</string>
     <string name="settings_deprecated_features">弃用功能</string>
     <string name="train_comparison_title">新旧车号对比</string>
     <string name="train_comparison_hint">新旧车次</string>

@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">নির্বাচিত ডেটাবেসগুলি (%1$d) মুছবেন?</string>
     <string name="developer_unrestricted_date_selection">তারিখ নির্বাচনের সীমা সরান</string>
     <string name="developer_remove_restrictions">সীমাবদ্ধতা সরান</string>
+    <string name="settings_unreleased_features">এখনও প্রকাশিত হয়নি এমন সুবিধা</string>
+    <string name="trip_planner_title">ভ্রমণ পরিকল্পনা</string>
+    <string name="trip_exact_hint">সঠিকভাবে খুঁজতে স্টেশনের পুরো নাম লিখুন।</string>
+    <string name="trip_type_filter">ট্রেনের ধরন অনুযায়ী ফিল্টার করুন</string>
+    <string name="trip_power_concentrated">কেন্দ্রীভূত শক্তিচালিত ট্রেন</string>
+    <string name="trip_green_train">সাধারণ গতির সবুজ ট্রেন</string>
+    <string name="trip_high_speed_hint">দ্রুত ও আরামদায়ক, তবে ভাড়া বেশি এবং কিছু স্টেশন শহরের কেন্দ্র থেকে দূরে।</string>
+    <string name="trip_power_concentrated_hint">আরামদায়ক এবং পুরো ট্রেনে ধূমপান নিষিদ্ধ। উচ্চগতির ট্রেনের চেয়ে ধীর এবং সাধারণত সবুজ ট্রেনের চেয়ে ব্যয়বহুল।</string>
+    <string name="trip_green_train_hint">ভাড়া কম, তবে গতি ও আরাম কম। কামরার মাঝের ধূমপানের স্থান থেকে ধোঁয়া আসতে পারে।</string>
     <string name="settings_deprecated_features">অপ্রচলিত সুবিধা</string>
     <string name="train_comparison_title">পুরোনো ও নতুন ট্রেন নম্বরের তুলনা</string>
     <string name="train_comparison_hint">পুরোনো বা নতুন ট্রেন নম্বর</string>

@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Удалить выбранные базы данных (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Снять ограничения выбора даты</string>
     <string name="developer_remove_restrictions">Снять ограничения</string>
+    <string name="settings_unreleased_features">Ещё не выпущенные функции</string>
+    <string name="trip_planner_title">Планирование поездки</string>
+    <string name="trip_exact_hint">Для точного поиска введите полное название станции.</string>
+    <string name="trip_type_filter">Фильтр по типу поезда</string>
+    <string name="trip_power_concentrated">Поезда с сосредоточенной тягой</string>
+    <string name="trip_green_train">Обычные зелёные поезда</string>
+    <string name="trip_high_speed_hint">Быстрые и комфортные, но билеты дорогие. Некоторые вокзалы далеко от центра.</string>
+    <string name="trip_power_concentrated_hint">Комфортные, курение запрещено во всём поезде. Медленнее скоростных поездов и обычно дороже зелёных.</string>
+    <string name="trip_green_train_hint">Билеты дешёвые, но поезда медленнее и менее комфортны. Из мест для курения между вагонами может тянуть дымом.</string>
     <string name="settings_deprecated_features">Устаревшие функции</string>
     <string name="train_comparison_title">Сравнение номеров поездов</string>
     <string name="train_comparison_hint">Старый или новый номер поезда</string>

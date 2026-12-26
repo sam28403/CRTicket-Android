@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">پایگاه‌های دادهٔ انتخاب‌شده (%1$d) حذف شوند؟</string>
     <string name="developer_unrestricted_date_selection">برداشتن محدودیت انتخاب تاریخ</string>
     <string name="developer_remove_restrictions">برداشتن محدودیت‌ها</string>
+    <string name="settings_unreleased_features">قابلیت‌های منتشرنشده</string>
+    <string name="trip_planner_title">برنامه‌ریزی سفر</string>
+    <string name="trip_exact_hint">برای جستجوی دقیق، نام کامل ایستگاه را وارد کنید.</string>
+    <string name="trip_type_filter">فیلتر بر اساس نوع قطار</string>
+    <string name="trip_power_concentrated">قطارهای با نیروی محرکه متمرکز</string>
+    <string name="trip_green_train">قطارهای سبز معمولی</string>
+    <string name="trip_high_speed_hint">سریع و راحت، اما گران است و برخی ایستگاه‌ها از مرکز شهر دورند.</string>
+    <string name="trip_power_concentrated_hint">راحت است و سیگار کشیدن در سراسر قطار ممنوع است. از قطار سریع‌السیر کندتر و معمولاً از قطار سبز گران‌تر است.</string>
+    <string name="trip_green_train_hint">ارزان اما کندتر و کم‌راحت‌تر است. ممکن است بوی دود از محل‌های سیگار کشیدن بین واگن‌ها وارد شود.</string>
     <string name="settings_deprecated_features">قابلیت‌های منسوخ</string>
     <string name="train_comparison_title">مقایسه شماره‌های قدیم و جدید قطار</string>
     <string name="train_comparison_hint">شماره قدیم یا جدید قطار</string>

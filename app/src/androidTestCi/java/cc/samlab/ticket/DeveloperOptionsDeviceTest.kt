@@ -70,6 +70,13 @@ class DeveloperOptionsDeviceTest {
             compose.onNodeWithText(debugTitle).performScrollTo().assertIsDisplayed()
             compose.waitUntil(5_000) { preferences.getBoolean("visible", false) }
             first.capture("developer-options")
+            val unreleased = context.getString(R.string.settings_unreleased_features)
+            val planner = context.getString(R.string.trip_planner_title)
+            compose.onNodeWithText(unreleased).performScrollTo().assertIsDisplayed()
+            compose.onNode(hasText(planner) and hasClickAction()).performScrollTo().performClick()
+            compose.onNodeWithTag("settings-trip-planner").assertIsDisplayed()
+            pressBack()
+            compose.onNodeWithTag("settings-developer").assertIsDisplayed()
             compose.onNodeWithText(deprecatedTitle).performScrollTo().assertIsDisplayed()
             compose.onNode(hasText(comparisonTitle) and hasClickAction()).performScrollTo().performClick()
             compose.onNodeWithTag("train-comparison-query").assertIsDisplayed()

@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">確定刪除所選的 %1$d 個資料庫嗎？</string>
     <string name="developer_unrestricted_date_selection">取消日期選擇限制</string>
     <string name="developer_remove_restrictions">取消限制</string>
+    <string name="settings_unreleased_features">尚未發佈的功能</string>
+    <string name="trip_planner_title">行程規劃</string>
+    <string name="trip_exact_hint">輸入完整站名可精確搜尋。</string>
+    <string name="trip_type_filter">篩選車型</string>
+    <string name="trip_power_concentrated">動集列車</string>
+    <string name="trip_green_train">普速綠皮</string>
+    <string name="trip_high_speed_hint">速度快，車廂舒適，但票價較高，部分車站離市區較遠。</string>
+    <string name="trip_power_concentrated_hint">車廂舒適，全車禁煙。速度比高速動車慢，票價通常比普速綠皮高。</string>
+    <string name="trip_green_train_hint">票價低，但車速慢，舒適度較低。部分列車的車廂連接處設有吸煙區，可能聞到煙味。</string>
     <string name="settings_deprecated_features">棄用功能</string>
     <string name="train_comparison_title">新舊車號對比</string>
     <string name="train_comparison_hint">新舊車次</string>

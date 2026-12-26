@@ -23,6 +23,22 @@ internal fun QuizQuestionContent(
     enabled: Boolean,
     onSelect: (Int) -> Unit,
 ) {
+    QuizQuestionLayout(question.title.render(), page, total) {
+        question.options.forEachIndexed { index, option ->
+            QuizOption(option, index, answer, question.correctIndex, wrongFeedback, enabled) {
+                onSelect(index)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun QuizQuestionLayout(
+    title: String,
+    page: Int,
+    total: Int,
+    content: @Composable () -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 8.dp)
@@ -35,16 +51,12 @@ internal fun QuizQuestionContent(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            question.title.render(),
+            title,
             modifier = Modifier.padding(bottom = 12.dp),
             style = MaterialTheme.typography.headlineSmall,
             fontFamily = projectTitleFont,
         )
-        question.options.forEachIndexed { index, option ->
-            QuizOption(option, index, answer, question.correctIndex, wrongFeedback, enabled) {
-                onSelect(index)
-            }
-        }
+        content()
         Spacer(Modifier.height(8.dp))
     }
 }

@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">منتخب ڈیٹابیس (%1$d) حذف کریں؟</string>
     <string name="developer_unrestricted_date_selection">تاریخ منتخب کرنے کی پابندیاں ہٹائیں</string>
     <string name="developer_remove_restrictions">پابندیاں ہٹائیں</string>
+    <string name="settings_unreleased_features">ابھی تک جاری نہ ہونے والی خصوصیات</string>
+    <string name="trip_planner_title">سفر کی منصوبہ بندی</string>
+    <string name="trip_exact_hint">درست تلاش کے لیے اسٹیشن کا پورا نام درج کریں۔</string>
+    <string name="trip_type_filter">ٹرین کی قسم کے لحاظ سے فلٹر کریں</string>
+    <string name="trip_power_concentrated">مرکزی قوت سے چلنے والی ٹرینیں</string>
+    <string name="trip_green_train">عام رفتار والی سبز ٹرینیں</string>
+    <string name="trip_high_speed_hint">تیز اور آرام دہ، مگر کرایہ زیادہ ہے اور کچھ اسٹیشن شہر کے مرکز سے دور ہیں۔</string>
+    <string name="trip_power_concentrated_hint">آرام دہ ہے اور پوری ٹرین میں سگریٹ نوشی منع ہے۔ تیز رفتار ٹرین سے سست اور عموماً سبز ٹرین سے مہنگی ہے۔</string>
+    <string name="trip_green_train_hint">کرایہ کم ہے مگر رفتار اور آرام بھی کم ہیں۔ ڈبوں کے درمیان سگریٹ نوشی کی جگہ سے دھواں آ سکتا ہے۔</string>
     <string name="settings_deprecated_features">متروک خصوصیات</string>
     <string name="train_comparison_title">پرانے اور نئے ٹرین نمبروں کا موازنہ</string>
     <string name="train_comparison_hint">پرانا یا نیا ٹرین نمبر</string>

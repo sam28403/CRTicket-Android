@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Seçili veritabanları (%1$d) silinsin mi?</string>
     <string name="developer_unrestricted_date_selection">Tarih seçimi kısıtlamalarını kaldır</string>
     <string name="developer_remove_restrictions">Kısıtlamaları kaldır</string>
+    <string name="settings_unreleased_features">Henüz yayımlanmamış özellikler</string>
+    <string name="trip_planner_title">Seyahat planlama</string>
+    <string name="trip_exact_hint">Tam eşleşme için istasyonun tam adını girin.</string>
+    <string name="trip_type_filter">Tren türüne göre filtrele</string>
+    <string name="trip_power_concentrated">Merkezi çekişli trenler</string>
+    <string name="trip_green_train">Standart hızlı yeşil trenler</string>
+    <string name="trip_high_speed_hint">Hızlı ve konforludur ancak biletler pahalıdır. Bazı istasyonlar merkeze uzaktır.</string>
+    <string name="trip_power_concentrated_hint">Konforludur ve trenin tamamında sigara içmek yasaktır. Hızlı trenlerden yavaş, yeşil trenlerden genellikle daha pahalıdır.</string>
+    <string name="trip_green_train_hint">Ucuzdur ancak daha yavaş ve daha az konforludur. Vagonlar arasındaki sigara alanlarından duman gelebilir.</string>
     <string name="settings_deprecated_features">Kullanımdan kaldırılan özellikler</string>
     <string name="train_comparison_title">Eski ve yeni tren numaralarını karşılaştır</string>
     <string name="train_comparison_hint">Eski veya yeni tren numarası</string>

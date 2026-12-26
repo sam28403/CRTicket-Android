@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">ลบฐานข้อมูลที่เลือก %1$d รายการไหม</string>
     <string name="developer_unrestricted_date_selection">ยกเลิกข้อจำกัดการเลือกวันที่</string>
     <string name="developer_remove_restrictions">ยกเลิกข้อจำกัด</string>
+    <string name="settings_unreleased_features">ฟีเจอร์ที่ยังไม่เปิดตัว</string>
+    <string name="trip_planner_title">วางแผนการเดินทาง</string>
+    <string name="trip_exact_hint">ป้อนชื่อสถานีเต็มเพื่อค้นหาแบบตรงตัว</string>
+    <string name="trip_type_filter">กรองตามประเภทรถไฟ</string>
+    <string name="trip_power_concentrated">รถไฟแบบรวมกำลังขับ</string>
+    <string name="trip_green_train">รถไฟสีเขียวความเร็วปกติ</string>
+    <string name="trip_high_speed_hint">เร็วและสะดวกสบาย แต่ค่าโดยสารสูงและบางสถานีอยู่ไกลจากใจกลางเมือง</string>
+    <string name="trip_power_concentrated_hint">นั่งสบายและห้ามสูบบุหรี่ทั้งขบวน ช้ากว่ารถไฟความเร็วสูงและมักแพงกว่ารถไฟสีเขียว</string>
+    <string name="trip_green_train_hint">ราคาถูก แต่ช้ากว่าและสบายน้อยกว่า อาจได้กลิ่นควันจากจุดสูบบุหรี่ระหว่างตู้โดยสาร</string>
     <string name="settings_deprecated_features">ฟีเจอร์ที่เลิกใช้แล้ว</string>
     <string name="train_comparison_title">เปรียบเทียบเลขขบวนรถเก่าและใหม่</string>
     <string name="train_comparison_hint">เลขขบวนรถเก่าหรือใหม่</string>

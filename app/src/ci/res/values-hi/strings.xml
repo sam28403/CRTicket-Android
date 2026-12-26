@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">चुने गए डेटाबेस (%1$d) हटाएँ?</string>
     <string name="developer_unrestricted_date_selection">तारीख चुनने की सीमाएँ हटाएँ</string>
     <string name="developer_remove_restrictions">सीमाएँ हटाएँ</string>
+    <string name="settings_unreleased_features">अभी जारी न की गई सुविधाएँ</string>
+    <string name="trip_planner_title">यात्रा योजना</string>
+    <string name="trip_exact_hint">सटीक खोज के लिए स्टेशन का पूरा नाम दर्ज करें।</string>
+    <string name="trip_type_filter">ट्रेन के प्रकार से फ़िल्टर करें</string>
+    <string name="trip_power_concentrated">केंद्रीकृत शक्ति वाली ट्रेनें</string>
+    <string name="trip_green_train">सामान्य गति की हरी ट्रेनें</string>
+    <string name="trip_high_speed_hint">तेज़ और आरामदायक, लेकिन किराया अधिक है और कुछ स्टेशन शहर के केंद्र से दूर हैं।</string>
+    <string name="trip_power_concentrated_hint">आरामदायक और पूरी ट्रेन में धूम्रपान निषिद्ध है। हाई स्पीड ट्रेन से धीमी और आम तौर पर हरी ट्रेन से महँगी है।</string>
+    <string name="trip_green_train_hint">किराया कम है, लेकिन गति और आराम भी कम हैं। डिब्बों के बीच धूम्रपान क्षेत्र से धुआँ आ सकता है।</string>
     <string name="settings_deprecated_features">अप्रचलित सुविधाएँ</string>
     <string name="train_comparison_title">पुराने और नए ट्रेन नंबरों की तुलना</string>
     <string name="train_comparison_hint">पुराना या नया ट्रेन नंबर</string>

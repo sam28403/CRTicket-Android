@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Delete all selected databases (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Remove date selection limits</string>
     <string name="developer_remove_restrictions">Remove restrictions</string>
+    <string name="settings_unreleased_features">Unreleased features</string>
+    <string name="trip_planner_title">Trip planner</string>
+    <string name="trip_exact_hint">Enter the full station name for an exact search.</string>
+    <string name="trip_type_filter">Filter by train type</string>
+    <string name="trip_power_concentrated">Power-concentrated EMUs</string>
+    <string name="trip_green_train">Conventional green trains</string>
+    <string name="trip_high_speed_hint">Fast and comfortable, but fares tend to be high and some stations are far from the city centre.</string>
+    <string name="trip_power_concentrated_hint">Comfortable and smoke-free throughout. Slower than high-speed trains and usually pricier than conventional green trains.</string>
+    <string name="trip_green_train_hint">Low fares, but journeys are slower and less comfortable. Smoke may drift in from designated areas between cars.</string>
     <string name="settings_deprecated_features">Deprecated features</string>
     <string name="train_comparison_title">Train number comparison</string>
     <string name="train_comparison_hint">Old or new train number</string>

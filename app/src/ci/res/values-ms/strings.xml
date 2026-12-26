@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Padam pangkalan data yang dipilih (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Alih keluar had pemilihan tarikh</string>
     <string name="developer_remove_restrictions">Alih keluar sekatan</string>
+    <string name="settings_unreleased_features">Ciri yang belum dilancarkan</string>
+    <string name="trip_planner_title">Perancangan perjalanan</string>
+    <string name="trip_exact_hint">Masukkan nama penuh stesen untuk carian tepat.</string>
+    <string name="trip_type_filter">Tapis mengikut jenis kereta api</string>
+    <string name="trip_power_concentrated">Kereta api berkuasa terpusat</string>
+    <string name="trip_green_train">Kereta api hijau konvensional</string>
+    <string name="trip_high_speed_hint">Laju dan selesa tetapi tambangnya tinggi. Sesetengah stesen jauh dari pusat bandar.</string>
+    <string name="trip_power_concentrated_hint">Selesa dan bebas rokok di seluruh kereta api. Lebih perlahan daripada kereta api laju dan biasanya lebih mahal daripada kereta api hijau.</string>
+    <string name="trip_green_train_hint">Murah tetapi lebih perlahan dan kurang selesa. Asap boleh masuk dari kawasan merokok antara gerabak.</string>
     <string name="settings_deprecated_features">Ciri lapuk</string>
     <string name="train_comparison_title">Perbandingan nombor kereta api</string>
     <string name="train_comparison_hint">Nombor kereta api lama atau baharu</string>

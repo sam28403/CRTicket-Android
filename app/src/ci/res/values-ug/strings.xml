@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">تاللانغان %1$d سانداننى ئۆچۈرەمسىز؟</string>
     <string name="developer_unrestricted_date_selection">چېسلا تاللاش چەكلىمىسىنى بىكار قىلىش</string>
     <string name="developer_remove_restrictions">چەكلىمىلەرنى بىكار قىلىش</string>
+    <string name="settings_unreleased_features">تېخى ئېلان قىلىنمىغان ئىقتىدارلار</string>
+    <string name="trip_planner_title">سەپەر پىلانلاش</string>
+    <string name="trip_exact_hint">ئېنىق ئىزدەش ئۈچۈن ۋوگزالنىڭ تولۇق نامىنى كىرگۈزۈڭ.</string>
+    <string name="trip_type_filter">پويىز تۈرى بويىچە سۈزۈش</string>
+    <string name="trip_power_concentrated">ھەرىكەتلەندۈرۈش كۈچى مەركەزلەشكەن پويىز</string>
+    <string name="trip_green_train">ئادەتتىكى سۈرئەتلىك يېشىل پويىز</string>
+    <string name="trip_high_speed_hint">تېز ۋە راھەت، ئەمما بېلەت باھاسى يۇقىرى، بەزى ۋوگزاللار شەھەر مەركىزىدىن يىراق.</string>
+    <string name="trip_power_concentrated_hint">راھەت، پۈتۈن پويىزدا تاماكا چېكىش چەكلەنگەن. يۇقىرى سۈرئەتلىك پويىزدىن ئاستا، ئادەتتە يېشىل پويىزدىن قىممەت.</string>
+    <string name="trip_green_train_hint">ئەرزان، ئەمما ئاستا ۋە راھەتلىكى تۆۋەن. ۋاگون ئارىسىدىكى تاماكا چېكىش رايونىدىن ئىس پۇرىقى كېلىشى مۇمكىن.</string>
     <string name="settings_deprecated_features">كونىراپ قالغان ئىقتىدارلار</string>
     <string name="train_comparison_title">كونا ۋە يېڭى پويىز نومۇرىنى سېلىشتۇرۇش</string>
     <string name="train_comparison_hint">كونا ياكى يېڭى پويىز نومۇرى</string>

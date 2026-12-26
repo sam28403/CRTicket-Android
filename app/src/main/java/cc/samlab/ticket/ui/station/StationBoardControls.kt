@@ -24,6 +24,49 @@ import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun StationSearchField(
+    station: String,
+    suggestions: List<String>,
+    onEdit: (String) -> Unit,
+    onSelect: (String) -> Unit,
+    onSubmit: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    tag: String = "station-query",
+) {
+    val textResources = rememberAppText()
+    var expanded by remember(enabled) { mutableStateOf(false) }
+    ExposedDropdownMenuBox(
+        expanded && suggestions.isNotEmpty(),
+        { expanded = it },
+        modifier,
+    ) {
+        OutlinedTextField(
+            value = station,
+            onValueChange = { onEdit(it); expanded = true },
+            placeholder = { Text(textResources(R.string.station_search_hint)) },
+            leadingIcon = { Icon(Icons.Default.Search, null) },
+            enabled = enabled,
+            singleLine = true,
+            shape = RoundedCornerShape(28.dp),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { expanded = false; onSubmit() }),
+            modifier = Modifier.fillMaxWidth().testTag(tag)
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
+        )
+        ExposedDropdownMenu(expanded && suggestions.isNotEmpty(), { expanded = false }) {
+            suggestions.forEach { name ->
+                DropdownMenuItem(
+                    text = { Text(name) },
+                    onClick = { onSelect(name); expanded = false },
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun StationBoardSearch(
@@ -31,10 +74,8 @@ internal fun StationBoardSearch(
     modifier: Modifier = Modifier,
 ) {
     val textResources = rememberAppText()
-    var expanded by remember { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
     val submit = {
-        expanded = false
         keyboard?.hide()
         controller.request()
     }
@@ -43,33 +84,11 @@ internal fun StationBoardSearch(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        ExposedDropdownMenuBox(
-            expanded && controller.suggestions.isNotEmpty(),
-            { expanded = it },
-            Modifier.weight(1f),
-        ) {
-            OutlinedTextField(
-                value = controller.station,
-                onValueChange = { controller.editStation(it); expanded = true },
-                placeholder = { Text(textResources(R.string.station_search_hint)) },
-                leadingIcon = { Icon(Icons.Default.Search, null) },
-                enabled = !controller.loading,
-                singleLine = true,
-                shape = RoundedCornerShape(28.dp),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { submit() }),
-                modifier = Modifier.fillMaxWidth().testTag("station-query")
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
-            )
-            ExposedDropdownMenu(expanded && controller.suggestions.isNotEmpty(), { expanded = false }) {
-                controller.suggestions.forEach { name ->
-                    DropdownMenuItem(
-                        text = { Text(name) },
-                        onClick = { controller.selectStation(name); expanded = false },
-                    )
-                }
-            }
-        }
+        StationSearchField(
+            controller.station, controller.suggestions, controller::editStation,
+            controller::selectStation, submit, Modifier.weight(1f),
+            enabled = !controller.loading,
+        )
         Button(
             onClick = { submit() },
             enabled = !controller.loading,

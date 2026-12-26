@@ -47,25 +47,42 @@ internal fun QuizContent(
                     }
                 }
             }
-            if (!session.completed) Row(
-                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                OutlinedButton(
-                    onClick = { if (!busy) onMove(-1) },
-                    enabled = session.current > 0,
-                    modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("quiz-previous"),
-                ) { Text(stringResource(R.string.quiz_previous)) }
-                Button(
-                    onClick = { if (!busy) onMove(1) },
-                    modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("quiz-next"),
-                ) {
-                    Text(stringResource(
-                        if (session.current == session.questions.lastIndex) R.string.quiz_finish
-                        else R.string.quiz_next,
-                    ))
-                }
-            }
+            if (!session.completed) QuizNavigation(
+                previousEnabled = session.current > 0,
+                nextLabel = stringResource(
+                    if (session.current == session.questions.lastIndex) R.string.quiz_finish
+                    else R.string.quiz_next,
+                ),
+                onPrevious = { if (!busy) onMove(-1) },
+                onNext = { if (!busy) onMove(1) },
+            )
+        }
+    }
+}
+
+@Composable
+internal fun QuizNavigation(
+    previousEnabled: Boolean,
+    nextLabel: String,
+    onPrevious: () -> Unit,
+    onNext: () -> Unit,
+    nextEnabled: Boolean = true,
+) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        OutlinedButton(
+            onClick = onPrevious,
+            enabled = previousEnabled,
+            modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("quiz-previous"),
+        ) { Text(stringResource(R.string.quiz_previous)) }
+        Button(
+            onClick = onNext,
+            enabled = nextEnabled,
+            modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("quiz-next"),
+        ) {
+            Text(nextLabel)
         }
     }
 }

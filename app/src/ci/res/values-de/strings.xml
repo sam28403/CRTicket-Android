@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Ausgewählte Datenbanken (%1$d) löschen?</string>
     <string name="developer_unrestricted_date_selection">Einschränkungen der Datumsauswahl aufheben</string>
     <string name="developer_remove_restrictions">Einschränkungen aufheben</string>
+    <string name="settings_unreleased_features">Noch nicht veröffentlichte Funktionen</string>
+    <string name="trip_planner_title">Reiseplanung</string>
+    <string name="trip_exact_hint">Für die genaue Suche den vollständigen Bahnhofsnamen eingeben.</string>
+    <string name="trip_type_filter">Nach Zugtyp filtern</string>
+    <string name="trip_power_concentrated">Triebzüge mit Triebköpfen</string>
+    <string name="trip_green_train">Grüne konventionelle Züge</string>
+    <string name="trip_high_speed_hint">Schnell und komfortabel, aber meist teuer. Manche Bahnhöfe liegen weit vom Zentrum entfernt.</string>
+    <string name="trip_power_concentrated_hint">Komfortabel und komplett rauchfrei. Langsamer als Hochgeschwindigkeitszüge und meist teurer als grüne Züge.</string>
+    <string name="trip_green_train_hint">Günstig, aber langsamer und weniger komfortabel. Aus Raucherbereichen zwischen den Wagen kann Rauch hereinziehen.</string>
     <string name="settings_deprecated_features">Veraltete Funktionen</string>
     <string name="train_comparison_title">Vergleich alter und neuer Zugnummern</string>
     <string name="train_comparison_hint">Alte oder neue Zugnummer</string>

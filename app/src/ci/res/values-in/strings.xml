@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Hapus basis data yang dipilih (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Hapus batas pemilihan tanggal</string>
     <string name="developer_remove_restrictions">Hapus batasan</string>
+    <string name="settings_unreleased_features">Fitur yang belum dirilis</string>
+    <string name="trip_planner_title">Perencanaan perjalanan</string>
+    <string name="trip_exact_hint">Masukkan nama lengkap stasiun untuk pencarian yang tepat.</string>
+    <string name="trip_type_filter">Filter berdasarkan jenis kereta</string>
+    <string name="trip_power_concentrated">Kereta dengan penggerak terpusat</string>
+    <string name="trip_green_train">Kereta hijau konvensional</string>
+    <string name="trip_high_speed_hint">Cepat dan nyaman, tetapi tarifnya tinggi. Beberapa stasiun jauh dari pusat kota.</string>
+    <string name="trip_power_concentrated_hint">Nyaman dan bebas rokok di seluruh kereta. Lebih lambat dari kereta cepat dan biasanya lebih mahal dari kereta hijau.</string>
+    <string name="trip_green_train_hint">Murah, tetapi lebih lambat dan kurang nyaman. Asap rokok dapat masuk dari area merokok antargerbong.</string>
     <string name="settings_deprecated_features">Fitur usang</string>
     <string name="train_comparison_title">Perbandingan nomor kereta</string>
     <string name="train_comparison_hint">Nomor kereta lama atau baru</string>

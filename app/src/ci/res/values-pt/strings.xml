@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Excluir os bancos de dados selecionados (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Remover limites da seleção de datas</string>
     <string name="developer_remove_restrictions">Remover restrições</string>
+    <string name="settings_unreleased_features">Recursos ainda não lançados</string>
+    <string name="trip_planner_title">Planejamento de viagem</string>
+    <string name="trip_exact_hint">Digite o nome completo da estação para uma busca exata.</string>
+    <string name="trip_type_filter">Filtrar por tipo de trem</string>
+    <string name="trip_power_concentrated">Trens de tração concentrada</string>
+    <string name="trip_green_train">Trens verdes convencionais</string>
+    <string name="trip_high_speed_hint">Rápidos e confortáveis, mas caros. Algumas estações ficam longe do centro.</string>
+    <string name="trip_power_concentrated_hint">Confortáveis e com proibição de fumar em todo o trem. Mais lentos que os de alta velocidade e geralmente mais caros que os verdes.</string>
+    <string name="trip_green_train_hint">Baratos, mas mais lentos e menos confortáveis. Pode haver cheiro de fumaça das áreas para fumantes entre os vagões.</string>
     <string name="settings_deprecated_features">Recursos obsoletos</string>
     <string name="train_comparison_title">Comparação de números de trem</string>
     <string name="train_comparison_hint">Número de trem antigo ou novo</string>

@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">ລຶບຖານຂໍ້ມູນທີ່ເລືອກ (%1$d) ບໍ?</string>
     <string name="developer_unrestricted_date_selection">ຍົກເລີກຂໍ້ຈຳກັດການເລືອກວັນທີ</string>
     <string name="developer_remove_restrictions">ຍົກເລີກຂໍ້ຈຳກັດ</string>
+    <string name="settings_unreleased_features">ຄຸນສົມບັດທີ່ຍັງບໍ່ໄດ້ເປີດຕົວ</string>
+    <string name="trip_planner_title">ວາງແຜນການເດີນທາງ</string>
+    <string name="trip_exact_hint">ປ້ອນຊື່ສະຖານີເຕັມເພື່ອຄົ້ນຫາແບບກົງກັນ</string>
+    <string name="trip_type_filter">ກັ່ນຕອງຕາມປະເພດລົດໄຟ</string>
+    <string name="trip_power_concentrated">ລົດໄຟແບບລວມກຳລັງຂັບ</string>
+    <string name="trip_green_train">ລົດໄຟສີຂຽວຄວາມໄວປົກກະຕິ</string>
+    <string name="trip_high_speed_hint">ໄວ ແລະ ສະດວກສະບາຍ ແຕ່ຄ່າປີ້ສູງ ແລະ ບາງສະຖານີຢູ່ໄກຈາກໃຈກາງເມືອງ.</string>
+    <string name="trip_power_concentrated_hint">ສະບາຍ ແລະ ຫ້າມສູບຢາທັງຂະບວນ. ຊ້າກວ່າລົດໄຟຄວາມໄວສູງ ແລະ ມັກແພງກວ່າລົດໄຟສີຂຽວ.</string>
+    <string name="trip_green_train_hint">ລາຄາຖືກ ແຕ່ຊ້າ ແລະ ສະບາຍໜ້ອຍກວ່າ. ອາດມີກິ່ນຄວັນຈາກບ່ອນສູບຢາລະຫວ່າງຕູ້.</string>
     <string name="settings_deprecated_features">ຄຸນສົມບັດທີ່ເລີກໃຊ້ແລ້ວ</string>
     <string name="train_comparison_title">ປຽບທຽບເລກລົດໄຟເກົ່າແລະໃໝ່</string>
     <string name="train_comparison_hint">ເລກລົດໄຟເກົ່າຫຼືໃໝ່</string>

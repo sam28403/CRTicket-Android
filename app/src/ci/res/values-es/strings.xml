@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">¿Eliminar las bases de datos seleccionadas (%1$d)?</string>
     <string name="developer_unrestricted_date_selection">Quitar límites de selección de fechas</string>
     <string name="developer_remove_restrictions">Quitar restricciones</string>
+    <string name="settings_unreleased_features">Funciones aún no publicadas</string>
+    <string name="trip_planner_title">Planificador de viajes</string>
+    <string name="trip_exact_hint">Introduce el nombre completo de la estación para una búsqueda exacta.</string>
+    <string name="trip_type_filter">Filtrar por tipo de tren</string>
+    <string name="trip_power_concentrated">Trenes de tracción concentrada</string>
+    <string name="trip_green_train">Trenes verdes convencionales</string>
+    <string name="trip_high_speed_hint">Rápidos y cómodos, pero de precio elevado. Algunas estaciones quedan lejos del centro.</string>
+    <string name="trip_power_concentrated_hint">Cómodos y sin humo en todo el tren. Más lentos que los de alta velocidad y normalmente más caros que los trenes verdes.</string>
+    <string name="trip_green_train_hint">Económicos, pero más lentos y menos cómodos. Puede llegar humo de las zonas para fumadores entre coches.</string>
     <string name="settings_deprecated_features">Funciones obsoletas</string>
     <string name="train_comparison_title">Comparación de números de tren</string>
     <string name="train_comparison_hint">Número de tren antiguo o nuevo</string>

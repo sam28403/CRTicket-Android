@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">선택한 데이터베이스 %1$d개를 삭제할까요?</string>
     <string name="developer_unrestricted_date_selection">날짜 선택 제한 해제</string>
     <string name="developer_remove_restrictions">제한 해제</string>
+    <string name="settings_unreleased_features">미출시 기능</string>
+    <string name="trip_planner_title">여행 계획</string>
+    <string name="trip_exact_hint">정확히 검색하려면 역 이름 전체를 입력하세요.</string>
+    <string name="trip_type_filter">열차 종류 필터</string>
+    <string name="trip_power_concentrated">동력집중식 열차</string>
+    <string name="trip_green_train">일반 녹색 열차</string>
+    <string name="trip_high_speed_hint">빠르고 쾌적하지만 운임이 비싸고 일부 역은 도심에서 멉니다.</string>
+    <string name="trip_power_concentrated_hint">쾌적하고 전 차량이 금연입니다. 고속열차보다 느리고 일반 녹색 열차보다 보통 비쌉니다.</string>
+    <string name="trip_green_train_hint">저렴하지만 느리고 덜 쾌적합니다. 일부 열차는 객차 사이 흡연 구역에서 담배 냄새가 날 수 있습니다.</string>
     <string name="settings_deprecated_features">더 이상 사용되지 않는 기능</string>
     <string name="train_comparison_title">신구 열차 번호 비교</string>
     <string name="train_comparison_hint">기존 또는 새 열차 번호</string>

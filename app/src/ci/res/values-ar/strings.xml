@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">هل تريد حذف قواعد البيانات المحددة (%1$d)؟</string>
     <string name="developer_unrestricted_date_selection">إلغاء قيود اختيار التاريخ</string>
     <string name="developer_remove_restrictions">إلغاء القيود</string>
+    <string name="settings_unreleased_features">ميزات لم تُطرح بعد</string>
+    <string name="trip_planner_title">تخطيط الرحلة</string>
+    <string name="trip_exact_hint">أدخل اسم المحطة بالكامل للبحث الدقيق.</string>
+    <string name="trip_type_filter">تصفية حسب نوع القطار</string>
+    <string name="trip_power_concentrated">قطارات ذات جر مركزي</string>
+    <string name="trip_green_train">قطارات خضراء تقليدية</string>
+    <string name="trip_high_speed_hint">سريعة ومريحة، لكن التذاكر مرتفعة الثمن وبعض المحطات بعيدة عن وسط المدينة.</string>
+    <string name="trip_power_concentrated_hint">مريحة والتدخين ممنوع في القطار بأكمله. أبطأ من القطارات عالية السرعة وعادةً أغلى من القطارات الخضراء.</string>
+    <string name="trip_green_train_hint">رخيصة لكنها أبطأ وأقل راحة. قد يتسرب الدخان من أماكن التدخين بين العربات.</string>
     <string name="settings_deprecated_features">الميزات المتقادمة</string>
     <string name="train_comparison_title">مقارنة أرقام القطارات</string>
     <string name="train_comparison_hint">رقم القطار القديم أو الجديد</string>

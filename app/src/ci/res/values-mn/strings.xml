@@ -35,6 +35,15 @@
     <string name="llt_delete_warning">Сонгосон %1$d өгөгдлийн санг устгах уу?</string>
     <string name="developer_unrestricted_date_selection">Огноо сонгох хязгаарлалтыг арилгах</string>
     <string name="developer_remove_restrictions">Хязгаарлалтыг арилгах</string>
+    <string name="settings_unreleased_features">Хараахан гараагүй функцүүд</string>
+    <string name="trip_planner_title">Аялал төлөвлөх</string>
+    <string name="trip_exact_hint">Нарийвчлан хайхын тулд өртөөний бүтэн нэрийг оруулна уу.</string>
+    <string name="trip_type_filter">Галт тэрэгний төрлөөр шүүх</string>
+    <string name="trip_power_concentrated">Төвлөрсөн зүтгүүртэй галт тэрэг</string>
+    <string name="trip_green_train">Ердийн хурдны ногоон галт тэрэг</string>
+    <string name="trip_high_speed_hint">Хурдан, тав тухтай ч тасалбар үнэтэй. Зарим өртөө хотын төвөөс хол.</string>
+    <string name="trip_power_concentrated_hint">Тав тухтай, галт тэргэнд бүхэлд нь тамхи татахыг хориглодог. Хурдны галт тэрэгнээс удаан, ногоон галт тэрэгнээс ихэвчлэн үнэтэй.</string>
+    <string name="trip_green_train_hint">Хямд ч удаан, тав тух багатай. Вагон хоорондын тамхи татах хэсгээс утаа үнэртэж болно.</string>
     <string name="settings_deprecated_features">Хуучирсан функцүүд</string>
     <string name="train_comparison_title">Галт тэрэгний хуучин, шинэ дугаарын харьцуулалт</string>
     <string name="train_comparison_hint">Галт тэрэгний хуучин эсвэл шинэ дугаар</string>
