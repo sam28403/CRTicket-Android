@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { parseSaleSchedule, updateSaleTimes } from './update-sale-times.mjs'
+import { parseStations } from '../web/src/utils/stations.js'
 
 const html = await readFile(new URL('../app/src/test/resources/sale-announcement.html', import.meta.url), 'utf8')
 
@@ -21,6 +22,25 @@ test('the official announcement includes the new stations in all three sale slot
         for (const name of names) assert.equal(stations[name], time, name)
     }
     assert.equal(Object.keys(stations).length, 3219)
+})
+
+test('the December 2026 additions are searchable with their announced sale times', async () => {
+    const snapshot = new URL('../app/src/main/assets/sale-times.json', import.meta.url)
+    const { stations } = JSON.parse(await readFile(snapshot, 'utf8'))
+    const directory = new Map(parseStations().map(row => [row.name, row]))
+    assert.equal(directory.get('万年')?.city, '上饶')
+    const addedByTime = {
+        '14:00': ['遥墙机场', '济阳', '商河'],
+        '16:00': ['黄骅港', '黄骅东', '黄骅南', '沧州东', '泊头东', '泊头西', '交河', '阜城南', '武邑'],
+        '17:30': ['容县南', '岑溪东'],
+        '18:00': ['惠民'],
+    }
+    for (const [time, names] of Object.entries(addedByTime)) {
+        for (const name of names) {
+            assert.ok(directory.has(name), name)
+            assert.equal(stations[name], time, name)
+        }
+    }
 })
 
 test('the committed official snapshot can be packaged without downloading', async () => {

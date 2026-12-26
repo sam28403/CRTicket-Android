@@ -84,6 +84,28 @@ class SaleTimeDeviceTest {
         }
     }
 
+    @Test fun bundledDirectorySuggestsRongxianSouth() {
+        val fixture = TabletPageFixture(compose)
+        try {
+            fixture.navigate("/sale-time")
+            compose.waitUntil(20_000) {
+                compose.onAllNodesWithTag("sale-query").fetchSemanticsNodes().isNotEmpty()
+            }
+            val query = compose.onNodeWithTag("sale-query")
+            query.performClick()
+            query.performTextReplacement("rongxiannan")
+            val suggestion = hasText("容县南") and hasClickAction()
+            compose.waitUntil(15_000) {
+                compose.onAllNodes(suggestion).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onAllNodes(suggestion).onLast().performClick()
+            query.assertTextContains("容县南")
+            compose.onNodeWithTag("sale-search").assertIsEnabled()
+        } finally {
+            fixture.close()
+        }
+    }
+
     @Test fun queryValidationCityToggleAndHistory() {
         val fixture = TabletPageFixture(compose)
         val preferences = fixture.activity.getSharedPreferences("sale-time-query", 0)

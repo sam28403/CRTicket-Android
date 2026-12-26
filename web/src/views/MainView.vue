@@ -187,7 +187,7 @@
 
       </el-form>
       <h3 style="font-family: Consolas, 'Courier New', monospace">Version {{ appVersion }}</h3>
-      <h3 style="font-family: Consolas, 'Courier New', monospace">Station Version 10121</h3>
+      <h3 style="font-family: Consolas, 'Courier New', monospace">Station Version 10122</h3>
 
       <div class="home-tools">
         <div id="home-mobile-navigation" class="home-mobile-navigation"></div>
