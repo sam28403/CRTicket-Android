@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Veloci e comodi, ma costosi. Alcune stazioni sono lontane dal centro.</string>
     <string name="trip_power_concentrated_hint">Comodi e interamente non fumatori. Più lenti dei treni ad alta velocità e di solito più cari dei treni verdi.</string>
     <string name="trip_green_train_hint">Economici, ma più lenti e meno comodi. Il fumo può arrivare dalle aree fumatori tra le carrozze.</string>
+    <string name="trip_night">Puoi salire o scendere dal treno nelle prime ore del mattino?</string>
+    <string name="trip_yes">Sì</string>
+    <string name="trip_no">No</string>
     <string name="settings_deprecated_features">Funzionalità deprecate</string>
     <string name="train_comparison_title">Confronto dei numeri dei treni</string>
     <string name="train_comparison_hint">Numero del treno precedente o nuovo</string>

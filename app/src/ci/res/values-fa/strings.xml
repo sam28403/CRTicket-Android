@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">سریع و راحت، اما گران است و برخی ایستگاه‌ها از مرکز شهر دورند.</string>
     <string name="trip_power_concentrated_hint">راحت است و سیگار کشیدن در سراسر قطار ممنوع است. از قطار سریع‌السیر کندتر و معمولاً از قطار سبز گران‌تر است.</string>
     <string name="trip_green_train_hint">ارزان اما کندتر و کم‌راحت‌تر است. ممکن است بوی دود از محل‌های سیگار کشیدن بین واگن‌ها وارد شود.</string>
+    <string name="trip_night">آیا سوار یا پیاده شدن از قطار در ساعات بامداد برایتان مناسب است؟</string>
+    <string name="trip_yes">بله</string>
+    <string name="trip_no">خیر</string>
     <string name="settings_deprecated_features">قابلیت‌های منسوخ</string>
     <string name="train_comparison_title">مقایسه شماره‌های قدیم و جدید قطار</string>
     <string name="train_comparison_hint">شماره قدیم یا جدید قطار</string>

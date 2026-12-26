@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">تېز ۋە راھەت، ئەمما بېلەت باھاسى يۇقىرى، بەزى ۋوگزاللار شەھەر مەركىزىدىن يىراق.</string>
     <string name="trip_power_concentrated_hint">راھەت، پۈتۈن پويىزدا تاماكا چېكىش چەكلەنگەن. يۇقىرى سۈرئەتلىك پويىزدىن ئاستا، ئادەتتە يېشىل پويىزدىن قىممەت.</string>
     <string name="trip_green_train_hint">ئەرزان، ئەمما ئاستا ۋە راھەتلىكى تۆۋەن. ۋاگون ئارىسىدىكى تاماكا چېكىش رايونىدىن ئىس پۇرىقى كېلىشى مۇمكىن.</string>
+    <string name="trip_night">سەھەردە پويىزغا چىقىش ياكى پويىزدىن چۈشۈش سىزگە ماس كېلەمدۇ؟</string>
+    <string name="trip_yes">ھەئە</string>
+    <string name="trip_no">ياق</string>
     <string name="settings_deprecated_features">كونىراپ قالغان ئىقتىدارلار</string>
     <string name="train_comparison_title">كونا ۋە يېڭى پويىز نومۇرىنى سېلىشتۇرۇش</string>
     <string name="train_comparison_hint">كونا ياكى يېڭى پويىز نومۇرى</string>

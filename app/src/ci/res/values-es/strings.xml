@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Rápidos y cómodos, pero de precio elevado. Algunas estaciones quedan lejos del centro.</string>
     <string name="trip_power_concentrated_hint">Cómodos y sin humo en todo el tren. Más lentos que los de alta velocidad y normalmente más caros que los trenes verdes.</string>
     <string name="trip_green_train_hint">Económicos, pero más lentos y menos cómodos. Puede llegar humo de las zonas para fumadores entre coches.</string>
+    <string name="trip_night">¿Aceptas subir o bajar del tren de madrugada?</string>
+    <string name="trip_yes">Sí</string>
+    <string name="trip_no">No</string>
     <string name="settings_deprecated_features">Funciones obsoletas</string>
     <string name="train_comparison_title">Comparación de números de tren</string>
     <string name="train_comparison_hint">Número de tren antiguo o nuevo</string>

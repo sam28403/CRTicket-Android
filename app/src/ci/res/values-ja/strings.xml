@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">速くて快適ですが、運賃は高めで、市街地から遠い駅もあります。</string>
     <string name="trip_power_concentrated_hint">快適で全車禁煙です。高速列車より遅く、運賃は通常、緑皮車より高めです。</string>
     <string name="trip_green_train_hint">運賃は安いものの、時間がかかり、快適さも劣ります。車両の連結部に喫煙所があり、煙が流れ込む場合があります。</string>
+    <string name="trip_night">深夜・早朝の乗降でもよいですか？</string>
+    <string name="trip_yes">はい</string>
+    <string name="trip_no">いいえ</string>
     <string name="settings_deprecated_features">非推奨の機能</string>
     <string name="train_comparison_title">新旧列車番号の比較</string>
     <string name="train_comparison_hint">旧または新しい列車番号</string>

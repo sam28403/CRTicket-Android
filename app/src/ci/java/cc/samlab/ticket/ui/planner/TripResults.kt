@@ -12,11 +12,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.monitor.TicketSeats
+import cc.samlab.ticket.ui.ExpressiveEmptyState
 import cc.samlab.ticket.ui.monitor.MonitorTicketCard
 import org.json.JSONArray
 
 @Composable
-internal fun TripResults(state: TripPlannerState, previous: () -> Unit) {
+internal fun TripResults(state: TripPlannerState, visible: Boolean, previous: () -> Unit) {
     val columns = remember(LocalConfiguration.current) {
         JSONArray(TicketSeats.columns.map { (key, label) -> listOf(key, label) })
     }
@@ -38,10 +39,10 @@ internal fun TripResults(state: TripPlannerState, previous: () -> Unit) {
             }
         }
         if (rows.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-            Text(
-                stringResource(R.string.monitor_results_empty),
-                Modifier.padding(8.dp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            ExpressiveEmptyState(
+                message = stringResource(R.string.monitor_results_empty),
+                visible = visible,
+                modifier = Modifier.fillMaxWidth().testTag("planner-empty"),
             )
         }
         items(rows, key = { it.getString("id") }) { row ->

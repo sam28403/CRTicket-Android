@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">速度快，车厢舒适，但票价较高，部分车站离市区较远。</string>
     <string name="trip_power_concentrated_hint">车厢舒适，全列禁烟。速度比高速动车慢，票价通常比普速绿皮高。</string>
     <string name="trip_green_train_hint">票价低，但车速慢，舒适度较低。部分列车的车厢连接处设有吸烟区，可能闻到烟味。</string>
+    <string name="trip_night">是否接受凌晨上下车？</string>
+    <string name="trip_yes">是</string>
+    <string name="trip_no">否</string>
     <string name="settings_deprecated_features">弃用功能</string>
     <string name="train_comparison_title">新旧车号对比</string>
     <string name="train_comparison_hint">新旧车次</string>

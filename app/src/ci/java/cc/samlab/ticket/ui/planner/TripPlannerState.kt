@@ -39,25 +39,47 @@ internal class PlannerStation {
     }
 }
 
+internal const val QUESTIONS = 7
+
 internal class TripPlannerState {
     val from = PlannerStation()
     val to = PlannerStation()
     var date by mutableStateOf(LocalDate.now(ZoneId.of("Asia/Shanghai")).toString())
+    private val history = ArrayDeque<Int>()
     var page by mutableIntStateOf(0)
+        private set
     var loading by mutableStateOf(false)
     var error by mutableIntStateOf(0)
-    var rows by mutableStateOf(emptyList<JSONObject>())
-        private set
+    private var rows by mutableStateOf(emptyList<JSONObject>())
     var departures by mutableStateOf(emptySet<String>())
+        private set
     var arrivals by mutableStateOf(emptySet<String>())
-    var types by mutableStateOf(PlannerTrainType.entries.toSet())
+        private set
+    var types by mutableStateOf(emptySet<PlannerTrainType>())
+    var acceptNight by mutableStateOf<Boolean?>(null)
+    val night get() = PlannerNight(from.code, to.code)
     val departureOptions get() = rows.map { it.getString("from") }.distinct()
     val arrivalOptions get() = rows.filter { it.getString("from") in departures }
         .map { it.getString("to") }.distinct()
-    val results get() = rows.filter {
-        it.getString("from") in departures &&
-            it.getString("to") in arrivals &&
-            PlannerTrainType.classify(it.optString("train")) in types
+    val typeOptions: List<PlannerTrainType> get() {
+        val available = stationMatches.mapNotNull { PlannerTrainType.classify(it.optString("train")) }.toSet()
+        return PlannerTrainType.entries.filter { it in available }
+    }
+
+    private val stationMatches get() = rows.filter {
+        it.getString("from") in departures && it.getString("to") in arrivals
+    }
+
+    private val typeMatches get() = stationMatches.filter {
+        PlannerTrainType.classify(it.optString("train")) in types
+    }
+
+    private fun PlannerNight.isDaytime(row: JSONObject) =
+        allows(row.getString("departure"), row.getString("arrival"))
+
+    val results: List<JSONObject> get() {
+        val hours = night
+        return if (acceptNight == true) typeMatches else typeMatches.filter { hours.isDaytime(it) }
     }
 
     val ready get() = !loading && when (page) {
@@ -67,18 +89,61 @@ internal class TripPlannerState {
         3 -> departures.isNotEmpty()
         4 -> arrivals.isNotEmpty()
         5 -> types.isNotEmpty()
+        6 -> acceptNight != null
         else -> false
     }
 
     fun accept(trains: List<JSONObject>) {
-        rows = trains
-        departures = setOf(from.name.trim()).intersect(departureOptions.toSet())
-        resetArrivals()
-        page = 3
+        rows = trains.filter { PlannerTrainType.classify(it.optString("train")) != null }
+        acceptNight = null
+        chooseDepartures(initialStations(departureOptions, from.name))
+        advance(3)
     }
 
-    fun resetArrivals() {
-        arrivals = setOf(to.name.trim()).intersect(arrivalOptions.toSet())
+    private fun initialStations(options: List<String>, preferred: String): Set<String> {
+        val name = options.singleOrNull() ?: preferred.trim()
+        return if (name in options) setOf(name) else emptySet()
+    }
+
+    fun chooseDepartures(selection: Set<String>) {
+        departures = selection
+        chooseArrivals(initialStations(arrivalOptions, to.name))
+    }
+
+    fun chooseArrivals(selection: Set<String>) {
+        arrivals = selection
+        types = typeOptions.toSet()
+    }
+
+    fun next() {
+        if (ready && page != 2) advance(page + 1)
+    }
+
+    private fun advance(start: Int) {
+        history.addLast(page)
+        var target = start
+        while (target in 3..5) {
+            val count = when (target) {
+                3 -> departureOptions.size
+                4 -> arrivalOptions.size
+                else -> typeOptions.size
+            }
+            if (count == 0) {
+                page = QUESTIONS
+                return
+            }
+            if (count > 1) break
+            target++
+        }
+        if (target == 6) {
+            val hours = night
+            if (typeMatches.all { hours.isDaytime(it) }) target = QUESTIONS
+        }
+        page = target
+    }
+
+    fun previous() {
+        if (!loading && history.isNotEmpty()) page = history.removeLast()
     }
 
     suspend fun search(context: Context) {
@@ -97,8 +162,7 @@ internal class TripPlannerState {
                 val data = TicketMonitorClient().query(config)
                 List(data.length()) { data.getJSONObject(it) }
             }
-            if (trains.isEmpty()) error = R.string.monitor_results_empty
-            else accept(trains)
+            accept(trains)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {

@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">མགྱོགས་ཤིང་བདེ་པོ་ཡོད་ཀྱང་སྤ་སེའི་རིན་གོང་མཐོ། འབབ་ཚུགས་ཁ་ཤས་གྲོང་ཁྱེར་གྱི་ལྟེ་གནས་དང་ཐག་རིང་།</string>
     <string name="trip_power_concentrated_hint">བདེ་པོ་ཡོད་ཅིང་མེ་འཁོར་ཡོངས་སུ་ཐ་མག་འཐེན་མི་ཆོག མྱུར་མགྱོགས་མེ་འཁོར་ལས་དལ་ཞིང་སྤྱིར་མེ་འཁོར་ལྗང་ཁུ་ལས་གོང་ཆེ།</string>
     <string name="trip_green_train_hint">གོང་ཁེ་ཡང་མྱུར་ཚད་དལ་ཞིང་བདེ་པོ་དེ་ཙམ་མེད། འཁོར་སྒམ་བར་གྱི་ཐ་མག་འཐེན་ས་ནས་དུ་བའི་དྲི་མ་ཡོང་སྲིད།</string>
+    <string name="trip_night">ཐོ་རངས་མེ་འཁོར་ལ་འཛེག་པའམ་མེ་འཁོར་ལས་འབབ་པ་སྟབས་བདེ་པོ་ཡིན་ནམ།</string>
+    <string name="trip_yes">ཡིན།</string>
+    <string name="trip_no">མིན།</string>
     <string name="settings_deprecated_features">དུས་ལས་ཡོལ་བའི་ནུས་པ།</string>
     <string name="train_comparison_title">མེ་འཁོར་ཨང་རྟགས་རྙིང་གསར་བསྡུར་བ།</string>
     <string name="train_comparison_hint">མེ་འཁོར་ཨང་རྟགས་རྙིང་པའམ་གསར་པ།</string>

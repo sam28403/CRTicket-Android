@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">빠르고 쾌적하지만 운임이 비싸고 일부 역은 도심에서 멉니다.</string>
     <string name="trip_power_concentrated_hint">쾌적하고 전 차량이 금연입니다. 고속열차보다 느리고 일반 녹색 열차보다 보통 비쌉니다.</string>
     <string name="trip_green_train_hint">저렴하지만 느리고 덜 쾌적합니다. 일부 열차는 객차 사이 흡연 구역에서 담배 냄새가 날 수 있습니다.</string>
+    <string name="trip_night">새벽에 타거나 내려도 괜찮으신가요?</string>
+    <string name="trip_yes">예</string>
+    <string name="trip_no">아니요</string>
     <string name="settings_deprecated_features">더 이상 사용되지 않는 기능</string>
     <string name="train_comparison_title">신구 열차 번호 비교</string>
     <string name="train_comparison_hint">기존 또는 새 열차 번호</string>

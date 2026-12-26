@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">เร็วและสะดวกสบาย แต่ค่าโดยสารสูงและบางสถานีอยู่ไกลจากใจกลางเมือง</string>
     <string name="trip_power_concentrated_hint">นั่งสบายและห้ามสูบบุหรี่ทั้งขบวน ช้ากว่ารถไฟความเร็วสูงและมักแพงกว่ารถไฟสีเขียว</string>
     <string name="trip_green_train_hint">ราคาถูก แต่ช้ากว่าและสบายน้อยกว่า อาจได้กลิ่นควันจากจุดสูบบุหรี่ระหว่างตู้โดยสาร</string>
+    <string name="trip_night">คุณสะดวกขึ้นหรือลงรถไฟช่วงเช้ามืดหรือไม่</string>
+    <string name="trip_yes">ใช่</string>
+    <string name="trip_no">ไม่ใช่</string>
     <string name="settings_deprecated_features">ฟีเจอร์ที่เลิกใช้แล้ว</string>
     <string name="train_comparison_title">เปรียบเทียบเลขขบวนรถเก่าและใหม่</string>
     <string name="train_comparison_hint">เลขขบวนรถเก่าหรือใหม่</string>

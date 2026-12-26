@@ -15,18 +15,18 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.network.NetworkFeatures
 import cc.samlab.ticket.ui.components.StepPageTransition
+import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.monitor.MonitorDatePicker
 import cc.samlab.ticket.ui.quiz.QuizNavigation
 import cc.samlab.ticket.ui.quiz.QuizProgress
 import cc.samlab.ticket.ui.quiz.QuizQuestionLayout
 import cc.samlab.ticket.ui.station.StationSearchField
 import kotlinx.coroutines.launch
-
-private const val QUESTIONS = 6
 
 @Composable
 internal fun TripPlanner(web: WebView, visible: Boolean) {
@@ -39,13 +39,13 @@ internal fun TripPlanner(web: WebView, visible: Boolean) {
             focus.clearFocus()
             state.error = 0
             if (state.page == 2) scope.launch { state.search(context) }
-            else state.page++
+            else state.next()
         }
     }
     val previous = {
         focus.clearFocus()
         state.error = 0
-        if (state.page > 0 && !state.loading) state.page--
+        state.previous()
     }
     val finished = state.page == QUESTIONS
     Column(
@@ -57,7 +57,7 @@ internal fun TripPlanner(web: WebView, visible: Boolean) {
                 QuizProgress(state.page, List(QUESTIONS) { if (it < state.page) 0 else -1 })
             }
             StepPageTransition(state.page, Modifier.weight(1f).fillMaxWidth(), "trip-question") { page ->
-                if (page == QUESTIONS) TripResults(state, previous)
+                if (page == QUESTIONS) TripResults(state, visible, previous)
                 else TripQuestion(page, state, web, next)
             }
             if (!finished) QuizNavigation(
@@ -84,7 +84,8 @@ private fun TripQuestion(page: Int, state: TripPlannerState, web: WebView, next:
         2 -> R.string.ticket_departure_date
         3 -> R.string.monitor_departure_filter
         4 -> R.string.monitor_arrival_filter
-        else -> R.string.trip_type_filter
+        5 -> R.string.trip_type_filter
+        else -> R.string.trip_night
     }
     QuizQuestionLayout(stringResource(title), page, QUESTIONS) {
         when (page) {
@@ -124,17 +125,19 @@ private fun TripQuestion(page: Int, state: TripPlannerState, web: WebView, next:
                 }
             }
             2 -> TripDate(state)
-            3 -> PlannerChoices(state.departureOptions, state.departures) {
-                state.departures = it
-                state.resetArrivals()
-            }
-            4 -> PlannerChoices(state.arrivalOptions, state.arrivals) { state.arrivals = it }
+            3 -> PlannerChoices(
+                state.departureOptions, state.departures, station = true, change = state::chooseDepartures,
+            )
+            4 -> PlannerChoices(
+                state.arrivalOptions, state.arrivals, station = true, change = state::chooseArrivals,
+            )
             5 -> PlannerChoices(
-                options = PlannerTrainType.entries,
+                options = state.typeOptions,
                 selected = state.types,
                 label = { stringResource(it.label) },
                 hint = { stringResource(it.hint) },
             ) { state.types = it }
+            6 -> NightQuestion(state.night, state.acceptNight) { state.acceptNight = it }
         }
     }
 }
@@ -163,6 +166,7 @@ private fun TripDate(state: TripPlannerState) {
 private fun <T> PlannerChoices(
     options: List<T>,
     selected: Set<T>,
+    station: Boolean = false,
     label: @Composable (T) -> String = { it.toString() },
     hint: (@Composable (T) -> String)? = null,
     change: (Set<T>) -> Unit,
@@ -170,31 +174,52 @@ private fun <T> PlannerChoices(
     options.forEach { option ->
         val name = label(option)
         val checked = option in selected
-        Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = if (checked) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerLowest,
-        ) {
-            Row(
-                Modifier.fillMaxWidth().testTag("planner-choice-$name")
-                    .toggleable(checked, role = Role.Checkbox) {
-                        change(if (it) selected + option else selected - option)
-                    }.padding(horizontal = 20.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(name, style = MaterialTheme.typography.titleMedium)
-                    if (hint != null) {
-                        Row(
-                            Modifier.padding(top = 6.dp, end = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Icon(Icons.Outlined.Info, null, Modifier.size(18.dp))
-                            Text(hint(option), style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
+        PlannerChoiceCard(
+            name, checked,
+            Modifier.testTag("planner-choice-$name")
+                .toggleable(checked, role = Role.Checkbox) {
+                    change(if (it) selected + option else selected - option)
+                },
+            station = station,
+            hint = hint?.invoke(option),
+        )
+    }
+}
+
+@Composable
+internal fun PlannerChoiceCard(
+    name: String,
+    checked: Boolean,
+    modifier: Modifier,
+    station: Boolean = false,
+    hint: String? = null,
+) {
+    Surface(
+        shape = RoundedCornerShape(26.dp),
+        color = if (checked) MaterialTheme.colorScheme.primaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerLowest,
+    ) {
+        Column(modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp)) {
+            if (station) {
+                Text(
+                    name,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontFamily = projectTitleFont,
+                    fontWeight = FontWeight.Bold,
+                    color = if (checked) MaterialTheme.colorScheme.onPrimaryContainer
+                        else MaterialTheme.colorScheme.primary,
+                )
+            } else {
+                Text(name, style = MaterialTheme.typography.titleLarge)
+            }
+            if (hint != null) {
+                Row(
+                    Modifier.padding(top = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Outlined.Info, null, Modifier.size(18.dp))
+                    Text(hint, style = MaterialTheme.typography.bodyMedium)
                 }
-                Checkbox(checked, onCheckedChange = null)
             }
         }
     }

@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Nhanh và thoải mái nhưng giá vé cao. Một số ga xa trung tâm thành phố.</string>
     <string name="trip_power_concentrated_hint">Thoải mái, cấm hút thuốc trên toàn tàu. Chậm hơn tàu cao tốc và thường đắt hơn tàu xanh.</string>
     <string name="trip_green_train_hint">Giá rẻ nhưng chậm và kém thoải mái hơn. Có thể ngửi thấy khói từ khu vực hút thuốc giữa các toa.</string>
+    <string name="trip_night">Bạn có thể lên hoặc xuống tàu vào sáng sớm không?</string>
+    <string name="trip_yes">Có</string>
+    <string name="trip_no">Không</string>
     <string name="settings_deprecated_features">Tính năng đã lỗi thời</string>
     <string name="train_comparison_title">Đối chiếu số hiệu tàu cũ và mới</string>
     <string name="train_comparison_hint">Số hiệu tàu cũ hoặc mới</string>

@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Быстрые и комфортные, но билеты дорогие. Некоторые вокзалы далеко от центра.</string>
     <string name="trip_power_concentrated_hint">Комфортные, курение запрещено во всём поезде. Медленнее скоростных поездов и обычно дороже зелёных.</string>
     <string name="trip_green_train_hint">Билеты дешёвые, но поезда медленнее и менее комфортны. Из мест для курения между вагонами может тянуть дымом.</string>
+    <string name="trip_night">Готовы сесть в поезд или выйти из него ночью или рано утром?</string>
+    <string name="trip_yes">Да</string>
+    <string name="trip_no">Нет</string>
     <string name="settings_deprecated_features">Устаревшие функции</string>
     <string name="train_comparison_title">Сравнение номеров поездов</string>
     <string name="train_comparison_hint">Старый или новый номер поезда</string>

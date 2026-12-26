@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Cepat dan nyaman, tetapi tarifnya tinggi. Beberapa stasiun jauh dari pusat kota.</string>
     <string name="trip_power_concentrated_hint">Nyaman dan bebas rokok di seluruh kereta. Lebih lambat dari kereta cepat dan biasanya lebih mahal dari kereta hijau.</string>
     <string name="trip_green_train_hint">Murah, tetapi lebih lambat dan kurang nyaman. Asap rokok dapat masuk dari area merokok antargerbong.</string>
+    <string name="trip_night">Apakah Anda bersedia naik atau turun kereta pada dini hari?</string>
+    <string name="trip_yes">Ya</string>
+    <string name="trip_no">Tidak</string>
     <string name="settings_deprecated_features">Fitur usang</string>
     <string name="train_comparison_title">Perbandingan nomor kereta</string>
     <string name="train_comparison_hint">Nomor kereta lama atau baru</string>

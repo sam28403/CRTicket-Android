@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Laju dan selesa tetapi tambangnya tinggi. Sesetengah stesen jauh dari pusat bandar.</string>
     <string name="trip_power_concentrated_hint">Selesa dan bebas rokok di seluruh kereta api. Lebih perlahan daripada kereta api laju dan biasanya lebih mahal daripada kereta api hijau.</string>
     <string name="trip_green_train_hint">Murah tetapi lebih perlahan dan kurang selesa. Asap boleh masuk dari kawasan merokok antara gerabak.</string>
+    <string name="trip_night">Adakah anda bersedia menaiki atau turun dari kereta api pada awal pagi?</string>
+    <string name="trip_yes">Ya</string>
+    <string name="trip_no">Tidak</string>
     <string name="settings_deprecated_features">Ciri lapuk</string>
     <string name="train_comparison_title">Perbandingan nombor kereta api</string>
     <string name="train_comparison_hint">Nombor kereta api lama atau baharu</string>

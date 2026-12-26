@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">तेज़ और आरामदायक, लेकिन किराया अधिक है और कुछ स्टेशन शहर के केंद्र से दूर हैं।</string>
     <string name="trip_power_concentrated_hint">आरामदायक और पूरी ट्रेन में धूम्रपान निषिद्ध है। हाई स्पीड ट्रेन से धीमी और आम तौर पर हरी ट्रेन से महँगी है।</string>
     <string name="trip_green_train_hint">किराया कम है, लेकिन गति और आराम भी कम हैं। डिब्बों के बीच धूम्रपान क्षेत्र से धुआँ आ सकता है।</string>
+    <string name="trip_night">क्या आप तड़के ट्रेन में चढ़ या उतर सकते हैं?</string>
+    <string name="trip_yes">हाँ</string>
+    <string name="trip_no">नहीं</string>
     <string name="settings_deprecated_features">अप्रचलित सुविधाएँ</string>
     <string name="train_comparison_title">पुराने और नए ट्रेन नंबरों की तुलना</string>
     <string name="train_comparison_hint">पुराना या नया ट्रेन नंबर</string>

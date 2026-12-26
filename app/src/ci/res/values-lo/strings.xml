@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">ໄວ ແລະ ສະດວກສະບາຍ ແຕ່ຄ່າປີ້ສູງ ແລະ ບາງສະຖານີຢູ່ໄກຈາກໃຈກາງເມືອງ.</string>
     <string name="trip_power_concentrated_hint">ສະບາຍ ແລະ ຫ້າມສູບຢາທັງຂະບວນ. ຊ້າກວ່າລົດໄຟຄວາມໄວສູງ ແລະ ມັກແພງກວ່າລົດໄຟສີຂຽວ.</string>
     <string name="trip_green_train_hint">ລາຄາຖືກ ແຕ່ຊ້າ ແລະ ສະບາຍໜ້ອຍກວ່າ. ອາດມີກິ່ນຄວັນຈາກບ່ອນສູບຢາລະຫວ່າງຕູ້.</string>
+    <string name="trip_night">ທ່ານສະດວກຂຶ້ນ ຫຼື ລົງລົດໄຟຕອນເຊົ້າມືດບໍ?</string>
+    <string name="trip_yes">ແມ່ນ</string>
+    <string name="trip_no">ບໍ່</string>
     <string name="settings_deprecated_features">ຄຸນສົມບັດທີ່ເລີກໃຊ້ແລ້ວ</string>
     <string name="train_comparison_title">ປຽບທຽບເລກລົດໄຟເກົ່າແລະໃໝ່</string>
     <string name="train_comparison_hint">ເລກລົດໄຟເກົ່າຫຼືໃໝ່</string>

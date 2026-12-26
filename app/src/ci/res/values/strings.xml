@@ -44,6 +44,9 @@
     <string name="trip_high_speed_hint">Fast and comfortable, but fares tend to be high and some stations are far from the city centre.</string>
     <string name="trip_power_concentrated_hint">Comfortable and smoke-free throughout. Slower than high-speed trains and usually pricier than conventional green trains.</string>
     <string name="trip_green_train_hint">Low fares, but journeys are slower and less comfortable. Smoke may drift in from designated areas between cars.</string>
+    <string name="trip_night">Can you board or get off in the early morning?</string>
+    <string name="trip_yes">Yes</string>
+    <string name="trip_no">No</string>
     <string name="settings_deprecated_features">Deprecated features</string>
     <string name="train_comparison_title">Train number comparison</string>
     <string name="train_comparison_hint">Old or new train number</string>

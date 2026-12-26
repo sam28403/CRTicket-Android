@@ -9,12 +9,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import cc.samlab.ticket.R
 import cc.samlab.ticket.network.NetworkFeatures
-import cc.samlab.ticket.ui.planner.TripPlanner
+import cc.samlab.ticket.ui.planner.TripPlannerScreen
 import cc.samlab.ticket.ui.comparison.TrainComparisonLookup
 import cc.samlab.ticket.ui.comparison.TrainComparisonScreen
 import org.json.JSONObject
 
-internal class SettingsExtras(activity: ComponentActivity, val web: WebView) {
+internal class SettingsExtras(activity: ComponentActivity, private val web: WebView) {
     val developer = DeveloperOptionsState(activity)
     val timetable = TimetableSettingsController(activity, web)
     val debugTickets = DebugTicketsController(activity, web)
@@ -43,8 +43,13 @@ internal class SettingsExtras(activity: ComponentActivity, val web: WebView) {
         onBack: () -> Unit,
         onNavigate: (String) -> Unit,
     ): Boolean {
-        if (page != SettingsPage.TRAIN_COMPARISON) return false
-        TrainComparisonScreen(dark, pureBlack, embedded, active, trainComparison, onBack, onNavigate)
+        when (page) {
+            SettingsPage.TRIP_PLANNER -> TripPlannerScreen(web, dark, pureBlack, active, onBack)
+            SettingsPage.TRAIN_COMPARISON -> TrainComparisonScreen(
+                dark, pureBlack, embedded, active, trainComparison, onBack, onNavigate,
+            )
+            else -> return false
+        }
         return true
     }
 
@@ -100,7 +105,6 @@ internal fun ExtraSettingsContent(
     when (page) {
         SettingsPage.LLT_IMPORT -> TimetableImportContent(controller.timetable, visible)
         SettingsPage.DEBUG_TICKETS -> DebugTicketsContent(controller.debugTickets, visible)
-        SettingsPage.TRIP_PLANNER -> TripPlanner(controller.extras.web, visible)
         SettingsPage.DEVELOPER -> {
             LaunchedEffect(Unit) { controller.developer.reveal() }
             SettingsPanel(rememberScrollState(), "settings-developer", embedded) {

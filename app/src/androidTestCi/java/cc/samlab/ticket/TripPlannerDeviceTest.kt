@@ -14,6 +14,40 @@ import org.junit.runner.RunWith
 class TripPlannerDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    @Test fun noDirectTrainsShowEmptyResultsAndReturnToDate() {
+        if (InstrumentationRegistry.getArguments().getString("plannerLive") != "true") return
+        val fixture = TabletPageFixture(compose)
+        try {
+            fixture.navigate("/settings/developer/trip-planner")
+            val next = compose.onNodeWithTag("quiz-next")
+            for ((page, station) in listOf("三亚", "喀什").withIndex()) {
+                compose.onNodeWithTag("planner-station-$page").performTextReplacement(station)
+                compose.waitUntil(5_000) {
+                    compose.onAllNodes(hasText(station) and hasClickAction() and !hasSetTextAction())
+                        .fetchSemanticsNodes().isNotEmpty()
+                }
+                compose.onNode(hasText(station) and hasClickAction() and !hasSetTextAction()).performClick()
+                compose.waitUntil(5_000) {
+                    compose.onAllNodes(hasTestTag("quiz-next") and isEnabled())
+                        .fetchSemanticsNodes().isNotEmpty()
+                }
+                next.performClick()
+            }
+            compose.onNodeWithTag("planner-date").assertIsDisplayed()
+            next.performClick()
+            compose.waitUntil(55_000) {
+                compose.onAllNodes(hasTestTag("planner-empty") or hasTestTag("planner-error"))
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+            fixture.capture("planner-empty")
+            compose.onNodeWithTag("planner-empty").assertIsDisplayed()
+            compose.onNodeWithText(fixture.activity.getString(R.string.quiz_previous)).performClick()
+            compose.onNodeWithTag("planner-date").assertIsDisplayed()
+        } finally {
+            fixture.close()
+        }
+    }
+
     @Test fun exactStationsAndTicketCards() {
         val fixture = TabletPageFixture(compose)
         try {
@@ -63,6 +97,11 @@ class TripPlannerDeviceTest {
                 compose.onAllNodes(hasTestTag("quiz-question-3") or hasTestTag("planner-error"))
                     .fetchSemanticsNodes().isNotEmpty()
             }
+            val header = compose.onNodeWithTag("planner-header")
+            val bounds = header.fetchSemanticsNode().boundsInRoot
+            compose.onNodeWithTag("quiz-question-3").performTouchInput { swipeDown() }
+            compose.waitForIdle()
+            check(header.fetchSemanticsNode().boundsInRoot == bounds)
             fixture.capture("planner-departures")
             compose.onNodeWithTag("planner-choice-北京南").assertIsOn().performClick()
             next.assertIsNotEnabled()
@@ -79,21 +118,35 @@ class TripPlannerDeviceTest {
             compose.onNodeWithTag("planner-choice-上海虹桥").assertIsOn()
             fixture.capture("planner-arrivals")
             next.performClick()
-            val types = listOf(
-                R.string.monitor_train_high_speed,
-                R.string.trip_power_concentrated,
-                R.string.trip_green_train,
-            ).map { compose.onNodeWithTag("planner-choice-${fixture.activity.getString(it)}") }
-            types.forEach { it.assertIsOn().performClick() }
-            next.assertIsNotEnabled()
-            types.first().performClick()
-            types[1].performClick()
-            types.first().assertIsOn()
-            types[1].assertIsOn()
-            types.last().assertIsOff()
-            fixture.capture("planner-types")
-            types[1].performClick()
-            next.performClick()
+            // 北京南至上海虹桥只有高速动车时，车型题应自动跳过。
+            if (compose.onAllNodesWithTag("quiz-question-5").fetchSemanticsNodes().isNotEmpty()) {
+                val types = listOf(
+                    R.string.monitor_train_high_speed,
+                    R.string.trip_power_concentrated,
+                    R.string.trip_green_train,
+                ).map { "planner-choice-${fixture.activity.getString(it)}" }
+                    .filter { compose.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty() }
+                check(types.size > 1)
+                types.forEach { compose.onNodeWithTag(it).assertIsOn().performClick() }
+                next.assertIsNotEnabled()
+                compose.onNodeWithTag(types.first()).performClick()
+                next.performClick()
+            } else {
+                compose.onNodeWithText(fixture.activity.getString(R.string.quiz_previous)).performClick()
+                compose.onNodeWithTag("planner-choice-上海虹桥").assertIsOn()
+                next.performClick()
+            }
+            if (compose.onAllNodesWithTag("planner-night-true").fetchSemanticsNodes().isNotEmpty()) {
+                next.assertIsNotEnabled()
+                compose.onNodeWithText("00:00–06:00").assertIsDisplayed()
+                val yes = compose.onNodeWithTag("planner-night-true")
+                val no = compose.onNodeWithTag("planner-night-false")
+                yes.performClick().assertIsSelected()
+                no.performClick().assertIsSelected()
+                yes.assertIsNotSelected()
+                fixture.capture("planner-night")
+                next.performClick()
+            }
             compose.onNodeWithTag("planner-results").assertIsDisplayed()
             compose.onAllNodesWithText("北京南").onFirst().assertIsDisplayed()
             compose.onAllNodesWithText("上海虹桥").onFirst().assertIsDisplayed()
