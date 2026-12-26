@@ -21,11 +21,10 @@ import cc.samlab.ticket.ui.ExpressiveEmptyState
 import cc.samlab.ticket.ui.home.homeColorScheme
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.station.NativeStationBoardController
-import kotlinx.coroutines.CancellationException
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import java.time.Instant
-import java.time.LocalTime
 import cc.samlab.ticket.sale.SaleReminder
 import cc.samlab.ticket.sale.reservableSaleAt
 import cc.samlab.ticket.sale.reservationDate
@@ -36,6 +35,7 @@ internal fun SaleTimeScreen(
     controller: NativeStationBoardController,
     dark: Boolean, pureBlack: Boolean, embedded: Boolean, active: Boolean, onBack: () -> Unit,
     onNavigate: (String) -> Unit,
+    page: SaleTimePageState = viewModel(),
 ) {
     val context = LocalContext.current
     val text = rememberAppText()
@@ -43,13 +43,12 @@ internal fun SaleTimeScreen(
     var input by rememberSaveable { mutableStateOf("") }
     var submitted by rememberSaveable { mutableStateOf("") }
     var sameCity by remember { mutableStateOf(repository.sameCity) }
-    var revision by remember { mutableIntStateOf(0) }
     var history by remember { mutableStateOf(repository.history()) }
-    var rows by remember { mutableStateOf<List<SaleTime>>(emptyList()) }
-    var loading by remember { mutableStateOf(true) }
-    var error by remember { mutableStateOf(false) }
+    val rows = page.rows
+    val loading = page.loading
+    val error = page.error
     var now by remember { mutableStateOf(Instant.now()) }
-    var schedule by remember { mutableStateOf<Map<String, LocalTime>>(emptyMap()) }
+    val schedule = page.schedule
     val reminders = rememberSaleReminderActions(now)
     val date = now.atZone(saleZone).toLocalDate()
     val dayComplete = submitted.isEmpty() && saleDayComplete(now)
@@ -74,61 +73,22 @@ internal fun SaleTimeScreen(
         input = name
         submitted = name
         history = repository.record(name)
-        revision++
+        page.revision++
     }
     LaunchedEffect(active, date) {
-        if (active) {
-            controller.requestSaleCatalog()
-            schedule = controller.saleSchedule.load()
-            schedule = controller.saleSchedule.refresh()
-        }
+        if (active) page.prepare(date, controller.saleSchedule, controller::requestSaleCatalog)
     }
     LaunchedEffect(active) {
-        if (active) {
-            history = repository.history()
-            sameCity = repository.sameCity
+        while (active) {
+            now = Instant.now()
+            delay(1000)
         }
-        while (active) { now = Instant.now(); delay(1000) }
     }
-    LaunchedEffect(catalog, submitted, revision, date, active, recommendationKey, schedule, dayComplete) {
-        if (!active) return@LaunchedEffect
-        if (dayComplete) {
-            rows = emptyList()
-            loading = false
-            error = false
-            return@LaunchedEffect
-        }
-        loading = true
-        error = false
-        if (schedule.isEmpty() || (!catalog.has("names") && submitted !in schedule)) {
-            error = catalog.optBoolean("error")
-            loading = !error
-            return@LaunchedEffect
-        }
-        if (submitted.isEmpty() && (catalog.optBoolean("loading") || catalog.optBoolean("error"))) {
-            error = catalog.optBoolean("error")
-            loading = !error
-            return@LaunchedEffect
-        }
-        try {
-            if (submitted.isNotEmpty()) {
-                rows = repository.search(submitted, stations, schedule).filter { it.name in stationMap }
-            } else {
-                val counts = catalog.optJSONArray("stations") ?: JSONArray()
-                val traffic = List(counts.length()) {
-                    counts.getJSONObject(it).let { row -> row.getString("station") to row.optInt("total") }
-                }.filter { it.first in stationMap && it.second > 0 }
-                rows = rankSaleSlot(traffic, schedule, now)
-            }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (failure: Exception) {
-            android.util.Log.w("SaleTimeQuery", "Unable to load sale times", failure)
-            rows = emptyList()
-            error = true
-        } finally {
-            loading = false
-        }
+    val request = SaleResultsRequest(
+        submitted, page.revision, date, recommendationKey, dayComplete, catalog, schedule,
+    )
+    LaunchedEffect(active, request) {
+        if (active) page.update(request, repository, stations, stationMap, now)
     }
     MaterialExpressiveTheme(colorScheme = homeColorScheme(context, dark, pureBlack)) {
         val colors = MaterialTheme.colorScheme
@@ -192,7 +152,7 @@ internal fun SaleTimeScreen(
                             Modifier.testTag("sale-load-error"),
                             onRetry = {
                                 controller.requestSaleCatalog()
-                                revision++
+                                page.revision++
                             },
                         )
                     }
