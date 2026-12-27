@@ -99,7 +99,7 @@ class SaleReminderDeviceTest {
             compose.waitUntil(10_000) {
                 compose.onAllNodesWithTag("sale-subscribe:北京南").fetchSemanticsNodes().isNotEmpty()
             }
-            compose.onNodeWithText("返回推荐").assertDoesNotExist()
+            compose.onNodeWithText("返回推荐").assertIsDisplayed()
             if (Instant.now().atZone(cc.samlab.ticket.ui.sale.saleZone).hour >= 20) {
                 compose.onNodeWithText("距离明日起售").assertIsDisplayed()
             }

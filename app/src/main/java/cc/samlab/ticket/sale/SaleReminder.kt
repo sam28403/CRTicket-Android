@@ -28,6 +28,11 @@ internal fun reservableSaleAt(time: LocalTime, now: Instant): Long? {
     return sale.takeIf { it.isAfter(now) }?.toEpochMilli()
 }
 
+internal fun reminderBookingAt(time: LocalTime, now: Instant, leadMinutes: Int): Long? =
+    reservableSaleAt(time, now)?.takeIf { saleAt ->
+        now.toEpochMilli() < reminderStart(saleAt, leadMinutes)
+    }
+
 internal fun isPendingSale(row: SaleReminder, now: Instant): Boolean =
     row.saleAt == reservableSaleAt(row.time, now)
 

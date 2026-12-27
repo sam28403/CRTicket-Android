@@ -25,6 +25,8 @@ internal data class SaleResultsRequest(
 
 internal class SaleTimePageState : ViewModel() {
     var revision by mutableIntStateOf(0)
+    var resultStation by mutableStateOf("")
+        private set
     var rows by mutableStateOf<List<SaleTime>>(emptyList())
         private set
     var loading by mutableStateOf(true)
@@ -62,6 +64,7 @@ internal class SaleTimePageState : ViewModel() {
         val catalog = request.catalog
         val schedule = request.schedule
         if (request.dayComplete) {
+            resultStation = ""
             rows = emptyList()
             loading = false
             error = false
@@ -97,6 +100,7 @@ internal class SaleTimePageState : ViewModel() {
                 rows = emptyList()
                 error = true
             }
+            resultStation = request.station
             loading = false
         }
     }

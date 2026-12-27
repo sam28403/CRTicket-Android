@@ -21,6 +21,7 @@ import org.json.JSONObject
 
 internal data class SaleReminderActions(
     val rows: List<SaleReminder>,
+    val wasDelivered: (Long) -> Boolean,
     val toggle: (SaleReminder) -> Unit,
     val delete: (String) -> Unit,
     val restore: (SaleReminder) -> Boolean,
@@ -53,6 +54,7 @@ internal fun rememberSaleReminderActions(now: java.time.Instant): SaleReminderAc
         val value = JSONObject(pending)
         val row = SaleReminder(value.getString("station"), value.getLong("saleAt"), value.getString("bureau"))
         pending = ""
+        if (!store.canBook(row)) return
         if (!NotificationAccess.enabled(context, channel) ||
             !SaleReminderAlarms.allowed(context) || !store.add(row)) {
             Toast.makeText(context, text(R.string.sale_reminder_unavailable), Toast.LENGTH_LONG).show()
@@ -86,9 +88,9 @@ internal fun rememberSaleReminderActions(now: java.time.Instant): SaleReminderAc
         resume = { proceed(waiting == "notifications" &&
             NotificationAccess.enabled(context, channel)) }
     }
-    return SaleReminderActions(rows, { row ->
+    return SaleReminderActions(rows, store::wasDelivered, { row ->
         if (rows.any { it.id == row.id }) store.remove(row.id)
-        else {
+        else if (store.canBook(row)) {
             pending = JSONObject().put("station", row.station).put("saleAt", row.saleAt)
                 .put("bureau", row.bureau).toString()
             proceed(true)

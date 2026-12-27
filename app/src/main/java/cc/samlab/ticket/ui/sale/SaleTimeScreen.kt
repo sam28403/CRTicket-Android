@@ -26,7 +26,8 @@ import kotlinx.coroutines.delay
 import org.json.JSONArray
 import java.time.Instant
 import cc.samlab.ticket.sale.SaleReminder
-import cc.samlab.ticket.sale.reservableSaleAt
+import cc.samlab.ticket.sale.SaleReminderPreferences
+import cc.samlab.ticket.sale.reminderBookingAt
 import cc.samlab.ticket.sale.reservationDate
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -44,8 +45,10 @@ internal fun SaleTimeScreen(
     var submitted by rememberSaveable { mutableStateOf("") }
     var sameCity by remember { mutableStateOf(repository.sameCity) }
     var history by remember { mutableStateOf(repository.history()) }
-    val rows = page.rows
-    val loading = page.loading
+    val switching = page.resultStation != submitted
+    val rows = if (switching) emptyList() else page.rows
+    val loading = page.loading || (switching && !page.error)
+    val leadMinutes = SaleReminderPreferences.leadMinutes(context)
     val error = page.error
     var now by remember { mutableStateOf(Instant.now()) }
     val schedule = page.schedule
@@ -70,6 +73,7 @@ internal fun SaleTimeScreen(
     val stationMap = remember(stations) { stations.associateBy { it.name } }
     fun search(name: String) {
         if (name !in stationMap) return
+        now = Instant.now()
         input = name
         submitted = name
         history = repository.record(name)
@@ -130,14 +134,16 @@ internal fun SaleTimeScreen(
                         }
                     }
                     if (!dayComplete) item(key = "heading", span = { GridItemSpan(maxLineSpan) }) {
-                        Text(
-                            text(if (submitted.isEmpty()) R.string.sale_upcoming else R.string.sale_results),
-                            Modifier.fillMaxWidth().animateItem(
-                                placementSpec = tween(360, easing = FastOutSlowInEasing),
-                            ).padding(vertical = 8.dp),
-                            style = MaterialTheme.typography.titleLarge,
-                            fontFamily = projectTitleFont,
-                        )
+                        Row(Modifier.fillMaxWidth().animateItem(
+                            placementSpec = tween(360, easing = FastOutSlowInEasing),
+                        )) {
+                            Text(text(if (submitted.isEmpty()) R.string.sale_upcoming else R.string.sale_results),
+                                Modifier.weight(1f).padding(vertical = 8.dp),
+                                style = MaterialTheme.typography.titleLarge, fontFamily = projectTitleFont)
+                            if (submitted.isNotEmpty()) TextButton(onClick = { input = ""; submitted = "" }) {
+                                Text(text(R.string.sale_reset))
+                            }
+                        }
                     }
                     if (dayComplete) item(key = "day-complete", span = { GridItemSpan(maxLineSpan) }) {
                         SaleDayCompleteState(active, Modifier.fillMaxWidth().heightIn(min = 360.dp)
@@ -171,9 +177,9 @@ internal fun SaleTimeScreen(
                     }
                     items(visible, key = { "$resultDate:${it.time}:${it.name}" }) { row ->
                         val bureau = stationMap[row.name]?.bureau.orEmpty()
-                        val reminder = if (submitted.isEmpty()) null else {
-                            reservableSaleAt(row.time, now)?.let { SaleReminder(row.name, it, bureau) }
-                        }
+                        val reminder = reminderBookingAt(row.time, now, leadMinutes)
+                            ?.takeUnless(reminders.wasDelivered)
+                            ?.let { SaleReminder(row.name, it, bureau) }
                         SaleTimeCard(
                             row, bureau, now, resultDate,
                             subscribed = reminder != null && reminders.rows.any { it.id == reminder.id },
@@ -182,7 +188,7 @@ internal fun SaleTimeScreen(
                             modifier = Modifier.animateItem(
                                 fadeInSpec = tween(260),
                                 placementSpec = tween(360, easing = FastOutSlowInEasing),
-                                fadeOutSpec = tween(220),
+                                fadeOutSpec = null,
                             ),
                         )
                     }

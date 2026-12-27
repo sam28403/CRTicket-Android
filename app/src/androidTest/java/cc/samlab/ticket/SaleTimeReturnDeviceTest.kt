@@ -68,6 +68,11 @@ class SaleTimeReturnDeviceTest {
             compose.onNodeWithTag("sale-same-city").assertIsOn()
             assertEquals(before, offset(), 1f)
             assertEquals("0", fixture.evaluate("window.saleReloads"))
+            grid.performScrollToIndex(0)
+            compose.onNodeWithText("返回推荐").performClick()
+            compose.onNodeWithText("返回推荐").assertDoesNotExist()
+            assertEquals("", query.fetchSemanticsNode().config[SemanticsProperties.EditableText].text)
+            compose.onNodeWithText("查询结果").assertDoesNotExist()
         } finally {
             prefs.edit().putString("history", history).putBoolean("sameCity", city).commit()
             fixture.close()

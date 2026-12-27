@@ -20,9 +20,12 @@ internal class SaleReminderStore(context: Context) {
             .distinctBy { it.id }.sortedWith(compareBy<SaleReminder> { it.saleAt }.thenBy { it.station })
     }.getOrDefault(emptyList())
 
+    fun canBook(row: SaleReminder): Boolean =
+        row.saleAt == reminderBookingAt(row.time, Instant.now(), SaleReminderPreferences.leadMinutes(app)) &&
+            !wasDelivered(row.saleAt)
+
     fun add(row: SaleReminder): Boolean {
-        if (!isPendingSale(row, Instant.now()) || wasDelivered(row.saleAt) ||
-            !SaleReminderAlarms.allowed(app)) return false
+        if (!canBook(row) || !SaleReminderAlarms.allowed(app)) return false
         val original = read()
         val rows = (original + row).distinctBy { it.id }
         write(rows)
