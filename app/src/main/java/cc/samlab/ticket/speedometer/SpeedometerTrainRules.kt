@@ -8,7 +8,8 @@ internal fun isSpeedometerTrainValid(train: String): Boolean {
     val number = code.drop(1).toInt()
     return when (code.first()) {
         'G', 'D', 'T', 'K', 'Y', 'X' -> number <= 9998
-        'C', 'S' -> number <= 2998
+        'C' -> number <= 2998 || number in 7001..7798
+        'S' -> number <= 2998
         'Z', 'N' -> number <= 1998
         'V' -> number in 1..5998 || number in 6001..6998 || number in 7001..7998
         else -> false

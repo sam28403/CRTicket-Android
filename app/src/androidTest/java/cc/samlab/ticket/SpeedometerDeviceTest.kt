@@ -49,7 +49,7 @@ class SpeedometerDeviceTest {
             val train = compose.onNodeWithTag("speed-train")
             val invalidTrains = listOf(
                 "L1", "1234", "59999", "X0", "X0001", "X9999", "X10000", "Z1999",
-                "G0001", "C2999", "D9999", "T01", "K0", "Y9999", "S3000",
+                "G0001", "C2999", "C7000", "C7799", "D9999", "T01", "K0", "Y9999", "S3000",
             )
             for (value in invalidTrains) {
                 train.performTextReplacement(value)
@@ -63,13 +63,15 @@ class SpeedometerDeviceTest {
             compose.onNodeWithText(start).performScrollTo().performClick()
             compose.onNodeWithText(context.getString(R.string.speed_guide_title)).assertExists()
         }
-        launch("/railfan/speedometer").use {
-            compose.onNodeWithTag("speed-train").performTextInput("Z1998")
-            compose.onNodeWithTag("speed-station-${R.string.ticket_from}").performTextInput("北京南")
-            compose.onNodeWithTag("speed-station-${R.string.ticket_to}").performTextInput("天津")
-            androidx.test.espresso.Espresso.closeSoftKeyboard()
-            compose.onNodeWithText(start).performScrollTo().performClick()
-            compose.onNodeWithText(context.getString(R.string.speed_guide_title)).assertExists()
+        listOf("Z1998", "C7001", "C7798").forEach { code ->
+            launch("/railfan/speedometer").use {
+                compose.onNodeWithTag("speed-train").performTextInput(code)
+                compose.onNodeWithTag("speed-station-${R.string.ticket_from}").performTextInput("北京南")
+                compose.onNodeWithTag("speed-station-${R.string.ticket_to}").performTextInput("天津")
+                androidx.test.espresso.Espresso.closeSoftKeyboard()
+                compose.onNodeWithText(start).performScrollTo().performClick()
+                compose.onNodeWithText(context.getString(R.string.speed_guide_title)).assertExists()
+            }
         }
 
         try {
