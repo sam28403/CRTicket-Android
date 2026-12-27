@@ -6,7 +6,13 @@ import org.json.JSONObject
 
 internal data class HistoryChoice(val value: String, val label: String, val disabled: Boolean = false)
 
-internal class HistoryDraft(val id: String?, value: JSONObject) {
+internal class HistoryDraft(
+    val id: String?,
+    value: JSONObject,
+    val original: OriginalTicketTrain? = id?.let {
+        OriginalTicketTrain(value.optString("trainNo"), value.optString("date"))
+    },
+) {
     val fields = mutableStateMapOf<String, String>().apply {
         value.keys().forEach { key -> put(key, if (value.isNull(key)) "" else value.optString(key)) }
     }
@@ -14,7 +20,7 @@ internal class HistoryDraft(val id: String?, value: JSONObject) {
     var conditioner by mutableStateOf(value.optInt("hasConditioner") == 1)
     private var validationRequested by mutableStateOf(false)
     val errors by derivedStateOf {
-        if (validationRequested) validateTicketFields(fields, credit) else emptyMap()
+        if (validationRequested) validateTicketFields(fields, credit, original) else emptyMap()
     }
 
     fun validate(): Boolean {
@@ -83,12 +89,20 @@ internal class HistoryEditorState {
         draft?.let {
             state.putString("historyDraft", it.json().toString())
             state.putString("historyDraftId", it.id)
+            state.putString("originalTrain", it.original?.train)
+            state.putString("originalDate", it.original?.date)
         }
     }
 
     fun restore(state: Bundle?) {
         state?.getString("historyDraft")?.let {
-            runCatching { open(state.getString("historyDraftId"), JSONObject(it)) }
+            runCatching {
+                val original = state.getString("originalTrain")?.let { train ->
+                    OriginalTicketTrain(train, state.getString("originalDate").orEmpty())
+                }
+                draft = HistoryDraft(state.getString("historyDraftId"), JSONObject(it), original)
+                onDetailChanged?.invoke(true)
+            }
         }
     }
 }

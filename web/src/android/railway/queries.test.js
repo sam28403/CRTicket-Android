@@ -166,3 +166,12 @@ test('在线停站唯一匹配时补入调向标记，缺失里程不阻止补�
     const result = await queryTrainInfo('6856', date, fetchImpl, async () => unmatched)
     assert.ok(result.stops.every(stop => stop.isTurn == null))
 })
+
+test('在线接口按现行号段校验完整车次', () => {
+  for (const train of ['1461', 'G01', 'C4699', 'Y999', 'Y1000', 'Z1999', 'V6000']) {
+    assert.notEqual(validateTrainQuery({ train, date }), '', train)
+  }
+  for (const train of ['C7001', 'c7798', 'Y998', 'Y1001', 'X9998']) {
+    assert.equal(validateTrainQuery({ train, date }), '', train)
+  }
+})

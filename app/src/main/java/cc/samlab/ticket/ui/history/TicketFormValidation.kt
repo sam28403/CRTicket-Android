@@ -5,10 +5,30 @@ import cc.samlab.ticket.i18n.appString
 import cc.samlab.ticket.railway.TrainNumberRules
 import java.time.LocalDate
 
+internal data class OriginalTicketTrain(val train: String, val date: String) {
+    fun canKeep(value: String, newDate: String): Boolean =
+        value == train && legacy.matches(train) && historical(date) && historical(newDate)
+
+    private fun historical(value: String): Boolean {
+        val dateText = if (chineseDate.matches(value)) {
+            value.replace('年', '-').replace('月', '-').removeSuffix("日")
+        } else value
+        val day = runCatching { LocalDate.parse(dateText) }.getOrNull() ?: return false
+        return day.year in 0..2026 && day <= cutoff
+    }
+
+    private companion object {
+        val cutoff = LocalDate.of(2026, 12, 27)
+        val chineseDate = Regex("[0-9]{4}年[0-9]{2}月[0-9]{2}日")
+        val legacy = Regex("[0-9]{4}|5[0-9]{4}|[GCDZTKYS][0-9]{1,4}", RegexOption.IGNORE_CASE)
+    }
+}
+
 /** Mirrors historyValidation.js and the local API's ticketValidation.js field limits. */
 internal fun validateTicketFields(
     fields: Map<String, String>,
     credit: Boolean = false,
+    original: OriginalTicketTrain? = null,
 ): Map<String, String> {
     val errors = linkedMapOf<String, String>()
     val required = mapOf(
@@ -26,7 +46,7 @@ internal fun validateTicketFields(
         if (fields[key].isNullOrBlank()) errors[key] = message
     }
     val train = fields["trainNo"].orEmpty()
-    if (train.isNotBlank()) {
+    if (train.isNotBlank() && original?.canKeep(train, fields["date"].orEmpty()) != true) {
         TrainNumberRules.error(train).takeIf { it.isNotEmpty() }?.let {
             errors["trainNo"] = it
         }

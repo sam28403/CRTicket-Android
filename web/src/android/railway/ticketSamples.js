@@ -1,3 +1,5 @@
+import { isValidTrainNumber } from '../../utils/trainNumberRules.js'
+import { splitTrainRecord } from '../../utils/trainQueryRecord.js'
 import stationData from '../../station_name.js'
 import { normalizeStationName } from '../../utils/stationName.js'
 import { trainQueryRange } from '../../utils/trainQueryDate.js'
@@ -46,6 +48,11 @@ export function sampleInterval(stops, date, random = Math.random) {
   return { from: stops[index], to: stops[choose(arrivalIndices, random)], travelDate }
 }
 
+function isSampleTrain(record) {
+  const codes = splitTrainRecord(record)
+  return codes.length > 0 && codes.every(isValidTrainNumber)
+}
+
 export async function queryTicketSample(date, {
   fetchImpl = nativeFetch,
   loadDatabase = loadLltDatabase,
@@ -54,7 +61,7 @@ export async function queryTicketSample(date, {
 } = {}) {
   const database = await loadDatabase()
   const candidates = [...database.trains.values()].filter(item =>
-    /^[GCDZTKLYS]?\d{1,4}(?:\/[A-Z]?\d{1,4})*$/.test(item.train)
+    isSampleTrain(item.train)
     && item.mileageReliable !== false
     && runsOnDate(item.schedule, date)
     && sampleInterval(item.stops, date, () => 0))
@@ -79,7 +86,7 @@ export async function queryTicketSample(date, {
   const rows = parseTrains(data)
   const matches = rows.flatMap((row, index) => {
     const fields = data.result[index].split('|')
-    return matchesTrain(fields[3], code)
+    return isValidTrainNumber(row.train) && matchesTrain(row.train, code)
       && fields[13] === date.replaceAll('-', '')
       && Number(fields[16]) === Number(from.no)
       && Number(fields[17]) === Number(to.no)

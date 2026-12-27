@@ -89,3 +89,25 @@ test('native profile overrides stale Web storage and preserves device identity',
     delete globalThis.window
   }
 })
+
+test('新增和批量保存拒绝旧车次，编辑只允许在截止日期内保留原车次', async () => {
+  const { api, storage } = fixture()
+  const old = { ...ticket, train_no: '1461', travel_date: '2026年12月27日' }
+  await assert.rejects(api.request('POST', '/ticket/add', old), /正确的车次/)
+  await assert.rejects(api.request('POST', '/ticket/add-batch', { tickets: [ticket, old] }), /正确的车次/)
+  assert.deepEqual(await api.request('GET', '/ticket/list/device'), [])
+
+  const path = '/ticket/update/legacy'
+  const save = changes => api.request('POST', path, { ...old, ...changes })
+  const seed = travel_date => storage.setItem('crticket-device-tickets-v1',
+    JSON.stringify([{ ...old, travel_date, id: 'legacy' }]))
+  seed(old.travel_date)
+  await save({ travel_date: '2026-12-27', price: 23 })
+  for (const travel_date of ['2026-12-28', '2026-02-29', '']) {
+    await assert.rejects(save({ travel_date }), /正确的车次/)
+  }
+  await assert.rejects(save({ train_no: '1462' }), /正确的车次/)
+  seed('2026-12-28')
+  await assert.rejects(save({}), /正确的车次/)
+  await save({ train_no: 'C7001' })
+})

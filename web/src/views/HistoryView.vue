@@ -20,6 +20,7 @@
             v-model:credit="credit"
             v-model:conditioner="value3"
             :ticket="ticket"
+            :train-error="trainError"
             :is-edit-mode="isEditMode"
             :air-switch-disabled="airSwitchDisabled"
             @save="saveTicket"
@@ -117,6 +118,7 @@ import TicketRecordDialog from '@/components/TicketRecordDialog.vue'
 import AppBrand from '@/components/AppBrand.vue'
 import HistoryRecords from '@/components/HistoryRecords.vue'
 import { useNativeHistory } from '@/composables/useNativeHistory.js'
+import { isAllowedTicketTrain } from '@/utils/ticketTrainNumber.js'
 import { saveHistoryTicket, removeHistoryTicket } from '@/utils/historyMutations.js'
 import { compareHistoryDeparture } from '@/utils/historySorting.js'
 import { computed, nextTick, onMounted, reactive, ref } from 'vue'
@@ -191,6 +193,13 @@ const formatMoney = (val) => {
 }
 
 const tickets = ref([])
+const trainError = computed(() => {
+  const existing = isEditMode.value
+    ? tickets.value.find(row => row.id === editingTicketId.value)
+    : undefined
+  return isAllowedTicketTrain(ticket.trainNo, ticket.date, existing)
+    ? '' : getTrainNumberError(ticket.trainNo)
+})
 const historyTicketRef = ref(null)
 const downloadQrCodeUrl = ref('')
 const downloadTicket = reactive({
@@ -337,11 +346,6 @@ const generateDownloadQRCode = async (text) => {
 }
 
 const downloadHistoryPNG = async (row) => {
-  const trainError = getTrainNumberError(row.trainNo)
-  if (trainError) {
-    if (!nativeHistory) ElMessage.warning(trainError)
-    return { success: false, message: trainError }
-  }
   if (!hasRequiredTicketFields(row)) {
     const message = '该记录信息不完整，无法下载'
     if (!nativeHistory) ElMessage.warning(message)
@@ -417,9 +421,8 @@ onMounted(() => { loadTickets() })
 
 const saveDistance = ref(false)
 const saveTicket = async () => {
-  const trainError = getTrainNumberError(ticket.trainNo)
-  if (trainError) {
-    ElMessage.warning(trainError)
+  if (trainError.value) {
+    ElMessage.warning(trainError.value)
     return
   }
   if (!hasRequiredTicketFields(ticket)) {
@@ -504,7 +507,8 @@ const nativeHistory = useNativeHistory({
     create: openCreateDialog, edit: openEditDialog, delete: deleteHistory,
     download: downloadHistoryPNG, refresh: loadTickets,
     save: async detail => {
-      const result = await saveHistoryTicket(detail, getCurrentUser())
+      const existing = tickets.value.find(row => row.id === detail.id)
+      const result = await saveHistoryTicket(detail, getCurrentUser(), existing)
       if (result.success) await loadTickets()
       return result
     },

@@ -20,9 +20,10 @@ class TrainQueryRecentVehicleTest {
 
     @Test
     fun explicitTrainRoutePreservesTrainLookupForOtherTrainTypes() {
-        listOf("K123", "1461", "V6061", "0G1").forEach { train ->
+        listOf("K123", "C7001", "V6061", "0G1").forEach { train ->
             assertEquals("train/$train", VehicleSearch.forTrainRoute(train)?.path)
         }
+        assertNull(VehicleSearch.forTrainRoute("1461"))
         assertNull(VehicleSearch.forTrainRoute("CR400AF-1001"))
     }
 

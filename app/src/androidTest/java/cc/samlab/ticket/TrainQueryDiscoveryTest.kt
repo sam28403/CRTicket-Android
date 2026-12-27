@@ -43,14 +43,14 @@ class TrainQueryDiscoveryTest {
 
     @Test fun reopeningFromHomeClearsInvalidTrain() = withDiscovery { fixture ->
         val input = compose.onNodeWithTag("train-query-code")
-        input.performTextReplacement("BAD")
+        input.performTextReplacement("1461")
         compose.onNodeWithTag("train-query-submit").performClick()
         compose.waitUntil(10_000) {
             compose.onAllNodesWithTag("train-query-empty").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("train-query-empty").assertIsDisplayed()
-        compose.onNodeWithText(fixture.activity.getString(R.string.train_error_invalid))
-            .assertIsDisplayed()
+        val invalid = fixture.activity.getString(R.string.train_error_invalid)
+        compose.onNodeWithText(invalid, substring = true).assertIsDisplayed()
 
         fixture.navigate("/home")
         compose.onNode(hasClickAction() and hasText(fixture.activity.getString(R.string.home_train)))
@@ -145,10 +145,7 @@ class TrainQueryDiscoveryTest {
         try {
             savedHistory = evaluate("localStorage.getItem('crticket-train-query-history')")
             evaluate("localStorage.setItem('crticket-train-query-history', JSON.stringify(['G1','D2','K3']))")
-            val apiFile = instrumentation.targetContext.assets.list("web/assets")!!.first { name ->
-                name.startsWith("api-") && instrumentation.targetContext.assets.open("web/assets/$name")
-                    .bufferedReader().use { it.readText().contains("withCredentials") }
-            }
+            val apiFile = instrumentation.targetContext.assets.trainQueryApiAsset()
             evaluate("""
                 window.discoveryReady = false;
                 import('https://appassets.androidplatform.net/assets/$apiFile').then(module => {

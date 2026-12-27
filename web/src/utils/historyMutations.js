@@ -3,15 +3,18 @@ import { buildTicketPayload, disableAirSeats } from '@/utils/ticketShared.js'
 
 import { validateHistoryTicket } from './historyValidation.js'
 
-export async function saveHistoryTicket(detail, owner) {
+export async function saveHistoryTicket(detail, owner, existing) {
   const ticket = Object.fromEntries(
     Object.entries(detail.ticket || {}).map(([key, value]) => [key, String(value ?? '').trim()]),
   )
-  const error = validateHistoryTicket(ticket)
+  const error = validateHistoryTicket(ticket, existing)
   if (error) return { success: false, message: error }
   if (!owner?.id) return { success: false, message: '无法读取默认用户资料' }
   const hasConditioner = Number(ticket.hasConditioner) === 1 && !disableAirSeats.includes(ticket.seatType)
-  const payload = buildTicketPayload({ ...ticket, trainNo: ticket.trainNo.toUpperCase(), price: Number(ticket.price) }, {
+  const trainNo = ticket.trainNo === existing?.train_no
+    ? ticket.trainNo
+    : ticket.trainNo.toUpperCase()
+  const payload = buildTicketPayload({ ...ticket, trainNo, price: Number(ticket.price) }, {
     userId: owner.id,
     useCredit: Number(ticket.useCredit) === 1,
     hasConditioner,

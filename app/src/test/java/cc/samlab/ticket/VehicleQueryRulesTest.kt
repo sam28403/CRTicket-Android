@@ -24,12 +24,12 @@ class VehicleQueryRulesTest {
 
     @Test
     fun globalAssignmentSearchRequiresACompleteCurrentTrainNumber() {
-        listOf("G1", "D123", "C4699", "S1", "S9999").forEach {
+        listOf("G1", "D123", "C7001", "S1", "S2998").forEach {
             assertEquals("train/$it", VehicleSearch.forTrain(it)?.path)
         }
         assertEquals("train/G1", VehicleSearch.forTrain(" g1 ")?.path)
         listOf(
-            "", "G", "D", "C", "S", "123", "G12345", "S12345", "G1/G2", "G 1",
+            "", "G", "D", "C", "S", "123", "G12345", "S12345", "C4699", "S9999", "G1/G2", "G 1",
             "K123", "Z99", "T1", "Y1", "L1", "1461", "50001", "N1", "CRH380B3626",
         ).forEach {
             assertNull(it, VehicleSearch.forTrain(it))

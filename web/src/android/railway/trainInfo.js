@@ -1,3 +1,4 @@
+import { isValidTrainNumber } from '../../utils/trainNumberRules.js'
 import { invalidOnlineTrain } from '../../utils/trainQueryValidation.js'
 import { matchingTrainRecord } from '../../utils/trainQueryRecord.js'
 import stationData from '../../station_name.js'
@@ -19,7 +20,7 @@ const stationCodes = new Map(stationData.split('@').filter(Boolean).map(row => {
 }))
 
 export function validateTrainQuery({ train, date }, now = Date.now()) {
-  if (typeof train !== 'string' || !/^[A-Z]?\d{1,5}$/.test(train)) {
+  if (!isValidTrainNumber(train)) {
     return invalidOnlineTrain
   }
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '请选择始发日期'

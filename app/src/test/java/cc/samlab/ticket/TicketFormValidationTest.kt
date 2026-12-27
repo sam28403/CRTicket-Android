@@ -1,5 +1,6 @@
 package cc.samlab.ticket
 
+import cc.samlab.ticket.ui.history.OriginalTicketTrain
 import cc.samlab.ticket.ui.history.acceptsTicketNumberInput
 import cc.samlab.ticket.ui.history.ticketDistanceError
 import cc.samlab.ticket.ui.history.ticketPriceError
@@ -18,6 +19,17 @@ class TicketFormValidationTest : StringResourceTest() {
         "price" to "553.5", "distance" to "", "seatType" to "二等座", "seatNo" to "03车12A号",
         "sellPlace" to "北京南站",
     )
+
+    @Test fun legacyTrainRequiresAnUnchangedNumberAndTwoHistoricalDates() {
+        val old = OriginalTicketTrain("1461", "2026年12月27日")
+        val fields = valid + ("trainNo" to "1461")
+        assertTrue("trainNo" in validateTicketFields(fields))
+        assertTrue(validateTicketFields(fields, original = old).isEmpty())
+        assertFalse(old.canKeep("1462", "2026-12-27"))
+        assertFalse(old.canKeep("1461", "2026-12-28"))
+        assertFalse(old.copy(date = "2026-12-28").canKeep("1461", "2026-12-27"))
+        assertFalse(old.canKeep("1461", "2026-02-29"))
+    }
 
     @Test fun reportsEveryInvalidFieldTogether() {
         val invalid = valid + mapOf(
@@ -80,7 +92,7 @@ class TicketFormValidationTest : StringResourceTest() {
         for (price in listOf("", " ", "NaN", "Infinity", "-1", "abc")) {
             assertEquals(setOf("price"), validateTicketFields(valid + ("price" to price)).keys)
         }
-        for (train in listOf("g25", "1461", "50001")) {
+        for (train in listOf("g25", "C7001", "Y1001")) {
             assertTrue(validateTicketFields(valid + ("trainNo" to train)).isEmpty())
         }
     }

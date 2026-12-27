@@ -8,7 +8,6 @@
   >
     <el-form
         :model="ticket"
-        :rules="rules"
         class="ticket-record-form"
         label-position="top"
     >
@@ -20,7 +19,7 @@
         </el-col>
 
         <el-col :xs="24" :sm="12">
-          <el-form-item label="车次" prop="trainNo" :required="true">
+          <el-form-item label="车次" :error="ticket.trainNo ? trainError : ''" :required="true">
             <el-input v-model="ticket.trainNo" placeholder="例如：G3 或 V6061" />
           </el-form-item>
         </el-col>
@@ -193,7 +192,6 @@ import { switchHistoryCreditPrice } from '@/utils/historyCredit.js'
 import {
   seatOptions as options,
   themeOptions,
-  ticketRules as rules,
 } from '@/utils/ticketShared.js'
 import {
   handleStationSelect,
@@ -202,6 +200,7 @@ import {
 
 const props = defineProps({
   ticket: { type: Object, required: true },
+  trainError: { type: String, required: true },
   isEditMode: { type: Boolean, default: false },
   airSwitchDisabled: { type: Boolean, default: false },
 })

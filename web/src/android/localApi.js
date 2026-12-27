@@ -1,3 +1,4 @@
+import { isAllowedTicketTrain } from '../utils/ticketTrainNumber.js'
 import { TICKET_FIELDS, comparableTicketValues } from '../utils/ticketFields.js'
 import { validTicket, ticketQuota } from '../utils/ticketValidation.js'
 import { normalizeUsername } from '../utils/username.js'
@@ -21,8 +22,11 @@ export function createLocalApi(storage) {
   const read = () => JSON.parse(storage.getItem(KEY) || '[]')
   const write = tickets => storage.setItem(KEY, JSON.stringify(tickets))
   const success = (message = '保存成功') => ({ success: true, message })
-  const check = ticket => {
+  const check = (ticket, existing) => {
     if (!validTicket(ticket)) throw new Error('车票字段格式错误或过长')
+    if (!isAllowedTicketTrain(ticket.train_no, ticket.travel_date, existing)) {
+      throw new Error('请输入正确的车次')
+    }
   }
   const record = (ticket, existing) => ({
     ...Object.fromEntries(TICKET_FIELDS.map(field => [field, ticket[field] ?? null])),
@@ -63,7 +67,7 @@ export function createLocalApi(storage) {
         if (!Array.isArray(body?.tickets) || !body.tickets.length || body.tickets.length > 1000) {
           throw new Error('生成数量无效')
         }
-        body.tickets.forEach(check)
+        body.tickets.forEach(ticket => check(ticket))
         if (tickets.length + body.tickets.length > ticketQuota) throw new Error('车票数量已达10000条上限')
         const added = body.tickets.map(ticket => record(ticket))
         write([...tickets, ...added])
@@ -84,7 +88,7 @@ export function createLocalApi(storage) {
           return success('记录已删除')
         }
         if (mutation[1] === 'update' && ['POST', 'PUT'].includes(method)) {
-          check(body)
+          check(body, tickets[index])
           tickets[index] = record(body, tickets[index])
           write(tickets)
           return success('车票已更新')

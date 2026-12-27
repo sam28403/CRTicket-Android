@@ -1,11 +1,12 @@
+import { isAllowedTicketTrain } from './ticketTrainNumber.js'
 import { getTrainNumberError } from './ticketShared.js'
 import { ticketPriceError, ticketDistanceError } from './ticketNumericValidation.js'
 
-export function validateHistoryTicket(ticket) {
+export function validateHistoryTicket(ticket, existing) {
   const required = ['number', 'trainNo', 'from', 'to', 'date', 'time', 'seatType', 'seatNo', 'sellPlace']
   if (required.some(key => !String(ticket[key] ?? '').trim())) return '请填写完整车票信息'
   const trainError = getTrainNumberError(ticket.trainNo)
-  if (trainError) return trainError
+  if (trainError && !isAllowedTicketTrain(ticket.trainNo, ticket.date, existing)) return trainError
   const priceError = ticketPriceError(ticket.price, Number(ticket.useCredit) === 1)
   if (priceError) return priceError
   const distanceError = ticketDistanceError(ticket.distance)

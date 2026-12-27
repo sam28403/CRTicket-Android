@@ -4,12 +4,11 @@ import { useNativeTicketMonitor } from '@/composables/useNativeTicketMonitor.js'
 defineOptions({ name: 'TicketMonitor' })
 
 import AppBrand from '@/components/AppBrand.vue'
-import { computed } from 'vue'
 import { Refresh } from '@element-plus/icons-vue'
 import LeftTicketCard from '@/components/LeftTicketCard.vue'
 import { queryStationSearch } from '@/composables/useTicketShared.js'
 import { useTicketMonitor } from '@/composables/useTicketMonitor.js'
-import { trainTypeLabels } from '@/utils/trainTypeRules.js'
+import { trainTypeLabels as typeLabels } from '@/utils/trainTypeRules.js'
 
 const monitor = useTicketMonitor()
 const nativeMonitor = useNativeTicketMonitor(monitor)
@@ -22,7 +21,6 @@ const {
   ticketCount, nativeMonitoring, restoring, query, stop, disabledDate,
   swapStations, selectTrainType,
 } = monitor
-const typeLabels = computed(() => trainTypeLabels(date.value))
 
 const timeMarks = { 0: '0点', 6: '6点', 12: '12点', 18: '18点', 24: '24点' }
 const formatHour = value => `${String(value).padStart(2, '0')}:00`
@@ -128,7 +126,7 @@ const time = value => value
       </el-card>
 
       <el-alert
-        v-if="error"
+        v-if="error && error !== trainFilterError"
         :title="error"
         :description="monitoring
           ? '监控会自动重试，上次结果可能过期。'

@@ -81,7 +81,7 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 
 「余票监控与追踪」说明点按有报价的席别可切换余票数量与 12306 返回的票价。 [余票卡片票价](background-monitor-verification.md#余票卡片票价)
 
-余票监控按所选出发日期切换车种筛选，2026-12-28 起使用 200 km/h 分组。 [车种筛选范围](train-list-order.md)
+车次校验、旧票编辑、余票监控分组和车站大屏提醒见[车次规则](train-list-order.md)。
 
 「线路查询与普速票价」说明硬座、硬卧和包厢硬卧的参考票价，以及快慢列车、青藏线和广铁上浮票价的适用范围。 [普速票价计算](ordinary-fare.md)
 

@@ -19,9 +19,9 @@ export const ticketSeatColumns = [
   ['other', '其他'],
 ]
 
-export function matchesTicketMonitor(row, filters, date) {
+export function matchesTicketMonitor(row, filters) {
   const trains = filters.trainFilters.map(value => value.trim().toUpperCase())
-  const ordinary = isOrdinaryTrain(row.train, date)
+  const ordinary = isOrdinaryTrain(row.train)
   return (
     (!trains.length || trains.includes(String(row.train).toUpperCase())) &&
     ((!filters.highSpeedOnly && !filters.ordinaryOnly) ||

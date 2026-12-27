@@ -43,7 +43,7 @@ class SpeedRecordingTest {
             assertTrue(it, isSpeedometerTrainValid(it))
         }
         listOf(
-            "", "L1", "l9999", "1234", "59999", "X+1", "G3B",
+            "", "L1", "l9999", "1234", "59999", "X+1", "G3B", "Y999", "Y1000",
             "C2999", "C7000", "S7001", "V5999", "V6000", "V6999", "V7000",
         ).forEach {
             assertFalse(it, isSpeedometerTrainValid(it))

@@ -72,7 +72,7 @@ export function useTicketMonitor() {
   const filterValues = () => Object.fromEntries(
     Object.entries(filters).map(([key, value]) => [key, value.value])
   )
-  const matches = row => matchesTicketMonitor(row, filterValues(), date.value)
+  const matches = row => matchesTicketMonitor(row, filterValues())
   const watchedColumns = computed(() => watchedTicketColumns(filterValues()))
   const hasTicket = row => rowHasTicket(row, watchedColumns.value)
   const filtered = computed(() => state.rows.value.filter(
@@ -182,7 +182,6 @@ export function useTicketMonitor() {
       return
     }
     stop()
-    state.error.value = message
   }, { flush: 'sync' })
   watch(interval, () => {
     if (!applyingConfig && pendingRestore) stop()
@@ -215,7 +214,7 @@ export function useTicketMonitor() {
     try {
       const permission = await requestMonitorNotificationPermission(permissionController.signal)
       if (current !== generation) return
-      if (trainFilterError.value) throw new Error(trainFilterError.value)
+      if (trainFilterError.value) return
       state.systemNotifications.value = permission.granted
       if (permission.message) {
         ElMessage[permission.granted ? 'success' : 'warning'](permission.message)

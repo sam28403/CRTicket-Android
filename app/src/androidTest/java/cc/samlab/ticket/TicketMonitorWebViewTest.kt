@@ -151,21 +151,18 @@ class TicketMonitorWebViewTest {
         awaitRoute("/settings")
     }
 
-    @Test fun trainFilterLabelsFollowTheSelectedDepartureDate() = fixture.withSnapshot {
+    @Test fun trainFilterLabelsStayTheSameAcrossDates() = fixture.withSnapshot {
         stopOriginal()
         navigate("/monitor/settings")
         val type = compose.onNodeWithText(appString(R.string.monitor_train_type_filter))
         compose.waitUntil(10_000) {
             runCatching { type.assertIsEnabled(); true }.getOrDefault(false)
         }
-        for ((date, above, below) in listOf(
-            Triple("2026-12-27", R.string.monitor_train_high_speed, R.string.monitor_train_ordinary),
-            Triple("2026-12-28", R.string.monitor_train_above_200, R.string.monitor_train_below_200),
-        )) {
+        for (date in listOf("2026-12-27", "2026-12-28")) {
             request("edit", "date", date)
             type.performScrollTo().performClick()
-            compose.onNodeWithText(appString(above)).assertExists()
-            compose.onNodeWithText(appString(below)).assertExists()
+            compose.onNodeWithText(appString(R.string.monitor_train_above_200)).assertExists()
+            compose.onNodeWithText(appString(R.string.monitor_train_below_200)).assertExists()
             compose.onNodeWithText(appString(R.string.action_cancel)).performClick()
         }
     }

@@ -121,37 +121,36 @@ class TicketMonitorDataTest {
     }
 
     @Test fun trainTypeAndTimeFiltersApplyBeforeAvailabilityAlerts() {
-        val date = "2026-12-27"
         val filter = JSONObject().put("highSpeedOnly", true)
             .put("timeRange", JSONArray().put(8).put(12))
-        assertTrue(TicketMonitorMatches.matches(row("G97", "3"), filter, date))
-        assertTrue(TicketMonitorMatches.matches(row("K97", "3"), filter, date))
-        assertFalse(TicketMonitorMatches.matches(row("D101", "3"), filter, date))
-        assertFalse(TicketMonitorMatches.matches(row("G97", "3").put("departure", "12:00"), filter, date))
+        assertTrue(TicketMonitorMatches.matches(row("G97", "3"), filter))
+        assertTrue(TicketMonitorMatches.matches(row("K97", "3"), filter))
+        assertFalse(TicketMonitorMatches.matches(row("D101", "3"), filter))
+        assertFalse(TicketMonitorMatches.matches(row("G97", "3").put("departure", "12:00"), filter))
         filter.put("highSpeedOnly", false).put("ordinaryOnly", true)
-        assertTrue(TicketMonitorMatches.matches(row("D101", "3"), filter, date))
-        assertFalse(TicketMonitorMatches.matches(row("G97", "3"), filter, date))
+        assertTrue(TicketMonitorMatches.matches(row("D101", "3"), filter))
+        assertFalse(TicketMonitorMatches.matches(row("G97", "3"), filter))
     }
 
-    @Test fun availabilityAlertsUseTheSelectedDepartureDateForSpeedCategories() {
+    @Test fun availabilityAlertsUseSpeedCategoriesOnEveryDate() {
         val filters = JSONObject().put("ordinaryOnly", true)
         val config = TicketMonitorConfig("VNP", "AOH", "2026-12-27", "北京南", "上海虹桥", 60, filters)
         val rows = JSONArray().put(row("D301", "3"))
         val state = JSONObject().put("queriedAt", "2026-12-11T12:00:00Z")
 
-        assertTrue(TicketMonitorMatches.collect(state, rows, config).isEmpty())
+        assertTrue(TicketMonitorMatches.collect(JSONObject(state.toString()), rows, config)
+            .single().startsWith("D301 "))
         assertTrue(TicketMonitorMatches.collect(state, rows, config.copy(date = "2026-12-28"))
             .single().startsWith("D301 "))
     }
 
     @Test fun stationFiltersMatchTheSameNamesShownInQueryResults() {
-        val date = "2026-12-27"
         val filters = JSONObject()
             .put("selectedDepartureStations", JSONArray().put("北京南"))
             .put("selectedArrivalStations", JSONArray().put("上海虹桥"))
-        assertTrue(TicketMonitorMatches.matches(row("G97", "3"), filters, date))
-        assertFalse(TicketMonitorMatches.matches(row("G97", "3").put("from", "北京"), filters, date))
-        assertFalse(TicketMonitorMatches.matches(row("G97", "3").put("to", "上海"), filters, date))
+        assertTrue(TicketMonitorMatches.matches(row("G97", "3"), filters))
+        assertFalse(TicketMonitorMatches.matches(row("G97", "3").put("from", "北京"), filters))
+        assertFalse(TicketMonitorMatches.matches(row("G97", "3").put("to", "上海"), filters))
     }
 
     @Test fun changingNativeFiltersClearsPreviousSignaturesAndAlertHistory() {

@@ -129,6 +129,8 @@ class HistoricalTrainDeviceTest {
                 compose.onNodeWithTag("historical-train-date").assertDoesNotExist()
                 instrumentation.runOnMainSync { NetworkFeatures.setEnabled(context, true) }
                 compose.onNodeWithTag("historical-train-code").assertIsDisplayed()
+                    .performTextReplacement("1461")
+                compose.onNodeWithTag("historical-train-code").assertTextContains("1461")
             } finally {
                 fixture.close()
             }
