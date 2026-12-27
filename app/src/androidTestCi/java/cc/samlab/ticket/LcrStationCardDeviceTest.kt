@@ -1,6 +1,7 @@
 package cc.samlab.ticket
 
 import android.util.Base64
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -8,7 +9,9 @@ import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,12 +20,28 @@ import org.junit.runner.RunWith
 class LcrStationCardDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val preferences = context.getSharedPreferences("developer-options", 0)
+    private val autoUpdate = preferences.all["lltAutoUpdate"] as? Boolean
+    private lateinit var welcome: WelcomeTestState
+
+    @Before fun prepareStationFixture() {
+        welcome = WelcomeTestState(context)
+        // Prevent the startup refresh from opening the real database before the test hooks run.
+        preferences.edit().putBoolean("lltAutoUpdate", false).commit()
+    }
+
+    @After fun restoreStationPreferences() {
+        preferences.edit().apply {
+            if (autoUpdate == null) remove("lltAutoUpdate")
+            else putBoolean("lltAutoUpdate", autoUpdate)
+        }.commit()
+        welcome.close()
+    }
+
     @Test fun vientianeCardAndBoardShowTenTrains() {
         val fixture = TabletPageFixture(compose)
-        val preferences = fixture.activity.getSharedPreferences("developer-options", 0)
-        val autoUpdate = preferences.getBoolean("lltAutoUpdate", true)
         try {
-            preferences.edit().putBoolean("lltAutoUpdate", false).apply()
             val archive = Base64.encodeToString(archive(), Base64.NO_WRAP)
             fixture.evaluate("""
                 Date.now = () => Date.parse('2026-11-12T07:00:00Z');
@@ -35,7 +54,14 @@ class LcrStationCardDeviceTest {
                     window.vientianeFixtureLoaded = true;
                     return Promise.resolve(new Response(Uint8Array.from(atob('$archive'), c => c.charCodeAt(0))));
                 };
+                window.crticketTimetableVersion().then(version => {
+                    window.vientianeVersion = version;
+                });
             """.trimIndent())
+            compose.waitUntil(15_000) {
+                fixture.evaluate("window.vientianeVersion") == "\"20261112\""
+            }
+            assertEquals("true", fixture.evaluate("window.vientianeFixtureLoaded"))
             if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
                 compose.onNodeWithTag("important-notice-confirm").performClick()
             }
@@ -45,7 +71,6 @@ class LcrStationCardDeviceTest {
             field.performImeAction()
             val card = hasTestTag("station-random-card:万象")
             compose.waitUntil(30_000) { compose.onAllNodes(card).fetchSemanticsNodes().isNotEmpty() }
-            assertEquals("true", fixture.evaluate("window.vientianeFixtureLoaded"))
             val total = fixture.activity.getString(R.string.train_list_total, 10)
             compose.onNode(card).assertTextContains(total)
             fixture.capture("vientiane-station-card-10")
@@ -58,7 +83,6 @@ class LcrStationCardDeviceTest {
             fixture.capture("vientiane-station-board-10")
         } finally {
             fixture.evaluate("indexedDB.deleteDatabase('lcr-station-card-test'); null")
-            preferences.edit().putBoolean("lltAutoUpdate", autoUpdate).apply()
             fixture.close()
         }
     }

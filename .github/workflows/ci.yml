@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -31,19 +31,19 @@ jobs:
         run: >-
           bash gradlew :app:testDebugUnitTest :app:lintCi :app:assembleCi :app:lintCiOffline :app:assembleCiOffline
           --max-workers=2 --console=plain
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: CRTicket-ci-${{ github.sha }}
           path: app/build/outputs/apk/ci/*.apk
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: CRTicket-ci-offline-${{ github.sha }}
           path: app/build/outputs/apk/ciOffline/*.apk
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ci-reports-${{ github.run_id }}-${{ github.run_attempt }}

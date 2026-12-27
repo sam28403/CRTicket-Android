@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { applyLltTurnStations } from './lltTurnStations.js'
 import { parseLltArchive } from './lltParser.js'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 
 const number = value => [Math.floor(value / 255), value % 255]
 function fixture() {
@@ -39,8 +39,8 @@ test('缺失、截断或非法索引不影响查询，也不应用部分结果',
     assert.ok([...items.values()].every(item => item.stops.every(stop => stop.isTurn == null)))
   }
 })
-const archive = new URL('../../../../state/llt-20261105-check/an.db', import.meta.url)
-test('真实数据包6856/7包含集宁南及二连调向', { skip: !existsSync(archive) }, () => {
+const archive = new URL('../../../../data/20261114.db', import.meta.url)
+test('真实数据包6856/7包含集宁南及二连调向', () => {
   const database = parseLltArchive(readFileSync(archive))
   const stops = database.trains.get('6856/6857').stops
   assert.deepEqual(stops.filter(stop => stop.isTurn).map(stop => stop.station), ['集宁南', '二连'])

@@ -80,8 +80,10 @@ CI 和 PR 不读取正式签名 Secrets。设备测试不包含在此流程内�
 3. 在同一个提交创建并推送版本标签：
 
 ```powershell
-git tag v0.9.3
-git push origin v0.9.3
+$property = Select-String -Path gradle.properties -Pattern '^crticket\.version=(.+)$'
+$version = $property.Matches[0].Groups[1].Value.Trim()
+git tag "v$version"
+git push origin "v$version"
 ```
 
 标签须为 `vX.Y.Z`，并与该提交的 `crticket.version` 相同。
@@ -128,7 +130,7 @@ versionCode 根据完整 Git 历史计数，因此 checkout 使用 `fetch-depth:
 
 ## 工具和 IDE 配置
 
-网页构建要求 Node.js 24.11.0 或更新版本，CI 使用 Node.js 26。JavaScript Actions 使用 Node.js 24 运行时。
+网页构建要求 Node.js 24.11.0 或更新版本，CI 使用 Node.js 26。安装网页依赖时使用 `npm ci --allow-remote=root --prefix web`，允许根项目声明的 SheetJS 下载地址。
 `node-version` 控制项目构建版本，Action 自身的运行时由所引用的 Action 版本决定。
 
 `.idea` 仅跟踪 `codeStyles` 和 `inspectionProfiles`，其他 IDE 状态和本机 JDK 配置被忽略。

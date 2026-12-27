@@ -1,6 +1,5 @@
 package cc.samlab.ticket
 
-import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import android.view.WindowInsets
@@ -38,25 +37,22 @@ import java.util.concurrent.TimeUnit
 class ExpressiveHomeTest {
     @get:Rule val compose = createEmptyComposeRule()
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private lateinit var activity: MainActivity
+    private lateinit var fixture: TabletPageFixture
+    private lateinit var welcome: WelcomeTestState
+    private val activity get() = fixture.activity
 
     @Before fun launch() {
-        activity = instrumentation.startActivitySync(
-            Intent(instrumentation.targetContext, MainActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        ) as MainActivity
-        instrumentation.runOnMainSync {
-            activity.setShowWhenLocked(true)
-            activity.setTurnScreenOn(true)
-        }
-        compose.waitUntil(20_000) {
-            evaluate("Boolean(window.crticketNavigate)") == "true"
-        }
+        welcome = WelcomeTestState(instrumentation.targetContext)
+        fixture = TabletPageFixture(compose)
         awaitRoute("/home")
     }
 
     @After fun close() {
-        instrumentation.runOnMainSync { activity.finish() }
+        try {
+            if (::fixture.isInitialized) fixture.close()
+        } finally {
+            if (::welcome.isInitialized) welcome.close()
+        }
     }
 
     @Test fun homeTitleOpensReleaseNotesAndReturnsToTheSameHome() {

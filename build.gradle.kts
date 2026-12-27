@@ -1,9 +1,9 @@
 buildscript {
     repositories { google(); mavenCentral() }
     dependencies {
-        // Match the complete Kotlin toolchain already installed for this preview AGP.
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0-Beta1")
-        classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.5.0-Beta1")
+        // Keep both plugins aligned with kotlinRuntime in gradle/libs.versions.toml.
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+        classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.5.0")
     }
 }
 

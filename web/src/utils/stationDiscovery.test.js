@@ -102,7 +102,7 @@ test('summaries count overnight origin dates, terminals and passing trains consi
 
 test('万象车站卡片与大屏共用车次，按当地日期合并并去重', async () => {
   const date = '2026-11-12'
-  const schedule = { startDate: date, endDate: '2026-11-13' }
+  const schedule = { startDate: date, endDate: '2026-11-25' }
   const trains = ['D83', 'D84', 'D87', 'D88'].map(train => ({
     train, schedule, stops: [
       { station: '万象', departure: '10:00' },
@@ -115,7 +115,7 @@ test('万象车站卡片与大屏共用车次，按当地日期合并并去重',
     .find(row => row.station === '万象')
 
   assert.equal(card(date).total, 4)
-  assert.equal(card(date, { includeLcr: true }).total, 11)
+  assert.equal(card(date, { includeLcr: true }).total, 10)
 
   const c96 = lcrTrainDetail('C96', date)
   const overlapping = { trains: new Map([...database.trains, ['C96', { ...c96, schedule }]]) }
@@ -127,15 +127,16 @@ test('万象车站卡片与大屏共用车次，按当地日期合并并去重',
   const vientiane = cards.find(row => row.station === '万象')
   const board = await queryStation({ name: '万象' }, date, { loadDatabase: async () => overlapping })
   assert.equal(vientiane.total, board.trains.length)
-  assert.equal(vientiane.total, 11)
-  assert.equal(vientiane.origin, 8)
+  assert.equal(vientiane.total, 10)
+  assert.equal(vientiane.origin, 7)
   assert.equal(vientiane.terminal, 3)
-  assert.equal(stationSummaryNow(vientiane, '08:59').handled, 1)
-  assert.equal(stationSummaryNow(vientiane, '09:00').handled, 5)
+  assert.equal(stationSummaryNow(vientiane, '08:59').handled, 0)
+  assert.equal(stationSummaryNow(vientiane, '09:00').handled, 4)
   assert.ok(cards.some(row => row.station === '琅勃拉邦' && row.total > 0))
 
   loadDatabase.usingImported = true
   const imported = await queryStation({ name: '万象' }, date, { loadDatabase })
   assert.equal(card(date).total, imported.trains.length)
-  assert.equal(card('2026-11-13', { includeLcr: true }).total, 12)
+  assert.equal(card('2026-11-24', { includeLcr: true }).total, 10)
+  assert.equal(card('2026-11-25', { includeLcr: true }).total, 12)
 })

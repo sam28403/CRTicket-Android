@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -40,7 +40,7 @@ jobs:
           bash gradlew :app:testDebugUnitTest :app:lintRelease
           :app:assembleRelease :app:bundleRelease
           :app:lintReleaseOffline :app:assembleReleaseOffline --max-workers=2 --console=plain
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: unsigned-release
           path: |
@@ -51,7 +51,7 @@ jobs:
             app/build/outputs/mapping/releaseOffline/mapping.txt
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: release-reports-${{ github.run_id }}-${{ github.run_attempt }}
@@ -69,7 +69,7 @@ jobs:
       actions: read
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Read release type from deployment review
@@ -81,7 +81,7 @@ jobs:
           mode=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" \
             | node tools/ci/release-review.mjs)
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -90,7 +90,7 @@ jobs:
           cmdline-tools-version: '15859902'
           packages: platform-tools
       - run: sdkmanager --channel=3 'build-tools;38.0.0-rc2'
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: unsigned-release
           path: unsigned
