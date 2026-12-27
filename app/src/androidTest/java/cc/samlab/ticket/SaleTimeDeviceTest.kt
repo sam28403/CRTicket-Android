@@ -106,6 +106,38 @@ class SaleTimeDeviceTest {
         }
     }
 
+    @Test fun alxaStationsShareSaleTime() {
+        val fixture = TabletPageFixture(compose)
+        val preferences = fixture.activity.getSharedPreferences("sale-time-query", 0)
+        val history = preferences.getString("history", null)
+        val sameCity = preferences.getBoolean("sameCity", true)
+        try {
+            preferences.edit().putBoolean("sameCity", true).commit()
+            fixture.navigate("/sale-time")
+            compose.waitUntil(20_000) {
+                compose.onAllNodesWithTag("sale-query").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("sale-query").performTextReplacement("bayanhaote")
+            val suggestion = hasText("巴彦浩特") and hasClickAction()
+            compose.waitUntil(15_000) {
+                compose.onAllNodes(suggestion).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onAllNodes(suggestion).onLast().performClick()
+            compose.onNodeWithTag("sale-search").performClick()
+            compose.waitUntil(15_000) {
+                compose.onAllNodesWithTag("sale-card:巴彦浩特").fetchSemanticsNodes().isNotEmpty()
+            }
+            for (name in listOf("巴彦浩特", "巴润别立")) {
+                val card = hasTestTag("sale-card:$name")
+                compose.onNodeWithTag("sale-results").performScrollToNode(card)
+                compose.onNode(hasText("11:30") and hasAnyAncestor(card)).assertIsDisplayed()
+            }
+        } finally {
+            preferences.edit().putString("history", history).putBoolean("sameCity", sameCity).commit()
+            fixture.close()
+        }
+    }
+
     @Test fun queryValidationCityToggleAndHistory() {
         val fixture = TabletPageFixture(compose)
         val preferences = fixture.activity.getSharedPreferences("sale-time-query", 0)
