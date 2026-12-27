@@ -131,6 +131,7 @@ internal fun SpeedometerScreen(
                     "/live" -> SpeedometerLive(active) { onNavigate(SPEED_ROUTE) }
                     "/track" -> SpeedometerTrack(
                         SpeedometerStore.history.firstOrNull { it.id == uri.getQueryParameter("id") },
+                        active = active,
                         onChooseSource = { onNavigate("/settings/map") },
                     )
                     else -> SpeedometerSetup(stations, onNavigate, active)

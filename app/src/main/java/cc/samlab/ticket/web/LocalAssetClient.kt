@@ -72,16 +72,22 @@ class LocalAssetClient(
         if (!isLocal(request.url) && !cc.samlab.ticket.network.NetworkFeatures.isAllowed()) {
             return errorResponse(503, "Network disabled")
         }
-        if (MapResourcePolicy.isTile(request.url.toString()) && !request.isForMainFrame) {
-            return null
-        }
-        if (allowTransport && !request.isForMainFrame &&
-            MapResourcePolicy.isTransportResource(request.url.toString())) return null
-        if (railwaySource != null && !request.isForMainFrame && request.method == "GET") {
-            val resource = MapResourcePolicy.railwayGateway(request.url.toString(), railwaySource)
-            if (resource != null) return RailwayMapResources.load(
-                resource, railwaySource,
-            )
+        if (!request.isForMainFrame && request.method == "GET") {
+            val url = request.url.toString()
+            if (MapResourcePolicy.isTile(url)) return MapResources.load(view.context.cacheDir, url)
+            if (allowTransport && MapResourcePolicy.isTransportResource(url)) {
+                if (request.url.host == "www.openstreetmap.org" &&
+                    request.url.path != "/export/embed.html" &&
+                    request.url.path?.startsWith("/assets/") != true
+                ) return null
+                return MapResources.load(view.context.cacheDir, url, transport = true)
+            }
+            if (railwaySource != null) {
+                val resource = MapResourcePolicy.railwayGateway(url, railwaySource)
+                if (resource != null && MapResourcePolicy.isRailwayResource(resource, railwaySource)) {
+                    return MapResources.load(view.context.cacheDir, resource)
+                }
+            }
         }
         if (!isLocal(request.url)) return errorResponse(403, "Forbidden")
         val path = request.url.path.orEmpty().removePrefix("/").ifEmpty { "index.html" }

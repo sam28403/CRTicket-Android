@@ -53,6 +53,34 @@ class ExpressiveStationBoardTest {
         }.commit()
     }
 
+    @Test fun mapSettingsReturnKeepsStationView() {
+        compose.onNodeWithTag("station-query").performTextInput("北京南")
+        compose.onNodeWithTag("station-submit").performClick()
+        compose.waitUntil(120_000) {
+            compose.onAllNodesWithTag("station-tab-map").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("station-tab-map").performClick()
+        compose.waitUntil(30_000) {
+            mapView()?.let { evaluate("Boolean(document.querySelector('.leaflet-tile-loaded'))", it) == "true" }
+                ?: false
+        }
+        val original = checkNotNull(mapView())
+        evaluate("window.returnMarker = 42", original)
+        compose.onNodeWithTag("station-map-settings").performClick()
+        compose.onNodeWithTag("settings-map-preview").assertIsDisplayed()
+        pressBack()
+        compose.onNodeWithTag("station-map").assertIsDisplayed()
+        assertSame(original, mapView())
+        assertEquals("42", evaluate("window.returnMarker", original))
+        compose.onNodeWithTag("station-map-settings").performClick()
+        compose.onNodeWithTag("map-source:hot").performScrollTo().performClick()
+        pressBack()
+        compose.waitUntil(15_000) {
+            mapView()?.let { it !== original && evaluate("location.href.includes('source=hot')", it) == "true" }
+                ?: false
+        }
+    }
+
     @Test fun liveQueryTabsFollowMapAndOfflineNavigation() {
         compose.onNode(hasText("车站大屏") and hasAnyAncestor(hasTestTag("station-screen")))
             .assertIsDisplayed()

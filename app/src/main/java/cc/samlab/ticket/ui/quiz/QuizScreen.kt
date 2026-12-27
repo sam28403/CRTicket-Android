@@ -53,7 +53,7 @@ internal fun QuizScreen(
     }
     LaunchedEffect(active) {
         if (active) {
-            state.load(quizToday(), refresh = true)
+            state.load(quizToday())
             while (true) {
                 delay(30_000)
                 state.load(quizToday())

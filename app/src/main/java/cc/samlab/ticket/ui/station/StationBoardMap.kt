@@ -9,10 +9,12 @@ internal fun StationBoardMap(
     station: String,
     dark: Boolean,
     modifier: Modifier = Modifier,
+    active: Boolean = true,
     onChooseSource: (() -> Unit)? = null,
 ) {
     MapSurface(
         station = station,
+        active = active,
         dark = dark,
         modifier = modifier,
         onChooseSource = onChooseSource,

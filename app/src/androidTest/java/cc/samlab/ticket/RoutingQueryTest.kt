@@ -15,6 +15,52 @@ import org.junit.runner.RunWith
 class RoutingQueryTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    @Test fun detailReturnKeepsLatestRouting() {
+        val fixture = TabletPageFixture(compose)
+        val railfanEnabled = RailfanPreferences.enabled(fixture.activity)
+        try {
+            fixture.instrumentation.runOnMainSync { RailfanPreferences.setEnabled(fixture.activity, true) }
+            fixture.navigate("/search")
+            val field = compose.onNodeWithTag("global-search-field")
+            field.performTextInput("V5")
+            field.performImeAction()
+            val results = compose.onNodeWithTag("global-search-results")
+            compose.waitUntil(90_000) {
+                runCatching { results.performScrollToNode(hasTestTag("search-routing-card")) }.isSuccess
+            }
+            compose.onNode(hasAnyAncestor(hasTestTag("search-routing-card")) and
+                hasText("V5") and hasClickAction()).performClick()
+            val input = compose.onNodeWithTag("routing-search")
+            input.assert(hasText("V5"))
+            fixture.evaluate(
+                "window.routingCount=0;window.addEventListener('crticket-routing-request'," +
+                    "()=>window.routingCount++)",
+            )
+            input.performTextReplacement("V7")
+            input.performImeAction()
+            val v8 = hasText("V8") and hasAnyAncestor(hasTestTag("routing-results"))
+            compose.waitUntil(45_000) {
+                runCatching { compose.onNodeWithTag("routing-results").performScrollToNode(v8) }.isSuccess
+            }
+            compose.onAllNodes(v8).onFirst().performClick()
+            compose.waitUntil(30_000) {
+                compose.onAllNodesWithTag("train-query-content").fetchSemanticsNodes().isNotEmpty()
+            }
+            androidx.test.espresso.Espresso.pressBack()
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag("routing-results").fetchSemanticsNodes().isNotEmpty()
+            }
+            input.assert(hasText("V7"))
+            compose.onAllNodes(v8).onFirst().assertIsDisplayed()
+            org.junit.Assert.assertEquals("1", fixture.evaluate("window.routingCount"))
+        } finally {
+            fixture.instrumentation.runOnMainSync {
+                RailfanPreferences.setEnabled(fixture.activity, railfanEnabled)
+            }
+            fixture.close()
+        }
+    }
+
     @Test fun globalSearchOpensFullRouting() {
         val fixture = TabletPageFixture(compose)
         val railfanEnabled = RailfanPreferences.enabled(fixture.activity)

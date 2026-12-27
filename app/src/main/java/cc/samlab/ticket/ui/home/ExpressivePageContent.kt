@@ -52,7 +52,15 @@ internal class ExpressivePageContent(
     fun prepareQueryEntry(location: String) {
         when (ExpressiveRoutes.path(location)) {
             "/station" -> station.resetInput(location)
-            "/railfan/routing" -> trainList.routing.clear()
+            "/railfan/routing" -> {
+                val routing = trainList.routing
+                routing.clear()
+                val train = android.net.Uri.parse(location).getQueryParameter("train")
+                if (!train.isNullOrBlank()) {
+                    routing.input = train
+                    routing.search()
+                }
+            }
         }
     }
 
@@ -107,7 +115,6 @@ internal class ExpressivePageContent(
             )
             "/railfan/routing" -> cc.samlab.ticket.ui.railfan.RoutingQueryScreen(
                 trainList.routing, dark, pureBlack, embedded, active, onBack, onNavigate,
-                initialTrain = android.net.Uri.parse(location).getQueryParameter("train").orEmpty(),
             )
             "/railfan/vehicle" -> cc.samlab.ticket.ui.railfan.VehicleQueryScreen(
                 trainList, dark, pureBlack, embedded, active, onBack, onNavigate,

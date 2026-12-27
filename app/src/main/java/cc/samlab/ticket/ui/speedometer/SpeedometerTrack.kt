@@ -18,6 +18,7 @@ import org.json.JSONArray
 @Composable
 internal fun SpeedometerTrack(
     record: SpeedRecording?,
+    active: Boolean,
     onChooseSource: () -> Unit = {},
 ) {
     if (record == null) {
@@ -48,6 +49,7 @@ internal fun SpeedometerTrack(
             }
             MapSurface(
                 segments = segments,
+                active = active,
                 dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f,
                 modifier = Modifier.fillMaxWidth().weight(1f).padding(horizontal = 16.dp),
                 onChooseSource = onChooseSource,

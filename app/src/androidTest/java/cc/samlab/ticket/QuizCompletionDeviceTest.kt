@@ -43,6 +43,22 @@ class QuizCompletionDeviceTest {
         previous?.let { file.writeBytes(it) } ?: file.delete()
     }
 
+    @Test fun sameDayReusesSessionAndNextDayRequestsFreshData() = runBlocking {
+        val requested = mutableListOf<java.time.LocalDate>()
+        val state = DailyQuizState(DailyQuizRepository(context) { requestedDate ->
+            requested.add(requestedDate)
+            if (requestedDate == date) liveFixture() else null
+        })
+        state.load(date)
+        val first = checkNotNull(state.session)
+        state.load(date)
+        assertSame(first, state.session)
+        val tomorrow = date.plusDays(1)
+        state.load(tomorrow)
+        assertNull(state.session)
+        assertEquals(listOf(date, tomorrow), requested)
+    }
+
     @Test fun lastCorrectAnswerCannotCompleteWithEarlierQuestionsSkipped() = runBlocking {
         repository.save(QuizSession(date, version, questions, current = 19))
         val state = DailyQuizState(repository) { 12345L }

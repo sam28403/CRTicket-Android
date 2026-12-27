@@ -88,6 +88,36 @@ class MapSettingsDeviceTest {
                     latch.await(5, TimeUnit.SECONDS) && result == "true"
                 }
             }
+            fun track() = webViews(fixture.activity.window.decorView).first {
+                it.url?.contains("track=true") == true
+            }
+            val original = compose.runOnIdle { track() }
+            val canvas = "document.querySelector('.leaflet-overlay-pane canvas')"
+            compose.runOnIdle {
+                original.evaluateJavascript("window.originalCanvas=$canvas", null)
+                original.webViewClient.onPageFinished(original, original.url)
+            }
+            fixture.navigate("/settings/map")
+            compose.onNodeWithTag("settings-map-preview").assertIsDisplayed()
+            pressBack()
+            val checked = CountDownLatch(1)
+            var unchanged = false
+            compose.runOnIdle {
+                org.junit.Assert.assertSame(original, track())
+                original.evaluateJavascript("window.originalCanvas === $canvas") {
+                    unchanged = it == "true"
+                    checked.countDown()
+                }
+            }
+            assertTrue(checked.await(5, TimeUnit.SECONDS) && unchanged)
+            fixture.navigate("/settings/map")
+            compose.onNodeWithTag("map-source:hot").performScrollTo().performClick()
+            pressBack()
+            compose.waitUntil(20_000) {
+                compose.runOnIdle {
+                    runCatching { track().url?.contains("source=hot") == true }.getOrDefault(false)
+                }
+            }
             assertTrue(SpeedometerStore.history.first().points == record.points)
             fixture.capture("history-map-source")
         } finally {

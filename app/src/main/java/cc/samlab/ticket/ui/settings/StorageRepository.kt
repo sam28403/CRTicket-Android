@@ -7,6 +7,7 @@ import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.railfan.VehiclePhotoCache
 import cc.samlab.ticket.ui.travel.TravelCache
 import cc.samlab.ticket.diagnostics.ErrorReports
+import cc.samlab.ticket.web.MapDiskCache
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -38,6 +39,7 @@ internal class StorageRepository(private val context: Context) {
             File(context.cacheDir, "WebView/Default/Cache"),
             File(context.dataDir, "app_webview/Default/HTTP Cache"),
             TravelCache.directory(context),
+            MapDiskCache.directory(context.cacheDir),
         )
         StorageKind.VEHICLE_PHOTOS -> listOf(VehiclePhotoCache.directory(context))
         StorageKind.SHARES -> listOf(File(context.cacheDir, "quiz-share"))
@@ -77,6 +79,7 @@ internal class StorageRepository(private val context: Context) {
     fun clear(kind: StorageKind) {
         require(kind != StorageKind.TIMETABLE)
         if (kind == StorageKind.WEB) {
+            MapDiskCache.clear(context.cacheDir)
             TravelCache.clear(context)
             return
         }

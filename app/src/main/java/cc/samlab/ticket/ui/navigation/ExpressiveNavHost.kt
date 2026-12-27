@@ -15,7 +15,9 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -32,6 +34,14 @@ import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.compose.LocalOwnersProvider
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+
+private fun keepsParent(parent: String, child: String): Boolean =
+    when (ExpressiveRoutes.path(child)) {
+        "/railfan/quiz/report" -> ExpressiveRoutes.path(parent) == "/railfan/quiz"
+        "/settings/map" -> ExpressiveRoutes.path(parent) in
+            setOf("/station", "/railfan/speedometer/track")
+        else -> false
+    }
 
 /** Uses Navigation's stack and saved-state owners, with separate gesture and release clocks. */
 @Composable
@@ -123,8 +133,13 @@ internal fun ExpressiveNavHost(
         // Keep the old page composed and put the new page at its animation origin
         // in this composition, before LaunchedEffect starts the transition clock.
         val scene = motion.scene ?: motion.pendingScene(stack, system)
+        // Keep the session or WebView mounted only while its child covers it.
+        val parent = stack.getOrNull(stack.lastIndex - 1)
+        val covered = if (scene == null && current != null && parent != null &&
+            keepsParent(ExpressiveRoutes.location(parent), ExpressiveRoutes.location(current))
+        ) parent else null
         val entries = if (scene == null) {
-            listOfNotNull(current).map { it to true }
+            listOfNotNull(covered, current).map { it to (it == current) }
         } else if (scene.back) {
             listOf(scene.incoming to true, scene.outgoing to false)
         } else {
@@ -133,8 +148,14 @@ internal fun ExpressiveNavHost(
         entries.forEach { (entry, incoming) ->
             key(entry.id) {
                 val location = ExpressiveRoutes.location(entry)
+                val visibility = if (entry == covered) {
+                    Modifier.clearAndSetSemantics { }.layout { measurable, constraints ->
+                        val child = measurable.measure(constraints)
+                        layout(child.width, child.height) { }
+                    }
+                } else Modifier
                 Box(
-                    Modifier.fillMaxSize().graphicsLayer {
+                    visibility.fillMaxSize().graphicsLayer {
                         val frame = scene?.frame(incoming) ?: RouteFrame()
                         transformOrigin = TransformOrigin(0f, 0f)
                         translationX = frame.x

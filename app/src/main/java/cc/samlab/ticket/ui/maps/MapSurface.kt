@@ -25,14 +25,18 @@ import cc.samlab.ticket.web.LocalAssetClient
 /** Isolated map surface: no native bridge and no railway queries. */
 @Composable
 internal fun MapSurface(
+    dark: Boolean,
+    active: Boolean,
+    modifier: Modifier = Modifier,
     station: String = "",
     segments: String? = null,
-    dark: Boolean,
-    modifier: Modifier = Modifier,
     onChooseSource: (() -> Unit)? = null,
 ) {
     if (!cc.samlab.ticket.network.NetworkFeatures.enabled) return
-    val source = rememberMapSource()
+    val selected = rememberMapSource()
+    var lastActive by remember { mutableStateOf(selected) }
+    if (active) SideEffect { lastActive = selected }
+    val source = if (active) selected else lastActive
     val load = remember(station, segments, source) { MapLoadStatus() }
     key(station, segments, source) {
         AndroidView(
@@ -60,8 +64,10 @@ internal fun MapSurface(
                         context.assets,
                         {
                             if (segments != null) evaluateJavascript(
-                                "window.crticketTrackSegments=$segments;" +
-                                    "window.dispatchEvent(new Event('crticket-track'))",
+                                // A hash navigation can finish twice in the same document.
+                                "if (!window.crticketTrackSegments) {" +
+                                    "window.crticketTrackSegments=$segments;" +
+                                    "window.dispatchEvent(new Event('crticket-track'));}",
                                 null,
                             )
                         },
@@ -89,7 +95,7 @@ internal fun MapSurface(
             },
         )
     }
-    if (load.failed) AlertDialog(
+    if (active && load.failed) AlertDialog(
         onDismissRequest = { load.failed = false },
         title = { Text(stringResource(R.string.map_source_failed_title)) },
         text = { Text(stringResource(R.string.map_source_failed_message)) },

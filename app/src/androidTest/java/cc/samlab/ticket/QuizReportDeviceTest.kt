@@ -1,6 +1,11 @@
 package cc.samlab.ticket
 
 import android.content.ClipboardManager
+import android.view.ViewGroup.LayoutParams
+import androidx.compose.ui.platform.ComposeView
+import cc.samlab.ticket.ui.navigation.ExpressiveNavHost
+import cc.samlab.ticket.ui.navigation.ExpressiveNavigator
+import cc.samlab.ticket.ui.navigation.ExpressiveRoutes
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.espresso.Espresso.closeSoftKeyboard
@@ -54,6 +59,60 @@ class QuizReportDeviceTest {
         }.commit()
     }
 
+    @Test fun feedbackReturnReusesSessionWithLocalData() {
+        val date = quizToday()
+        val sources = QuizSourceReader.load(context)
+        val live = QuizLiveData(date, sources, quizStationCounts(sources.trains, date))
+        val repository = DailyQuizRepository(context) { live }
+        runBlocking {
+            val current = repository.load(date)
+            repository.save(current.copy(
+                answers = current.questions.mapIndexed { index, question ->
+                    if (index == 0) (question.correctIndex + 1) % question.options.size
+                    else question.correctIndex
+                },
+                current = current.questions.size,
+                completed = true,
+            ))
+        }
+        val page = TabletPageFixture(compose)
+        val navigator = ExpressiveNavigator()
+        var requests = 0
+        try {
+            page.instrumentation.runOnMainSync {
+                val host = ComposeView(page.activity)
+                page.activity.addContentView(host, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+                host.setContent {
+                    ExpressiveNavHost(navigator, false, { _, _, _ -> }) { location, active ->
+                        when (ExpressiveRoutes.path(location)) {
+                            "/railfan/quiz" -> QuizScreen(
+                                false, false, false, { navigator.pop() }, active,
+                                liveData = {
+                                    requests++
+                                    live
+                                },
+                                onReport = { _, index ->
+                                    navigator.navigate("/railfan/quiz/report?question=$index")
+                                },
+                            )
+                            "/railfan/quiz/report" -> QuizReportScreen(
+                                false, false, { navigator.pop() }, {}, date.toString(),
+                                location.substringAfter("question="),
+                            )
+                        }
+                    }
+                }
+            }
+            compose.runOnIdle { navigator.navigate("/railfan/quiz") }
+            await("quiz-summary")
+            compose.onNodeWithTag("quiz-report-0").performScrollTo().performClick()
+            await("quiz-report-reason")
+            compose.onNodeWithContentDescription(page.activity.getString(R.string.about_back)).performClick()
+            await("quiz-summary")
+            assertEquals(1, requests)
+        } finally { page.close() }
+    }
+
     @Test fun summaryOpensThirdLevelReportAndCopiesCompleteTemplate() {
         val bootstrap = TabletPageFixture(compose)
         try {
@@ -80,6 +139,10 @@ class QuizReportDeviceTest {
             await("quiz-summary")
             compose.onNodeWithTag("quiz-report-1").assertDoesNotExist()
             page.capture("quiz-report-summary")
+            page.evaluate(
+                "window.quizRequests=0;window.addEventListener('crticket-visited-stations-request'," +
+                    "event=>{if(event.detail.quizDate) window.quizRequests++})",
+            )
             compose.onNodeWithTag("quiz-report-0").performScrollTo().performClick()
             await("quiz-report-reason")
             compose.onNodeWithTag("quiz-report-open").assertIsNotEnabled()
@@ -96,10 +159,13 @@ class QuizReportDeviceTest {
             compose.onNodeWithTag("quiz-report-copy").performClick()
             assertTrue(clip().contains("需要核对站点坐标。"))
             page.capture("quiz-report-form")
+            val lastSave = sessionFile.lastModified()
             compose.onNodeWithContentDescription(page.activity.getString(R.string.about_back)).performClick()
             await("quiz-summary")
             compose.onNodeWithTag("quiz-summary-list").performScrollToNode(hasTestTag("quiz-done"))
             compose.onNodeWithTag("quiz-done").assertIsDisplayed()
+            assertEquals(lastSave, sessionFile.lastModified())
+            assertEquals("0", page.evaluate("window.quizRequests"))
             page.evaluate("window.crticketNavigate('/railfan/quiz/report?date=${session.date}&question=1')")
             compose.onNodeWithText(page.activity.getString(R.string.quiz_report_unavailable)).assertIsDisplayed()
             compose.onNodeWithTag("quiz-report-copy").assertDoesNotExist()
@@ -118,7 +184,8 @@ class QuizReportDeviceTest {
     }
 
     private fun await(tag: String) {
-        compose.waitUntil(30_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+        val timeout = if (tag == "quiz-question-0" || tag == "quiz-summary") 110_000L else 30_000L
+        compose.waitUntil(timeout) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
     }
 }

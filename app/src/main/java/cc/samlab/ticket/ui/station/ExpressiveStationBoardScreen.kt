@@ -75,10 +75,11 @@ internal fun ExpressiveStationBoardScreen(
                     )
                 } else if (controller.date.isNotEmpty()) {
                     if (tab == StationTab.MAP) {
-                        if (active && online) StationBoardMap(
+                        if (online) StationBoardMap(
                             controller.resultStation, dark,
                             Modifier.fillMaxWidth().weight(1f).padding(horizontal = 16.dp, vertical = 8.dp)
                                 .testTag("station-map"),
+                            active = active,
                             onChooseSource = { onNavigate("/settings/map") },
                         )
                     } else if (!hasTrains && !controller.loading) {
