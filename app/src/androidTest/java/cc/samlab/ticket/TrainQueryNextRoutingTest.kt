@@ -85,7 +85,11 @@ class TrainQueryNextRoutingTest {
             publish()
             awaitRecent()
             content.performScrollToNode(hasTestTag("train-query-next-routing"))
-            compose.onNodeWithTag("train-card:DJ1234", useUnmergedTree = true).assertIsNotEnabled()
+            compose.onNodeWithTag("train-card:DJ1234")
+                .assertTextEquals("DJ1234", fixture.activity.getString(R.string.routing_dj))
+                .performClick()
+            compose.onNodeWithText(fixture.activity.getString(R.string.routing_dj_info)).assertIsDisplayed()
+            compose.onNodeWithText(fixture.activity.getString(R.string.action_confirm)).performClick()
             fixture.instrumentation.runOnMainSync {
                 RailfanPreferences.setEnabled(fixture.activity, false)
             }

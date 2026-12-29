@@ -524,6 +524,14 @@
     <string name="routing_query_error">Impossibile caricare il turno. Riprova.</string>
     <string name="train_query_recent_vehicle">Ultima assegnazione del convoglio</string>
     <string name="train_query_next_routing">Prossimo treno del turno</string>
+    <string name="routing_dj">Verifica</string>
+    <string name="routing_dj_info">Controlla la linea prima del servizio passeggeri.</string>
+    <string name="routing_0j">Invio tecnico</string>
+    <string name="routing_0j_info">Porta il treno di verifica sul posto o lo riporta alla base.</string>
+    <string name="routing_transfer">Invio a vuoto</string>
+    <string name="routing_transfer_info">Viaggia senza passeggeri verso un’altra stazione o il deposito.</string>
+    <string name="routing_internal">Lavori o personale</string>
+    <string name="routing_internal_info">Serve per lavori ferroviari o per portare il personale al lavoro.</string>
     <string name="routing_disclaimer">I dati del turno sono solo indicativi</string>
     <string name="speed_description">GPS tracce di velocità, distanza e viaggio</string>
     <string name="speed_setup">Imposta il tuo viaggio</string>

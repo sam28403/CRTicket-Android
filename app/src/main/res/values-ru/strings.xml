@@ -524,6 +524,14 @@
     <string name="routing_query_error">Не удалось загрузить оборот. Повторите попытку.</string>
     <string name="train_query_recent_vehicle">Последнее назначение состава</string>
     <string name="train_query_next_routing">Следующий поезд в обороте</string>
+    <string name="routing_dj">Проверка</string>
+    <string name="routing_dj_info">Проверяет путь перед началом движения пассажирских поездов.</string>
+    <string name="routing_0j">Перегон для проверки</string>
+    <string name="routing_0j_info">Проверочный поезд следует к месту работы или обратно.</string>
+    <string name="routing_transfer">Перегон</string>
+    <string name="routing_transfer_info">Состав без пассажиров следует на другую станцию или в депо.</string>
+    <string name="routing_internal">Служебный</string>
+    <string name="routing_internal_info">Используется для путевых работ или доставки сотрудников на работу и обратно.</string>
     <string name="routing_disclaimer">Данные об обороте приведены для справки</string>
     <string name="speed_description">GPS скорость, расстояние и треки путешествия</string>
     <string name="speed_setup">Настройте свое путешествие</string>

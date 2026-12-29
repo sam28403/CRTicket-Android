@@ -126,7 +126,7 @@ class RoutingQueryTest {
         }
     }
 
-    @Test fun routingCardsHighlightAndBlockSpecialServices() {
+    @Test fun routingCardsExplainSpecialServices() {
         val fixture = TabletPageFixture(compose)
         try {
             fixture.evaluate("""
@@ -136,7 +136,7 @@ class RoutingQueryTest {
                         return originalDispatch.call(this, event);
                     }
                     const {requestId, train, date} = event.detail;
-                    const rows = ['G1', '0D55', 'DJ1234'].map(code => ({
+                    const rows = ['G1', '0D55', 'DJ7446/7', '0J3204', '58901'].map(code => ({
                         train: code, from: '北京南', to: '上海虹桥',
                         duration: '04:54', stationCount: 7, mileage: 1318,
                         detailTrain: code, highlighted: code === train, clickable: code === 'G1'
@@ -175,10 +175,21 @@ class RoutingQueryTest {
             }
             compose.onNode(hasText("G1") and isSelected()).assertIsSelected().assertIsEnabled()
             fixture.capture("routing-special-services")
-            compose.onNodeWithTag("routing-results").performScrollToNode(hasText("0D55"))
-            compose.onNodeWithTag("train-card:0D55", useUnmergedTree = true).assertIsNotEnabled()
-            compose.onNodeWithTag("routing-results").performScrollToNode(hasText("DJ1234"))
-            compose.onNodeWithTag("train-card:DJ1234", useUnmergedTree = true).assertIsNotEnabled()
+            val services = listOf(
+                Triple("0D55", R.string.routing_transfer, R.string.routing_transfer_info),
+                Triple("DJ7446/7", R.string.routing_dj, R.string.routing_dj_info),
+                Triple("0J3204", R.string.routing_0j, R.string.routing_0j_info),
+                Triple("58901", R.string.routing_internal, R.string.routing_internal_info),
+            )
+            for ((code, label, info) in services) {
+                compose.onNodeWithTag("routing-results").performScrollToNode(hasText(code))
+                compose.onNodeWithTag("train-card:$code")
+                    .assertTextEquals(code, fixture.activity.getString(label))
+                    .performClick()
+                compose.onNodeWithText(fixture.activity.getString(info)).assertIsDisplayed()
+                fixture.capture("routing-service-${code.replace('/', '-')}")
+                compose.onNodeWithText(fixture.activity.getString(R.string.action_confirm)).performClick()
+            }
             fixture.capture("routing-special-services")
             compose.onNodeWithTag("routing-results").performScrollToNode(hasText("G1"))
             compose.onNode(hasText("G1") and isSelected()).performClick()

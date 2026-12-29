@@ -524,6 +524,14 @@
     <string name="routing_query_error">Chargement du roulement impossible. Réessayez.</string>
     <string name="train_query_recent_vehicle">Dernière affectation de rame</string>
     <string name="train_query_next_routing">Prochain train du roulement</string>
+    <string name="routing_dj">Vérification</string>
+    <string name="routing_dj_info">Vérifie la voie avant la circulation des trains de voyageurs.</string>
+    <string name="routing_0j">Transfert technique</string>
+    <string name="routing_0j_info">Amène le train de vérification sur place ou le ramène après sa mission.</string>
+    <string name="routing_transfer">À vide</string>
+    <string name="routing_transfer_info">Circule sans voyageurs vers une autre gare ou le dépôt.</string>
+    <string name="routing_internal">Travaux ou personnel</string>
+    <string name="routing_internal_info">Sert aux travaux ferroviaires ou aux trajets domicile-travail du personnel.</string>
     <string name="routing_disclaimer">Les données de roulement sont indicatives</string>
     <string name="speed_description">GPS traces de vitesse, de distance et de trajet</string>
     <string name="speed_setup">Configurez votre voyage</string>

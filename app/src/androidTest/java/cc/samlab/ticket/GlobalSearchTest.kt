@@ -16,6 +16,26 @@ import org.junit.runner.RunWith
 class GlobalSearchTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    @Test fun specialRoutingNumbersShowNoResults() {
+        val fixture = TabletPageFixture(compose)
+        val previous = RailfanPreferences.enabled(fixture.activity)
+        try {
+            fixture.instrumentation.runOnMainSync { RailfanPreferences.setEnabled(fixture.activity, true) }
+            fixture.navigate("/search")
+            compose.waitUntil(10_000) {
+                compose.onAllNodesWithTag("global-search-field").fetchSemanticsNodes().isNotEmpty()
+            }
+            for (code in listOf("dj7446/7", "0J3204", "0G1208/7", "58901")) {
+                compose.onNodeWithTag("global-search-field").performTextReplacement(code)
+                compose.onNodeWithText(fixture.activity.getString(R.string.search_no_results)).assertIsDisplayed()
+                compose.onNodeWithTag("search-routing-card").assertDoesNotExist()
+            }
+        } finally {
+            fixture.instrumentation.runOnMainSync { RailfanPreferences.setEnabled(fixture.activity, previous) }
+            fixture.close()
+        }
+    }
+
     @Test fun searchGroupsExpandClearAndOpenSettings() {
         val fixture = TabletPageFixture(compose)
         val previousRailfan = RailfanPreferences.enabled(fixture.activity)

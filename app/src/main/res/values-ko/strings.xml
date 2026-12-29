@@ -524,6 +524,14 @@
     <string name="routing_query_error">운용 정보를 불러오지 못했습니다. 다시 시도하세요.</string>
     <string name="train_query_recent_vehicle">최근 열차 편성 배정</string>
     <string name="train_query_next_routing">다음 운용 열차</string>
+    <string name="routing_dj">확인 열차</string>
+    <string name="routing_dj_info">여객 열차 운행 전에 선로를 달리며 운행 가능 여부를 확인합니다.</string>
+    <string name="routing_0j">확인 열차 회송</string>
+    <string name="routing_0j_info">확인 열차가 작업 장소로 이동하거나 작업을 마치고 복귀합니다.</string>
+    <string name="routing_transfer">회송</string>
+    <string name="routing_transfer_info">승객 없이 다른 역이나 차량 기지로 이동합니다.</string>
+    <string name="routing_internal">작업용/통근용</string>
+    <string name="routing_internal_info">철도 작업이나 직원의 출퇴근에 사용됩니다.</string>
     <string name="routing_disclaimer">운용 정보는 참고용입니다</string>
     <string name="speed_description">GPS 속도, 거리 및 여행 트랙</string>
     <string name="speed_setup">여행을 설정하세요</string>

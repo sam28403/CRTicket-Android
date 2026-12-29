@@ -524,6 +524,14 @@
     <string name="routing_query_error">Không tải được vòng quay. Vui lòng thử lại.</string>
     <string name="train_query_recent_vehicle">Đoàn tàu được phân công gần nhất</string>
     <string name="train_query_next_routing">Chuyến tàu tiếp theo trong vòng quay</string>
+    <string name="routing_dj">Kiểm tra</string>
+    <string name="routing_dj_info">Kiểm tra đường ray trước khi tàu khách hoạt động.</string>
+    <string name="routing_0j">Điều tàu kiểm tra</string>
+    <string name="routing_0j_info">Đưa tàu kiểm tra đến nơi làm nhiệm vụ hoặc trở về.</string>
+    <string name="routing_transfer">Chạy rỗng</string>
+    <string name="routing_transfer_info">Tàu chạy không chở khách đến ga khác hoặc về đề-pô.</string>
+    <string name="routing_internal">Công vụ/đưa đón</string>
+    <string name="routing_internal_info">Phục vụ công việc đường sắt hoặc đưa đón nhân viên đi làm.</string>
     <string name="routing_disclaimer">Dữ liệu vòng quay chỉ mang tính tham khảo</string>
     <string name="speed_description">GPS theo dõi tốc độ, khoảng cách và hành trình</string>
     <string name="speed_setup">Thiết lập hành trình của bạn</string>

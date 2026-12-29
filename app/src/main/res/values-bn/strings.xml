@@ -524,6 +524,14 @@
     <string name="routing_query_error">চক্রের তথ্য লোড হয়নি। আবার চেষ্টা করুন।</string>
     <string name="train_query_recent_vehicle">সর্বশেষ ট্রেনসেট বরাদ্দ</string>
     <string name="train_query_next_routing">চক্রের পরবর্তী ট্রেন</string>
+    <string name="routing_dj">পরীক্ষা ট্রেন</string>
+    <string name="routing_dj_info">যাত্রীবাহী ট্রেন চলার আগে রেলপথ পরীক্ষা করে।</string>
+    <string name="routing_0j">পরীক্ষা ট্রেন স্থানান্তর</string>
+    <string name="routing_0j_info">পরীক্ষা ট্রেনটি কাজের জায়গায় যায় বা সেখান থেকে ফেরে।</string>
+    <string name="routing_transfer">খালি ট্রেন</string>
+    <string name="routing_transfer_info">যাত্রী ছাড়া অন্য স্টেশন বা ডিপোতে যায়।</string>
+    <string name="routing_internal">কাজ / কর্মী</string>
+    <string name="routing_internal_info">রেলের কাজ বা কর্মীদের যাতায়াতের জন্য ব্যবহৃত হয়।</string>
     <string name="routing_disclaimer">চক্রের তথ্য কেবলতথ্যসূত্রের জন্য</string>
     <string name="speed_description">GPS গতি, দূরত্ব এবং যাত্রাপথ</string>
     <string name="speed_setup">আপনার যাত্রা সেট আপ করুন</string>

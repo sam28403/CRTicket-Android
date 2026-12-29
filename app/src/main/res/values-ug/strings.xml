@@ -524,6 +524,14 @@
     <string name="routing_query_error">ئايلىنىش ئۇچۇرى يۈكلەنمىدى. قايتا سىناڭ.</string>
     <string name="train_query_recent_vehicle">ئەڭ يېڭى پويىز تەركىبى تەقسىماتى</string>
     <string name="train_query_next_routing">ئايلىنىشتىكى كېيىنكى پويىز</string>
+    <string name="routing_dj">تەكشۈرۈش پويىزى</string>
+    <string name="routing_dj_info">يولۇچىلار پويىزى قاتناشتىن بۇرۇن يولنى تەكشۈرىدۇ.</string>
+    <string name="routing_0j">تەكشۈرۈش پويىزىنى يۆتكەش</string>
+    <string name="routing_0j_info">تەكشۈرۈش پويىزى ۋەزىپە ئورنىغا بارىدۇ ياكى قايتىدۇ.</string>
+    <string name="routing_transfer">بوش يۈرۈش</string>
+    <string name="routing_transfer_info">يولۇچى ئالماي باشقا ۋوگزالغا ياكى ئىسكىلاتقا بارىدۇ.</string>
+    <string name="routing_internal">خىزمەت ياكى خادىملار</string>
+    <string name="routing_internal_info">تۆمۈريول ئىشلىرىغا ياكى خادىملارنى ئىشقا توشۇشقا ئىشلىتىلىدۇ.</string>
     <string name="routing_disclaimer">ئايلىنىش ئۇچۇرى پايدىلىنىش ئۈچۈنلا</string>
     <string name="speed_description">GPS سۈرئىتى، مۇساپە ۋە سەپەر ئىزلىرى</string>
     <string name="speed_setup">سەپىرىڭىزنى ئورۇنلاشتۇرۇڭ</string>

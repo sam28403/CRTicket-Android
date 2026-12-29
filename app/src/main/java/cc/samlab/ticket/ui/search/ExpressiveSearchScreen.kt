@@ -32,6 +32,7 @@ import cc.samlab.ticket.ui.trainlist.parseTrainListRows
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import cc.samlab.ticket.ui.railfan.RailfanPreferences
+import cc.samlab.ticket.ui.railfan.routingService
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -56,10 +57,11 @@ internal fun ExpressiveSearchScreen(
     val context = LocalContext.current
     val result = controller.result
     val reportHistoryQuery = query.trim().equals("G9999", ignoreCase = true)
+    val blocked = remember(query) { routingService(query) != null }
     val railfanEnabled by RailfanPreferences.rememberEnabled()
     val online = cc.samlab.ticket.network.NetworkFeatures.enabled
-    val lines = rememberLineSearchResults(query, railfanEnabled && !reportHistoryQuery)
-    val vehicleLookups = if (railfanEnabled && online && !reportHistoryQuery) {
+    val lines = rememberLineSearchResults(query, railfanEnabled && !reportHistoryQuery && !blocked)
+    val vehicleLookups = if (railfanEnabled && online && !reportHistoryQuery && !blocked) {
         searchVehicleLookups(query)
     } else emptyList()
     val vehicleStates = vehicleLookups.associateWith { controller.assignmentState(it) }
@@ -72,7 +74,7 @@ internal fun ExpressiveSearchScreen(
     var routingExpanded by rememberSaveable(query) { mutableStateOf(false) }
     LaunchedEffect(query, active) {
         if (!active) return@LaunchedEffect
-        if (reportHistoryQuery) {
+        if (reportHistoryQuery || blocked) {
             controller.search("")
             list.requestScrollToItem(0)
         } else if (controller.prepareSearch(query)) {
@@ -86,10 +88,12 @@ internal fun ExpressiveSearchScreen(
     }
     val trains = remember(result) {
         parseTrainListRows(context, result.optJSONArray("trains") ?: JSONArray())
+            .filter { routingService(it.train) == null }
     }
     val routing = remember(result, railfanEnabled) {
         if (railfanEnabled) {
             parseTrainListRows(context, result.optJSONArray("routing") ?: JSONArray())
+                .filter { routingService(it.train) == null }
         } else emptyList()
     }
     val stations = remember(result) {
@@ -151,6 +155,11 @@ internal fun ExpressiveSearchScreen(
                             if (query.isBlank()) {
                                 item {
                                     SearchEmptyState(R.string.search_empty, R.string.search_empty_hint,
+                                        active, compactEmpty)
+                                }
+                            } else if (blocked) {
+                                item {
+                                    SearchEmptyState(R.string.search_no_results, R.string.search_no_results_hint,
                                         active, compactEmpty)
                                 }
                             } else if (reportHistoryQuery) {

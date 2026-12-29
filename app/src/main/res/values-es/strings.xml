@@ -524,6 +524,14 @@
     <string name="routing_query_error">No se pudo cargar la rotación. Inténtalo de nuevo.</string>
     <string name="train_query_recent_vehicle">Última asignación de material rodante</string>
     <string name="train_query_next_routing">Siguiente tren de la rotación</string>
+    <string name="routing_dj">Inspección</string>
+    <string name="routing_dj_info">Comprueba la vía antes de que circulen los trenes de pasajeros.</string>
+    <string name="routing_0j">Traslado técnico</string>
+    <string name="routing_0j_info">Lleva el tren de inspección al lugar de trabajo o de regreso.</string>
+    <string name="routing_transfer">Traslado en vacío</string>
+    <string name="routing_transfer_info">Circula sin pasajeros hasta otra estación o al depósito.</string>
+    <string name="routing_internal">Obras o personal</string>
+    <string name="routing_internal_info">Se usa para trabajos ferroviarios o para llevar al personal al trabajo.</string>
     <string name="routing_disclaimer">Los datos de rotación son solo de referencia</string>
     <string name="speed_description">GPS pistas de velocidad, distancia y viaje</string>
     <string name="speed_setup">Configura tu viaje</string>

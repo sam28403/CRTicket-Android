@@ -524,6 +524,14 @@
     <string name="routing_query_error">โหลดข้อมูลวงรอบไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="train_query_recent_vehicle">การจัดขบวนรถไฟล่าสุด</string>
     <string name="train_query_next_routing">ขบวนรถถัดไปในวงรอบ</string>
+    <string name="routing_dj">รถตรวจทาง</string>
+    <string name="routing_dj_info">ตรวจสอบเส้นทางก่อนเริ่มเดินรถโดยสาร</string>
+    <string name="routing_0j">ย้ายรถตรวจทาง</string>
+    <string name="routing_0j_info">นำรถตรวจทางไปยังจุดปฏิบัติงานหรือกลับจากจุดนั้น</string>
+    <string name="routing_transfer">รถเปล่า</string>
+    <string name="routing_transfer_info">เดินรถโดยไม่มีผู้โดยสารไปยังสถานีอื่นหรือโรงรถ</string>
+    <string name="routing_internal">งานทาง/รับส่งพนักงาน</string>
+    <string name="routing_internal_info">ใช้ในงานรถไฟหรือรับส่งพนักงานไปทำงาน</string>
     <string name="routing_disclaimer">ข้อมูลวงรอบใช้เพื่ออ้างอิงเท่านั้น</string>
     <string name="speed_description">GPS ความเร็ว ระยะทาง และเส้นทางการเดินทาง</string>
     <string name="speed_setup">กำหนดการเดินทางของคุณ</string>

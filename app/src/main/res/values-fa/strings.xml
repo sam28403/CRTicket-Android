@@ -524,6 +524,14 @@
     <string name="routing_query_error">بارگیری گردش ناموفق بود. دوباره تلاش کنید.</string>
     <string name="train_query_recent_vehicle">آخرین تخصیص ناوگان قطار</string>
     <string name="train_query_next_routing">قطار بعدی در گردش</string>
+    <string name="routing_dj">قطار بررسی</string>
+    <string name="routing_dj_info">پیش از آغاز حرکت قطارهای مسافری، مسیر را بررسی می‌کند.</string>
+    <string name="routing_0j">انتقال قطار بررسی</string>
+    <string name="routing_0j_info">قطار بررسی به محل مأموریت می‌رود یا از آن برمی‌گردد.</string>
+    <string name="routing_transfer">بدون مسافر</string>
+    <string name="routing_transfer_info">قطار بدون مسافر به ایستگاهی دیگر یا توقفگاه می‌رود.</string>
+    <string name="routing_internal">کاری یا کارکنان</string>
+    <string name="routing_internal_info">برای کارهای راه‌آهن یا رفت‌وآمد کارکنان استفاده می‌شود.</string>
     <string name="routing_disclaimer">اطلاعات گردش فقط برای مرجع است</string>
     <string name="speed_description">GPS مسیرهای سرعت، مسافت و سفر</string>
     <string name="speed_setup">سفر خود را تنظیم کنید</string>

@@ -524,6 +524,14 @@
     <string name="routing_query_error">Dolaşım yüklenemedi. Tekrar deneyin.</string>
     <string name="train_query_recent_vehicle">Son tren seti görevlendirmesi</string>
     <string name="train_query_next_routing">Dolaşımdaki sonraki tren</string>
+    <string name="routing_dj">Kontrol</string>
+    <string name="routing_dj_info">Yolcu seferleri başlamadan önce hattı kontrol eder.</string>
+    <string name="routing_0j">Kontrol treni sevki</string>
+    <string name="routing_0j_info">Kontrol trenini görev yerine götürür veya geri getirir.</string>
+    <string name="routing_transfer">Boş sefer</string>
+    <string name="routing_transfer_info">Yolcusuz olarak başka bir istasyona veya depoya gider.</string>
+    <string name="routing_internal">İş/personel</string>
+    <string name="routing_internal_info">Demiryolu işleri veya personelin işe gidip gelmesi için kullanılır.</string>
     <string name="routing_disclaimer">Dolaşım verileri yalnızca referans içindir</string>
     <string name="speed_description">GPS hız, mesafe ve yolculuk izleri</string>
     <string name="speed_setup">Yolculuğunuzu ayarlayın</string>

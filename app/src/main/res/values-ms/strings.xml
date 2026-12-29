@@ -524,6 +524,14 @@
     <string name="routing_query_error">Gagal memuatkan pusingan. Cuba lagi.</string>
     <string name="train_query_recent_vehicle">Penugasan set tren terkini</string>
     <string name="train_query_next_routing">Tren seterusnya dalam pusingan</string>
+    <string name="routing_dj">Pemeriksaan</string>
+    <string name="routing_dj_info">Memeriksa landasan sebelum perkhidmatan penumpang bermula.</string>
+    <string name="routing_0j">Pindahan pemeriksa</string>
+    <string name="routing_0j_info">Membawa tren pemeriksa ke lokasi tugas atau kembali ke depoh.</string>
+    <string name="routing_transfer">Tanpa penumpang</string>
+    <string name="routing_transfer_info">Bergerak tanpa penumpang ke stesen lain atau depoh.</string>
+    <string name="routing_internal">Kerja/kakitangan</string>
+    <string name="routing_internal_info">Untuk kerja kereta api atau perjalanan kakitangan ke tempat kerja.</string>
     <string name="routing_disclaimer">Data pusingan untuk rujukan sahaja</string>
     <string name="speed_description">GPS kelajuan, jarak dan trek perjalanan</string>
     <string name="speed_setup">Sediakan perjalanan anda</string>

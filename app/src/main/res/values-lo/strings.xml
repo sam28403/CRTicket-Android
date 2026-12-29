@@ -524,6 +524,14 @@
     <string name="routing_query_error">ໂຫຼດຮອບວຽນບໍ່ສຳເລັດ. ລອງໃໝ່.</string>
     <string name="train_query_recent_vehicle">ການຈັດຂະບວນລົດໄຟຫຼ້າສຸດ</string>
     <string name="train_query_next_routing">ຂະບວນລົດຖັດໄປໃນຮອບວຽນ</string>
+    <string name="routing_dj">ລົດກວດທາງ</string>
+    <string name="routing_dj_info">ກວດສອບເສັ້ນທາງກ່ອນເລີ່ມເດີນລົດໂດຍສານ</string>
+    <string name="routing_0j">ຍ້າຍລົດກວດທາງ</string>
+    <string name="routing_0j_info">ນຳລົດກວດທາງໄປຈຸດເຮັດວຽກ ຫຼື ກັບຄືນ</string>
+    <string name="routing_transfer">ລົດເປົ່າ</string>
+    <string name="routing_transfer_info">ໄປສະຖານີອື່ນ ຫຼື ກັບສາງລົດໂດຍບໍ່ມີຜູ້ໂດຍສານ</string>
+    <string name="routing_internal">ວຽກ/ພະນັກງານ</string>
+    <string name="routing_internal_info">ໃຊ້ໃນວຽກລົດໄຟ ຫຼື ຮັບສົ່ງພະນັກງານ</string>
     <string name="routing_disclaimer">ຂໍ້ມູນຮອບວຽນໃຊ້ເພື່ອອ້າງອີງເທົ່ານັ້ນ</string>
     <string name="speed_description">GPS ຄວາມໄວ, ໄລຍະທາງ ແລະການຕິດຕາມການເດີນທາງ</string>
     <string name="speed_setup">ຕັ້ງຄ່າການເດີນທາງຂອງທ່ານ</string>

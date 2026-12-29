@@ -524,6 +524,14 @@
     <string name="routing_query_error">運用情報を読み込めませんでした。再試行してください。</string>
     <string name="train_query_recent_vehicle">最新の車両運用</string>
     <string name="train_query_next_routing">次の担当列車</string>
+    <string name="routing_dj">確認列車</string>
+    <string name="routing_dj_info">旅客列車の運行前に線路を走行し、通行できることを確認します。</string>
+    <string name="routing_0j">確認列車の回送</string>
+    <string name="routing_0j_info">確認列車が作業場所へ向かうか、作業後に戻るための運転です。</string>
+    <string name="routing_transfer">回送</string>
+    <string name="routing_transfer_info">乗客を乗せずに別の駅や車両基地へ移動します。</string>
+    <string name="routing_internal">事業用・通勤用</string>
+    <string name="routing_internal_info">鉄道の作業や職員の通勤に使われます。</string>
     <string name="routing_disclaimer">運用情報は参考情報です</string>
     <string name="speed_description">GPS 速度、距離、走行軌跡</string>
     <string name="speed_setup">旅の準備をしましょう</string>

@@ -524,6 +524,14 @@
     <string name="routing_query_error">चक्र का डेटा लोड नहीं हुआ। फिर कोशिश करें।</string>
     <string name="train_query_recent_vehicle">नवीनतम ट्रेनसेट आवंटन</string>
     <string name="train_query_next_routing">चक्र की अगली ट्रेन</string>
+    <string name="routing_dj">जाँच गाड़ी</string>
+    <string name="routing_dj_info">यात्री सेवा शुरू होने से पहले रेल मार्ग की जाँच करती है।</string>
+    <string name="routing_0j">जाँच गाड़ी का स्थानांतरण</string>
+    <string name="routing_0j_info">जाँच गाड़ी कार्यस्थल तक जाती है या वहाँ से लौटती है।</string>
+    <string name="routing_transfer">खाली गाड़ी</string>
+    <string name="routing_transfer_info">बिना यात्रियों के दूसरे स्टेशन या डिपो जाती है।</string>
+    <string name="routing_internal">कार्य / कर्मचारी</string>
+    <string name="routing_internal_info">रेलवे के काम या कर्मचारियों के आने-जाने के लिए चलती है।</string>
     <string name="routing_disclaimer">चक्र की जानकारी केवल संदर्भ के लिए है</string>
     <string name="speed_description">GPS गति, दूरी और यात्रा ट्रैक</string>
     <string name="speed_setup">अपनी यात्रा तय करें</string>

@@ -524,6 +524,14 @@
     <string name="routing_query_error">Gagal memuat peredaran. Coba lagi.</string>
     <string name="train_query_recent_vehicle">Penugasan rangkaian terbaru</string>
     <string name="train_query_next_routing">Kereta berikutnya dalam peredaran</string>
+    <string name="routing_dj">Pemeriksaan</string>
+    <string name="routing_dj_info">Memeriksa jalur sebelum kereta penumpang beroperasi.</string>
+    <string name="routing_0j">Transfer inspeksi</string>
+    <string name="routing_0j_info">Memindahkan kereta pemeriksa ke lokasi tugas atau kembali ke depo.</string>
+    <string name="routing_transfer">Tanpa penumpang</string>
+    <string name="routing_transfer_info">Berjalan tanpa penumpang ke stasiun lain atau depo.</string>
+    <string name="routing_internal">Dinas/staf</string>
+    <string name="routing_internal_info">Untuk pekerjaan perkeretaapian atau antar jemput pegawai.</string>
     <string name="routing_disclaimer">Data peredaran hanya untuk referensi</string>
     <string name="speed_description">GPS trek kecepatan, jarak dan perjalanan</string>
     <string name="speed_setup">Siapkan perjalanan Anda</string>

@@ -524,6 +524,14 @@
     <string name="routing_query_error">འཁོར་སྐྱོད་གཞི་གྲངས་འཇུག་མ་ཐུབ། ཡང་བསྐྱར་ཚོད་ལྟ་གནང་རོགས།</string>
     <string name="train_query_recent_vehicle">མེ་འཁོར་སྡེབ་སྒྲིག་གསར་ཤོས།</string>
     <string name="train_query_next_routing">རྗེས་ཀྱི་མེ་འཁོར།</string>
+    <string name="routing_dj">ཞིབ་བཤེར་མེ་འཁོར།</string>
+    <string name="routing_dj_info">འགྲུལ་པའི་མེ་འཁོར་མ་བཏང་གོང་ལྕགས་ལམ་ཞིབ་བཤེར་བྱེད།</string>
+    <string name="routing_0j">ཞིབ་བཤེར་མེ་འཁོར་སྤོ་བ།</string>
+    <string name="routing_0j_info">ཞིབ་བཤེར་མེ་འཁོར་ལས་ཡུལ་དུ་འགྲོ་བའམ་ཕྱིར་ལོག་པ་ཡིན།</string>
+    <string name="routing_transfer">སྟོང་འཁོར།</string>
+    <string name="routing_transfer_info">འགྲུལ་པ་མེད་པར་འབབ་ཚུགས་གཞན་ནམ་མེ་འཁོར་མཛོད་དུ་འགྲོ།</string>
+    <string name="routing_internal">ལས་དོན་དང་ལས་བཟོ།</string>
+    <string name="routing_internal_info">ལྕགས་ལམ་ལས་ཀ་དང་ལས་བཟོ་བ་ལས་ཀར་འགྲོ་འོང་བྱེད་པར་སྤྱོད།</string>
     <string name="routing_disclaimer">འཁོར་སྐྱོད་གཞི་གྲངས་ནི་ཟུར་ལྟའི་དོན་དུ་ཡིན།</string>
     <string name="speed_description">GPS མགྱོགས་ཚད་དང་ཐག་རིང་ཚད་དང་འགྲུལ་བཞུད་ཀྱི་ལམ་ཐིག</string>
     <string name="speed_setup">འགྲུལ་བཞུད་བཀོད་སྒྲིག་བྱས།</string>

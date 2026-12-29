@@ -524,6 +524,14 @@
     <string name="routing_query_error">Эргэлтийн мэдээлэл ачаалж чадсангүй. Дахин оролдоно уу.</string>
     <string name="train_query_recent_vehicle">Галт тэрэгний бүрэлдэхүүний сүүлийн хуваарилалт</string>
     <string name="train_query_next_routing">Эргэлтийн дараагийн галт тэрэг</string>
+    <string name="routing_dj">Шалгалтын галт тэрэг</string>
+    <string name="routing_dj_info">Зорчигчийн галт тэрэг явахаас өмнө замыг шалгана.</string>
+    <string name="routing_0j">Шалгалтын шилжилт</string>
+    <string name="routing_0j_info">Шалгалтын галт тэрэг ажлын байршил руу очих буюу буцна.</string>
+    <string name="routing_transfer">Хоосон явалт</string>
+    <string name="routing_transfer_info">Зорчигчгүйгээр өөр өртөө эсвэл депо руу явна.</string>
+    <string name="routing_internal">Ажил, ажилчид</string>
+    <string name="routing_internal_info">Төмөр замын ажилд эсвэл ажилчдыг ажилд нь хүргэж өгөхөд ашиглана.</string>
     <string name="routing_disclaimer">Эргэлтийн мэдээлэл зөвхөн лавлагааны зориулалттай</string>
     <string name="speed_description">GPS хурд, зай, аяллын зам</string>
     <string name="speed_setup">Аяллаа тохируулаарай</string>

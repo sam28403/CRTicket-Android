@@ -524,6 +524,14 @@
     <string name="routing_query_error">تعذر تحميل بيانات الدورة. أعد المحاولة.</string>
     <string name="train_query_recent_vehicle">أحدث تخصيص لقطار</string>
     <string name="train_query_next_routing">القطار التالي في الدورة</string>
+    <string name="routing_dj">قطار فحص</string>
+    <string name="routing_dj_info">يفحص الخط قبل بدء حركة قطارات الركاب.</string>
+    <string name="routing_0j">نقل قطار الفحص</string>
+    <string name="routing_0j_info">يتجه قطار الفحص إلى موقع العمل أو يعود منه.</string>
+    <string name="routing_transfer">رحلة فارغة</string>
+    <string name="routing_transfer_info">ينتقل القطار دون ركاب إلى محطة أخرى أو إلى المستودع.</string>
+    <string name="routing_internal">أعمال أو موظفون</string>
+    <string name="routing_internal_info">يُستخدم لأعمال السكك الحديدية أو لنقل الموظفين من العمل وإليه.</string>
     <string name="routing_disclaimer">بيانات الدورة للمرجع فقط</string>
     <string name="speed_description">GPS السرعة والمسافة ومسارات الرحلة</string>
     <string name="speed_setup">قم بإعداد رحلتك</string>

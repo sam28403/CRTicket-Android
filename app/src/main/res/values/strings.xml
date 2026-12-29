@@ -526,6 +526,14 @@
     <string name="routing_query_error">Unable to load routing data. Please try again.</string>
     <string name="train_query_recent_vehicle">Latest trainset assignment</string>
     <string name="train_query_next_routing">Next assigned train</string>
+    <string name="routing_dj">Inspection</string>
+    <string name="routing_dj_info">Checks the line before passenger trains begin service.</string>
+    <string name="routing_0j">Inspection transfer</string>
+    <string name="routing_0j_info">Moves an inspection train to or from its assignment.</string>
+    <string name="routing_transfer">Empty transfer</string>
+    <string name="routing_transfer_info">Moves a train to another station or depot without passengers.</string>
+    <string name="routing_internal">Work / staff</string>
+    <string name="routing_internal_info">Used for railway work or staff commuting.</string>
     <string name="routing_disclaimer">Routing data is for reference only</string>
     <string name="speed_description">GPS speed, distance and journey tracks</string>
     <string name="speed_setup">Set up your journey</string>

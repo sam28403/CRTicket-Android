@@ -524,6 +524,14 @@
     <string name="routing_query_error">Umlaufdaten konnten nicht geladen werden. Erneut versuchen.</string>
     <string name="train_query_recent_vehicle">Letzter Fahrzeugeinsatz</string>
     <string name="train_query_next_routing">Nächster Zug im Umlauf</string>
+    <string name="routing_dj">Prüffahrt</string>
+    <string name="routing_dj_info">Prüft die Strecke vor Beginn des Personenverkehrs.</string>
+    <string name="routing_0j">Prüfzugüberführung</string>
+    <string name="routing_0j_info">Bringt den Prüfzug zum Einsatzort oder zurück.</string>
+    <string name="routing_transfer">Leerfahrt</string>
+    <string name="routing_transfer_info">Fährt ohne Fahrgäste zu einem anderen Bahnhof oder ins Depot.</string>
+    <string name="routing_internal">Dienstzug</string>
+    <string name="routing_internal_info">Dient Bahnarbeit oder der Beförderung von Personal zum Dienst.</string>
     <string name="routing_disclaimer">Umlaufdaten dienen nur als Referenz</string>
     <string name="speed_description">GPS Geschwindigkeits-, Distanz- und Fahrtstrecken</string>
     <string name="speed_setup">Planen Sie Ihre Reise</string>

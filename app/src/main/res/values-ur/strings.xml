@@ -524,6 +524,14 @@
     <string name="routing_query_error">گردش کی معلومات لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔</string>
     <string name="train_query_recent_vehicle">ٹرین سیٹ کی تازہ ترین تعیناتی</string>
     <string name="train_query_next_routing">گردش میں اگلی ٹرین</string>
+    <string name="routing_dj">معائنہ ٹرین</string>
+    <string name="routing_dj_info">مسافر ٹرینوں کی آمدورفت سے پہلے پٹڑی کا معائنہ کرتی ہے۔</string>
+    <string name="routing_0j">معائنہ ٹرین کی منتقلی</string>
+    <string name="routing_0j_info">معائنہ ٹرین کام کی جگہ جاتی ہے یا وہاں سے واپس آتی ہے۔</string>
+    <string name="routing_transfer">خالی ٹرین</string>
+    <string name="routing_transfer_info">مسافروں کے بغیر دوسرے اسٹیشن یا ڈپو جاتی ہے۔</string>
+    <string name="routing_internal">کام یا عملہ</string>
+    <string name="routing_internal_info">ریلوے کے کام یا عملے کی آمدورفت کے لیے استعمال ہوتی ہے۔</string>
     <string name="routing_disclaimer">گردش کی معلومات صرف حوالہ کے لیے ہیں</string>
     <string name="speed_description">GPS رفتار، فاصلہ اور سفر کے راستے</string>
     <string name="speed_setup">اپنا سفر طے کریں۔</string>

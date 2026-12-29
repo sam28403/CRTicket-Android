@@ -524,6 +524,14 @@
     <string name="routing_query_error">交路資料載入失敗，請重試</string>
     <string name="train_query_recent_vehicle">最近擔當車輛</string>
     <string name="train_query_next_routing">下一擔當車次</string>
+    <string name="routing_dj">確認車</string>
+    <string name="routing_dj_info">在載客列車開行前沿線行駛，確認路線具備通行條件。</string>
+    <string name="routing_0j">回送確認車</string>
+    <string name="routing_0j_info">調往指定地點執行確認任務，或在任務結束後返回的確認車。</string>
+    <string name="routing_transfer">回送</string>
+    <string name="routing_transfer_info">列車不載客，調往其他車站或返回車輛基地。</string>
+    <string name="routing_internal">路用/通勤</string>
+    <string name="routing_internal_info">用於鐵路作業或接送鐵路員工上下班。</string>
     <string name="routing_disclaimer">交路資料僅供參考</string>
     <string name="speed_description">實測車速、里程，記錄旅途軌跡</string>
     <string name="speed_setup">設定本次行程</string>
