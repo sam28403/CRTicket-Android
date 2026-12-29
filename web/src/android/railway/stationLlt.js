@@ -1,6 +1,6 @@
 import { normalizeStationName } from '../../utils/stationName.js'
 import { isVientianeStation, shiftClock } from '../../utils/stationTimeZone.js'
-import { runsOnDate } from './lltList.js'
+import { isNonAcTrain, runsOnDate } from './lltList.js'
 
 const dayMs = 86400000
 const indexes = new WeakMap()
@@ -51,6 +51,7 @@ export function listLltStation(database, station, date, includeNotRunning = fals
         ...(!running ? { notRunning: true } : {}),
         train: stop.train || item.train,
         queryTrain: item.train,
+        ...(isNonAcTrain(item) ? { noAirConditioning: true } : {}),
         arrivalTrain: stop.arrival ? stop.arrivalTrain : undefined,
         departureTrain: stop.departure ? stop.departureTrain : undefined,
         from: item.stops[0].station,

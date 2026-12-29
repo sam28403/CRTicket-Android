@@ -22,6 +22,7 @@ export async function fetchMobileTrainTimetable(train, date, fetchImpl) {
       !Array.isArray(stops) || stops.length < 2) return null
   return {
     code: detail.stationTrainCodeAll || data.startTrainCode,
+    serviceType: detail.serviceType ?? stops[0]?.serviceType ?? stops[0]?.service_type,
     rows: stops.map(stop => ({
       station_no: stop.stationNo,
       station_train_code: stop.stationTrainCode,

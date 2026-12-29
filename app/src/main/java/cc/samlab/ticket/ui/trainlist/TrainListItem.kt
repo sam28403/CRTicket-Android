@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -17,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
@@ -26,6 +28,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
+import cc.samlab.ticket.ui.components.NoAirConditioningIcon
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.ui.railfan.VehicleNumberBadge
 
@@ -41,6 +44,7 @@ internal fun TrainListItem(
     showStationCount: Boolean = true,
     showDetails: Boolean = true,
     showMetrics: Boolean = true,
+    showNoAcIcon: Boolean = false,
     stationCountLabel: String? = null,
     onClick: () -> Unit,
 ) {
@@ -100,13 +104,18 @@ internal fun TrainListItem(
                     )
                 }
             }
-            if (showDetails) TrainListDetails(row, emphasis, showMetrics)
+            if (showDetails) TrainListDetails(row, emphasis, showMetrics, showNoAcIcon)
         }
     }
 }
 
 @Composable
-private fun TrainListDetails(row: TrainListRow, emphasis: Color?, showMetrics: Boolean) {
+private fun TrainListDetails(
+    row: TrainListRow,
+    emphasis: Color?,
+    showMetrics: Boolean,
+    showNoAcIcon: Boolean,
+) {
     val colors = MaterialTheme.colorScheme
     val detailColor = emphasis ?: colors.onSurfaceVariant
     Row(
@@ -132,11 +141,32 @@ private fun TrainListDetails(row: TrainListRow, emphasis: Color?, showMetrics: B
             color = emphasis ?: colors.onSurface,
         )
     }
-    if (showMetrics) Text(
-        stringResource(R.string.train_list_metrics, row.duration, row.mileage, row.speed),
-        Modifier.padding(top = 10.dp),
-        style = MaterialTheme.typography.bodySmall,
-        color = detailColor,
-        maxLines = 2,
-    )
+    if (!showMetrics) return
+    val metrics = stringResource(R.string.train_list_metrics, row.duration, row.mileage, row.speed)
+    Layout(
+        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+        content = {
+            Text(
+                metrics,
+                style = MaterialTheme.typography.bodySmall,
+                color = detailColor,
+                maxLines = 2,
+            )
+            if (showNoAcIcon) {
+                NoAirConditioningIcon(Modifier.size(16.dp), tint = detailColor)
+            }
+        },
+    ) { children, constraints ->
+        // 保持原文字的换行和高度。长文本占满整行时，图标借用卡片末端的内边距。
+        val loose = constraints.copy(minWidth = 0)
+        val text = children.first().measure(loose)
+        val icon = children.getOrNull(1)?.measure(loose)
+        layout(constraints.maxWidth, text.height) {
+            text.placeRelative(0, 0)
+            if (icon != null) {
+                val x = maxOf(constraints.maxWidth - icon.width, text.width)
+                icon.placeRelative(x, text.height - icon.height)
+            }
+        }
+    }
 }

@@ -77,6 +77,8 @@ vehicle-query.md、quiz.md、train-delay.md、background-monitor-verification.md
 
 ## 查询与票价帮助
 
+车次查询和余票监控中，点按车次号旁的无空调图标可查看车厢设施和票价说明。各页面的显示范围见[非空调列车图标](train-air-conditioning.md)。
+
 「查询」补充了路路通离线方案匹配和同日多方案切换说明。 [路路通离线记录](train-operating-calendar.md#路路通离线记录)
 
 「余票监控与追踪」说明点按有报价的席别可切换余票数量与 12306 返回的票价。 [余票卡片票价](background-monitor-verification.md#余票卡片票价)

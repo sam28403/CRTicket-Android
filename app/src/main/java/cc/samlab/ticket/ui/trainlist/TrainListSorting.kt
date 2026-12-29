@@ -18,6 +18,7 @@ internal data class TrainListRow(
     val stationCount: Double?,
     val notRunning: Boolean = false,
     val dataset: String = "",
+    val noAirConditioning: Boolean = false,
 ) {
     val durationMinutes: Double? = parseTrainListDuration(duration)
 

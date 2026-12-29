@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
+import cc.samlab.ticket.ui.components.TrainAirInfoButton
 import cc.samlab.ticket.ui.home.projectTitleFont
 import cc.samlab.ticket.monitor.TicketSeats
 import org.json.JSONArray
@@ -49,13 +50,23 @@ internal fun MonitorTicketCard(row: JSONObject, columns: JSONArray?) {
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    row.optString("train"),
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontFamily = projectTitleFont,
-                    color = colors.primary,
-                )
+                val train = row.optString("train")
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        train,
+                        Modifier.weight(1f, fill = false),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontFamily = projectTitleFont,
+                        color = colors.primary,
+                    )
+                    if (row.optBoolean("noAirConditioning")) {
+                        TrainAirInfoButton(train, row.optString("startTrainDate"))
+                    }
+                }
                 Text(row.optString("duration"), style = MaterialTheme.typography.labelLarge)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

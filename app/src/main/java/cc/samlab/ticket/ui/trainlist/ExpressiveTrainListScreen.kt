@@ -131,7 +131,10 @@ internal fun ExpressiveTrainListScreen(
                             key = { _, row -> "${row.sourceIndex}:${row.train}" },
                             contentType = { _, _ -> "train" },
                         ) { _, row ->
-                            TrainListItem(row) { controller.open(row, onNavigate) }
+                            TrainListItem(
+                                row = row,
+                                showNoAcIcon = row.noAirConditioning,
+                            ) { controller.open(row, onNavigate) }
                         }
                     }
                 }

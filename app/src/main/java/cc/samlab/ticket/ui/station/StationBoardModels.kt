@@ -31,6 +31,7 @@ internal data class StationBoardRow(
     val arrivalOffset: Int = 0,
     val departureOffset: Int = 0,
     val notRunning: Boolean = false,
+    val noAirConditioning: Boolean = false,
 ) {
     fun inStation(seconds: Int) = !notRunning && arrivalSeconds.isFinite() && departureSeconds.isFinite() &&
         seconds >= arrivalSeconds && seconds < departureSeconds
@@ -57,6 +58,7 @@ internal fun parseStationRow(row: JSONObject) = StationBoardRow(
     arrivalOffset = row.optInt("arrivalOffset"),
     departureOffset = row.optInt("departureOffset"),
     notRunning = row.optBoolean("notRunning"),
+    noAirConditioning = row.optBoolean("noAirConditioning"),
 )
 
 internal fun stationCurrentIndex(rows: List<StationBoardRow>, seconds: Int): Int {

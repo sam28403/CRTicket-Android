@@ -18,6 +18,24 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class TicketMonitorDataTest {
+    @Test fun airMarkerUsesCurrentTicketFeatureAndTrainPrefix() {
+        fun marked(train: String, feature: String): Boolean {
+            val fields = MutableList(56) { "" }
+            fields[2] = "fixture"
+            fields[3] = train
+            fields[14] = feature
+            val data = JSONObject().put("map", JSONObject())
+                .put("result", JSONArray().put(fields.joinToString("|")))
+            return TicketMonitorClient.parseTrains(data).getJSONObject(0).optBoolean("noAirConditioning")
+        }
+        assertTrue(marked("V7553", "0"))
+        assertTrue(marked("Y711", "0"))
+        assertFalse(marked("V7553", "3"))
+        assertFalse(marked("Y711", ""))
+        assertFalse(marked("G900", "0"))
+        assertFalse(marked("T311", "0"))
+    }
+
     @Test fun upstreamRowsKeepStationNamesAndSeatCounts() {
         val fields = MutableList(56) { "" }
         fields[1] = "<span>预订</span>"

@@ -50,12 +50,19 @@ export function compareTrains(a, b) {
     || a.train.localeCompare(b.train, 'en', { numeric: true })
 }
 
+export function isNonAcTrain(item) {
+  return /^[VY]/.test(item.train) && [48, 49, 50].includes(item.trainTypeCode)
+}
+
 export function listLltTrains(database, date, includeNotRunning = false) {
   const rows = []
   for (const item of database.trains.values()) {
     const running = runsOnDate(item.schedule, date)
     if (!running && !includeNotRunning) continue
-    rows.push({ ...lltTrainSummary(item), ...(!running ? { notRunning: true } : {}) })
+    const row = lltTrainSummary(item)
+    if (!running) row.notRunning = true
+    if (isNonAcTrain(item)) row.noAirConditioning = true
+    rows.push(row)
   }
   rows.sort(compareTrains)
   return { date, version: database.version, total: rows.length, trains: rows }

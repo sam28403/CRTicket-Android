@@ -1,7 +1,7 @@
 import { onBeforeUnmount } from 'vue'
 import { native } from './platform.js'
 import { loadLltDatabase } from './railway/lltLoader.js'
-import { findLltTrainCandidates, lltTrainSummary } from './railway/lltList.js'
+import { findLltTrainCandidates, isNonAcTrain, lltTrainSummary } from './railway/lltList.js'
 import { summarizeStation } from './railway/stationDiscovery.js'
 import { stationSummaryNow } from '../utils/stationDiscovery.js'
 import { normalizeStationName, stationQueryName } from '../utils/stationName.js'
@@ -34,6 +34,7 @@ function trainCard(database, marker, date) {
     if (!stops?.length) continue
     return {
       ...lltTrainSummary({ ...candidate, stops }),
+      ...(isNonAcTrain(candidate) ? { noAirConditioning: true } : {}),
       key, train,
     }
   }

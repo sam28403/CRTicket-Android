@@ -35,3 +35,17 @@ test('an article section uses matching stops, elapsed time and distance from the
     from: '二连', to: '北京', duration: '03:15', stationCount: 2, mileage: 430,
   })
 })
+
+test('旅游区间卡片跟随匹配记录的空调标记，按日期切换方案', () => {
+  const records = new Map(['V24', 'V24B'].map((code, index) => [code, {
+    ...train, train: code, trainTypeCode: index ? 0 : 48,
+    schedule: { ...train.schedule, rule: { period: 2, mask: index ? 2 : 1 } },
+  }]))
+  const marker = { key: 0, train: 'V24', from: '二连', to: '北京' }
+  function card(day) {
+    return summarizeTravelCards({ trains: records }, [marker], [], Date.parse(day), false).trains[0]
+  }
+  assert.equal(card('2026-11-01').noAirConditioning, true)
+  assert.equal(card('2026-11-02').noAirConditioning, undefined)
+  assert.equal(card('2026-11-01').mileage, 430)
+})

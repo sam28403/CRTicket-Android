@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { listLltTrains } from './lltList.js'
 import { zipSync } from 'fflate'
 import { parseLltArchive, parseLltFiles, readLltNumber, readLltDate } from './lltParser.js'
 
@@ -102,3 +103,21 @@ test('开行日期使用小端 128 进制，循环规则按零基索引关联', 
   assert.throws(() => parseLltFiles({ ...files, 't.rule': undefined }), /规则索引/)
 })
 
+
+test('非空调标记跟随路路通记录，仅用于 V 和 Y 字头的车次列表', () => {
+  const files = fixture()
+  function row(train, code) {
+    files['t.i'] = dictionary([train])
+    files['T0.dat'][2] = code
+    const database = parseLltFiles(files)
+    return listLltTrains(database, '2027-01-02', true).trains[0]
+  }
+  assert.equal(row('V6811', 48).noAirConditioning, true)
+  assert.equal(row('V6811', 0).noAirConditioning, undefined)
+  assert.equal(row('V5287B', 49).noAirConditioning, true)
+  assert.equal(row('V7553', 50).noAirConditioning, true)
+  assert.equal(row('Y1385/Y1388', 48).noAirConditioning, true)
+  assert.equal(row('Y711', 1).noAirConditioning, undefined)
+  assert.equal(row('G900', 54).noAirConditioning, undefined)
+  assert.equal(row('T311', 48).noAirConditioning, undefined)
+})

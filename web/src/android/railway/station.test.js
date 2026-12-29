@@ -143,3 +143,19 @@ test('手机端直接查询路路通，不调用在线车站服务', async () =>
   }), /数据库不可用/)
 })
 
+
+test('大屏按当日开行记录标记非空调，跨日和中途变更车次号保留原记录属性', () => {
+  const stops = [{
+    station: '太原南', arrival: '07:18', departure: '07:20',
+    arrivalTrain: 'V6637', departureTrain: 'V6640', arrivalDay: 1, departureDay: 1,
+  }]
+  const database = databaseFor([
+    { train: 'V6637/V6640', trainTypeCode: 48, stops, schedule: { ...schedule, endDate: date } },
+    { train: 'V6637B/V6640B', trainTypeCode: 0, stops, schedule: { ...schedule, startDate: '2026-10-12' } },
+  ])
+  const [first] = listLltStation(database, '太原南', '2026-10-12')
+  const [second] = listLltStation(database, '太原南', '2026-10-13')
+  assert.equal(first.noAirConditioning, true)
+  assert.equal(second.noAirConditioning, undefined)
+  assert.equal(first.trainDate, date)
+})

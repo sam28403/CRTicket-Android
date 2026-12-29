@@ -1,4 +1,4 @@
-import { findLltTrainCandidates } from './lltList.js'
+import { findLltTrainCandidates, isNonAcTrain } from './lltList.js'
 
 export function lltTrainDetail(database, train, date, includeNotRunning = false, exactOnly = false) {
   if (typeof train !== 'string' || train.length > 40
@@ -25,6 +25,7 @@ function makeDetail(item, train, date, version) {
     train: item?.train || train,
     date,
     source: '路路通',
+    ...(item && isNonAcTrain(item) ? { noAirConditioning: true } : {}),
     mileageVersion: version,
     from: stops[0]?.station || '',
     to: stops.at(-1)?.station || '',

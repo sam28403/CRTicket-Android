@@ -168,7 +168,7 @@ internal fun ExpressiveSearchScreen(
                                 }
                                 searchResultGroup("trains", trainsTitle, query,
                                     trains, trainsExpanded, { trainsExpanded = !trainsExpanded }) { row, _, _ ->
-                                    TrainListItem(row) {
+                                    TrainListItem(row, showNoAcIcon = row.noAirConditioning) {
                                         navigateResult(row.queryRoute(result.optString("date")))
                                     }
                                 }

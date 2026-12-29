@@ -75,6 +75,13 @@ class TicketMonitorClient {
                     put(JSONObject()
                         .put("id", "${fields[2]}-${fields[6]}-${fields[7]}")
                         .put("train", fields[3])
+                        .apply {
+                            // 余票的 train_seat_feature 与车次详情的 service_type 是不同字段。
+                            if (fields[14] == "0" && fields[3].first() in "VY") {
+                                put("noAirConditioning", true)
+                                put("startTrainDate", fields[13])
+                            }
+                        }
                         .put("from", names.optString(fields[6], fields[6]))
                         .put("to", names.optString(fields[7], fields[7]))
                         .put("departure", fields[8]).put("arrival", fields[9])

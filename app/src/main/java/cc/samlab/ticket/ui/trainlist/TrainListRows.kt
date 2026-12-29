@@ -32,6 +32,7 @@ internal fun parseTrainListRow(context: Context, row: JSONObject, sourceIndex: I
         sourceIndex = sourceIndex,
         notRunning = row.optBoolean("notRunning"),
         dataset = row.optString("dataset"),
+        noAirConditioning = row.optBoolean("noAirConditioning"),
         distanceKm = distance,
         speedKmh = speed,
         stationCount = row.optDouble("stationCount", Double.NaN)

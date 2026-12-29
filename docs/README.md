@@ -20,6 +20,7 @@
 - [首页全局搜索](global-search.md)
 - [搜索与车次查询导航](search-query-navigation.md)
 - [车次列表排序](train-list-order.md)
+- [非空调列车图标与数据来源](train-air-conditioning.md)
 - [车次开行日历](train-operating-calendar.md)
 - [正晚点查询与缓存](train-delay.md)
 - [车次调向标签](train-turn-stations.md)

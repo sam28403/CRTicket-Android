@@ -17,6 +17,7 @@ import cc.samlab.ticket.R
 import cc.samlab.ticket.ui.QueryResultEmptyState
 import cc.samlab.ticket.ui.QueryFailureToast
 import cc.samlab.ticket.ui.components.AppSwitch
+import cc.samlab.ticket.ui.components.TrainAirInfoButton
 import cc.samlab.ticket.ui.components.timetableScrollCacheWindow
 import cc.samlab.ticket.i18n.rememberAppText
 import cc.samlab.ticket.ui.home.homeColorScheme
@@ -143,8 +144,28 @@ internal fun ExpressiveTrainQueryScreen(
                                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                                 ) {
                                     Column(Modifier.weight(1f)) {
-                                        Text(result!!.optString("train"), style = MaterialTheme.typography.titleLarge, fontFamily = projectTitleFont)
-                                        Text("${result.optString("from")} → ${result.optString("to")}", style = MaterialTheme.typography.titleMedium)
+                                        val summary = checkNotNull(result)
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            Text(
+                                                summary.optString("train"),
+                                                modifier = Modifier.weight(1f, fill = false),
+                                                style = MaterialTheme.typography.titleLarge,
+                                                fontFamily = projectTitleFont,
+                                            )
+                                            if (summary.optBoolean("noAirConditioning")) {
+                                                TrainAirInfoButton(
+                                                    summary.optString("train"),
+                                                    summary.optString("date"),
+                                                )
+                                            }
+                                        }
+                                        Text(
+                                            "${summary.optString("from")} → ${summary.optString("to")}",
+                                            style = MaterialTheme.typography.titleMedium,
+                                        )
                                         if (international) Text(
                                             textResources(R.string.train_query_international_reference),
                                             style = MaterialTheme.typography.labelMedium,

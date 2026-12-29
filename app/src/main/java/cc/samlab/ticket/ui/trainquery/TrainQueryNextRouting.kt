@@ -38,7 +38,11 @@ internal fun TrainQueryNextRouting(data: JSONObject, date: String, onNavigate: (
             Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
             style = MaterialTheme.typography.titleMedium,
         )
-        RoutingTrainCard(train, date, onNavigate)
+        RoutingTrainCard(
+            train, date,
+            showNoAcIcon = train.row.noAirConditioning,
+            onNavigate = onNavigate,
+        )
         RoutingDisclaimer()
     }
 }

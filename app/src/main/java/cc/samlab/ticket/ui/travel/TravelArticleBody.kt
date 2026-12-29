@@ -93,11 +93,12 @@ private fun TravelTrainCard(block: TravelBlock.Train, cards: TravelCardData, onN
             val minutes = (metrics.minutes % 60).toString().padStart(2, '0')
             data.put("stationCount", metrics.stations).put("duration", "$hours:$minutes")
                 .put("mileage", metrics.mileage)
+                .put("noAirConditioning", metrics.noAirConditioning)
         }
         parseTrainListRow(context, data)
     }
     val row = if (block.metrics != null) articleRow else found ?: articleRow
-    TrainListItem(row = row) {
+    TrainListItem(row = row, showNoAcIcon = row.noAirConditioning) {
         onNavigate("/train?train=${Uri.encode(block.code)}&source=online")
     }
 }

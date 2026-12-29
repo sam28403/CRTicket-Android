@@ -107,7 +107,9 @@ internal fun LazyGridScope.trainQueryDiscovery(
             val rows = remember(recommendations) { parseTrainListRows(context, recommendations) }
             val code = recommendations.getJSONObject(index).getString("queryTrain")
             val row = rows[index]
-            TrainListItem(row) { onNavigate(row.queryRoute(state.optString("recommendationDate"), code)) }
+            TrainListItem(row, showNoAcIcon = row.noAirConditioning) {
+                onNavigate(row.queryRoute(state.optString("recommendationDate"), code))
+            }
         }
     }
 }

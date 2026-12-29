@@ -23,6 +23,10 @@ export function parseTrains(data) {
         return {
             id: `${fields[2]}-${fields[6]}-${fields[7]}`,
             train: fields[3],
+            // 与 TicketMonitorClient 保持一致，仅使用本次余票响应。
+            ...(fields[14] === '0' && /^[VY]/.test(fields[3])
+                ? { noAirConditioning: true, startTrainDate: fields[13] }
+                : {}),
             from: data.map[fields[6]] || fields[6],
             to: data.map[fields[7]] || fields[7],
             departure: fields[8],

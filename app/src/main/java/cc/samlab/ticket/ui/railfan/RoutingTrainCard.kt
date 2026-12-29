@@ -9,9 +9,11 @@ internal fun RoutingTrainCard(
     train: RoutingTrain,
     date: String,
     onNavigate: (String) -> Unit,
+    showNoAcIcon: Boolean = false,
 ) {
     TrainListItem(
         row = train.row,
+        showNoAcIcon = showNoAcIcon,
         highlighted = train.highlighted,
         enabled = train.clickable,
     ) {

@@ -65,6 +65,12 @@ export function normalizeStops(rows, train) {
   })
 }
 
+function onlineAirConditioning(train, serviceType) {
+  return /^[VY]/.test(train) && (serviceType === '0' || serviceType === 0)
+    ? { noAirConditioning: true }
+    : {}
+}
+
 // 主查询参数来自 queryTrainInfo_js.js；备用查询按照用户提供的 lltskb_query.py。
 async function query12306(train, date, fetchImpl) {
   const signal = AbortSignal.timeout(25000)
@@ -130,6 +136,7 @@ async function query12306(train, date, fetchImpl) {
   return {
     train: item.station_train_code, date, from: item.from_station, to: item.to_station,
     source, stops: normalizeStops(rows, item.station_train_code),
+    ...onlineAirConditioning(item.station_train_code, rows[0]?.service_type),
     warnings: [],
   }
 }
@@ -153,7 +160,9 @@ export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabas
           timetable.rows.some(row => matchesTrain(row.station_train_code, train)))) {
         const stops = normalizeStops(timetable.rows, timetable.code || train)
         online = { train: timetable.code || train, date, from: stops[0].station, to: stops.at(-1).station,
-          source: '12306', stops, warnings: [] }
+          source: '12306', stops, warnings: [],
+          ...onlineAirConditioning(timetable.code || train, timetable.serviceType),
+        }
       }
     } catch {
       // 小程序暂不可用时继续走网页查询。

@@ -92,6 +92,8 @@ export function parseLltFiles(files) {
     while (offset < buffer.length) {
       if (offset + 17 > buffer.length) throw new Error('路路通车次记录被截断')
       const train = trainNames[readLltNumber(buffer, offset)]
+      // 同一车次的不同开行方案可能采用不同车底，保留每条记录自己的类型码。
+      const trainTypeCode = buffer[offset + 2]
       const count = readBigEndian(buffer, offset + 15)
       const startDate = readLltDate(buffer, offset + 5)
       const endDate = readLltDate(buffer, offset + 9)
@@ -130,6 +132,7 @@ export function parseLltFiles(files) {
       if (!validMileage) stops.forEach(stop => { stop.mileage = null })
       trains.set(train, {
         train,
+        trainTypeCode,
         stops,
         schedule: {
           startDate,

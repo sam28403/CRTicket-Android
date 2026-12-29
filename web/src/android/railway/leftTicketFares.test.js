@@ -37,3 +37,11 @@ test('同一席别栏保留多个价格，并细分其他席别和软座名称',
   assert.deepEqual(row.fares, { first: [60.5], second: [576, 600], standing: [576], 5: [224], Q: [105] })
   assert.deepEqual(row.berthFares['5'], [{ level: 3, price: 224 }, { level: 1, price: 233 }])
 })
+
+test('非空调标记只使用当前 V、Y 车次余票行的字段，缺失及其他值不标记', () => {
+  assert.equal(parse({ 3: 'V7553', 14: '0' }).noAirConditioning, true)
+  assert.equal(parse({ 3: 'Y711', 14: '0' }).noAirConditioning, true)
+  for (const [train, feature] of [['V7553', '3'], ['V7553', '1'], ['Y711', ''], ['G900', '0'], ['T311', '0']]) {
+    assert.equal(parse({ 3: train, 14: feature }).noAirConditioning, undefined)
+  }
+})

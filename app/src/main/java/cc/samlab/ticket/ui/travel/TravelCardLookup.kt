@@ -19,7 +19,9 @@ internal class TravelCardLookup(private val web: WebView) {
     private val pending = mutableMapOf<Int, CompletableDeferred<JSONObject>>()
 
     suspend fun load(context: Context, blocks: List<TravelBlock>): TravelCardData {
-        val trains = blocks.filterIsInstance<TravelBlock.Train>().distinct()
+        val trains = blocks.filterIsInstance<TravelBlock.Train>()
+            .filter { it.metrics == null }
+            .distinct()
         val stations = blocks.filterIsInstance<TravelBlock.Station>().map { it.name }.distinct()
         if (trains.isEmpty() && stations.isEmpty()) return TravelCardData()
         val id = ++sequence

@@ -2,6 +2,7 @@ package cc.samlab.ticket.ui.travel
 
 import java.util.Locale
 import org.commonmark.node.Document
+import org.commonmark.node.HtmlBlock
 import org.commonmark.node.Image
 import org.commonmark.node.Node
 import org.commonmark.node.Paragraph
@@ -19,7 +20,12 @@ internal sealed interface TravelBlock {
     data class Picture(val destination: String, val description: String) : TravelBlock
 }
 
-internal data class TrainMetrics(val stations: Int, val minutes: Int, val mileage: String)
+internal data class TrainMetrics(
+    val stations: Int,
+    val minutes: Int,
+    val mileage: String,
+    val noAirConditioning: Boolean = false,
+)
 
 private val trainCode = Regex("[A-Z]*[0-9]+[A-Z]*(?:/[A-Z]*[0-9]+[A-Z]*)*", RegexOption.IGNORE_CASE)
 private val decimalMileage = Regex("[0-9]+(?:\\.[0-9]+)?")
@@ -38,7 +44,14 @@ internal fun travelBlocks(document: Node, allowCards: Boolean = true): List<Trav
         val node = document.firstChild ?: break
         node.unlink()
         val card = if (allowCards && node is Paragraph) {
-            (node.firstChild as? Text)?.takeIf { it.next == null }?.literal?.let(::travelCard)
+            val marker = (node.firstChild as? Text)?.takeIf { it.next == null }?.literal
+            val note = document.firstChild as? HtmlBlock
+            val legacyNoAc = note?.literal?.trim() == "<!-- no-ac:1 -->"
+            val parsed = marker?.let { travelCard(it, legacyNoAc) }
+            if (legacyNoAc && parsed is TravelBlock.Train && parsed.metrics != null) {
+                note.unlink()
+            }
+            parsed
         } else null
         if (card != null) {
             flushText()
@@ -63,7 +76,7 @@ internal fun travelBlocks(document: Node, allowCards: Boolean = true): List<Trav
     flushText()
 }
 
-private fun travelCard(text: String): TravelBlock? {
+private fun travelCard(text: String, legacyNoAc: Boolean): TravelBlock? {
     val marker = text.trim()
     if (!marker.startsWith('{') || !marker.endsWith('}')) return null
     val body = marker.substring(1, marker.lastIndex)
@@ -77,13 +90,23 @@ private fun travelCard(text: String): TravelBlock? {
         parts.size == 1 -> TravelBlock.Train(name.uppercase(Locale.ROOT))
         parts.size == 3 && isTrain ->
             TravelBlock.Train(name.uppercase(Locale.ROOT), parts[1], parts[2])
-        parts.size == 6 && isTrain -> {
+        parts.size in 6..7 && isTrain -> {
             val stations = parts[3].toIntOrNull()?.takeIf { it > 0 } ?: return null
             val minutes = parts[4].toIntOrNull()?.takeIf { it > 0 } ?: return null
             val mileage = parts[5].takeIf(decimalMileage::matches) ?: return null
             val distance = mileage.toDoubleOrNull() ?: return null
             if (!(distance * 60 / minutes).isFinite()) return null
-            TravelBlock.Train(name.uppercase(Locale.ROOT), parts[1], parts[2], TrainMetrics(stations, minutes, mileage))
+            val noAirConditioning = when (parts.getOrNull(6)) {
+                // 共用文章保留旧版识别的六项格式，第七项显式指定时优先。
+                null -> legacyNoAc
+                "0" -> false
+                "1" -> true
+                else -> return null
+            }
+            TravelBlock.Train(
+                name.uppercase(Locale.ROOT), parts[1], parts[2],
+                TrainMetrics(stations, minutes, mileage, noAirConditioning),
+            )
         }
         else -> null
     }
