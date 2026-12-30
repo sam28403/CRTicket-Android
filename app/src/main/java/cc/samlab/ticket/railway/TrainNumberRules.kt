@@ -14,7 +14,7 @@ object TrainNumberRules {
         return when (code.first()) {
             'G', 'D', 'T', 'K', 'X' -> number <= 9998
             'Y' -> number <= 998 || number in 1001..9998
-            'C' -> number <= 2998 || number in 7001..7798
+            'C' -> number <= 2998 || number in 7001..7998
             'S' -> number <= 2998
             'Z', 'N' -> number <= 1998
             'V' -> number in 1..5998 || number in 6001..6998 || number in 7001..7998

@@ -171,7 +171,7 @@ test('在线接口按现行号段校验完整车次', () => {
   for (const train of ['1461', 'G01', 'C4699', 'Y999', 'Y1000', 'Z1999', 'V6000']) {
     assert.notEqual(validateTrainQuery({ train, date }), '', train)
   }
-  for (const train of ['C7001', 'c7798', 'Y998', 'Y1001', 'X9998']) {
+  for (const train of ['C7001', 'C7799', 'c7998', 'Y998', 'Y1001', 'X9998']) {
     assert.equal(validateTrainQuery({ train, date }), '', train)
   }
 })

@@ -7,7 +7,7 @@ import org.junit.Test
 class SpeedRecordingTest {
     @Test fun maximumFollowsTrainTypeAndNumber() {
         mapOf(
-            "G9998" to 350, "C1" to 200, "C2998" to 200, "C7798" to 200,
+            "G9998" to 350, "C1" to 200, "C2998" to 200, "C7998" to 200,
             "D1" to 160, "D2000" to 160, "d2001" to 200,
             "D3000" to 200, "D3001" to 160, "D9998" to 160,
             "Y1" to 160, "Y300" to 160, "y301" to 120,
@@ -23,7 +23,7 @@ class SpeedRecordingTest {
     @Test fun newRecordTrainNumberFollowsSpeedometerRules() {
         for (prefix in "GCDTKYSXZNV") {
             val maximum = when (prefix) {
-                'C' -> 7798
+                'C' -> 7998
                 'S' -> 2998
                 'Z', 'N' -> 1998
                 'V' -> 7998
@@ -39,7 +39,7 @@ class SpeedRecordingTest {
                 assertFalse(code, isSpeedometerTrainValid(code))
             }
         }
-        listOf("C2998", "C7001", "C7500", "V5998", "V6001", "V6998", "V7001").forEach {
+        listOf("C2998", "C7001", "C7500", "C7799", "V5998", "V6001", "V6998", "V7001").forEach {
             assertTrue(it, isSpeedometerTrainValid(it))
         }
         listOf(
