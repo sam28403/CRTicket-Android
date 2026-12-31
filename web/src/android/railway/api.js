@@ -2,7 +2,7 @@ import { showNonRunningTrains } from '../timetableVisibility.js'
 import { requireNetwork } from '../networkFeatures.js'
 import { nativeFetch } from './nativeFetch.js'
 import { queryLcrTrainInfo, queryTrainInfo, validateTrainQuery } from './trainInfo.js'
-import { loadLltDatabase } from './lltLoader.js'
+import { loadLltDatabase, supplementDatabase } from './lltLoader.js'
 import { listLltTrains, validListDate } from './lltList.js'
 import { lltTrainDetail } from './lltDetail.js'
 import { queryLeftTicket } from './leftTicket.js'
@@ -77,14 +77,18 @@ export async function requestRailway(path, signal) {
             ? await loadLltDatabase.refresh()
             : await loadLltDatabase()
     } catch (error) {
-        if (isDetail) {
+        if (!loadLltDatabase.usingImported && error.name !== 'AbortError') {
+            database = supplementDatabase
+        } else if (isDetail) {
             const lcr = lcrTrainDetail(query.train, query.date)
             if (lcr.stops.length || hasLcrOperatingRule(query.train)) return lcr
             const international = internationalTrainDetail(internationalQueryCode(query.train), query.date)
             if (international && !loadLltDatabase.usingImported) return { success: true, ...international }
         }
-        if (lcrList?.total) return { success: true, ...lcrList }
-        throw error
+        if (!database) {
+            if (lcrList?.total) return { success: true, ...lcrList }
+            throw error
+        }
     }
     if (url.pathname === '/station/discovery') {
         if (query.vientianeDate !== undefined && !validListDate(query.vientianeDate)) {

@@ -1,8 +1,9 @@
 import { computed, ref, watch } from 'vue'
-import { parseStations } from '@/utils/stations.js'
+import { parseStations, stationMatches } from '@/utils/stations.js'
 import { disableAirSeats } from '@/utils/ticketShared.js'
 
 export const stations = parseStations()
+export const officialStations = parseStations({ officialOnly: true })
 const stationByName = new Map(stations.map(station => [station.name, station]))
 
 function normalizeStationName(name, shouldNormalize = false) {
@@ -12,19 +13,19 @@ function normalizeStationName(name, shouldNormalize = false) {
 }
 
 export function queryStationSearch(queryString, cb) {
-  const keyword = queryString?.toLowerCase?.() || ''
-  const results = queryString
-    ? stations.filter((station) =>
-        station.name.includes(queryString) ||
-        station.abbr.toLowerCase().includes(keyword) ||
-        station.en.toLowerCase().includes(keyword)
-      )
-    : []
+  searchStations(stations, queryString, cb)
+}
 
+export function queryOfficialStationSearch(queryString, cb) {
+  searchStations(officialStations, queryString, cb)
+}
+
+function searchStations(catalog, queryString, cb) {
+  const results = stationMatches(catalog, queryString)
   cb(
-    results.slice(0, 50).map((station) => ({
+    results.map((station) => ({
       value: station.name,
-      label: `${station.name} (${station.city})`
+      label: station.city ? `${station.name} (${station.city})` : station.name
     }))
   )
 }

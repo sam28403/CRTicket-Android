@@ -4,11 +4,11 @@ import { stationQueryName } from '../../utils/stationName.js'
 import { lcrText } from '../../utils/lcrText.js'
 import { isVientianeStation, stationClock } from '../../utils/stationTimeZone.js'
 import { listLcrStation } from './lcrOffline.js'
-import { loadLltDatabase } from './lltLoader.js'
+import { loadLltDatabase, supplementDatabase } from './lltLoader.js'
 import { listLltStation } from './stationLlt.js'
 import { cancelledRequest, waitForRequest } from '../../utils/requests.js'
 
-const stations = new Map(parseStations().map(station => [station.name, station]))
+const stations = new Map(parseStations({ officialOnly: true }).map(station => [station.name, station]))
 
 export function listStationRows(database, station, date, {
   includeLcr = true,
@@ -31,6 +31,10 @@ export async function queryStation(station, date, {
   try {
     database = await loadDatabase()
   } catch (error) {
+    if (!loadDatabase.usingImported && error.name !== 'AbortError') {
+      const trains = listStationRows(supplementDatabase, station.name, date, { includeNotRunning })
+      if (trains.length) return { source: '离线参考', trains, warnings: [] }
+    }
     const lcr = listStationRows(null, station.name, date)
     if (!lcr.length) throw error
     return { source: lcrText.offlineSource, trains: lcr, warnings: [] }

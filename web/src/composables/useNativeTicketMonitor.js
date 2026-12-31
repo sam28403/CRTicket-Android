@@ -1,6 +1,6 @@
 import { onBeforeUnmount, watch } from 'vue'
 import { native } from '@/android/platform.js'
-import { queryStationSearch } from './useTicketShared.js'
+import { queryOfficialStationSearch } from './useTicketShared.js'
 
 const fields = [
   'from', 'to', 'date', 'interval', 'monitoring', 'loading', 'queriedAt',
@@ -20,7 +20,7 @@ export function useNativeTicketMonitor(monitor) {
     const { action, key, value } = event.detail || {}
     if (action === 'sync') return publish()
     if (action === 'suggest') {
-      queryStationSearch(value, suggestions => native.ticketMonitorPageResult(JSON.stringify({
+      queryOfficialStationSearch(value, suggestions => native.ticketMonitorPageResult(JSON.stringify({
         kind: 'suggestions', key, query: value, suggestions,
       })))
     } else if (action === 'edit' && fields.includes(key) && monitor[key]?.__v_isRef) {

@@ -3,7 +3,7 @@ import { matchingTrainRecord } from '../../utils/trainQueryRecord.js'
 import stationData from '../../station_name.js'
 import { isTrainQueryDateInRange, trainQueryRange } from '../../utils/trainQueryDate.js'
 import { normalizeStationName } from '../../utils/stationName.js'
-import { loadLltDatabase } from './lltLoader.js'
+import { loadLltDatabase, supplementDatabase } from './lltLoader.js'
 import { clockMinutes } from './clock.js'
 import { queryLcrTimetable } from './lcrTimetable.js'
 import { combineTrainResults, lcrTrainDetail } from './lcrOffline.js'
@@ -186,9 +186,21 @@ export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabas
 
 async function resolveDomesticTrain(train, date, online, onlineError, loadDatabase, international) {
   let database
-  try { database = await loadDatabase() } catch {
-    if (onlineError) throw onlineError
-    return { ...online, warnings: [online.stops.length ? '路路通数据暂不可用，里程暂缺。' : '12306 未查到车次，路路通数据暂不可用，请稍后重试。'] }
+  try { database = await loadDatabase() } catch (error) {
+    if (!loadDatabase.usingImported && error.name !== 'AbortError') {
+      const item = supplementDatabase.trains.get(train)
+      if (item && runsOnDate(item.schedule, date)) {
+        if (!online?.stops.length) {
+          return { ...item, date, from: item.stops[0].station, to: item.stops.at(-1).station,
+            source: '离线参考', offlineFallback: true, warnings: [] }
+        }
+        database = supplementDatabase
+      }
+    }
+    if (!database) {
+      if (onlineError) throw onlineError
+      return { ...online, warnings: [online.stops.length ? '路路通数据暂不可用，里程暂缺。' : '12306 未查到车次，路路通数据暂不可用，请稍后重试。'] }
+    }
   }
   const scheduled = findInternationalDomesticRecord(database, train, date)
   if (online?.stops.length) {

@@ -3,12 +3,17 @@ import { nativeFetch } from './nativeFetch.js'
 import { parseLltArchive } from './lltParser.js'
 import { readEffectiveArchive, writeArchive, clearArchive } from './archiveStore.js'
 import supplement from './llt-offline.json' with { type: 'json' }
+import hangzhouNingbo from './timetables/hangzhouNingbo.js'
 import { downloadLltDatabase } from './lltDownload.js'
 
 const checkInterval = 7 * 24 * 60 * 60 * 1000
 
+export const supplementDatabase = {
+    trains: new Map([...supplement.trains, ...hangzhouNingbo].map(item => [item.train, item])),
+}
+
 function addSupplement(database) {
-    for (const item of supplement.trains) {
+    for (const item of supplementDatabase.trains.values()) {
         if (!database.trains.has(item.train)) database.trains.set(item.train, item)
     }
     return database
