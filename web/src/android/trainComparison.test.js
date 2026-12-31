@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parseLltArchive } from './railway/lltParser.js'
 import { lltTrainDetail } from './railway/lltDetail.js'
-import { lcrTrainDetail } from './railway/lcrOffline.js'
+import { lcrTrainDetail } from './railway/timetables/lcrOffline.js'
 import { comparisonTrainStatuses } from './trainComparison.js'
 
 test('comparison cards distinguish Z3, V3 and V1122 and V3 opens a valid timetable', () => {

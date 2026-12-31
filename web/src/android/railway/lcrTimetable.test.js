@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createLcrTimetableLoader, queryLcrTimetable } from './lcrTimetable.js'
 import { queryLcrTrainInfo, queryTrainInfo } from './trainInfo.js'
-import { lcrTrainDetail } from './lcrOffline.js'
+import { lcrTrainDetail } from './timetables/lcrOffline.js'
 
 const date = '2026-11-11'
 const stops = [

@@ -1,4 +1,4 @@
-import timetable from './international-trains.json' with { type: 'json' }
+import timetable from './timetables/international-trains.json' with { type: 'json' }
 import { timeZoneOffsets } from '../../utils/stationTimeZone.js'
 import { clockMinutes } from './clock.js'
 import { internationalText } from '../../utils/internationalText.js'

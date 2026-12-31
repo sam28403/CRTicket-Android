@@ -25,6 +25,7 @@
 - [正晚点查询与缓存](train-delay.md)
 - [车次调向标签](train-turn-stations.md)
 - [车站大屏分段车次](station-train-segments.md)
+- [路路通补录车次与杭绍甬城际](timetable-supplements.md)
 - [中老铁路老挝段时刻表](lcr-timetable.md)
 - [国际联运参考时刻表](international-timetable.md)
 - [铁路线路查询](railway-line-query.md)

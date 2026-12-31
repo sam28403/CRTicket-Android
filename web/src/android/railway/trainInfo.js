@@ -4,10 +4,12 @@ import { matchingTrainRecord } from '../../utils/trainQueryRecord.js'
 import stationData from '../../station_name.js'
 import { isTrainQueryDateInRange, trainQueryRange } from '../../utils/trainQueryDate.js'
 import { normalizeStationName } from '../../utils/stationName.js'
+import { fallbackDatabase } from './timetables/supplements.js'
+import { lltTrainDetail } from './lltDetail.js'
 import { loadLltDatabase } from './lltLoader.js'
 import { clockMinutes } from './clock.js'
 import { queryLcrTimetable } from './lcrTimetable.js'
-import { combineTrainResults, lcrTrainDetail } from './lcrOffline.js'
+import { combineTrainResults, lcrTrainDetail } from './timetables/lcrOffline.js'
 import { findInternationalDomesticRecord, internationalTrainDetail } from './internationalTrain.js'
 import { runsOnDate } from './lltList.js'
 import { unrestrictedDateSelection } from '../dateSelection.js'
@@ -196,9 +198,16 @@ export async function queryTrainInfo(train, date, fetchImpl = fetch, loadDatabas
 
 async function resolveDomesticTrain(train, date, online, onlineError, loadDatabase, international) {
   let database
-  try { database = await loadDatabase() } catch {
-    if (onlineError) throw onlineError
-    return { ...online, warnings: [online.stops.length ? '路路通数据暂不可用，里程暂缺。' : '12306 未查到车次，路路通数据暂不可用，请稍后重试。'] }
+  try { database = await loadDatabase() } catch (error) {
+    const supplements = fallbackDatabase(error, loadDatabase)
+    const detail = lltTrainDetail(supplements, train, date)
+    if (detail.stops.length) {
+      if (!online?.stops.length) return { ...detail, offlineFallback: true }
+      database = supplements
+    } else {
+      if (onlineError) throw onlineError
+      return { ...online, warnings: [online.stops.length ? '路路通数据暂不可用，里程暂缺。' : '12306 未查到车次，路路通数据暂不可用，请稍后重试。'] }
+    }
   }
   const scheduled = findInternationalDomesticRecord(database, train, date)
   if (online?.stops.length) {

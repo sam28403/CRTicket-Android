@@ -17,6 +17,48 @@ import org.junit.runner.RunWith
 class OfflineTrainRunningPriorityDeviceTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    @Test fun bundledArchiveIncludesHangzhouNingboSupplement() = checkSupplement(true)
+
+    @Test fun supplementsWorkWithoutArchive() = checkSupplement(false)
+
+    private fun checkSupplement(hasBundle: Boolean) {
+        val fixture = TabletPageFixture(compose)
+        val timetable = TravelTimetableFixture(fixture)
+        try {
+            if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("important-notice-confirm").performClick()
+            }
+            timetable.installBundle(compose, hasBundle)
+            if (!hasBundle) {
+                fixture.navigate("/list")
+                val list = fixture.activity.testController<NativeTrainListController>()
+                compose.waitUntil(20_000) { compose.onNodeWithTag("train-list").isDisplayed() }
+                compose.runOnIdle { list.request("2027-01-05") }
+                compose.waitUntil(20_000) {
+                    list.date == "2027-01-05" && list.rows.any { it.train == "C395" }
+                }
+                val codes = list.rows.filterNot { it.notRunning }.map { it.train }
+                assertEquals(21, codes.size)
+                assertEquals(21, codes.toSet().size)
+                assertEquals(true, "C85" in codes && "C400" in codes)
+            }
+            val location = "/train?train=C395&date=2027-01-05&source=llt"
+            fixture.navigate(location)
+            val controller = fixture.activity.testController<NativeTrainQueryController>()
+            fun stops() = controller.stateFor(location).optJSONObject("result")?.optJSONArray("stops")
+            compose.waitUntil(30_000) { stops()?.length() == 8 }
+            val rows = requireNotNull(stops())
+            assertEquals("杭州南", rows.getJSONObject(0).getString("station"))
+            assertEquals("10:16", rows.getJSONObject(0).getString("departure"))
+            assertEquals("宁波", rows.getJSONObject(7).getString("station"))
+            assertEquals("12:24", rows.getJSONObject(7).getString("arrival"))
+            assertEquals(144, rows.getJSONObject(7).getInt("mileage"))
+        } finally {
+            timetable.restore()
+            fixture.close()
+        }
+    }
+
     @Test fun manualSearchPrefersRunningSchemeAndListCanOpenInactiveRecord() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val manifest = runCatching {

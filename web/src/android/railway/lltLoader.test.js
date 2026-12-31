@@ -106,6 +106,30 @@ test('补录车次按始发日期进入列表和大屏，手动导入保留原�
         readArchive: async () => ({ bytes: archive(), imported: true }),
     }, undefined, noNetwork)
     assert.equal((await imported()).trains.has('V4'), false)
+    assert.equal((await imported()).trains.has('C395'), false)
+})
+
+test('杭绍甬城际按始发日补录，双向及短途列车从始发站起算里程', async () => {
+    const load = createLltLoader(undefined, emptyStore, async () => archive(), { autoUpdate: () => false })
+    const database = await load()
+    const expected = {
+        C387: 129, C389: 108, C390: 108, C391: 64, C392: 36, C393: 64,
+        C394: 144, C395: 144, C396: 144, C397: 144, C398: 64, C399: 64, C400: 96,
+    }
+    for (const date of ['2026-12-27', '2026-12-28', '2027-06-14', '2027-06-15']) {
+        const rows = listLltTrains(database, date).trains.filter(row => row.train.startsWith('C'))
+        const active = date === '2026-12-28' || date === '2027-06-14'
+        assert.deepEqual(rows.map(row => row.train), active ? Object.keys(expected) : [])
+        for (const row of rows) assert.equal(row.mileage, expected[row.train])
+    }
+    const date = '2027-01-05'
+    const stops = train => lltTrainDetail(database, train, date).stops
+    assert.deepEqual(stops('C394').map(stop => stop.mileage), [0, 48, 80, 104, 108, 118, 129, 144])
+    assert.deepEqual(stops('C395').map(stop => stop.mileage), [0, 15, 26, 36, 40, 64, 96, 144])
+    assert.equal(stops('C395')[4].stay, 1)
+    assert.equal(listLltStation(database, '钱清', date).some(row => row.train === 'C396'), false)
+    const keqiao = listLltStation(database, '柯桥', date).find(row => row.train === 'C396')
+    assert.deepEqual([keqiao.arrival, keqiao.departure], ['14:49', '14:50'])
 })
 
 test('cleaning a protected import preserves its parsed database and publishes the version once', async () => {

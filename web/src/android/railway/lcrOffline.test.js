@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { lcrTrainDetail, listLcrStation, listLcrTrains } from './lcrOffline.js'
+import { lcrTrainDetail, listLcrStation, listLcrTrains } from './timetables/lcrOffline.js'
 import { listLltStation } from './stationLlt.js'
 import { createStationQuery } from './station.js'
 import { stationTrainLocation } from '../../utils/stationNavigation.js'

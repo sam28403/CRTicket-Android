@@ -3,7 +3,8 @@ import { parseStations } from '../../utils/stations.js'
 import { stationQueryName } from '../../utils/stationName.js'
 import { lcrText } from '../../utils/lcrText.js'
 import { isVientianeStation, stationClock } from '../../utils/stationTimeZone.js'
-import { listLcrStation } from './lcrOffline.js'
+import { listLcrStation } from './timetables/lcrOffline.js'
+import { fallbackDatabase } from './timetables/supplements.js'
 import { loadLltDatabase } from './lltLoader.js'
 import { listLltStation } from './stationLlt.js'
 import { cancelledRequest, waitForRequest } from '../../utils/requests.js'
@@ -31,9 +32,11 @@ export async function queryStation(station, date, {
   try {
     database = await loadDatabase()
   } catch (error) {
-    const lcr = listStationRows(null, station.name, date)
-    if (!lcr.length) throw error
-    return { source: lcrText.offlineSource, trains: lcr, warnings: [] }
+    database = fallbackDatabase(error, loadDatabase)
+    const trains = listStationRows(database, station.name, date, { includeNotRunning })
+    if (!trains.length) throw error
+    const source = trains.every(row => row.dataset === 'lcr') ? lcrText.offlineSource : '路路通'
+    return { source, trains, warnings: [] }
   }
   return {
     source: '路路通',

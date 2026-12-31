@@ -2,6 +2,7 @@ import { showNonRunningTrains } from '../timetableVisibility.js'
 import { requireNetwork } from '../networkFeatures.js'
 import { nativeFetch } from './nativeFetch.js'
 import { queryLcrTrainInfo, queryTrainInfo, validateTrainQuery } from './trainInfo.js'
+import { fallbackDatabase } from './timetables/supplements.js'
 import { loadLltDatabase } from './lltLoader.js'
 import { listLltTrains, validListDate } from './lltList.js'
 import { lltTrainDetail } from './lltDetail.js'
@@ -9,7 +10,7 @@ import { queryLeftTicket } from './leftTicket.js'
 import { requestStation } from './station.js'
 import { waitForRequest } from '../../utils/requests.js'
 import { createLcrTimetableLoader } from './lcrTimetable.js'
-import { combineTrainResults, lcrTrainDetail, listLcrTrains } from './lcrOffline.js'
+import { combineTrainResults, lcrTrainDetail, listLcrTrains } from './timetables/lcrOffline.js'
 import { hasLcrOperatingRule } from './lcrOperatingDays.js'
 import { listStationSummaries } from './stationDiscovery.js'
 import {
@@ -70,21 +71,15 @@ export async function requestRailway(path, signal) {
     const isDetail = url.pathname === '/llt-trains/detail'
     if (isDetail && query.dataset && query.dataset !== 'lcr') throw new Error('请选择有效时刻表')
     if (isDetail && query.dataset === 'lcr') return lcrTrainDetail(query.train, query.date)
-    const lcrList = url.pathname === '/llt-trains' ? listLcrTrains(query.date) : null
+    let loadError
     let database
     try {
         database = url.pathname === '/llt-trains' && query.refresh === '1'
             ? await loadLltDatabase.refresh()
             : await loadLltDatabase()
     } catch (error) {
-        if (isDetail) {
-            const lcr = lcrTrainDetail(query.train, query.date)
-            if (lcr.stops.length || hasLcrOperatingRule(query.train)) return lcr
-            const international = internationalTrainDetail(internationalQueryCode(query.train), query.date)
-            if (international && !loadLltDatabase.usingImported) return { success: true, ...international }
-        }
-        if (lcrList?.total) return { success: true, ...lcrList }
-        throw error
+        database = fallbackDatabase(error, loadLltDatabase)
+        loadError = error
     }
     if (url.pathname === '/station/discovery') {
         if (query.vientianeDate !== undefined && !validListDate(query.vientianeDate)) {
@@ -97,10 +92,14 @@ export async function requestRailway(path, signal) {
             }) }
     }
     const includeNotRunning = showNonRunningTrains()
-    if (url.pathname === '/llt-trains/detail') {
-        return resolveOfflineTrainDetail(database, query.train, query.date, {
+    if (isDetail) {
+        const detail = resolveOfflineTrainDetail(database, query.train, query.date, {
             imported: loadLltDatabase.usingImported, includeNotRunning, exactOnly: query.exact === 'true',
         })
+        if (loadError && !detail.stops.length && !detail.dataset && !database.trains.has(query.train)) {
+            throw loadError
+        }
+        return detail
     }
     if (url.pathname !== '/llt-trains') throw new Error('未知的铁路接口')
     let cache = summaries.get(database)
@@ -111,5 +110,7 @@ export async function requestRailway(path, signal) {
         const list = listLltTrains(database, query.date, includeNotRunning)
         cache.set(key, loadLltDatabase.usingImported ? list : listLcrTrains(query.date, list))
     }
-    return { success: true, ...cache.get(key) }
+    const list = cache.get(key)
+    if (loadError && !list.total) throw loadError
+    return { success: true, ...list }
 }

@@ -1,5 +1,5 @@
 import { listLltStationNames } from './stationLlt.js'
-import { listLcrStationNames } from './lcrOffline.js'
+import { listLcrStationNames } from './timetables/lcrOffline.js'
 import { listStationRows } from './station.js'
 import { stationRowTiming } from '../../utils/stationBoardTime.js'
 import { isVientianeStation } from '../../utils/stationTimeZone.js'

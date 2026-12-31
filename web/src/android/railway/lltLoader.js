@@ -2,17 +2,10 @@ import { timetableAutoUpdate } from '../networkFeatures.js'
 import { nativeFetch } from './nativeFetch.js'
 import { parseLltArchive } from './lltParser.js'
 import { readEffectiveArchive, writeArchive, clearArchive } from './archiveStore.js'
-import supplement from './llt-offline.json' with { type: 'json' }
+import { addSupplement } from './timetables/supplements.js'
 import { downloadLltDatabase } from './lltDownload.js'
 
 const checkInterval = 7 * 24 * 60 * 60 * 1000
-
-function addSupplement(database) {
-    for (const item of supplement.trains) {
-        if (!database.trains.has(item.train)) database.trains.set(item.train, item)
-    }
-    return database
-}
 
 export async function decodeArchive(bytes) {
     if (!globalThis.Worker) return parseLltArchive(bytes)

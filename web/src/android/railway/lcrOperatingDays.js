@@ -1,4 +1,4 @@
-import rules from '../../../../data/lcr-offline-rules.json' with { type: 'json' }
+import rules from './timetables/lcr-offline-rules.json' with { type: 'json' }
 
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 

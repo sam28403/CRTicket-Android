@@ -15,6 +15,36 @@ internal class TravelTimetableFixture(private val fixture: TabletPageFixture) {
     private val versions = fixture.activity.getSharedPreferences("data-versions", 0)
     private val oldVersion = versions.getString("llt", null)
 
+    fun installBundle(compose: ComposeTestRule, available: Boolean) {
+        preferences.edit().putBoolean("lltAutoUpdate", false).commit()
+        val base64 = Base64.encodeToString(archive(), Base64.NO_WRAP)
+        fixture.evaluate(
+            """
+            (async () => {
+                const open = indexedDB.open.bind(indexedDB)
+                indexedDB.open = (name, version) => open(
+                    name === 'crticket-phone-timetable' ? 'crticket-travel-device-test' : name, version)
+                const fetchOriginal = window.fetch.bind(window)
+                const bundle = () => $available
+                    ? new Response(Uint8Array.from(atob('$base64'), c => c.charCodeAt(0)))
+                    : new Response(null, { status: 404 })
+                window.fetch = (url, options) => url === '/offline/an.db'
+                    ? Promise.resolve(bundle())
+                    : fetchOriginal(url, options)
+                // 启动时可能已加载真库。切换到隔离存储后再重置内存中的时刻表。
+                await window.crticketTimetable.configure()
+                await window.crticketTimetable.select('bundle-test', null)
+                await window.crticketStorage('bundle-test', 'clear')
+                window.bundleTestVersion = await window.crticketTimetable.snapshot(true)
+            })()
+            """.trimIndent(),
+        )
+        val expected = if (available) "\"20000102\"" else "\"null\""
+        compose.waitUntil(20_000) {
+            fixture.evaluate("String(window.bundleTestVersion)") == expected
+        }
+    }
+
     fun install(compose: ComposeTestRule) {
         preferences.edit().putBoolean("lltAutoUpdate", false).commit()
         val archive = archive()

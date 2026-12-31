@@ -1,7 +1,7 @@
 import snapshot from './lcr-offline.json' with { type: 'json' }
-import { lcrText } from '../../utils/lcrText.js'
-import { compareTrains, listLltTrains, runsOnDate } from './lltList.js'
-import { listLltStation, listLltStationNames } from './stationLlt.js'
+import { lcrText } from '../../../utils/lcrText.js'
+import { compareTrains, listLltTrains, runsOnDate } from '../lltList.js'
+import { listLltStation, listLltStationNames } from '../stationLlt.js'
 
 export const lcrTrainRecords = snapshot.trains
 

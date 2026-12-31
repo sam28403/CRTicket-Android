@@ -6,7 +6,7 @@ import {
 import { bureauForTelecode, stationBureau } from './stationBureau.js'
 import { listStationSummaries } from '../android/railway/stationDiscovery.js'
 import { queryStation } from '../android/railway/station.js'
-import { lcrTrainDetail } from '../android/railway/lcrOffline.js'
+import { lcrTrainDetail } from '../android/railway/timetables/lcrOffline.js'
 
 test('station history normalizes, deduplicates, and limits recent queries', () => {
   assert.deepEqual(addStationHistory(['北京南', '上海虹桥'], ' 上海虹桥 '), ['上海虹桥', '北京南'])
