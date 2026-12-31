@@ -127,7 +127,7 @@ export function useTicketGenerator({ ticket, credit, conditioner, ticketRef, own
       draft: snapshot(), reset: true, seats: seatOptions,
       themes: themeOptions.map(theme => ({ ...theme, value: theme.id })),
       airDisabledSeats: disableAirSeats,
-      stations: stations.map(station => [station.name, station.abbr, station.en]),
+      stations: stations.map(station => [station.name, station.abbr, station.en, station.code]),
     })
     schedulePreview()
   })

@@ -27,7 +27,10 @@ test('the official announcement includes the new stations in all three sale slot
 test('the December 2026 additions are searchable with their announced sale times', async () => {
     const snapshot = new URL('../app/src/main/assets/sale-times.json', import.meta.url)
     const { stations } = JSON.parse(await readFile(snapshot, 'utf8'))
-    const directory = new Map(parseStations().map(row => [row.name, row]))
+    const directory = new Map(parseStations({ officialOnly: true }).map(row => [row.name, row]))
+    assert.equal(stations['福安南'], '18:00')
+    assert.equal(stations['福安'], undefined)
+    assert.equal(directory.get('福安南').telecode, 'FAS')
     assert.equal(directory.get('万年')?.city, '上饶')
     const addedByTime = {
         '14:00': ['遥墙机场', '济阳', '商河'],

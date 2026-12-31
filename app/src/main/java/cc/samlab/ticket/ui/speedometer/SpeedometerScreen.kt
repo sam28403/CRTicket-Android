@@ -56,7 +56,7 @@ internal fun SpeedometerScreen(
                     .bufferedReader().use { it.readText() })
                 List(values.length()) { index ->
                     val station = values.getJSONArray(index)
-                    HistoryStation(station.getString(0), station.getString(1), station.getString(2))
+                    HistoryStation(station)
                 }
             }.getOrDefault(emptyList())
         }

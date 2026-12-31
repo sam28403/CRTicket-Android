@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import cc.samlab.ticket.ui.history.HistoryStation
+import cc.samlab.ticket.ui.history.stationSuggestions
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -16,8 +17,7 @@ internal fun SpeedStationField(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val suggestions = remember(value, stations) {
-        stations.filter { value.isNotBlank() && (it.name.contains(value) ||
-            it.abbreviation.contains(value, true) || it.pinyin.contains(value, true)) }.take(8)
+        stations.stationSuggestions(value)
     }
     ExposedDropdownMenuBox(expanded && suggestions.isNotEmpty(), { expanded = it }, modifier) {
         OutlinedTextField(value, { change(it.take(50)); expanded = true },

@@ -8,6 +8,8 @@ test('所有坐标名称都有对应站点，别名合并不改变坐标', () =>
     const byAlias = new Map(stations.flatMap(station =>
         station.aliases.map(name => [name, station])))
     assert.equal(byAlias.size, Object.keys(coordinates).length)
+    assert.equal(byAlias.get('福安').name, '福安南')
+    assert.equal(byAlias.get('福安南站'), byAlias.get('福安'))
     for (const [name, [longitude, latitude]] of Object.entries(coordinates)) {
         assert.equal(byAlias.get(name).longitude, longitude)
         assert.equal(byAlias.get(name).latitude, latitude)

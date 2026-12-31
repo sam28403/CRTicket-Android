@@ -51,3 +51,9 @@ test('station matching preserves source order and supports names, pinyin and abb
   }
   assert.deepEqual(filterSearchStations(rows, catalogue, ''), [])
 })
+
+test('全局搜索可按补录站三字母码精确匹配', () => {
+  const rows = [{ station: '迪荡' }]
+  const catalogue = [{ name: '迪荡', code: 'dda', abbr: 'dd', en: 'didang' }]
+  assert.deepEqual(filterSearchStations(rows, catalogue, 'DDA'), rows)
+})

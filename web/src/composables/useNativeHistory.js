@@ -24,7 +24,7 @@ export function useNativeHistory({ rows, loading, error, distance, money, dialog
       seats: seatOptions,
       themes: themeOptions.map(theme => ({ ...theme, value: theme.id })),
       airDisabledSeats: disableAirSeats,
-      ...(sentStations ? {} : { stations: stations.map(station => [station.name, station.abbr, station.en]) }),
+      ...(sentStations ? {} : { stations: stations.map(station => [station.name, station.abbr, station.en, station.code]) }),
     }))
     sentStations = true
   }, { immediate: true, flush: 'post' })

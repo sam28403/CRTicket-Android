@@ -18,6 +18,7 @@
 从首页搜索进入车次和车站查询。开启车迷工具后，也可搜索铁路线路、车辆和交路。组合查询可从对应功能入口填写日期、起讫站等条件。
 
 - [首页全局搜索](global-search.md)
+- [车站名录与补录站维护](station-catalog.md)
 - [搜索与车次查询导航](search-query-navigation.md)
 - [车次列表排序](train-list-order.md)
 - [非空调列车图标与数据来源](train-air-conditioning.md)

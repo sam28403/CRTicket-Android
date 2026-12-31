@@ -48,7 +48,7 @@ class NativeGeneratorController(
             value.optJSONArray("stations")?.let { values ->
                 stations = List(values.length()) { index ->
                     val row = values.getJSONArray(index)
-                    HistoryStation(row.optString(0), row.optString(1), row.optString(2))
+                    HistoryStation(row)
                 }
             }
             fun choices(key: String): List<HistoryChoice> {

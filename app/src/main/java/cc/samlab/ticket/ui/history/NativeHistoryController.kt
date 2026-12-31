@@ -56,7 +56,7 @@ class NativeHistoryController(
             val catalogue = snapshot.optJSONArray("stations")?.let { values ->
                 List(values.length()) { index ->
                     val station = values.getJSONArray(index)
-                    HistoryStation(station.optString(0), station.optString(1), station.optString(2))
+                    HistoryStation(station)
                 }
             }
             val records = List(data.length()) { index ->

@@ -8,7 +8,30 @@ import androidx.compose.ui.platform.testTag
 import cc.samlab.ticket.R
 import cc.samlab.ticket.i18n.rememberAppText
 
-internal data class HistoryStation(val name: String, val abbreviation: String, val pinyin: String)
+internal data class HistoryStation(
+    val name: String,
+    val abbreviation: String,
+    val pinyin: String,
+    val code: String,
+) {
+    constructor(row: org.json.JSONArray) : this(
+        row.optString(0), row.optString(1), row.optString(2), row.optString(3),
+    )
+
+    fun matches(query: String) = name.contains(query) || code.equals(query, ignoreCase = true) ||
+        abbreviation.contains(query, ignoreCase = true) || pinyin.contains(query, ignoreCase = true)
+}
+
+internal fun List<HistoryStation>.stationSuggestions(query: String): List<HistoryStation> {
+    if (query.isBlank()) return emptyList()
+    val matches = asSequence().filter { it.matches(query) }
+    if (query.length != 3 || !query.all { it.lowercaseChar() in 'a'..'z' }) {
+        return matches.take(8).toList()
+    }
+    // 三字母码可能与大量拼音片段重合，先保留所有精确匹配。
+    val (exact, partial) = matches.partition { it.code.equals(query, ignoreCase = true) }
+    return exact + partial.take((8 - exact.size).coerceAtLeast(0))
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,10 +46,7 @@ internal fun HistoryStationField(
     var expanded by remember { mutableStateOf(false) }
     val query = draft.value(key)
     val suggestions = remember(stations, query) {
-        if (query.isBlank()) emptyList() else stations.asSequence().filter {
-            it.name.contains(query) || it.abbreviation.contains(query, ignoreCase = true) ||
-                it.pinyin.contains(query, ignoreCase = true)
-        }.take(8).toList()
+        stations.stationSuggestions(query)
     }
     ExposedDropdownMenuBox(expanded && suggestions.isNotEmpty(), { expanded = it && enabled }) {
         OutlinedTextField(

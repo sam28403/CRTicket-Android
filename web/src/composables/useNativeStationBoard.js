@@ -13,7 +13,8 @@ export function useNativeStationBoard(board) {
     const { action, station: name } = event.detail || {}
     if (action === 'suggest') {
       queryStationSearch(name, suggestions => native.stationBoardResult(JSON.stringify({
-        kind: 'suggestions', query: name, suggestions: suggestions.slice(0, 8),
+        kind: 'suggestions', query: name,
+        suggestions: /^[a-z]{3}$/i.test(name) ? suggestions : suggestions.slice(0, 8),
       })))
     } else if (action === 'clearHistory') discovery.clearHistory()
     else if (action === 'recommendations') discovery.refresh()

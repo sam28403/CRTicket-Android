@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises'
 import stationCoordinates from '../web/src/utils/maps/stationCoordinates.js'
 import { parseStations } from '../web/src/utils/stations.js'
 
-const officialNames = new Set(parseStations().map(({ name }) => name))
+const officialNames = new Set(parseStations({ officialOnly: true }).map(({ name }) => name))
 
 function nameScore(name) {
     if (officialNames.has(name)) return -1000

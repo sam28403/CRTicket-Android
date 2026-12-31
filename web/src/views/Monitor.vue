@@ -6,7 +6,7 @@ defineOptions({ name: 'TicketMonitor' })
 import AppBrand from '@/components/AppBrand.vue'
 import { Refresh } from '@element-plus/icons-vue'
 import LeftTicketCard from '@/components/LeftTicketCard.vue'
-import { queryStationSearch } from '@/composables/useTicketShared.js'
+import { queryOfficialStationSearch } from '@/composables/useTicketShared.js'
 import { useTicketMonitor } from '@/composables/useTicketMonitor.js'
 import { trainTypeLabels as typeLabels } from '@/utils/trainTypeRules.js'
 
@@ -52,7 +52,7 @@ const time = value => value
                 <el-autocomplete
                   v-model="from"
                   :disabled="restoring"
-                  :fetch-suggestions="queryStationSearch"
+                  :fetch-suggestions="queryOfficialStationSearch"
                   placeholder="站名 / 拼音 / 首字母"
                   clearable
                 />
@@ -75,7 +75,7 @@ const time = value => value
                 <el-autocomplete
                   v-model="to"
                   :disabled="restoring"
-                  :fetch-suggestions="queryStationSearch"
+                  :fetch-suggestions="queryOfficialStationSearch"
                   placeholder="站名 / 拼音 / 首字母"
                   clearable
                 />

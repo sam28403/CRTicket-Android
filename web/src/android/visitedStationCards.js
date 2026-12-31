@@ -50,7 +50,7 @@ export function useVisitedStationCards() {
       return
     }
     if ((!saleCatalog && !Array.isArray(stations)) || !Number.isInteger(requestId)) return
-    const names = saleCatalog ? parseStations().map(row => ({
+    const names = saleCatalog ? parseStations({ officialOnly: true }).map(row => ({
       ...row, bureau: stationBureau(row.name),
     })) : undefined
     if (saleCatalog) native.stationBoardResult(JSON.stringify({

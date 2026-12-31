@@ -9,7 +9,7 @@ import { loadLltDatabase } from './lltLoader.js'
 import { listLltStation } from './stationLlt.js'
 import { cancelledRequest, waitForRequest } from '../../utils/requests.js'
 
-const stations = new Map(parseStations().map(station => [station.name, station]))
+const stations = new Map(parseStations({ officialOnly: true }).map(station => [station.name, station]))
 
 export function listStationRows(database, station, date, {
   includeLcr = true,
