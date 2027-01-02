@@ -17,9 +17,9 @@ test('无库时列表、详情和车站发现共享补录数据，不生成数�
 
   const list = await requestRailway(`/llt-trains?date=${date}&refresh=1`)
   assert.equal(list.version, undefined)
-  assert.equal(list.total, 21)
+  assert.equal(list.total, 84)
   assert.equal(list.trains.filter(row => row.dataset === 'lcr').length, 8)
-  assert.equal(new Set(list.trains.map(row => row.train)).size, 21)
+  assert.equal(new Set(list.trains.map(row => row.train)).size, 84)
   assert.equal(await loadLltDatabase.local(), undefined)
 
   const detail = (train, day) => requestRailway(`/llt-trains/detail?train=${train}&date=${day}`)
@@ -60,5 +60,5 @@ test('合并补录时同名原库记录优先，重复合并不新增记录', ()
   addSupplement(database)
   addSupplement(database)
   assert.equal(database.trains.get('C395'), original)
-  assert.equal(database.trains.size, 15)
+  assert.equal(database.trains.size, 78)
 })

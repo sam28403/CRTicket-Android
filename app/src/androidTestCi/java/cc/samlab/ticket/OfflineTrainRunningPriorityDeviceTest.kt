@@ -4,6 +4,8 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import cc.samlab.ticket.ui.station.NativeStationBoardController
+import cc.samlab.ticket.ui.station.StationTab
 import cc.samlab.ticket.ui.trainlist.NativeTrainListController
 import cc.samlab.ticket.ui.trainquery.NativeTrainQueryController
 import org.json.JSONObject
@@ -20,6 +22,41 @@ class OfflineTrainRunningPriorityDeviceTest {
     @Test fun bundledArchiveIncludesHangzhouNingboSupplement() = checkSupplement(true)
 
     @Test fun supplementsWorkWithoutArchive() = checkSupplement(false)
+
+    @Test fun wuhanSearchAndStationBoard() {
+        val fixture = TabletPageFixture(compose)
+        val timetable = TravelTimetableFixture(fixture)
+        try {
+            if (compose.onAllNodesWithTag("important-notice-confirm").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("important-notice-confirm").performClick()
+            }
+            timetable.installBundle(compose, true)
+            fixture.evaluate("window.realNow = Date.now; Date.now = () => Date.parse('2027-01-05T04:00:00Z')")
+            fixture.navigate("/search")
+            val field = compose.onNodeWithTag("global-search-field")
+            compose.waitUntil(10_000) { field.isDisplayed() }
+            field.performTextReplacement("C1404")
+            compose.waitUntil(20_000) {
+                compose.onNodeWithTag("train-card:C1401/C1404").isDisplayed()
+            }
+            val location = "/station?station=武汉东"
+            fixture.navigate("/station")
+            fixture.evaluate("window.crticketNavigate(${JSONObject.quote(location)})")
+            val controller = fixture.activity.testController<NativeStationBoardController>()
+            val state = compose.runOnIdle { controller.stateFor(location) }
+            compose.waitUntil(30_000) { !state.loading && state.tabs[StationTab.ALL].orEmpty().isNotEmpty() }
+            fun codes(tab: StationTab) = state.tabs.getValue(tab).map { it.train }
+                .filter { it.startsWith("C14") }
+            assertEquals(63, codes(StationTab.ALL).distinct().size)
+            assertEquals(31, codes(StationTab.DEPARTURE).size)
+            assertEquals(32, codes(StationTab.ARRIVAL).size)
+            assertEquals(true, "C1401" in codes(StationTab.ARRIVAL))
+        } finally {
+            fixture.evaluate("if (window.realNow) Date.now = window.realNow")
+            timetable.restore()
+            fixture.close()
+        }
+    }
 
     private fun checkSupplement(hasBundle: Boolean) {
         val fixture = TabletPageFixture(compose)
@@ -38,8 +75,9 @@ class OfflineTrainRunningPriorityDeviceTest {
                     list.date == "2027-01-05" && list.rows.any { it.train == "C395" }
                 }
                 val codes = list.rows.filterNot { it.notRunning }.map { it.train }
-                assertEquals(21, codes.size)
-                assertEquals(21, codes.toSet().size)
+                assertEquals(84, codes.size)
+                assertEquals(84, codes.toSet().size)
+                assertEquals(63, codes.count { it.startsWith("C14") })
                 assertEquals(true, "C85" in codes && "C400" in codes)
             }
             val location = "/train?train=C395&date=2027-01-05&source=llt"
