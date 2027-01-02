@@ -166,7 +166,7 @@ internal class TripPlannerState {
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            error = R.string.train_comparison_error
+            error = R.string.trip_planner_load_error
         } finally {
             loading = false
         }

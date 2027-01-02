@@ -47,14 +47,5 @@
     <string name="trip_night">Үүрээр галт тэргэнд суух эсвэл буух боломжтой юу?</string>
     <string name="trip_yes">Тийм</string>
     <string name="trip_no">Үгүй</string>
-    <string name="settings_deprecated_features">Хуучирсан функцүүд</string>
-    <string name="train_comparison_title">Галт тэрэгний хуучин, шинэ дугаарын харьцуулалт</string>
-    <string name="train_comparison_hint">Галт тэрэгний хуучин эсвэл шинэ дугаар</string>
-    <string name="train_comparison_invalid">Галт тэрэгний зөв дугаар оруулна уу</string>
-    <string name="train_comparison_missing">Тохирох галт тэрэг олдсонгүй</string>
-    <string name="train_comparison_error">Өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу</string>
-    <string name="train_comparison_filter">Галт тэрэг шүүх</string>
-    <string name="train_comparison_filter_all">Бүх галт тэрэг</string>
-    <string name="train_comparison_filter_operating">Зөвхөн явдаг галт тэрэг</string>
-    <string name="train_comparison_filter_stopped">Зөвхөн зогссон галт тэрэг</string>
+    <string name="trip_planner_load_error">Өгөгдөл ачаалж чадсангүй. Дахин оролдоно уу</string>
 </resources>

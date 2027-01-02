@@ -24,7 +24,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cc.samlab.ticket.R
@@ -39,8 +38,6 @@ internal fun TrainListItem(
     onVehicleClick: (() -> Unit)? = null,
     highlighted: Boolean = false,
     enabled: Boolean = true,
-    error: Boolean = false,
-    strikeTrainNumber: Boolean = false,
     showStationCount: Boolean = true,
     showDetails: Boolean = true,
     showMetrics: Boolean = true,
@@ -49,20 +46,12 @@ internal fun TrainListItem(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val emphasis = when {
-        error -> colors.onErrorContainer
-        highlighted -> colors.onPrimaryContainer
-        else -> null
-    }
+    val emphasis = if (highlighted) colors.onPrimaryContainer else null
     Surface(
         onClick = onClick,
         enabled = enabled,
         shape = RoundedCornerShape(24.dp),
-        color = when {
-            error -> colors.errorContainer
-            highlighted -> colors.primaryContainer
-            else -> colors.surfaceContainerLowest
-        },
+        color = if (highlighted) colors.primaryContainer else colors.surfaceContainerLowest,
         contentColor = emphasis ?: colors.onSurface,
         modifier = Modifier.fillMaxWidth()
             .testTag("train-card:${row.train}")
@@ -82,7 +71,6 @@ internal fun TrainListItem(
                     onTextLayout = strike.onTextLayout,
                     color = trainColor,
                     style = MaterialTheme.typography.headlineSmall,
-                    textDecoration = if (strikeTrainNumber) TextDecoration.LineThrough else null,
                     fontFamily = projectTitleFont,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
@@ -95,12 +83,12 @@ internal fun TrainListItem(
                     Text(
                         stationCountLabel ?: stringResource(R.string.train_list_station_count, row.stations),
                         Modifier.background(
-                            if (error) colors.error else colors.secondaryContainer,
+                            colors.secondaryContainer,
                             RoundedCornerShape(12.dp),
                         )
                             .padding(horizontal = 12.dp, vertical = 5.dp),
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (error) colors.onError else colors.onSecondaryContainer,
+                        color = colors.onSecondaryContainer,
                     )
                 }
             }

@@ -47,14 +47,5 @@
     <string name="trip_night">¿Aceptas subir o bajar del tren de madrugada?</string>
     <string name="trip_yes">Sí</string>
     <string name="trip_no">No</string>
-    <string name="settings_deprecated_features">Funciones obsoletas</string>
-    <string name="train_comparison_title">Comparación de números de tren</string>
-    <string name="train_comparison_hint">Número de tren antiguo o nuevo</string>
-    <string name="train_comparison_invalid">Introduce un número de tren válido</string>
-    <string name="train_comparison_missing">No se encontró ningún tren coincidente</string>
-    <string name="train_comparison_error">No se pudieron cargar los datos. Inténtalo de nuevo</string>
-    <string name="train_comparison_filter">Filtrar trenes</string>
-    <string name="train_comparison_filter_all">Todos los trenes</string>
-    <string name="train_comparison_filter_operating">Solo trenes en servicio</string>
-    <string name="train_comparison_filter_stopped">Solo trenes suspendidos</string>
+    <string name="trip_planner_load_error">No se pudieron cargar los datos. Inténtalo de nuevo</string>
 </resources>

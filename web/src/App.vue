@@ -5,13 +5,11 @@ import { useVehicleTrainCards } from '@/android/vehicleTrainCards.js'
 import { useRoutingQuery } from '@/android/routingQuery.js'
 import { useTravelCards } from '@/android/travelCards.js'
 import { usePlannerStations } from '@/android/plannerStations.js'
-import { useTrainComparison } from '@/android/trainComparison.js'
 
 useVisitedStationCards()
 useVehicleTrainCards()
 useRoutingQuery()
 useTravelCards()
-useTrainComparison()
 usePlannerStations()
 
 const standaloneMap = window.location.hash.split('?')[0] === '#/station-map'

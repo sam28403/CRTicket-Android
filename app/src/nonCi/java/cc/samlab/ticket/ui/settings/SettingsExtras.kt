@@ -12,10 +12,8 @@ internal class SettingsExtras(activity: ComponentActivity, web: WebView) {
         page: SettingsPage,
         dark: Boolean,
         pureBlack: Boolean,
-        embedded: Boolean,
         active: Boolean,
         onBack: () -> Unit,
-        onNavigate: (String) -> Unit,
     ): Boolean = false
 
     fun close() = Unit

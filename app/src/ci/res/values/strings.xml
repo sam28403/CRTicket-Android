@@ -47,14 +47,5 @@
     <string name="trip_night">Can you board or get off in the early morning?</string>
     <string name="trip_yes">Yes</string>
     <string name="trip_no">No</string>
-    <string name="settings_deprecated_features">Deprecated features</string>
-    <string name="train_comparison_title">Train number comparison</string>
-    <string name="train_comparison_hint">Old or new train number</string>
-    <string name="train_comparison_invalid">Enter a valid train number</string>
-    <string name="train_comparison_missing">No matching train found</string>
-    <string name="train_comparison_error">Unable to load data. Please retry</string>
-    <string name="train_comparison_filter">Filter trains</string>
-    <string name="train_comparison_filter_all">All trains</string>
-    <string name="train_comparison_filter_operating">Running only</string>
-    <string name="train_comparison_filter_stopped">Suspended only</string>
+    <string name="trip_planner_load_error">Unable to load data. Please retry</string>
 </resources>

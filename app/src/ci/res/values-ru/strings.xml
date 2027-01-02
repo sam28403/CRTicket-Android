@@ -47,14 +47,5 @@
     <string name="trip_night">Готовы сесть в поезд или выйти из него ночью или рано утром?</string>
     <string name="trip_yes">Да</string>
     <string name="trip_no">Нет</string>
-    <string name="settings_deprecated_features">Устаревшие функции</string>
-    <string name="train_comparison_title">Сравнение номеров поездов</string>
-    <string name="train_comparison_hint">Старый или новый номер поезда</string>
-    <string name="train_comparison_invalid">Введите допустимый номер поезда</string>
-    <string name="train_comparison_missing">Подходящий поезд не найден</string>
-    <string name="train_comparison_error">Не удалось загрузить данные. Повторите попытку</string>
-    <string name="train_comparison_filter">Фильтр поездов</string>
-    <string name="train_comparison_filter_all">Все поезда</string>
-    <string name="train_comparison_filter_operating">Только действующие</string>
-    <string name="train_comparison_filter_stopped">Только отменённые</string>
+    <string name="trip_planner_load_error">Не удалось загрузить данные. Повторите попытку</string>
 </resources>

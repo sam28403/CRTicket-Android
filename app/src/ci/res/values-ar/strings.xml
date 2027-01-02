@@ -47,14 +47,5 @@
     <string name="trip_night">هل يناسبك ركوب القطار أو النزول منه في ساعات الصباح الباكر؟</string>
     <string name="trip_yes">نعم</string>
     <string name="trip_no">لا</string>
-    <string name="settings_deprecated_features">الميزات المتقادمة</string>
-    <string name="train_comparison_title">مقارنة أرقام القطارات</string>
-    <string name="train_comparison_hint">رقم القطار القديم أو الجديد</string>
-    <string name="train_comparison_invalid">أدخل رقم قطار صالحًا</string>
-    <string name="train_comparison_missing">لم يتم العثور على قطار مطابق</string>
-    <string name="train_comparison_error">تعذر تحميل البيانات. أعد المحاولة</string>
-    <string name="train_comparison_filter">تصفية القطارات</string>
-    <string name="train_comparison_filter_all">جميع القطارات</string>
-    <string name="train_comparison_filter_operating">القطارات العاملة فقط</string>
-    <string name="train_comparison_filter_stopped">القطارات المتوقفة فقط</string>
+    <string name="trip_planner_load_error">تعذر تحميل البيانات. أعد المحاولة</string>
 </resources>

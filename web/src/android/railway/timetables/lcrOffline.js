@@ -3,7 +3,7 @@ import { lcrText } from '../../../utils/lcrText.js'
 import { compareTrains, listLltTrains, runsOnDate } from '../lltList.js'
 import { listLltStation, listLltStationNames } from '../stationLlt.js'
 
-export const lcrTrainRecords = snapshot.trains
+const lcrTrainRecords = snapshot.trains
 
 const database = {
   version: snapshot.checkedAt,

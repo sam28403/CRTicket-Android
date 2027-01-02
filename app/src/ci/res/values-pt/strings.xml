@@ -47,14 +47,5 @@
     <string name="trip_night">Você aceita embarcar ou desembarcar de madrugada?</string>
     <string name="trip_yes">Sim</string>
     <string name="trip_no">Não</string>
-    <string name="settings_deprecated_features">Recursos obsoletos</string>
-    <string name="train_comparison_title">Comparação de números de trem</string>
-    <string name="train_comparison_hint">Número de trem antigo ou novo</string>
-    <string name="train_comparison_invalid">Insira um número de trem válido</string>
-    <string name="train_comparison_missing">Nenhum trem correspondente encontrado</string>
-    <string name="train_comparison_error">Não foi possível carregar os dados. Tente novamente</string>
-    <string name="train_comparison_filter">Filtrar comboios</string>
-    <string name="train_comparison_filter_all">Todos os comboios</string>
-    <string name="train_comparison_filter_operating">Só comboios em serviço</string>
-    <string name="train_comparison_filter_stopped">Só comboios suspensos</string>
+    <string name="trip_planner_load_error">Não foi possível carregar os dados. Tente novamente</string>
 </resources>

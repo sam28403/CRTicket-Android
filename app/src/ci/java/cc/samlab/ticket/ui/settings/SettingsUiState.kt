@@ -18,7 +18,6 @@ internal enum class SettingsPage(@androidx.annotation.StringRes val title: Int) 
     LLT_IMPORT(R.string.llt_import_title),
     DEBUG_TICKETS(R.string.debug_tickets_title),
     TRIP_PLANNER(R.string.trip_planner_title),
-    TRAIN_COMPARISON(R.string.train_comparison_title),
     STORAGE(R.string.settings_storage),
 }
 
@@ -66,10 +65,6 @@ internal class SettingsUiState {
         showPage(SettingsPage.TRIP_PLANNER)
     }
 
-    fun openTrainComparison() {
-        showPage(SettingsPage.TRAIN_COMPARISON)
-    }
-
     fun openDeveloper() {
         showPage(SettingsPage.DEVELOPER)
     }
@@ -95,7 +90,7 @@ internal class SettingsUiState {
         page = when (page) {
             SettingsPage.PERMISSIONS -> permissionsParent
             SettingsPage.DEBUG_TICKETS, SettingsPage.LLT_IMPORT,
-            SettingsPage.TRIP_PLANNER, SettingsPage.TRAIN_COMPARISON -> SettingsPage.DEVELOPER
+            SettingsPage.TRIP_PLANNER -> SettingsPage.DEVELOPER
             else -> SettingsPage.MAIN
         }
         permissionsParent = SettingsPage.MAIN

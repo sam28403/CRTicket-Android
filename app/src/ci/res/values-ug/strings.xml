@@ -47,14 +47,5 @@
     <string name="trip_night">سەھەردە پويىزغا چىقىش ياكى پويىزدىن چۈشۈش سىزگە ماس كېلەمدۇ؟</string>
     <string name="trip_yes">ھەئە</string>
     <string name="trip_no">ياق</string>
-    <string name="settings_deprecated_features">كونىراپ قالغان ئىقتىدارلار</string>
-    <string name="train_comparison_title">كونا ۋە يېڭى پويىز نومۇرىنى سېلىشتۇرۇش</string>
-    <string name="train_comparison_hint">كونا ياكى يېڭى پويىز نومۇرى</string>
-    <string name="train_comparison_invalid">توغرا پويىز نومۇرىنى كىرگۈزۈڭ</string>
-    <string name="train_comparison_missing">ماس پويىز تېپىلمىدى</string>
-    <string name="train_comparison_error">سانلىق مەلۇماتنى يۈكلىيەلمىدى. قايتا سىناڭ</string>
-    <string name="train_comparison_filter">پويىزلارنى سۈزۈش</string>
-    <string name="train_comparison_filter_all">بارلىق پويىزلار</string>
-    <string name="train_comparison_filter_operating">پەقەت قاتنايدىغان پويىزلار</string>
-    <string name="train_comparison_filter_stopped">پەقەت توختىتىلغان پويىزلار</string>
+    <string name="trip_planner_load_error">سانلىق مەلۇماتنى يۈكلىيەلمىدى. قايتا سىناڭ</string>
 </resources>

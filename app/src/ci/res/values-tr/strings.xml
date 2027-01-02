@@ -47,14 +47,5 @@
     <string name="trip_night">Sabahın erken saatlerinde trene binmek veya trenden inmek sizin için uygun mu?</string>
     <string name="trip_yes">Evet</string>
     <string name="trip_no">Hayır</string>
-    <string name="settings_deprecated_features">Kullanımdan kaldırılan özellikler</string>
-    <string name="train_comparison_title">Eski ve yeni tren numaralarını karşılaştır</string>
-    <string name="train_comparison_hint">Eski veya yeni tren numarası</string>
-    <string name="train_comparison_invalid">Geçerli bir tren numarası girin</string>
-    <string name="train_comparison_missing">Eşleşen tren bulunamadı</string>
-    <string name="train_comparison_error">Veriler yüklenemedi. Tekrar deneyin</string>
-    <string name="train_comparison_filter">Trenleri filtrele</string>
-    <string name="train_comparison_filter_all">Tüm trenler</string>
-    <string name="train_comparison_filter_operating">Yalnızca çalışan trenler</string>
-    <string name="train_comparison_filter_stopped">Yalnızca seferi durdurulanlar</string>
+    <string name="trip_planner_load_error">Veriler yüklenemedi. Tekrar deneyin</string>
 </resources>

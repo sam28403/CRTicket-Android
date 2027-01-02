@@ -47,14 +47,5 @@
     <string name="trip_night">Apakah Anda bersedia naik atau turun kereta pada dini hari?</string>
     <string name="trip_yes">Ya</string>
     <string name="trip_no">Tidak</string>
-    <string name="settings_deprecated_features">Fitur usang</string>
-    <string name="train_comparison_title">Perbandingan nomor kereta</string>
-    <string name="train_comparison_hint">Nomor kereta lama atau baru</string>
-    <string name="train_comparison_invalid">Masukkan nomor kereta yang valid</string>
-    <string name="train_comparison_missing">Kereta yang cocok tidak ditemukan</string>
-    <string name="train_comparison_error">Data tidak dapat dimuat. Coba lagi</string>
-    <string name="train_comparison_filter">Filter kereta</string>
-    <string name="train_comparison_filter_all">Semua kereta</string>
-    <string name="train_comparison_filter_operating">Hanya kereta beroperasi</string>
-    <string name="train_comparison_filter_stopped">Hanya kereta yang dihentikan</string>
+    <string name="trip_planner_load_error">Data tidak dapat dimuat. Coba lagi</string>
 </resources>

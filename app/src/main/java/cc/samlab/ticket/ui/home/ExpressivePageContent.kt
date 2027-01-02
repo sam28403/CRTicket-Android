@@ -183,7 +183,7 @@ internal class ExpressivePageContent(
             in extraSettingsRoutes -> {
                 val page = extraSettingsPage(ExpressiveRoutes.path(location)) ?: SettingsPage.MAIN
                 val rendered = settings.extras.renderDestination(
-                    page, dark, pureBlack, embedded, active, onBack, onNavigate,
+                    page, dark, pureBlack, active, onBack,
                 )
                 if (!rendered) {
                     ExpressiveSettingsScreen(dark, settings, onBack, pureBlack, active, embedded, page)
