@@ -9,6 +9,28 @@ import { addSupplement } from './timetables/supplements.js'
 const date = '2027-01-05'
 const unavailable = async () => { throw new Error('没有数据库') }
 
+test('显示不开行车次只扩展列表，推荐候选与关闭时完全一致', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 404 }))
+  const previous = globalThis.CRTicketDeveloper
+  let enabled = false
+  globalThis.CRTicketDeveloper = {
+    lltAutoUpdate: () => false,
+    showNonRunningTrains: () => enabled,
+  }
+  t.after(() => { globalThis.CRTicketDeveloper = previous })
+  const path = '/llt-trains?date=2026-12-27'
+  const normal = await requestRailway(path + '&discovery=1')
+  enabled = true
+  const list = await requestRailway(path)
+  assert.ok(list.trains.some(row => row.train === 'C395' && row.notRunning))
+  const recommendations = await requestRailway(path + '&discovery=1')
+  assert.deepEqual(recommendations, normal)
+  assert.ok(recommendations.trains.length > 0)
+  assert.ok(recommendations.trains.every(row => !row.notRunning))
+  const detail = await requestRailway('/llt-trains/detail?train=C395&date=2026-12-27')
+  assert.ok(detail.stops.length > 0)
+})
+
 test('无库时列表、详情和车站发现共享补录数据，不生成数据库版本', async t => {
   t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 404 }))
   const previous = globalThis.CRTicketDeveloper

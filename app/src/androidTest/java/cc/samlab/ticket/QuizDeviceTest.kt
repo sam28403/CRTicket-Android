@@ -50,6 +50,34 @@ class QuizDeviceTest {
         }.commit()
     }
 
+    @Test fun reopeningCompletedQuizShowsSummaryWithoutRequestingQuestions() {
+        val completed = initial.copy(
+            answers = initial.questions.map { it.correctIndex },
+            current = initial.questions.size,
+            completed = true,
+        )
+        runBlocking { DailyQuizRepository(context).save(completed) }
+        val page = TabletPageFixture(compose)
+        try {
+            page.evaluate("""
+                window.quizLoads = 0
+                window.addEventListener('crticket-visited-stations-request', event => {
+                    if (event.detail?.quizDate) window.quizLoads++
+                })
+            """.trimIndent())
+            repeat(2) {
+                page.navigate("/railfan/quiz")
+                awaitTag("quiz-summary")
+                compose.onNodeWithTag("quiz-summary").assertIsDisplayed()
+                assertEquals("0", page.evaluate("window.quizLoads"))
+                page.navigate("/home")
+            }
+            assertEquals(completed, QuizSessionCodec.decode(sessionFile.readText(), initial.date))
+        } finally {
+            page.close()
+        }
+    }
+
     @Test fun dailyQuizRevealsColorsAdvancesCorrectAnswersAndReopensSummary() {
         var fixture: TabletPageFixture? = null
         try {

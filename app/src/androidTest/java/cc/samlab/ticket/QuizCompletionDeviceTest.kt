@@ -44,6 +44,7 @@ class QuizCompletionDeviceTest {
     }
 
     @Test fun sameDayReusesSessionAndNextDayRequestsFreshData() = runBlocking {
+        repository.save(QuizSession(date, version, questions))
         val requested = mutableListOf<java.time.LocalDate>()
         val state = DailyQuizState(DailyQuizRepository(context) { requestedDate ->
             requested.add(requestedDate)
@@ -57,6 +58,28 @@ class QuizCompletionDeviceTest {
         state.load(tomorrow)
         assertNull(state.session)
         assertEquals(listOf(date, tomorrow), requested)
+    }
+
+    @Test fun completedSummarySurvivesRecreationWithoutLiveDataUntilNextDay() = runBlocking {
+        val completed = QuizSession(
+            date, "previous-version", questions, List(20) { it % 4 }, 20, true, List(20) { 12345L },
+        )
+        repository.save(completed)
+        val requested = mutableListOf<java.time.LocalDate>()
+        val state = DailyQuizState(DailyQuizRepository(context) {
+            requested.add(it)
+            null
+        })
+        state.load(date)
+        assertEquals(completed, state.session)
+        assertFalse(state.failed)
+        assertTrue(requested.isEmpty())
+        val tomorrow = date.plusDays(1)
+        state.load(tomorrow)
+        assertEquals(listOf(tomorrow), requested)
+        assertNull(state.session)
+        assertTrue(state.failed)
+        assertEquals(completed, repository.saved(date))
     }
 
     @Test fun lastCorrectAnswerCannotCompleteWithEarlierQuestionsSkipped() = runBlocking {

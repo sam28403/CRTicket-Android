@@ -1,4 +1,3 @@
-import { useTimetableVisibility } from './useTimetableVisibility.js'
 import { useDailyDiscovery } from './useDailyDiscovery.js'
 import { onBeforeUnmount, ref } from 'vue'
 import api, { timetableTimeout } from '@/api.js'
@@ -35,12 +34,10 @@ export function useTrainDiscovery(route, router) {
     router.push({ path: '/train', query: {
       train: code,
       date: row ? recommendationDate.value : trainQueryRange().today,
-      ...(row?.notRunning ? { source: 'llt' } : {}),
       ...(row?.dataset === 'lcr' ? { dataset: 'lcr' } : {}),
     } })
   }
 
-  const showNonRunning = useTimetableVisibility()
   const {
     cards: recommendations, day: recommendationDate, loading: recommendationLoading,
     error: recommendationError, refresh,
@@ -58,7 +55,6 @@ export function useTrainDiscovery(route, router) {
       }
     },
     '推荐暂时无法加载，请重试',
-    () => showNonRunning.value,
   )
   onBeforeUnmount(() => window.removeEventListener('crticket-backup-restored', restoreHistory))
   return {

@@ -105,7 +105,7 @@ export async function requestRailway(path, signal) {
         }
         return { success: true, date: query.date, ...discovery, stations }
     }
-    const includeNotRunning = showNonRunningTrains()
+    const includeNotRunning = (isDetail || query.discovery !== '1') && showNonRunningTrains()
     if (isDetail) {
         const detail = resolveOfflineTrainDetail(database, query.train, query.date, {
             imported: loadLltDatabase.usingImported, includeNotRunning, exactOnly: query.exact === 'true',

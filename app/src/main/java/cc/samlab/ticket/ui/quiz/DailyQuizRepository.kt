@@ -22,6 +22,9 @@ internal class DailyQuizRepository(
 
     suspend fun load(date: LocalDate): QuizSession = lock.withLock {
         withContext(Dispatchers.IO) {
+            val original = read(date)
+            if (original?.completed == true && date == quizToday()) return@withContext original
+
             val live = requireNotNull(liveData(date)) { "Fresh quiz data unavailable" }
             val sources = live.verifiedSources(QuizSourceReader.load(context), quizToday())
             require(date == live.date)
@@ -29,7 +32,6 @@ internal class DailyQuizRepository(
             val vehicles = loadQuizVehicles(context, sources, date)
             check(date == quizToday()) { "Quiz date changed" }
             val version = "live-v1:${sources.version}"
-            val original = read(date)
             val generator = DailyQuizGenerator(sources)
             fun questions(extra: Set<String> = emptySet()) = generator.generate(
                 date, vehicles, seenKeys = history + extra, stationCounts = live.stationCounts,
