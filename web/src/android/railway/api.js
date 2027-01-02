@@ -12,7 +12,8 @@ import { waitForRequest } from '../../utils/requests.js'
 import { createLcrTimetableLoader } from './lcrTimetable.js'
 import { combineTrainResults, lcrTrainDetail, listLcrTrains } from './timetables/lcrOffline.js'
 import { hasLcrOperatingRule } from './lcrOperatingDays.js'
-import { listStationSummaries } from './stationDiscovery.js'
+import { listStationSummaries, summarizeStation } from './stationDiscovery.js'
+import { isVientianeStation } from '../../utils/stationTimeZone.js'
 import {
     findInternationalDomesticRecord, internationalDomesticRecords, internationalQueryCode, internationalTrainDetail,
 } from './internationalTrain.js'
@@ -81,15 +82,28 @@ export async function requestRailway(path, signal) {
         database = fallbackDatabase(error, loadLltDatabase)
         loadError = error
     }
+    const discovery = query.discovery === '1'
+        ? { archiveKey: loadLltDatabase.archiveKey }
+        : {}
     if (url.pathname === '/station/discovery') {
         if (query.vientianeDate !== undefined && !validListDate(query.vientianeDate)) {
             throw new Error('请选择有效日期')
         }
-        return { success: true, date: query.date,
-            stations: listStationSummaries(database, query.date, {
-                includeLcr: !loadLltDatabase.usingImported,
-                vientianeDate: query.vientianeDate,
-            }) }
+        const includeLcr = !loadLltDatabase.usingImported
+        let stations = listStationSummaries(database, query.date, {
+            includeLcr, vientianeDate: query.vientianeDate,
+        })
+        // 北京零点至一点间预取万象跨日统计，换日时不再请求整张站表。
+        if (query.discovery === '1' && query.vientianeDate < query.date) {
+            stations = stations.map(row => isVientianeStation(row.station) ? {
+                ...row,
+                nextDay: {
+                    date: query.date,
+                    ...summarizeStation(database, row.station, query.date, includeLcr),
+                },
+            } : row)
+        }
+        return { success: true, date: query.date, ...discovery, stations }
     }
     const includeNotRunning = showNonRunningTrains()
     if (isDetail) {
@@ -112,5 +126,5 @@ export async function requestRailway(path, signal) {
     }
     const list = cache.get(key)
     if (loadError && !list.total) throw loadError
-    return { success: true, ...list }
+    return { success: true, ...list, ...discovery }
 }

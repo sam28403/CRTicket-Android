@@ -1,4 +1,5 @@
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useDailyDiscovery } from './useDailyDiscovery.js'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api, { timetableTimeout } from '@/api.js'
 import {
@@ -25,16 +26,6 @@ export function useStationDiscovery(now) {
   }
   restoreHistory()
   window.addEventListener('crticket-backup-restored', restoreHistory)
-  const stations = ref([])
-  const loading = ref(false)
-  const error = ref('')
-  const minute = computed(() => Math.floor(now.value / 60000) * 60000)
-  const dates = computed(() => stationDiscoveryDates(minute.value))
-  const dateKey = computed(() => `${dates.value.date}:${dates.value.vientianeDate}`)
-  let loadedKey = ''
-  let controller
-  let generation = 0
-
   function record(name) {
     history.value = addStationHistory(history.value, name)
     try { localStorage.setItem(historyKey, JSON.stringify(history.value)) } catch { /* Optional. */ }
@@ -45,48 +36,29 @@ export function useStationDiscovery(now) {
   }
   function open(name) { router.push(stationLocation(name)) }
 
-  async function refresh() {
-    const requestDates = dates.value
-    const key = dateKey.value
-    if (route.path !== '/station' || loadedKey === key) return
-    controller?.abort()
-    controller = new AbortController()
-    const id = ++generation
-    stations.value = []
-    loading.value = true
-    error.value = ''
-    try {
+  const { cards, loading, error, refresh } = useDailyDiscovery(
+    'stations',
+    () => route.path === '/station' && !route.query.station,
+    async (date, signal) => {
+      const { vientianeDate } = stationDiscoveryDates()
       const { data } = await api.get('/station/discovery', {
-        params: requestDates, timeout: timetableTimeout, signal: controller.signal,
+        params: { date, vientianeDate, discovery: 1 }, timeout: timetableTimeout, signal,
       })
-      if (!data.success || data.date !== requestDates.date) throw new Error('读取失败')
-      if (id !== generation || dateKey.value !== key) return
-      stations.value = data.stations || []
-      loadedKey = key
-    } catch (err) {
-      if (id === generation && err.code !== 'ERR_CANCELED') error.value = '车站推荐暂时无法加载'
-    } finally {
-      if (id === generation) loading.value = false
-    }
-  }
+      if (!data.success || data.date !== date) throw new Error('读取失败')
+      const stations = data.stations || []
+      const picks = dailyStationPicks(stations, date + (data.archiveKey || ''))
+      const rows = [busyStationPicks(stations), picks]
+      return { rows, archiveKey: data.archiveKey }
+    },
+    '车站推荐暂时无法加载',
+  )
+  const minute = computed(() => Math.floor(now.value / 60000) * 60000)
   function summarize(row) {
-    return stationSummaryNow(row, stationClock(minute.value, row.station).time)
+    const clock = stationClock(minute.value, row.station)
+    return stationSummaryNow(row.nextDay?.date === clock.date ? row.nextDay : row, clock.time)
   }
-  const busiest = computed(() => busyStationPicks(stations.value))
-  const busy = computed(() => busiest.value.map(summarize))
-  const picks = computed(() => dailyStationPicks(stations.value, dates.value.date))
-  const recommendations = computed(() => picks.value.map(summarize))
-  watch([() => route.path, dateKey], refresh, { immediate: true })
-  function invalidateTimetable() {
-    loadedKey = ''
-    refresh()
-  }
-  window.addEventListener('crticket-timetable-replaced', invalidateTimetable)
-  onBeforeUnmount(() => {
-    window.removeEventListener('crticket-backup-restored', restoreHistory)
-    window.removeEventListener('crticket-timetable-replaced', invalidateTimetable)
-    generation++
-    controller?.abort()
-  })
+  const busy = computed(() => (cards.value[0] || []).map(summarize))
+  const recommendations = computed(() => (cards.value[1] || []).map(summarize))
+  onBeforeUnmount(() => window.removeEventListener('crticket-backup-restored', restoreHistory))
   return { history, busy, recommendations, loading, error, record, clearHistory, open, refresh }
 }

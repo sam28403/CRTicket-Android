@@ -214,7 +214,6 @@ async function query(refresh = false) {
   }
 }
 
-const nativeList = useNativeTrainList(date, loading, error, result, query, errorKey)
 const showNonRunning = useTimetableVisibility()
 function invalidateDatabase() {
   controller?.abort()
@@ -225,6 +224,7 @@ function invalidateDatabase() {
 }
 window.addEventListener('crticket-timetable-replaced', invalidateDatabase)
 watch([date, showNonRunning], invalidateDatabase, { immediate: true })
+const nativeList = useNativeTrainList(date, loading, error, result, query, errorKey)
 onBeforeUnmount(() => {
   window.removeEventListener('crticket-timetable-replaced', invalidateDatabase)
   cancelAnimationFrame(restoreFrame)

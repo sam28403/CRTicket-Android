@@ -29,6 +29,7 @@ class NativeTrainQueryController(
             .put("train", code)
             .put("date", uri.getQueryParameter("date") ?: date)
             .put("loading", code.isNotEmpty())
+            .put("recommendationLoading", true)
             .put("offline", uri.getQueryParameter("source") == "llt")
     }
 

@@ -50,6 +50,28 @@ test('phone loader merges downloads and persists a reusable archive', async () =
     assert.equal(saved.bytes instanceof Uint8Array, true)
     const offline = createLltLoader(() => assert.fail('Fresh phone cache must work without network'), store)
     assert.equal((await offline()).trains.get('G1').stops[1].mileage, 1318)
+    assert.equal(offline.archiveKey, load.archiveKey)
+})
+
+test('推荐缓存随实际下载更新，校验未变化时保留原键', async () => {
+    let version = '20270101'
+    let unchanged = true
+    const updates = []
+    const load = createLltLoader(async (_, { headers }) => {
+        if (unchanged && headers?.['If-None-Match'] === version) return new Response(null, { status: 304 })
+        return new Response(archive(version), { headers: { etag: version } })
+    }, emptyStore, undefined, { onUpdate: () => updates.push(load.archiveKey) })
+    await load()
+    const first = load.archiveKey
+    await load.refresh()
+    assert.equal(load.archiveKey, first)
+    unchanged = false
+    await load.refresh()
+    assert.equal(load.archiveKey, first)
+    version = '20270102'
+    await load.refresh()
+    assert.notEqual(load.archiveKey, first)
+    assert.deepEqual(updates, [first, load.archiveKey])
 })
 
 test('official archive fallback works when the primary archive cannot be reached', async () => {
@@ -280,7 +302,7 @@ test('slow phone archive body uses the first host deadline', async () => {
 
 test('whole phone load deadline aborts fallback body and allows the next query to retry', async context => {
     const timeout = AbortSignal.timeout
-    context.mock.method(AbortSignal, 'timeout', milliseconds =>
+    const deadline = context.mock.method(AbortSignal, 'timeout', milliseconds =>
         timeout(milliseconds === 90000 ? 20 : 2000))
     let slow = true
     let fallbackCalls = 0
@@ -293,6 +315,8 @@ test('whole phone load deadline aborts fallback body and allows the next query t
     }, emptyStore)
     await assert.rejects(load(), { name: 'TimeoutError' })
     assert.equal(fallbackCalls, 1)
+    // The retry checks recovery, not whether parsing can finish within the simulated 20 ms.
+    deadline.mock.restore()
     slow = false
     assert.equal((await load()).version, '20261004')
 })

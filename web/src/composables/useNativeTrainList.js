@@ -17,7 +17,7 @@ export function useNativeTrainList(date, loading, error, result, query, errorKey
   const stop = watch([date, loading, error, result], () => {
     native.trainListResult(JSON.stringify(snapshot({
       date: date.value,
-      loading: loading.value,
+      loading: loading.value || (!result.value && !error.value),
       error: error.value,
       errorKey: errorKey?.value || '',
       result: result.value,

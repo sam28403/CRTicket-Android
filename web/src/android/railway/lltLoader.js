@@ -7,6 +7,21 @@ import { downloadLltDatabase } from './lltDownload.js'
 
 const checkInterval = 7 * 24 * 60 * 60 * 1000
 
+export async function archiveHash(bytes) {
+    const digest = await crypto.subtle.digest('SHA-256', bytes)
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+
+// A startup check may return the same bytes without an ETag.
+async function decodeSnapshot(bytes) {
+    const [database, hash] = await Promise.all([
+        decodeArchive(bytes),
+        archiveHash(bytes).catch(() => ''),
+    ])
+    database.archiveHash = hash
+    return database
+}
+
 export async function decodeArchive(bytes) {
     if (!globalThis.Worker) return parseLltArchive(bytes)
     return new Promise((resolve, reject) => {
@@ -50,6 +65,11 @@ export function createLltLoader(
     let generation = 0
     let refreshController
     let revision = 0
+    Object.defineProperty(load, 'archiveKey', {
+        get: () => cached
+            ? `${cached.version}:${imported ? 'import' : 'official'}:${cached.archiveHash}`
+            : 'supplements',
+    })
     Object.defineProperty(load, 'revision', { get: () => revision })
     Object.defineProperty(load, 'usingImported', { get: () => imported })
 
@@ -58,7 +78,7 @@ export function createLltLoader(
         refreshController = new AbortController()
         const { signal } = refreshController
         const next = await downloadLltDatabase(
-            fetchImpl, decodeArchive, imported ? undefined : cached?.version,
+            fetchImpl, decodeSnapshot, imported ? undefined : cached?.version,
             {
                 cancel: signal,
                 validator: cached && !imported ? validator : undefined,
@@ -69,10 +89,12 @@ export function createLltLoader(
         checkedAt = Date.now()
         if (next.unchanged) return cached
         validator = next.validator
+        const previousKey = load.archiveKey
         cached = addSupplement(next.database)
         imported = false
         revision++
         publish(cached)
+        if (previousKey !== load.archiveKey) options.onUpdate?.()
         await store.writeArchive({
             bytes: next.bytes, checkedAt, downloadedAt: checkedAt, validator, version: cached.version,
         }).catch(() => {})
@@ -89,7 +111,7 @@ export function createLltLoader(
                 const saved = await store.readArchive(autoUpdate()).catch(() => null)
                 if (saved) {
                     try {
-                        cached = await decodeArchive(new Uint8Array(saved.bytes))
+                        cached = await decodeSnapshot(new Uint8Array(saved.bytes))
                         imported = saved.imported === true
                         if (!imported) addSupplement(cached)
                         checkedAt = saved.checkedAt || saved.downloadedAt || 0
@@ -101,7 +123,9 @@ export function createLltLoader(
                 if (!cached && bundledArchive) {
                     try {
                         const bytes = await bundledArchive()
-                        if (bytes) cached = addSupplement(await decodeArchive(bytes))
+                        if (bytes) {
+                            cached = addSupplement(await decodeSnapshot(bytes))
+                        }
                     } catch {
                         // A missing or damaged bundle falls back to the online loader.
                     }
@@ -157,12 +181,14 @@ export function createLltLoader(
             }
         }
 
-        load.importArchive = function importArchive(bytes, commit = archive => store.writeArchive(archive)) {
+        load.importArchive = function importArchive(
+            bytes, commit = archive => store.writeArchive(archive),
+        ) {
             if (importing) return Promise.reject(new Error('正在导入路路通数据'))
             const previousClear = clearing
             importing = (async () => {
                 if (autoUpdate()) throw new Error('请先关闭自动更新')
-                const next = await decodeArchive(bytes)
+                const next = await decodeSnapshot(bytes)
                 await previousClear
                 await load.pauseUpdates()
                 await Promise.allSettled([initialization])
@@ -206,7 +232,10 @@ export function createLltLoader(
             initialization = undefined
             pending = undefined
             await store.clearArchive()
-        })().finally(() => { clearing = undefined })
+        })().finally(() => {
+            clearing = undefined
+            options.onUpdate?.()
+        })
         return clearing
     }
     return load
@@ -218,4 +247,6 @@ async function readBundledArchive() {
     return new Uint8Array(await response.arrayBuffer())
 }
 
-export const loadLltDatabase = createLltLoader(undefined, undefined, readBundledArchive)
+export const loadLltDatabase = createLltLoader(undefined, undefined, readBundledArchive, {
+    onUpdate: () => globalThis.window?.dispatchEvent?.(new Event('crticket-archive-updated')),
+})

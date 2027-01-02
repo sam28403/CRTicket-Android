@@ -21,8 +21,9 @@ class NativeTrainListController(
 ) {
     var date by mutableStateOf(LocalDate.now(ZoneId.of("Asia/Shanghai")).toString())
         private set
-    var loading by mutableStateOf(true)
-        private set
+    private var fetching by mutableStateOf(true)
+    private var publishing by mutableStateOf(false)
+    val loading get() = fetching || publishing
     var error by mutableStateOf("")
         private set
     internal var rows by mutableStateOf<List<TrainListRow>>(emptyList())
@@ -91,14 +92,16 @@ class NativeTrainListController(
                     if (date != selected) {
                         rows = emptyList()
                         sourceRows = emptyList()
+                        publishing = false
                         sortGeneration++
                         revision++
                     }
                     date = selected
-                    loading = busy
+                    fetching = busy
                     error = message
                     if (parsed != null) {
                         sourceRows = parsed
+                        publishing = true
                         publishSortedRows()
                     } else if (!busy && value.optBoolean("reuseRows")) {
                         snapshotRevision++
@@ -188,6 +191,7 @@ class NativeTrainListController(
             activity.runOnUiThread {
                 if (!closed && token == sortGeneration) {
                     rows = sorted
+                    publishing = false
                     snapshotRevision++
                     if (resetAfterSort) {
                         revision++

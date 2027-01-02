@@ -16,20 +16,20 @@ class StationDiscoveryTest {
     @Test fun discoveryHistoryNavigationAndNoServiceState() {
         val fixture = TabletPageFixture(compose)
         val saved = fixture.evaluate("localStorage.getItem('crticket-station-query-history')")
+        val snapshot = fixture.evaluate("localStorage.getItem('crticket-daily-stations')")
         try {
             fixture.evaluate("""
                 localStorage.setItem('crticket-station-query-history', JSON.stringify(['北京南','上海虹桥']));
             """.trimIndent())
-            val assets = fixture.instrumentation.targetContext.assets
-            val apiFile = assets.list("web/assets")!!.first { name ->
-                name.startsWith("api-") && assets.open("web/assets/$name")
-                    .bufferedReader().use { it.readText().contains("withCredentials") }
-            }
+            val apiFile = fixture.instrumentation.targetContext.assets.trainQueryApiAsset()
             fixture.evaluate("""
                 window.stationDiscoveryReady = false;
+                localStorage.removeItem('crticket-daily-stations');
+                window.stationDiscoveryLoads = 0;
                 import('https://appassets.androidplatform.net/assets/$apiFile').then(module => {
                     const api = Object.values(module).find(value => value?.defaults?.withCredentials === true);
                     api.defaults.adapter = async config => {
+                        if (config.url === '/station/discovery') window.stationDiscoveryLoads++;
                         const data = config.url === '/station/discovery'
                             ? {success: true, date: config.params.date,
                                stations: ['广州南','杭州东','南京南','郑州东','北京南','上海虹桥',
@@ -102,8 +102,11 @@ class StationDiscoveryTest {
                 compose.onAllNodesWithTag("station-query-history").fetchSemanticsNodes().isNotEmpty()
             }
             compose.onNodeWithTag("station-query-history").assertIsDisplayed()
+            assertEquals("1", fixture.evaluate("window.stationDiscoveryLoads"))
         } finally {
             fixture.evaluate("""
+                if ($snapshot === null) localStorage.removeItem('crticket-daily-stations');
+                else localStorage.setItem('crticket-daily-stations', $snapshot);
                 if ($saved === null) localStorage.removeItem('crticket-station-query-history');
                 else localStorage.setItem('crticket-station-query-history', $saved);
             """.trimIndent())

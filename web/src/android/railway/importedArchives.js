@@ -1,5 +1,5 @@
 import { unzipSync } from 'fflate'
-import { decodeArchive, loadLltDatabase } from './lltLoader.js'
+import { archiveHash, decodeArchive, loadLltDatabase } from './lltLoader.js'
 import {
     legacyImportId, manualSelectionKey, openArchiveStore, readArchiveRecords, selectedImportId,
 } from './archiveStore.js'
@@ -50,11 +50,6 @@ async function writeCatalog(write) {
     } finally {
         db.close()
     }
-}
-
-async function archiveHash(bytes) {
-    const digest = await crypto.subtle.digest('SHA-256', bytes)
-    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
 }
 
 export async function importTimetable(bytes) {

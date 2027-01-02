@@ -141,6 +141,7 @@ class TrainQueryDiscoveryTest {
         val fixture = TabletPageFixture(compose)
         val instrumentation = fixture.instrumentation
         val evaluate = fixture::evaluate
+        val snapshot = evaluate("localStorage.getItem('crticket-daily-trains')")
         var savedHistory: String? = null
         try {
             savedHistory = evaluate("localStorage.getItem('crticket-train-query-history')")
@@ -148,6 +149,7 @@ class TrainQueryDiscoveryTest {
             val apiFile = instrumentation.targetContext.assets.trainQueryApiAsset()
             evaluate("""
                 window.discoveryReady = false;
+                localStorage.removeItem('crticket-daily-trains');
                 import('https://appassets.androidplatform.net/assets/$apiFile').then(module => {
                     const api = Object.values(module).find(value => value?.defaults?.withCredentials === true);
                     window.discoveryRequests = [];
@@ -190,7 +192,12 @@ class TrainQueryDiscoveryTest {
                 )
             }
             test(fixture)
+            assertEquals("1", evaluate("window.discoveryRequests.filter(url => url === '/llt-trains').length"))
         } finally {
+            evaluate("""
+                if ($snapshot === null) localStorage.removeItem('crticket-daily-trains');
+                else localStorage.setItem('crticket-daily-trains', $snapshot);
+            """.trimIndent())
             if (savedHistory != null) {
                 evaluate("""
                     const saved = $savedHistory;

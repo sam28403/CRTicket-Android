@@ -41,6 +41,9 @@ internal fun ExpressiveTrainQueryScreen(
     val online = cc.samlab.ticket.network.NetworkFeatures.enabled
     val railfanEnabled by RailfanPreferences.rememberEnabled()
     val state = controller.stateFor(location)
+    val discoveryEntry = remember(location) {
+        android.net.Uri.parse(location).getQueryParameter("train").isNullOrBlank()
+    }
     val current = controller.state.optString("location") == location
     val train = if (current) controller.train else state.optString("train")
     val loading = state.optBoolean("loading")
@@ -242,7 +245,7 @@ internal fun ExpressiveTrainQueryScreen(
                                 }
                             }
                         }
-                        if (result == null && !loading) {
+                        if (discoveryEntry && result == null && !loading) {
                             trainQueryDiscovery(controller, state, onNavigate, active)
                         }
                     }

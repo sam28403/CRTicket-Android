@@ -18,7 +18,7 @@ class NativeStationBoardController(
 ) {
     internal val quizCounts = QuizCountsBridge(webView)
     private val boards = linkedMapOf<String, StationBoardState>()
-    private var discovery = JSONObject()
+    private var discovery = JSONObject().put("loading", true)
     internal val saleTimes = cc.samlab.ticket.ui.sale.SaleTimeRepository(activity.applicationContext)
     internal val saleSchedule = cc.samlab.ticket.ui.sale.SaleScheduleSource(activity.applicationContext)
     internal var saleCatalog by mutableStateOf(JSONObject())
@@ -62,7 +62,10 @@ class NativeStationBoardController(
     }
 
     private fun board(station: String): StationBoardState = boards.getOrPut(station) {
-        StationBoardState(station, ::dispatch).also { it.discovery = discovery }
+        StationBoardState(station, ::dispatch).also {
+            it.loading = station.isNotBlank()
+            it.discovery = discovery
+        }
     }
 
     private fun dispatch(target: StationBoardState, action: String, station: String) {
